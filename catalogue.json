@@ -1293,6 +1293,64 @@
       ],
       "report": false,
       "versions": []
+    },
+    "M0060": {
+      "family": "Chow motives",
+      "directory": "a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30",
+      "title": "A generalized inverse on the square and the Lefschetz standard conjecture",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "For a polarized smooth complex projective variety, the paper asks whether one algebraic inner inverse on the square suffices for the Lefschetz standard conjecture on the variety.",
+      "result": "The proposed equivalence uses an inverse on total cohomology without assuming algebraic parity projectors. A second criterion compares numerical traces with a bound from Betti numbers.",
+      "note": "The argument builds on Wang’s square and rank methods. General existence of the inverse and equality in the bound remain open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.",
+      "related": [
+        "M0062",
+        "M0055"
+      ],
+      "lean": [],
+      "checks": [
+        "square_checks.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0061": {
+      "family": "Chow motives",
+      "directory": "permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30",
+      "title": "Permutation projectors and numerical vanishing for Chow motives",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "Over the complex numbers, the paper relates universal Kimura finiteness with rational coefficients to the absence of nonzero Chow motives with zero numerical image.",
+      "result": "The proposed equivalence tests one rectangular permutation projector per smooth projective variety. A separate growth criterion applies to individual motives.",
+      "note": "The proof uses Ayoub’s hypersurface generation and the numerical weight complex. The universal vanishing condition remains open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.",
+      "related": [
+        "M0054",
+        "M0062"
+      ],
+      "lean": [],
+      "checks": [
+        "permutation_checks.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0062": {
+      "family": "Chow motives",
+      "directory": "detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30",
+      "title": "Detection of zero objects and the Lefschetz standard conjecture",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "Assume that passing from rational Betti homological motives over the complex numbers to numerical motives never sends a nonzero object to zero.",
+      "result": "Under this universal hypothesis the paper derives the Lefschetz standard conjecture using a symmetric tensor section, vanishing cycles and a rank comparison on even cohomology. The resulting equivalence concerns projectors modulo homological equivalence.",
+      "note": "The paper adapts Wang’s hypersurface argument. It does not prove the zero-object hypothesis or the standard conjectures unconditionally. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.",
+      "related": [
+        "M0060",
+        "M0061"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
     }
   }
 }

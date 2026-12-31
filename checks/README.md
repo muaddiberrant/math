@@ -2,6 +2,12 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Lefschetz and permutation criteria
+
+Run `python3 -B square_checks.py` for [M0060](../CONTENTS.md#m0060). The program calculates kernel and cokernel weights by exact elimination on 64 pairs of strings of lengths 1 through 8. It checks 23,750 signed supports using up to four strings of lengths at most five and integral shifts from −2 through 2. For dimensions through eight it checks the scalar inequality and its equality case in 19,792 signed partition comparisons.
+
+Run `python3 -B permutation_checks.py` for [M0061](../CONTENTS.md#m0061). The program compares branching and hook-length dimensions on 1,596 nonempty diagrams through size 18, including 58 rectangles. It checks 432 span bounds and 348 balanced shapes with each hook parameter between zero and four. Both programs use the standard library. These finite calculations do not establish the general identities or geometric hypotheses.
+
 ## Schur functors and parity
 
 Run `python3 -B schur_checks.py` for [M0054](../CONTENTS.md#m0054). The standard-library program computes symmetric group characters by the Frobenius coefficient formula. It compares 40 partial trace polynomials with the predicted factorizations for rectangles of size at most 8 and shifts 0 and 2. It checks 704 partition and dimension cases through seven letters, starting with both parity dimensions between 0 and 3. All 486 cases with nonzero image show strict growth in both parities. These finite calculations do not verify the assertions in Chow motives.
@@ -161,4 +167,6 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py
 - [M0054 · When a Schur functor detects Kimura finiteness](../preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/README.md) — schur_checks.py
+- [M0060 · A generalized inverse on the square and the Lefschetz standard conjecture](../preprints/a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) — square_checks.py
+- [M0061 · Permutation projectors and numerical vanishing for Chow motives](../preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/README.md) — permutation_checks.py
 - [M0058 · The least degree of a support on a very general cubic threefold complement](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) — cubic_support.py

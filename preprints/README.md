@@ -154,6 +154,12 @@
 
 [M0056](../preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/README.md) · [Cyclotomic periods and Chow motives of K3 surfaces](../preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/paper.pdf)
 
+[M0060](../preprints/a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) · [A generalized inverse on the square and the Lefschetz standard conjecture](../preprints/a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30/paper.pdf)
+
+[M0061](../preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/README.md) · [Permutation projectors and numerical vanishing for Chow motives](../preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/paper.pdf)
+
+[M0062](../preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) · [Detection of zero objects and the Lefschetz standard conjecture](../preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/paper.pdf)
+
 ## Hodge classes and algebraic support
 
 [M0052](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md) · [Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf)

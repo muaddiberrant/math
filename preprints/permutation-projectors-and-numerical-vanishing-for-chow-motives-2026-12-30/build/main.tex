@@ -1,0 +1,195 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Permutation projectors and numerical vanishing for Chow motives}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ptr}{\operatorname{ptr}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\num}{\mathrm{num}}
+\title[Permutation projectors and numerical vanishing]{Permutation projectors and numerical vanishing for Chow motives}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim. The universal vanishing condition is not proved.}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\Num}{\mathrm{Num}}
+\newcommand{\Chow}{\mathrm{Chow}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\begin{document}
+\begin{abstract}
+Over the complex numbers, we show that universal Kimura finiteness with rational coefficients is equivalent to the absence of nonzero Chow motives that become zero modulo numerical equivalence. It suffices to test numerical vanishing against Chow vanishing for one rectangular permutation projector per smooth projective variety. The proof combines hypersurface generation by motivic nearby cycles with passage to the numerical weight complex. For an individual motive we also compute the exponential growth of the span of permutation operators and give a gap criterion for finiteness.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{The tests}
+
+Use rational coefficients. Let $M$ be a Chow motive over $\C$ and $\bar M$ its numerical image. Let $a,b$ denote its even and odd Betti dimensions, $N=a+b$ and $\chi=a-b$. Traces are categorical, so agree with supertraces in Betti realization. A Kimura finite motive is a sum of an even object killed by an exterior power and an odd object killed by a symmetric power.
+
+Define
+\[
+ D(M)=\max\{\tr(s):s\in\End_{\Num}(\bar M),\ s^2=1\},\qquad
+ u=\frac{D(M)+\chi}{2},\quad v=\frac{D(M)-\chi}{2}.
+\]
+We show below that this is an integer maximum with $0\le u\le a$, $0\le v\le b$. For a partition $\lambda$ of $n$ let $P_\lambda(M)$ be the action on $M^{\otimes n}$ of the rational central idempotent of $\Q[\mathfrak S_n]$ indexed by $\lambda$. Put
+\[
+       R(x,y)=((y+1)^{x+1}), \qquad Q_M=P_{R(u,v)}(M).
+\]
+For $M=h(X)$ this is an explicit linear combination of graphs of permutations on $X^{(u+1)(v+1)}$ once the numerical trace data are supplied.
+
+\begin{thm}\label{univ}
+The following universal assertions over $\C$ are equivalent.
+\begin{enumerate}
+\item Every rational Chow motive is Kimura finite.
+\item Every rational Chow motive with zero numerical image is zero.
+\item For every smooth projective $X$, if $Q_{h(X)}$ is numerically zero, it vanishes in Chow.
+\end{enumerate}
+\end{thm}
+Condition (2) concerns idempotents. It does not require every numerically trivial cycle to vanish, nor does it assume nilpotence of arbitrary numerically trivial endomorphisms. Numerical zero in (2) cannot be replaced in our proof by Betti zero. Equality of the numerical and homological ideals is unknown in general. Compare Andr\'e \cite[\S4.2.1]{Andre} for zero-object detection starting from homological motives. Here the source is the Chow category.
+
+For an individual motive put
+\[
+    c_n(M)=\dim_\Q\im\big(\Q[\mathfrak S_n]\longrightarrow
+             \End_{\Chow}(M^{\otimes n})\big),
+       \qquad \rho(M)=\lim_{n\to\infty} c_n(M)^{1/(2n)}.
+\]
+\begin{thm}\label{growth}
+The limit exists in $[0,\infty]$. If finite, it belongs to $N+2\mathbb Z_{\ge0}$. For this single motive the following are equivalent:
+\[
+  M\text{ is Kimura finite},\qquad Q_M=0\text{ in Chow},\qquad
+  \rho(M)<D(M)+2 .
+\]
+In these cases $\rho(M)=D(M)=N$.
+\end{thm}
+
+These are criteria. The proof of Theorem~\ref{univ} does not assert that the numerical premise of (3) holds for an arbitrary $X$ before the universal hypothesis is used. Nor do we establish the growth bound of Theorem~\ref{growth} in general.
+
+\section{Numerical size and the sign property}
+
+\begin{prop}\label{size}
+The bounds on $D,u,v$ above hold. Equality $D=N$ is equivalent to the sign property, meaning that the parity involution on Betti realization is induced by a Chow endomorphism without necessarily being an involution in Chow.
+\end{prop}
+\begin{proof}
+Lift a numerical involution to a Chow endomorphism $x$. The supertrace of every positive even power of $H(x)$ is $\chi$ and of every positive odd power is $\tr(s)$, where $H$ denotes graded Betti realization. By independence of exponential sequences at distinct nonzero eigenvalues, the even minus odd multiplicities at $1,-1$ are respectively $(\chi+\tr(s))/2$ and $(\chi-\tr(s))/2$. All other nonzero eigenvalues have signed multiplicity zero. This follows from an ordinary Vandermonde system starting at exponent one and holds with Jordan blocks. Hence $\tr(s)$ is integral, has the parity of $\chi$ and is at most $N$. The choices $\pm1$ give a maximum at least $|\chi|$.
+
+If $D=N$, the multiplicity bounds are saturated. All even eigenvalues are $1$ and all odd ones $-1$. A rational polynomial in $x$ separating the two generalized eigenspaces induces the parity involution. Conversely a parity lift becomes an involution modulo numerical equivalence since homologically trivial cycles are numerically trivial, and its trace is $N$.
+\end{proof}
+
+We use the following facts. The Berele--Regev hook rule says that $H(P_\lambda(M))$ is nonzero exactly when $\lambda_{a+1}\le b$, with missing entries read as zero \cite{BR}. Under the sign property, vanishing in Chow of $P_{R(a,b)}(M)$ implies Kimura finiteness \cite[Theorem 2.2]{DM}; the argument for arbitrary summands is given in \cite[Proposition 2]{S}. Conversely a Kimura decomposition induces the parity splitting, and any homologically trivial idempotent on a tensor power is then zero by Kimura nilpotence \cite{KMP}. In particular
+\begin{equation}\label{single}
+           Q_M=0\ \text{in Chow}\quad\Longleftrightarrow\quad
+           M\ \text{is Kimura finite}.
+\end{equation}
+Indeed the forward implication forces $u=a,v=b$ by the hook rule and the bounds, and the reverse implication gives $D=N$.
+
+
+\section{Generation from hypersurfaces}
+
+\begin{prop}\label{num}
+If every smooth complex projective hypersurface in projective space has Kimura finite Chow motive, every complex numerical motive is Kimura finite.
+\end{prop}
+\begin{proof}
+We combine two existing arguments. The generators are those of Ayoub \cite[Theorem 4.24, Lemmas 5.8--5.9 and Remark 5.10]{Ayo}. The passage to semisimple complexes is from Bondarko \cite[proof of Theorem 4.1]{Bon}. We detail the inputs because finiteness is not in general preserved by arbitrary triangles.
+
+First, a smooth projective hypersurface $Z$ over $\C(t)$ has Kimura finite motive under the hypothesis. Embed $\C(t)$ as a field in $\C$, without requiring the embedding to fix the constants. This is possible by transcendence bases. In dimension $m>0$ the hyperplane power projectors
+\[
+ \frac1{\deg Z}\,h^{m-i}\times h^i\qquad(0\le i\le m)
+\]
+are orthogonal Chow idempotents over the original field. Their complement has realization only in degree $m$ after extension, by weak Lefschetz and duality. Since the extended motive is Kimura finite, a sufficiently high exterior power of this complement for even $m$, or symmetric power for odd $m$, is zero. Indeed the corresponding projector has zero realization and is idempotent on a finite object. Its vanishing descends by injectivity of rational Chow groups under field extension, by spreading, specialization and norm \cite[Lemma 1.2]{Vial}. The hyperplane summands are Tate. Dimension zero follows in the same way by exterior vanishing.
+
+Use constructible rational motives with transfers in characteristic zero. Ayoub's generation statement says the category over $\C$ is thickly generated, allowing Tate twists, by
+\[
+               \Psi_{\rm id}(M(Z))
+\]
+for general smooth hypersurfaces over $\C(t)$. Here $\Psi_{\rm id}$ is the monoidal nearby cycle functor at zero for the identity on the affine line. We use neither conservativity of nearby cycles nor a monoidality claim for arbitrary relative nearby cycle functors.
+
+For clarity, the geometric argument in that statement deforms a possibly singular hypersurface birational to the chosen smooth projective variety into a general one. Semistable reduction after a power base change has a branch birational to the chosen variety since the original degeneration is smooth at the generic point of the component. The triangle of \cite[Lemma 5.9]{Ayo} compares the direct sum of motives of the open branches with nearby cycles of the generic motive. The remaining terms are generated by Tate twists from lower-dimensional strata. Passing back to the smooth projective branches and using birational modification costs only lower-dimensional motives and twists, by localization, resolution and the blowup formula. This yields the generation by induction. The use of all general hypersurfaces allows the power base changes.
+
+Apply the exact symmetric monoidal weight complex functor followed by termwise passage to numerical motives
+\[
+   DM_{\rm gm}(\C;\Q)\ \longrightarrow\
+      K^b(\Chow)\ \longrightarrow\ K^b(\Num).
+\]
+We use the strong weight complex with its symmetric monoidal structure \cite[Corollary 4.5]{Aoki}, as in the numerical argument of \cite{Bon}. The restriction to a Chow motive gives its numerical image in degree zero. All the displayed generators have Kimura finite images by monoidality. By Jannsen's theorem \cite{J}, $\Num$ is semisimple abelian. Thus every bounded complex in the target is a sum of shifts of its homology, and each homology of a cone is a sum of a kernel and a cokernel. Shifts of odd degree exchange the symmetric and exterior conditions. The Kimura finite objects here form a thick subcategory by closure under sums and summands. This argument takes place only after passing to numerical complexes.
+
+The image of every smooth projective motive in degree zero is therefore Kimura finite, hence is so in $\Num$. The remaining numerical motives are obtained by sums, twists and summands.
+\end{proof}
+
+\begin{prop}\label{numrect}
+If $\bar M$ is Kimura finite, $Q_M$ is numerically zero.
+\end{prop}
+\begin{proof}
+Write $\bar M=E\oplus O$ with $E$ even, $O$ odd. Write $r+1$ for the first vanishing exterior degree of $E$, and $s+1$ for the first vanishing symmetric degree of $O$. Closing the last leg in the two vanishing projectors gives respectively
+\[
+ \frac{\tr(1_E)-r}{r+1}\Alt_r=0,\qquad
+ \frac{\tr(1_O)+s}{s+1}\Sym_s=0 .
+\]
+Thus the traces are $r,-s$, also for zero objects. The sign involution on this decomposition shows $r+s\le D$, whence $r\le u,s\le v$ as $r-s=\chi$.
+
+The Schur object of $E\oplus O$ vanishes outside the $(r,s)$-hook. Indeed in the Littlewood--Richardson expansion any surviving pair must have first shape of height at most $r$ and second shape of width at most $s$, by the column and row vanishing. The $(r+1)$st row of a resulting shape has length at most $s$ by the Littlewood--Richardson inequalities. Equivalently the same pairs of shapes are detected on ordinary even and odd spaces of sizes $r,s$, where the hook rule applies. These arguments use split symmetric group idempotents, not a Betti functor on numerical motives. In particular $R(u,v)$ gives zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{univ}]
+(1) implies (2) by nilpotence of a numerically trivial identity. For (2) implies (3), take the Chow image of the projector.
+
+Assume (3) for all $X$. For a smooth projective hypersurface the hyperplane projectors give the sign property, so $D=N$ by Proposition~\ref{size}. Its $Q$ therefore has zero realization and in particular is numerically trivial. By (3) and \eqref{single} the hypersurface has Kimura finite Chow motive. Proposition~\ref{num} now gives numerical Kimura finiteness for all varieties. By Proposition~\ref{numrect} every $Q_{h(X)}$ is numerically trivial. Apply (3) a second time, and then \eqref{single}. Closure under sums, summands and twists gives (1).
+\end{proof}
+
+\section{The growth gap}
+
+\begin{proof}[Proof of Theorem~\ref{growth}]
+For related tensor-ideal classifications see Coulembier \cite[Theorem 7.2.1]{Cou}. For sharper asymptotics of sums over a fixed hook see Berele--Regev \cite{Regev}. We include the elementary estimates needed for the exponential rate.
+
+Call a partition missing if its central projector acts by zero in Chow. Missing shapes are closed upwards under diagram inclusion by tensoring with identities and symmetric group branching. If a shape $\lambda$ of size $n$ is minimal missing, each removable box $(i,j)$ must satisfy
+\[
+                              \chi+j-i=0.
+\]
+In fact the partial trace of $P_\lambda$ on the block for $\mu=\lambda\setminus\{(i,j)\}$ equals $f_\lambda(\chi+j-i)P_\mu/(n f_\mu)$, with $f_\mu$ the Specht dimension, by the hook-content calculation in \cite[formula (1)]{S}. This also holds in size one by taking the zeroth power to be the unit. Distinct removable boxes have distinct contents. Thus a minimal missing shape is a rectangle with height minus width $\chi$. Such rectangles are totally ordered, and the Betti hook rule forces the minimal missing one, if any, to be
+\[
+                          R(a+j,b+j),\qquad j\ge0.
+\]
+
+If none is missing then $c_n=n!$ by semisimplicity of the rational symmetric group algebra, and the limit is infinite. Otherwise put $x=a+j$, $y=b+j$ and $h=x+y$. Then
+\[
+               c_n=\sum_{\lambda\vdash n,\;\lambda_{x+1}\le y}
+                                (f_\lambda)^2 .
+\]
+Indeed every simple block acts either faithfully or by zero. This is the same dimension as the image on a super vector space of dimension $x|y$, so $c_n\le h^{2n}$. The case $h=0$ is immediate.
+
+For the reverse exponential bound, include an $x$ by $y$ rectangle and distribute the remaining $n-xy$ boxes as evenly as possible among the $x$ arms to the right and $y$ arms below. Choose the longer arms first in each group, giving a partition with arm lengths $l_i$ differing by at most one. By the hook-length formula the product of hook lengths inside the rectangle is at most $n^{xy}$. Outside it the product is at most
+$\prod_{i=1}^h(l_i+h)!$,
+since an arm box has at most $h$ transverse neighbors contributing to its hook. The balanced multinomial coefficient $(n-xy)!/\prod l_i!$ is maximal and hence at least $h^{n-xy}/(n+1)^h$. The resulting $f_\lambda$ is at least $h^n$ divided by a polynomial in $n$ with constants depending only on $x,y$. This works also for a single nonempty group of arms. Consequently $\rho=h=N+2j$.
+
+If $\rho<D+2$, the inequalities $D\le N\le\rho$ and the common parity force $D=N=\rho$. Hence $Q_M$ vanishes in Chow and \eqref{single} applies. Conversely finiteness gives $D=N$ and vanishing of the first forbidden Betti rectangle, so $\rho=N$.
+\end{proof}
+
+\subsection*{Remaining obstruction}
+The condition $\rho=N$ alone only identifies the first missing rectangle with the Betti one. A discrepancy between $D$ and $N$ is a separate issue. For example take the two-term complex $\Q\xrightarrow{1}\Q$ in degrees zero and one with actual chain maps and the forgetful graded realization. The action of permutations is detected on the underlying $1|1$ space, so $\rho=N=2$, but the endomorphism ring is scalar with zero supertrace, giving $D=0$ in the trace quotient. The example is outside Chow motives. The unresolved step for the universal theorem is precisely the implication in (3), even though the idempotents there are explicit once the numerical data are known.
+
+\begin{thebibliography}{99}
+\bibitem{Andre} Y. Andr\'e, \href{https://arxiv.org/pdf/2601.21052}{Non-abelian Rees construction and pure motives}.
+\bibitem{Regev} A. Berele and A. Regev, \href{https://arxiv.org/pdf/1007.3833}{Asymptotics of Young tableaux in the $(k,\ell)$ hook}.
+\bibitem{Cou} K. Coulembier, \href{https://arxiv.org/pdf/1712.06248}{Tensor ideals, Deligne categories and invariant theory}.
+\bibitem{Aoki} K. Aoki, \href{https://arxiv.org/pdf/1904.01384}{The weight complex functor is symmetric monoidal}.
+\bibitem{Ayo} J. Ayoub, \href{https://user.math.uzh.ch/ayoub/PDF-Files/Leiden.pdf}{The motivic nearby cycles and the conservation conjecture}, especially Remark 5.10.
+\bibitem{Bon} M. Bondarko, \href{https://arxiv.org/pdf/1807.10791}{Conservativity of realizations implies that numerical motives are Kimura-finite and motivic zeta functions are rational}.
+\bibitem{DM} A. Del Padrone and C. Mazza, \href{https://arxiv.org/pdf/1010.3922}{Schur finiteness and nilpotency}.
+\bibitem{J} U. Jannsen, \href{https://epub.uni-regensburg.de/26642/1/jannsen10.pdf}{Motives, numerical equivalence, and semi-simplicity}.
+\bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}, Theorem 14.6.2.
+\bibitem{BR} J.-L. Loday and T. Popov, \href{https://arxiv.org/pdf/0810.0844}{Parastatistics algebra, Young tableaux and the super plactic monoid}, Theorem 2.6.
+\bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}, Lemma 1.2.
+\bibitem{S} \href{https://github.com/muaddiberrant/math/blob/f47f7aceceea9dc957233ee2244f7569cfbfeb53/preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/paper.pdf}{M0054, When a Schur functor detects Kimura finiteness}.
+\end{thebibliography}
+\end{document}

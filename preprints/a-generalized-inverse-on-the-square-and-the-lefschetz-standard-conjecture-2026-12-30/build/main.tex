@@ -1,0 +1,196 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={A generalized inverse on the square and the Lefschetz standard conjecture}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ptr}{\operatorname{ptr}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\num}{\mathrm{num}}
+\title[A generalized inverse on the square]{A generalized inverse on the square and the Lefschetz standard conjecture}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim. Existence of the generalized inverse in general remains open.}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\begin{abstract}
+For a polarized smooth complex projective variety $X$, we show that the Lefschetz standard conjecture on $X$ is equivalent to the existence of one algebraic inner inverse to cup product by the product polarization on $X^2$, in total Betti cohomology. The proof lifts a numerical grading and uses signed tensor-product traces on the kernel and cokernel to center the actual strings. We also give a scalar criterion using numerical ranks of the powers on $X$.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{The square test}
+
+Let $X$ be smooth complex projective of pure dimension $d\ge1$, $L$ cup product by a rational ample class and $V=H^*(X,\Q)$ with the parity grading. Write $D|_{H^i}=(i-d)\id$. Hard Lefschetz gives the lowering operator $F$ with
+\[
+        [D,L]=2L,\qquad [D,F]=-2F,\qquad [L,F]=D .
+\]
+We use the formulation of the Lefschetz standard conjecture $B(X)$ that $F$ be induced by a rational algebraic correspondence \cite{Kleiman}. This is equivalent to algebraicity of the inverse Lefschetz isomorphisms. Put $Y=X^2$ and $E=L\otimes 1+1\otimes L$ on $H^*(Y)=V^{\otimes2}$.
+
+\begin{thm}\label{main}
+$B(X)$ holds if and only if there is a class $G\in\CH^{2d-1}(Y\times Y)_\Q$ whose Betti action satisfies
+\[
+                             EGE=E .
+\]
+\end{thm}
+This is a single linear equation on an algebraic correspondence on $X^4$. Numerical solvability is automatic by semisimplicity. The theorem requires the equation on total cohomology and makes no sign or K\"unneth conjecture assumption.
+
+Wang \cite[Lemma 2.3 and Sections 3--4]{W} obtains parity projectors and inner inverses on equal-parity tensor squares from a sign condition on a very general hypersurface of sufficiently high degree, then compares ranks after semisimplification. We use an inner inverse on the whole square without assuming that the parity projectors are available. A different one-degree test in \cite[Theorem 1]{Segre} asks for critical surjectivity of $E^2$ on algebraic classes on $Y$. Here $G$ must itself be an algebraic correspondence on $Y$, with the inner inverse relation on every cohomological degree. Our scalar test below uses the rank-lifting argument of \cite[Lemma 3.1]{W}.
+
+An $L$-string of length $l$ has basis $v,Lv,\ldots,L^{l-1}v$ with $L^lv=0$. A primitive Betti string starts in degree $d+1-l$, so all strings of the same length have the same parity sign
+\begin{equation}\label{sign}
+                     \epsilon_l=(-1)^{d+1-l}.
+\end{equation}
+Its weights under $D$ are $1-l,3-l,\ldots,l-1$. Every degree-zero map commuting with $L$ preserves primitive spaces, since these are kernels of powers in the starting degrees. It acts on each length by the same multiplicity map at every position.
+
+\section{Algebraic and numerical actions}
+Let $A$ be the algebra of Betti actions of all algebraic correspondences from $X$ to itself, allowing every codimension. A class of codimension $d+j$ has cohomological shift $2j$. Write $S$ for the algebra of total numerical correspondences, a quotient of $A$. Its defining ideal in $A$ is the radical of
+\[
+                       (a,b)\longmapsto\str(ab).
+\]
+Indeed the supertrace is intersection with the diagonal, so varying the transposed test correspondence gives precisely the numerical pairing \cite{J}. The Jacobson radical of $A$ lies in this ideal by nilpotence. Hence $S$ is semisimple, being a quotient of a finite-dimensional semisimple algebra. The ideals are graded by scaling degrees. We use the same conventions for $Y$. Exterior products give a map from $S\otimes S$ to total numerical correspondences on $Y$. No realization of numerical motives is used.
+
+Write bars for numerical classes. In the graded right module $S_S$, left multiplication by $\bar L$ admits homogeneous Jordan strings with multiplicity modules. Indeed take graded right-module complements to
+\[
+       \ker\bar L^{l-1}+\bar L\ker\bar L^{l+1}\ \subseteq\ \ker\bar L^l.
+\]
+Such complements exist by semisimplicity, taking the degree-zero part of a splitting. These spaces of starts give a direct sum of strings: modulo $\bar L S$ they form a basis by successive quotients of the kernel filtration there, and the sum of their dimensions weighted by $l$ is $\dim S$ by the ordinary Jordan formula.
+
+On the $i$th position of each length $l$, $0\le i<l$, let $j_0$ act by $(-1)^i$, $h_0$ by $2i+1-l$, and $f_0$ by $i(l-i)$ times the preceding position, zero at the start. As right-module maps these are elements of $S$, of shifts $0,0,-2$, respectively. We have
+\[
+ j_0^2=1,\quad j_0\bar L=-\bar L j_0,\qquad
+ [h_0,\bar L]=2\bar L,\quad [h_0,f_0]=-2f_0,\quad [\bar L,f_0]=h_0 .
+\]
+On the tensor square of this regular module write $H_0=h_0\otimes1+1\otimes h_0$ and $E_0=\bar L\otimes1+1\otimes\bar L$. Ordinary $\mathfrak{sl}_2$ theory gives kernel weights for $E_0$ in $[0,2d]$ and cokernel weights in $[-2d,0]$. Put
+\[
+       P_+(t)=\prod_{i=0}^{2d}(t-i),\qquad
+       P_-(t)=\prod_{i=0}^{2d}(t+i).
+\]
+Consequently in $S\otimes S$ and hence numerically on $Y$ there are relations
+\begin{equation}\label{support}
+     P_+(H_0)=B E_0,\qquad P_-(H_0)=E_0 B'.
+\end{equation}
+Indeed the first operator kills the kernel, the second has image in the image of $E_0$, and $S\otimes S$ is semisimple over $\Q$. Thus the required factorizations on the regular module can be made right-linear.
+
+\section{Lifting a grading}
+Assume $EGE=E$ on total Betti cohomology. Put $K=1-GE$ and $C=1-EG$. Thus $K$ projects onto $\ker E$ and $C$ projects along $\im E$. On the cohomology of $Y$, use Poincar\'e duality to identify a class with a linear operator on $V$. Then multiplication by $E$ corresponds to
+\[
+                  \partial(x)=Lx+xL.
+\]
+Indeed multiplication on the source is precomposition by the self-transpose operator $L$. In these coordinates algebraic classes form $A$. The action of $G$ carries algebraic classes to algebraic classes and descends on cycles to numerical equivalence. In particular, every numerical solution of $\partial x=0$ lifts to an actual algebraic Betti solution by taking any lift and applying $K$.
+
+Lift $j_0$ this way to $j\in A$ of shift zero. We claim $j$ is invertible on $V$. The zero-primary projector $p$ of $j^2$ is a polynomial in $j^2$ and commutes with $L$. It is numerically zero since $j_0^2=1$ (insert the factor $t-1$ in the annihilator if needed). Thus
+$\str(K(p\otimes p))=0$.
+Since $p\otimes p$ preserves $\ker E$, this trace equals the superdimension of the kernel on $(pV)^{\otimes2}$, even if $K$ does not commute with $p\otimes p$.
+
+Let $u_l$ count the length-$l$ strings on $pV$. These strings have sign \eqref{sign} because $p$ has shift zero and commutes with $L$. The tensor product of two strings of lengths $i,j$ has $\min(i,j)$ strings for their raising sum by Clebsch--Gordan. Hence
+\[
+ 0=\sum_{i,j}\epsilon_i u_i\,\epsilon_j u_j\min(i,j)
+     =\sum_{k\ge0}\left(\sum_{i>k}\epsilon_i u_i\right)^2.
+\]
+The tails vanish, so their successive differences give $u_i=0$. This proves the claim. The inverse of $j$ belongs to $A$ by Cayley--Hamilton.
+
+Now $\partial(Dj)=-2Lj$. Even though $D$ is not yet known to be algebraic, the right side is an algebraic class in $\im E$. Applying $G$ to it produces an algebraic solution $x$ of shift zero. Numerically $h_0j_0$ is another solution. Lift the difference $h_0j_0-\bar x$ by $K$ and add it to $x$, obtaining $x'$ with the prescribed numerical value. Then
+\begin{equation}\label{lift}
+       h=x'j^{-1}\in A,\qquad \bar h=h_0,\quad [h,L]=2L .
+\end{equation}
+The shift of $h$ is zero.
+
+\section{Forcing the centers}
+Put $H=h\otimes1+1\otimes h$. Both $\ker E$ and $\im E$ are stable under $H$, since $[H,E]=2E$. By \eqref{support} and \eqref{lift}, $P_+(H)K$ and $C P_-(H)$ vanish numerically. Taking supertraces after multiplication by $H^m$ gives for every $m\ge0$
+\[
+ \str_{\ker E}(H^mP_+(H))=0,\qquad
+ \str_{\operatorname{coker} E}(H^mP_-(H))=0.
+\]
+Here the first trace uses the image of $K$ and the second uses the quotient by the kernel of $C$. By Vandermonde inversion at the distinct complex eigenvalues, their signed multiplicities vanish off the respective root sets. Nilpotent parts do not affect these traces. At this point only the differences of even and odd multiplicities are known.
+
+Split the primitive spaces over $\C$ into generalized eigenspaces for $h-D$, which commutes with $D$ and $L$. For each basis string record its length $l$ and the real parts $a,b$ of its starting and ending $h$-eigenvalues. Thus $b-a=2(l-1)$. In computing characters we can replace $h-D$ by its semisimple part. Its nilpotent part commutes with the string operators and contributes no changes to the eigenvalues on kernels and quotients.
+
+For $t>0$ weight an eigenvalue $\lambda$ by $t^{\mathrm{Re}\lambda}$ and count with parity signs. The resulting characters on the kernel and cokernel are
+\begin{align}
+  k(t)&=\sum_{j\ge0}t^{-2j}
+       \left(\sum_{l>j}\epsilon_l\,t^b\right)^2,\label{ker}\\
+  c(t)&=\sum_{j\ge0}t^{2j}
+       \left(\sum_{l>j}\epsilon_l\,t^a\right)^2.\label{coker}
+\end{align}
+Each inner sum runs over individual strings with their own endpoints. In fact on two strings the kernel weights have real parts $b_1+b_2-2j$ and cokernel weights $a_1+a_2+2j$, once each for $0\le j<\min(l_1,l_2)$. This is the ordinary Clebsch--Gordan formula translated by the two centers. The two signs multiply, giving the squares.
+
+The trace bounds show $k(t)$ is bounded at zero and $c(t)$ at infinity. Each summand is nonnegative for positive $t$, so each inner kernel tail has zero coefficient at every exponent $b<j$. Otherwise its smallest nonvanishing exponent would violate boundedness. Each cokernel tail has zero coefficient at every $a>-j$ by the same argument at infinity. Subtract the tails for $j=l-1$ and $j=l$. At fixed length all signs agree. We obtain on every string
+\[
+                 b\ge l-1,\qquad a\le1-l .
+\]
+Since $b-a=2(l-1)$ both are equalities.
+
+It follows that the operator assigning to each generalized eigenspace of $h$ the real part of its eigenvalue is exactly $D$. Indeed on each primitive string the real part is now the actual cohomological weight at every position. Polynomial interpolation modulo powers of the distinct linear factors over $\C$ therefore puts $D$ in $A_\C$, hence in $A$ by rational descent.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Under the inner inverse hypothesis we have recovered $D$. The identity
+$\partial(Fj)=Dj$
+shows that $Dj$ is algebraic and in $\im E$. Its image under $G$ is the unique solution of shift $-2$, since $\ker E$ has no class below the middle degree of $Y$ by hard Lefschetz. Thus $G_*(Dj)j^{-1}=F$ in operator notation. Conversely if $F$ is algebraic, put $F'=F\otimes1+1\otimes F$. Then $EF'$ is diagonalizable and invertible on $\im E$ by the standard string formulas. Take a rational polynomial $q$ equal to $1/t$ on its nonzero spectrum. The operator $F'q(EF')$ is an algebraic inner inverse of shift $-2$.
+\end{proof}
+
+\section{A scalar test on the original variety}
+
+For $k\ge0$ take an inner inverse $b_k$ to $\bar L^k$ in $S$ and put
+\[
+   r_k=\tr_{\num}(\bar L^k b_k),\qquad
+   c_l=r_{l-1}-2r_l+r_{l+1}\quad(1\le l\le d+1).
+\]
+Here $\tr_{\num}$ is the categorical trace given by diagonal intersection. The image projectors for two choices of $b_k$ have equal trace by cyclicity, since either times the other gives the right factor. Set $b_i(X)=\dim H^i(X)$, zero for negative indices, and
+\[
+        m_l=b_{d+1-l}(X)-b_{d-1-l}(X).
+\]
+These are the actual primitive string counts.
+
+\begin{thm}\label{scalar}
+One has
+\[
+           \sum_{l=1}^{d+1}\epsilon_l l^2 c_l
+                  \ \le\ \sum_{l=1}^{d+1}l^2m_l,
+\]
+with equality exactly when $B(X)$ holds.
+\end{thm}
+\begin{proof}
+Take an $A$-module composition series separately on even and odd cohomology. On the associated graded let $L_0$ denote the action of $L$ and let $v_l^+,v_l^-$ count its strings by parity, $v_l=v_l^++v_l^-$. The semisimple algebra $A/\operatorname{rad} A$ acts here and admits inner inverses to every power of the class of $L$. These descend to numerical inner inverses. Computing trace on the composition factors, which preserves supertrace, gives
+\[
+             r_k=\sum_l(l-k)_+(v_l^+-v_l^-),
+             \qquad c_l=v_l^+-v_l^- .
+\]
+With $N=\dim V$ one gets
+\[
+ \sum_l\epsilon_l l^2c_l\le\sum_l l^2v_l
+   = N+2\sum_{k=1}^d\rk L_0^k
+   \le N+2\sum_{k=1}^d\rk L^k=\sum_l l^2 m_l.
+\]
+The rank inequality follows by filtering the image.
+
+If equality holds, all the ranks agree. For $P=L^k$ choose $b\in A$ lifting an inner inverse modulo $\operatorname{rad} A$. The natural inclusion
+$\im(\operatorname{gr} P)\subseteq\operatorname{gr}(\im P)$
+is equality by dimension. Thus $Pb$ acts on $\im P$ as the identity on its associated graded, so is unipotent there. A polynomial $q$ inverts it on that space. Hence $bq(Pb)$ is an inner inverse for $P$ in $A$. Its component of shift $-2k$ is still an inner inverse. On $H^{d+k}$ it inverts $L^k:H^{d-k}\to H^{d+k}$ by hard Lefschetz. This proves $B(X)$ by the inverse-isomorphism criterion.
+
+Conversely, if $B(X)$ holds, the composition series is stable under the full Lefschetz $\mathfrak{sl}_2$. Complete reducibility preserves all string counts and signs upon passage to its associated graded. This gives equality.
+\end{proof}
+
+The left side uses only intersection numbers and composition once the numerical algebra and $L$ in it are supplied. We do not give a general procedure to determine that algebra or prove saturation of the bound.
+
+\begin{thebibliography}{9}
+\bibitem{J} U. Jannsen, \href{https://epub.uni-regensburg.de/26642/1/jannsen10.pdf}{Motives, numerical equivalence, and semi-simplicity}, Theorem 1.
+\bibitem{Kleiman} S. L. Kleiman, The standard conjectures, in \emph{Motives}, Proc. Sympos. Pure Math. 55, Part 1, 1994, pp. 3--20.
+\bibitem{W} H. Wang, \href{https://doi.org/10.5281/zenodo.25234082}{The standard sign conjecture and Lefschetz inverses on the square}, preprint, 15 December 2026.
+\bibitem{Segre} \href{https://hexagonmath.org/pdf/2612.04457v2}{The Lefschetz standard conjecture is equivalent to critical surjectivity on algebraic classes of the Segre square}, Hexagon 2612.04457v2.
+\end{thebibliography}
+\end{document}

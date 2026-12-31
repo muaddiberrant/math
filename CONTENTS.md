@@ -22,7 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
-- [Chow motives](#chow-motives) (6)
+- [Chow motives](#chow-motives) (9)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 
 ## Logarithmic connections
@@ -858,6 +858,50 @@ The paper gives a transfer argument for complex projective K3 surfaces with a fi
 The transfer uses explicit product models, Landherr’s classification and the motivic isogeny theorem of Huybrechts. It does not treat arbitrary K3 surfaces. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
 
 [M0056 record and build](preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/README.md) · [LaTeX](preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/build/main.tex) · Related [M0049](#m0049) · [M0054](#m0054)
+
+- No associated Lean proof.
+
+### M0060
+
+**[A generalized inverse on the square and the Lefschetz standard conjecture](preprints/a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+For a polarized smooth complex projective variety, the paper asks whether one algebraic inner inverse on the square suffices for the Lefschetz standard conjecture on the variety. The proposed equivalence uses an inverse on total cohomology without assuming algebraic parity projectors. A second criterion compares numerical traces with a bound from Betti numbers.
+
+The argument builds on Wang’s square and rank methods. General existence of the inverse and equality in the bound remain open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.
+
+[M0060 record and build](preprints/a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) · [LaTeX](preprints/a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30/build/main.tex) · Related [M0062](#m0062) · [M0055](#m0055)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [square_checks.py](checks/square_checks.py)
+
+### M0061
+
+**[Permutation projectors and numerical vanishing for Chow motives](preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+Over the complex numbers, the paper relates universal Kimura finiteness with rational coefficients to the absence of nonzero Chow motives with zero numerical image. The proposed equivalence tests one rectangular permutation projector per smooth projective variety. A separate growth criterion applies to individual motives.
+
+The proof uses Ayoub’s hypersurface generation and the numerical weight complex. The universal vanishing condition remains open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.
+
+[M0061 record and build](preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/README.md) · [LaTeX](preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/build/main.tex) · Related [M0054](#m0054) · [M0062](#m0062)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [permutation_checks.py](checks/permutation_checks.py)
+
+### M0062
+
+**[Detection of zero objects and the Lefschetz standard conjecture](preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+Assume that passing from rational Betti homological motives over the complex numbers to numerical motives never sends a nonzero object to zero. Under this universal hypothesis the paper derives the Lefschetz standard conjecture using a symmetric tensor section, vanishing cycles and a rank comparison on even cohomology. The resulting equivalence concerns projectors modulo homological equivalence.
+
+The paper adapts Wang’s hypersurface argument. It does not prove the zero-object hypothesis or the standard conjectures unconditionally. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0062 record and build](preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) · [LaTeX](preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/build/main.tex) · Related [M0060](#m0060) · [M0061](#m0061)
 
 - No associated Lean proof.
 
