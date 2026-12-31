@@ -2,6 +2,8 @@
 
 ## 30 December 2026
 
+- Added [M0074](CONTENTS.md#m0074) on one horizontal solution and the Lam–Litt integrality conjecture. The paper treats a rank-two case on the three-punctured line and gives a sharp Legendre example. The general conjecture remains open here.
+
 - Added [M0073](CONTENTS.md#m0073) on Galois groups and degrees of hypergeometric series modulo primes.
 
 - Added [M0072](CONTENTS.md#m0072) on integral solutions of inhomogeneous hypergeometric equations. For the rank-four family the splitting theorem separates the algebraic term from the open diagonal problem for the homogeneous solution.

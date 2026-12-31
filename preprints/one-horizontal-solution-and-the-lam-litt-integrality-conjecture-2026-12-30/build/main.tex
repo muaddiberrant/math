@@ -1,0 +1,504 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{165654}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={One horizontal solution and the Lam-Litt integrality conjecture}]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\End}{\operatorname{End}}
+\newtheorem{lem}[thm]{Lemma}
+
+\title[One horizontal solution]{One horizontal solution and the Lam--Litt integrality conjecture}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and finite checks. Internal AI review only. No independent human verification or priority claim. The full conjecture remains open in this work.}
+\begin{document}
+\begin{abstract}
+We study what the denominators of one horizontal solution imply about a linear differential system. On the three-punctured line we give a rank-two case of the Lam--Litt conjecture under absolute irreducibility, a regular singular determinant of finite monodromy and a repeated local eigenvalue. For smooth projective Gauss--Manin systems we give a separate criterion on the initial tensor. Grouping coefficients by their indices modulo $p$ relates an obstruction to lifting a kernel line to the divisibility of the whole derivative matrix. A Legendre example gives sharp loss of one power of $p$. We also reduce the general question to a rational column test and give two conditional extensions.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\subsection*{Introduction}
+Lam and Litt \cite[Conjecture 1.3.1]{LL} ask when the absence of denominators in a sufficiently long initial segment of a formal flat section forces algebraicity. Over a number field, the length must eventually exceed $mp$ for each fixed $m$ as the residue characteristic $p$ tends to infinity. The initial vector is fixed throughout. A basic difficulty is that the chosen vector may lie in the kernel of a nonzero curvature matrix at many primes.
+
+Theorem~\ref{rational} reduces the question to an ordinary point of the three-punctured line with rational coefficients. The rank can grow in this reduction. In Theorem~\ref{geo} we assume that no nonzero nilpotent endomorphism annihilates the initial tensor under the infinitesimal action. This permits an arbitrary smooth projective fibre, whereas \cite{Taylor} treats arbitrary initial vectors under an abelian-type hypothesis. Theorem~\ref{ranktwo} treats a vector in rank two by a different method. Its proof uses the variation of all primitive characters of a cyclic cover and the degree-one result of Lam and Litt.
+
+Sections~\ref{desc}--\ref{powers} study a single integral jet at one prime. Theorem~\ref{rank} gives relations of bounded degree between the series obtained by grouping the coefficients. Theorems~\ref{obstruction} and~\ref{power} pass from a lift modulo $p^2$ to estimates at all derivative orders. Section~\ref{sharp} shows why these estimates cannot in general recover the missing factor of $p$ prime by prime. The distinction between one column and a fundamental matrix also arises when comparing with the full-system hypothesis in \cite{GL}. We do not assume a proof of the general Grothendieck--Katz conjecture.
+
+Two results have additional hypotheses. Proposition~\ref{mix} uses the fixed-line estimate of \cite{Rank}, and Theorem~\ref{iterated} uses the quantitative splitting assertion of \cite{Split}. The last section isolates a factorial-series test left open by these methods.
+
+\section{A rational test for Conjecture 1.3.1}\label{reduction}
+We use the conventions of Lam and Litt \cite[Conjecture 1.3.1, Definition 2.2.5 and Remark 2.2.6]{LL}. In local \'etale coordinates at a smooth complex point of a smooth scheme over a finitely generated subring of $\C$, take the formal horizontal section of a flat vector bundle with prescribed initial vector. After spreading out the data, $\omega(p)$-integrality implies that the coefficients through degree $g(p)$ lie in $R\otimes\Z_{(p)}$ for a fixed finitely generated ring of definition $R\subset\C$ and $g(p)/p\to\infty$. We may enlarge the model and localize at fixed nonzero elements. Algebraicity means algebraicity of the coordinates over the function field of the relevant component. The hard implication is from $\omega(p)$-integrality to algebraicity. The forward implications from algebraicity follow from the algebraic power series form of Eisenstein's theorem and the definitions. For clarity, for an algebraic coordinate $f=\sum f_n$ in homogeneous parts choose a polynomial $P(x,Y)$ with $P(x,f)=0$ and $P_Y(x,f)$ of initial homogeneous term $h\ne0$ of degree $d$. For $n>d$ the degree $n+d$ equation reads $h f_n=-[P(x,\sum_{i<n}f_i)]_{n+d}$, where brackets select the homogeneous part. Adjoin the coefficients of $P,h,f_0,\ldots,f_d$ and invert the leading coefficient of $h$ for a fixed monomial order. Exact polynomial division by $h$ puts every $f_n$ in this finitely generated ring.
+
+When the data are over a number field $K$ and integrality is witnessed in a larger finite type ring, enlarge that ring to include the necessary algebraic data and specialize at a closed point of its generic fibre over $K$. The image lies in a localized number ring of a finite extension. The jet coefficients already defined over $K$ are therefore integral at the required places of $K$ outside a fixed finite set. Throughout the quantitative statements over a number field, the marked point, initial value and frame are algebraic, and the frame and coordinate are taken in good integral models away from finitely many places.
+
+Here is the completion detail used in translating the hypothesis. Truncating the completed ring of \cite[Definition 2.2.5]{LL} gives the coefficient bounds, since its defining ideal has positive order and the generators with $p$ inverted begin in degree $g(p)+1$. Passing from leaf parameters to the projection coordinates preserves the bounds by formal inversion after inverting a fixed linear determinant. In the converse direction we need only rational coefficients in a one-variable test, over $R=\Z[1/M]$ for fixed exceptional primes. Replace $g$ by $h=\lfloor g/2\rfloor$. For each coefficient of positive degree $n$, split the rational number into an integral part and prime-power denominator parts by partial fractions. For $p\nmid M$ a nonintegral $p$-part occurs only if $n>g(p)$. Its term belongs to $J_h^{n-h(p)}$, where $J_h$ is the defining ideal of the completion. Take $n-h(p)-1$ ordinary variable factors and the remaining term of degree $h(p)+1$ with $p$ inverted. The exponent is at least $n/2$. Thus the sum converges in this completion, and $h(p)/p\to\infty$. The formal graph of the section defines the required leaf there. We need no equivalence of the two tests at identical fixed cutoff.
+
+Put $U=\mathbb P^1_{\Q}\setminus\{0,1,\infty\}$. A test consists of a rational point $a\in U(\Q)$, a positive integer $r$, and an equation
+\[
+                 q(t)y'=A(t)y,\qquad y(a)=e_1,
+\]
+with $q\in\Z[t]$, $A\in\mathrm{Mat}_r(\Z[t])$, $q(a)\ne0$, and all finite zeros of $q$ in $\{0,1\}$. The entries of $y$ are required to be linearly independent over $\Q(t)$. There is no imposed regular singularity condition at the punctures. Define polynomial matrices
+\begin{equation}\label{rec}
+ H_0=I,\qquad H_{n+1}=qH_n'-nq'H_n+H_n A .
+\end{equation}
+Then $y^{(n)}=q^{-n}H_n y$.
+\begin{thm}\label{rational}
+The hard implication of the full linear conjecture is equivalent to the following assertion for every test.
+\[
+ \left[\ \forall j\ge1,\ \forall\text{ large primes }p
+              \text{ depending on }j,\quad H_{jp}(a)e_1\in p^j\Z_{(p)}^r\ \right]
+             \quad\Longrightarrow\quad y\text{ is algebraic}.
+\]
+Equivalently one may require in the conclusion that $H_p(t)$ be identically zero modulo $p$ for all sufficiently large primes, provided one assumes the Grothendieck--Katz conjecture on the rational line for the converse from vanishing to algebraicity. The reduction to algebraicity of the column is independent of this assumption.
+\end{thm}
+
+\subsection*{Sparse Taylor coefficients}
+Fix $m$ and take $p>m$ outside the fixed denominator set for $a$ and $q(a)^{-1}$. The Taylor coefficient of order $jp$ is $H_{jp}(a)e_1/(q(a)^{jp}(jp)!)$, and $v_p((jp)!)=j$ for $1\le j\le m$. At indices $n$ prime to $p$ the ordinary recurrence solves for the next coefficient by dividing by $nq(a)$, a unit. Induction thus gives integrality through $mp$ exactly from the tests for $1\le j\le m$. The quantifier over fixed $m$ is equivalent to the existence of $g$ as above, by a diagonal choice of increasing prime thresholds. Thus the conjecture on $U$ implies the assertion about tests. In the opposite direction we reduce a hypothetical counterexample to one such test.
+
+\subsection*{One variable with the same marked germ}
+Choose an affine chart, an algebraic frame and local \'etale coordinates $x_1,\dots,x_d$ centered at the point. The case $d=0$ is immediate. If a coordinate series $f$ is transcendental, restrict to a line in the \'etale coordinates, $x_i=c_i z$ for $i<d$, $x_d=z$, with $c_i$ algebraically independent over a countable field $K$ containing the data and Taylor coefficients. This preserves transcendence. Indeed the substitution of indeterminates for $c_i$ embeds $K[[x]]$ into $K(c)[[z]]$ by the homogeneous pieces and identifies $K(x)$ with $K(c,z)$. A polynomial relation after extending constants would descend by linear dependence of finitely many series, detected by finite minors. The chart has function field finite over the rational coordinate field. Restrict to the smooth curve germ in the inverse image of the line, on the component through the chosen point. Its function field is finite over $\C(z)$, so the chosen series remains transcendental. The substitution preserves the total-degree condition by adjoining the finitely many $c_i$.
+
+On the smooth projective completion of this curve take a rational function $t$ with a simple zero at the point and all its zeros simple and in the good open. Such a function exists by choosing a sufficiently high degree linear system, imposing that one zero, and avoiding finitely many points and multiple zeros by base-point freeness off the point and separation of first jets. Use a pole divisor disjoint from the point. Remove finitely many values away from zero to obtain a finite \'etale map to an open of the line. Push the connection forward and take the horizontal germ with the given value on the marked sheet and zero on the others. The completed local algebra is the product of the sheet rings. Reading the marked sheet back is algebraic, so transcendence survives. After adjoining finitely many data and inverting fixed elements, the inverse local parameter, the sheet idempotents, and the changes of frame have integral expansions by formal \'etaleness. These operations preserve the jet length since parameter substitutions have zero constant term. We now have a rational matrix system over $\C(t)$ ordinary at zero.
+
+\subsection*{Specialization of the particular solution}
+We detail this step because preserving a group up to abstract isomorphism need not preserve the orbit of a given vector. Write the new system as $Y'=D(t)Y$ and normalize $Y(0)=I$. Some coordinate $u$ of $Yv$ is transcendental. The kernel $\mathfrak m$ of evaluation at this matrix in $\C(t)[X,1/\det X]$ is a maximal differential ideal. Indeed the generated ring is Picard--Vessiot since the ambient Laurent series field has constants $\C$. Take finitely many generators and a monic common polynomial denominator as in Feng and Wibmer \cite[Theorem B, Corollary 5.1]{FW}. Include $D$, the point data, $v$, and the preceding finitely generated integral coefficient model in a finite type $\overline\Q$-subalgebra of $\C$. Localize this finite type algebra $B$ so that the differential system stays ordinary, with a denominator of $D$ invertible at zero. Then the normalized matrix belongs to $\mathrm{GL}_r(B[[t]])$ by coefficient recursion.
+
+Adjoin variables for the inverse determinant and for the specified coordinate of $Xv$. The graph ideal over $\C(t)$ has zero intersection with the polynomial ring in the latter variable alone. Take an elimination Gr\"obner basis with that variable last. All finite computations can be made over the chosen coefficient field after a finite enlargement. Record the identities generating each ideal from the other and the reductions of all critical pairs. Keep the nonzero leading coefficients and denominators nonzero as rational functions of $t$, by localizing at one nonzero coefficient of each required polynomial. The specialized elimination ideal is still zero, because the leading monomials are unchanged.
+
+Apply Feng--Wibmer with base constants $\overline\Q$ and larger constants $\C$ to the enlarged parameter ring. Choose an algebraic specialization in the resulting dense set. The generators vanish on the specialized \emph{normalized} matrix by coefficientwise specialization after clearing polynomial denominators. For the ordinary-point recursion take a denominator of $D$ invertible at zero. The common denominator of the relations need not be invertible there since it is cleared first. The recursion and the inverse unit determinant use only the localized model with rational constants. Their evaluation kernel is a proper differential ideal, hence equals the specialized ideal by maximality. The graph calculation now proves that the selected coordinate stays transcendental over $\overline\Q(t)$, hence over $\C(t)$ by the same finite-minor argument.
+
+The restriction of the specialization to the original finitely generated integral model lands in $\mathcal O_L[1/M]$ for a number field $L$ and one integer $M>0$. It therefore preserves the integrality condition through the same $g(p)$ outside a finite set. Only the image of the original finitely generated integral subring is needed for this conclusion.
+
+\subsection*{Rational coefficients and three punctures}
+Expand coordinates in a fixed rational basis of $L$, using multiplication matrices for $D$. This produces a system over $\Q(t)$ ordinary at zero, with a rational initial vector. The coordinate functionals preserve the integrality bound outside finitely many primes by comparison with an integral basis. If every new coordinate were algebraic the old one would be algebraic too.
+
+Apply Scherr and Zieve \cite[Theorem 1.1]{SZ} over $\Q$ to $\mathbb P^1$, with the bad points (including infinity) in the finite set to be ramified, and zero the point to avoid over the branch values. The disjointness hypothesis holds since zero is rational and ordinary. The image $a$ of zero is rational and is not $0,1,\infty$. Over $U$ the map is finite \'etale and its inverse image lies in the good open. Use the same direct image construction. The summand at the rational point over $a$ is defined over $\Q$ by the idempotent of that point in the \'etale fiber, lifted to the completed ring. No other sheet needs to be rational.
+
+Finally take the smallest rational differential submodule containing the germ. In coordinates this is the annihilator of all rational row relations among its entries. Differentiating a relation proves stability of the row space under the dual connection. The saturated intersection with the bundle over $U$ is a subbundle stable under the connection, since the quotient is torsion free on a smooth curve and stability can be checked generically. It contains the germ also formally, by injection into Laurent series. This subbundle is free because the coordinate ring of $U$ is a localization of a principal ideal domain. The change to a subbundle frame is regular near $a$ and preserves the jet condition up to fixed localization. The resulting entries are rational-function linearly independent by minimality. A constant basis change puts the nonzero initial vector at $e_1$. Clearing denominators gives the stated polynomial test.
+
+\subsection*{Why full vanishing would suffice}
+If the minimal independent vector is algebraic, its finitely many conjugate columns span rank $r$ over a finite normal extension of $\Q(t)$. Otherwise the proper span is Galois-stable and descends to a proper rational subspace containing the vector. These conjugates solve the same differential equation. Spreading the finite separable extension and an invertible solution matrix over an open after excluding finitely many primes gives zero $p$-curvature there and hence generically. On the line this means $H_p\equiv0$ modulo $p$, by the dual-row computation in the next section. The reverse direction here is exactly where we would use the classical full-system $p$-curvature assertion. This completes the reduction. \hfill$\square$
+
+\section{What one long jet implies}\label{jets}
+Use an ordinary coordinate $z=t-a$ on a smooth curve and an integral frame at a good unramified place above $p$. Write $\partial=d/dz$ and the connection as $\nabla_\partial=\partial-D$. The $p$-curvature matrix is $\Psi=\nabla_\partial^p$ in characteristic $p$, since $\partial^{[p]}=0$ in this coordinate. On the dual connection a row evolves under $L\mapsto L'+LD$. Iterating on the coordinate rows gives $q^{-p}H_p$ in the rational presentation of \eqref{rec}. By the Leibniz rule for the pairing this matrix is $-\Psi$ modulo $p$ in row notation. The same rule on tensor products shows that the curvature on any fixed direct sum of mixed tensors of the bundle and its dual acts as $d\rho(\Psi)$, with $\rho$ the corresponding general linear group representation.
+
+\begin{lem}[The leading matrix]\label{lead}
+Let $w(z)$ be the horizontal series through $v$ in this tensor representation. Suppose its coefficients through order $L\ge p$ are integral. With bars indicating reduction of those jets,
+\[
+              d\rho(\Psi)\bar w(z)=0\pmod {z^{L-p+1}}.
+\]
+If $\Psi\ne0$ has order $k$ and first matrix coefficient $N$, then $p\mid k$. If $k\le L-p$ we have $d\rho(N)\bar v=0$. If $\Psi$ is nilpotent, $N$ is nilpotent as well.
+\end{lem}
+\begin{proof}
+The truncated horizontal equation holds modulo $z^L$ and one further differentiation costs at most one order. Apply $\nabla_\partial$ another $p-1$ times in characteristic $p$. For the second assertion $\nabla_\partial$ commutes with its $p$th power, so $\Psi'=[D,\Psi]$. At $k>0$ compare the coefficient of $z^{k-1}$. For the third compare the coefficient at $k$ in the displayed congruence. For the last take the leading coefficient of a vanishing power.
+\end{proof}
+
+For the rational tests let $d=\max(0,\deg q-1,\max_{i,j}\deg A_{ij})$, ignoring zero entries. Then $\deg H_p\le dp$ by induction. Integrality through $(d+1)p$ forces any nonzero curvature to have leading matrix annihilating $e_1$. Even the full congruence of Lemma~\ref{lead} only tests the one section. For example the constant solution $(1,0)^{\mathsf T}$ for $D=\operatorname{diag}(0,1)$ is integral, yet curvature on the second factor is nonzero. This demonstrates why minimality in Theorem~\ref{rational} matters. The example is excluded by that condition.
+
+Nor is any one fixed number of tests sufficient uniformly in the system. With $a=2$, for $m\ge1$ take $y=\exp((t-a)^m)$ with $q=1$ and $A=m(t-a)^{m-1}$. Its first coefficient with a $p$ in the denominator is at $mp$ for every prime. At $p>m$ the numerator $H_p$ reduces to $m^p(t-a)^{(m-1)p}$. Indeed differentiate the exponential $p$ times and group the nontrivial set partitions into rotation orbits of length $p$. The exponential control is already in \cite[Remark 1.1.5]{LL}.
+
+\begin{prop}[First bad coefficient]\label{bad}
+Suppose $\Psi\ne0$ has order $k$, $p+k<p^2$, and $d\rho(N)\bar v\ne0$. Assume the initial vector is integral. The first nonintegral coefficient of $w$ occurs exactly at order $p+k$ and has a coordinate of valuation $-1$ (normalized by $v_p(p)=1$).
+\end{prop}
+\begin{proof}
+The recurrence gives integrality up to order $p-1$. A first failure at $n<p^2$ must have $p\mid n$ and valuation exactly $-1$ in at least one coordinate, by the first-order equation. The coefficient at $n-p$ in $w^{(p)}$ is then integral with nonzero reduction in that coordinate, since $n!/(n-p)!$ has valuation one. But $w^{(p)}=D_p w$, with $D_p$ the integral matrix obtained by the dual-row recursion in the tensor system and reducing to $-d\rho(\Psi)$. For $n<p+k$ the coefficient is zero modulo $p$, a contradiction. Integrality through $p+k$ would contradict Lemma~\ref{lead}.
+\end{proof}
+
+\section{A class of initial tensors without a fibre hypothesis}\label{tensor}
+For a complex tensor $v$ in a direct sum of mixed tensors of a vector space $V$, consider the condition
+\begin{equation}\label{stab}
+        N\in\End(V),\qquad N^{\dim V}=0,\qquad d\rho(N)v=0
+                   \quad\Longrightarrow\quad N=0 .
+\end{equation}
+For instance, a single endomorphism with distinct eigenvalues satisfies \eqref{stab} in the conjugation representation, since its centralizer is diagonal in an eigenbasis. An ordinary vector of a space of dimension at least two fails \eqref{stab}, since a nonzero square-zero operator can kill it. The condition persists under good reduction outside a finite localization. Indeed the projectivized incidence in the matrix entries is closed and its projection is proper. Alternatively clear denominators in the Nullstellensatz identities for the projective system.
+
+\begin{thm}\label{geo}
+Let $f:X\to S$ be smooth projective over a smooth complex base, $s$ a marked point, $E=H^d_{\rm dR}(X/S)$ with its Gauss--Manin connection and $v\in \rho(E_s)$ as above satisfying \eqref{stab}. The formal horizontal tensor through $v$ is algebraic if it is $\omega(p)$-integral. No abelian-type condition on $X_s$ is used.
+
+More precisely, over a number field on a smooth curve, in an ordinary coordinate at the given rational point, let $\theta$ be the Higgs map of $E$ contracted against the coordinate derivation. If $\theta$ is generically nonzero and has order $m$ at $s$, then at every sufficiently large finite place the first bad coefficient occurs at
+\[
+               p+\ord_z\Psi\in\{p,2p,\ldots,(m+1)p\}.
+\]
+In particular the first bad coefficient occurs at $p$ if $\theta(s)\ne0$.
+\end{thm}
+
+\begin{proof}
+Work first on the curve. After spreading out, the Hodge bundles and their graded pieces are locally free with base change and Hodge-to-de Rham degeneration at the good primes in use. On the conjugate filtration Katz's formula identifies the one-step shift of $p$-curvature with minus the Frobenius pullback of $\theta$, using the Cartier identifications \cite[Theorem 4.2.1]{LL}. See also \cite{K70,K72}. In particular $\Psi$ is nilpotent and if $\theta$ has order $m$ then $\Psi$ has order at most $mp$. Indeed a nonzero leading coefficient of the graded map survives after excluding finitely many places, and $z^m$ pulls back to $z^{mp}$. An endomorphism divisible by $z^{mp+1}$ could not induce that graded map in locally split filtrations. Now apply Lemma~\ref{lead}, \eqref{stab} and Proposition~\ref{bad} with $p>m+1$.
+
+For a complex curve, a nonzero Higgs jet, the rank and filtration data, the ordinary chart and \eqref{stab} can be preserved in a finite type model by localizing. If the section is $\omega(p)$-integral, specialize this model to a number field point in this open. The given integrality condition survives in one number field away from finitely many places. The quantitative conclusion is impossible. Thus the Higgs map vanishes on the curve. Then the Hodge filtration is flat. The polarized integral variation has finite monodromy since at one point the monodromy preserves the positive Hodge metric and an integral lattice. Use primitive Lefschetz summands and the relative polarization if necessary. By regular singularity of the Gauss--Manin connection and regular singular Riemann--Hilbert, the solutions become algebraic after a finite \'etale cover \cite[Theorem 14.1]{K70}, \cite{Del}. This holds for every tensor construction in question. In higher base dimension a transcendental coordinate would remain transcendental on an ordinary curve germ as in Section~1, preserving both the tensor condition and the integrality range. This is impossible.
+\end{proof}
+
+The following variant permits repeated eigenvalues. It also gives a test at critical points of the period map.
+
+\begin{cor}\label{blocks}
+In the number-field curve setting of Theorem~\ref{geo}, take $v$ a semisimple endomorphism with largest eigenspace dimension $b$, without requiring \eqref{stab}. Suppose the $b$-fold iterate of the contracted Higgs endomorphism on the Hodge graded bundle is generically nonzero of order $m_b$ at $s$. Let $R=\operatorname{rank}E$. Then, outside a fixed finite set, a coefficient of the horizontal endomorphism is nonintegral by degree
+\[
+                             (1+R m_b)p .
+\]
+When $m_b=0$ the first failure is at degree $p$.
+\end{cor}
+\begin{proof}
+Extend the field to split the distinct eigenvalues and exclude their collisions. Suppose the jets were integral to the stated degree. Put $L=R m_b p+1$. Modulo $z^L$ the horizontal tensor commutes with $\Psi$ by Lemma~\ref{lead}. It satisfies the same separable annihilating polynomial as $v$ by characteristic-zero horizontal conjugation, followed by truncation and reduction. The polynomial idempotents split the free module over the truncated local ring into free eigensummands of the original ranks. Lift a basis of this splitting to an invertible basis over the power series ring. In this basis $\Psi$ is block diagonal modulo $z^L$.
+
+For a diagonal block $D$ we have $D^R=0$ modulo $z^L$ since $\Psi^R=0$. In an algebraic closure of the Laurent series field every eigenvalue of $D$ has valuation at least $L/R$. Indeed the eigenvalues of $z^{-L}D^R$ are integral. Thus every nonleading coefficient of the characteristic polynomial of $D$ has valuation at least $\lceil L/R\rceil=m_b p+1$. By Cayley--Hamilton and the block size bound, $D^b$ is divisible by $z^{m_b p+1}$. The off-diagonal error is already divisible by that power. But the graded shift of $\Psi^b$ is, up to sign, the Frobenius pullback of $\theta^b$, of order $m_b p$. This contradiction proves the bound. Orders below $p$ are integral at good places.
+\end{proof}
+
+\paragraph{Boundary of the argument.}
+The full conjecture allows a single ordinary vector with a large stabilizer. For example in rank two the matrix sending $e_2$ to $e_1$ and $e_1$ to zero defeats \eqref{stab}. Moreover an arbitrary flat bundle need not have the nilpotence or the Higgs comparison used here. We have no argument promoting the first column in Theorem~\ref{rational} to the full polynomial matrix in general.
+
+\section{A rank-two test on the three-punctured line}\label{three}
+
+Put $U=\mathbb P^1\setminus\{0,1,\infty\}$ over a number field $K$. Use a connection in the form $q y'=A y$ with $q\in K[t]$, $A\in\mathrm{Mat}_2(K[t])$ and $q$ invertible on $U$, in a fixed algebraic frame there. Let $a\in U$ be rational over this field. All vectors and data below are defined over a number field, enlarging it when necessary. Write
+\[
+ D=\max(0,\deg q-1,\max_{ij}\deg A_{ij}).
+\]
+Ignore zero entries when taking degrees. A bad coefficient at a finite place of residue characteristic $p$ means a coefficient with a nonintegral coordinate in a good local frame. Away from a fixed finite set, a regular change of frame with regular inverse preserves the index of first failure.
+
+\begin{thm}\label{ranktwo}
+Suppose the rank is two, the connection is absolutely irreducible over $\C(t)$, its determinant has finite monodromy and is regular singular, and at least one of its three local monodromies has a repeated eigenvalue. For every nonzero algebraic initial vector, there are infinitely many finite places with a bad coefficient by degree $(2D+1)p$. Thus the conclusion of Conjecture 1.3.1 holds for these algebraic marked data. If the connection is already regular singular with quasi-unipotent local monodromies, there are infinitely many places at which the first bad coefficient occurs exactly at $p$.
+\end{thm}
+
+\begin{proof}
+First assume integrality through $(2D+1)p$ at almost all places. Write $z=t-a$. For $\Psi$ the $p$-curvature in direction $\partial_z$, the dual-row Leibniz rule gives $-q^p\Psi=H_p\bmod p$ with
+\[
+ H_0=I,\qquad H_{j+1}=qH_j'-j q'H_j+H_jA,\qquad \deg H_j\le jD.
+\]
+Indeed the dual connection on rows is $b\mapsto b'+bA/q$ and its $p$th iterate on constant rows gives $q^{-p}H_p$. Applying the $p$th covariant derivative to the integral truncated solution gives $H_p\bar y=0\bmod z^{2Dp+1}$, since each differentiation costs at most one order. A coordinate of $\bar y$ is a unit. Multiplying by the adjugate shows that the determinant vanishes identically by degree. Also $\tr\Psi=0$ since the determinant connection becomes trivial on a finite \'etale cover, which spreads out. Thus $\Psi$ is nilpotent. Since the base is a curve and curvature is Frobenius-linear in the tangent direction, this gives global nilpotence after a fixed localization. Katz's global nilpotence theorem \cite[Theorem 13.0]{K70} gives regular singularities and quasi-unipotent local monodromies. It remains to prove the sharper assertion in this case.
+
+\paragraph{A cyclic curve realization.}
+Twist by a finite character so the monodromy spectra at $0,1,\infty$ are
+\[
+                     (1,a_0),\quad (1,a_1),\quad(c,d),
+             \qquad a_0a_1cd=1 .
+\]
+Such a twist is a Kummer connection. Its local horizontal unit and inverse at the marked point have integral coefficients outside finitely many places by finite \'etaleness. The spectra are roots of unity. No choice of one eigenvalue at each point has product one. To see this, if a product were one, twist the selected eigenvalues all to one. Then $M_0-I$ and $M_1-I$ have rank at most one and $\tr((M_0-I)(M_1-I))=0$ by the determinant and trace of $M_0M_1$. When both have rank one, write the two differences as $u\ell,v m$. The equality $\ell(v)m(u)=0$ gives a common invariant line. A scalar generator would also give reducibility.
+
+On the $x$-sphere punctured at $0,1,t,\infty$, take the rank-one local system of a multivalued product $x^u(x-1)^v(x-t)^w$ with rational exponents and local characters
+\[
+            \alpha=a_0 c,\qquad\beta=a_1 c,\qquad
+            \gamma=c^{-1},\qquad\delta=d .
+\]
+All four are nontrivial by the preceding test and their product is one. Taking the least common denominator of the exponents yields a connected cyclic cover. Its smooth projective normalizations form a smooth proper family over $U$ (locally along each disjoint branch section the normalization is a power map after extracting a unit root). More explicitly, if $m_0$ is the least common denominator, use the cover $y^{m_0}=x^{m_0u}(x-1)^{m_0v}(x-t)^{m_0w}$. For the deck action $y\mapsto\zeta y$, take the sheet functions transforming by $\zeta^{-1}$ under pullback. Transport around an exponent $u$ then acts by $\exp(2\pi\mathrm i u)$, and similarly at the other punctures. This realizes the indicated rank-one system as a character summand of the finite pushforward on the complement. Since each local character is nontrivial, removing or restoring the ramification points has no effect on this summand of cohomology. The first cohomology has dimension two by Euler characteristic.
+
+We spell out the base monodromy. Near $t=0$ split the punctured sphere into the disk enclosing $0,t$ and its exterior, with an annular overlap. Both twice-punctured disks have one-dimensional first cohomology and zero zeroth cohomology. The exterior is constant around the loop, and on the interior $x=tX$ gives the factor $\alpha\gamma$ on first cohomology. The trivializations can be taken on fixed smaller regions retracting to the two punctured disks. If $\alpha\gamma\ne1$ the annulus is acyclic. Otherwise its zeroth and first cohomology are both constant of rank one, so Mayer--Vietoris gives two eigenvalues one. This gives spectrum $(1,a_0)$. At one the same argument gives $(1,\beta\gamma)$. At infinity invert $x,t$ together. The external scalar has monodromy $\gamma^{-1}$ from the factor $(-t)^w$, and the colliding pair has product $\delta\gamma$. The spectrum is $(c,d)$.
+
+An irreducible triple in rank two is determined up to simultaneous conjugacy by these spectra. In a basis diagonalizing a nonscalar first matrix with distinct eigenvalues, the traces of the second matrix and of the product fix its diagonal. The determinant fixes the nonzero product of the off-diagonal entries. Diagonal changes finish. For a single Jordan block, the product trace fixes the lower-left entry of the second matrix, nonzero by irreducibility. Upper unipotent conjugation fixes the choice of its first diagonal entry, and trace and determinant determine the rest. A reducible triple with these spectra would give a forbidden product of eigenvalues. The Gauss--Manin summand is regular singular by \cite[Theorem 14.1]{K70}. Regular singular Riemann--Hilbert \cite{Del} now gives the asserted realization. The horizontal isomorphism is defined over a finite extension of the number field. Indeed write the complex rational matrix in algebraic frames on $U$ over the localized polynomial ring, bound its pole orders by those of the chosen solution, and solve the resulting finite linear system over the field of definition, requiring invertibility at the marked point. This last condition defines a nonempty open in the solution space, so a choice over a number field exists. This isomorphism preserves jet integrality after excluding a fixed finite set of primes.
+
+\paragraph{All primitive characters vary.}
+Every primitive character of the cyclic cover gives a conjugate tuple of the four nontrivial characters. The forbidden-product test still holds. A repeated eigenvalue of the triple remains repeated, and the associated matrix cannot be scalar by irreducibility. Its nontrivial Jordan block precludes a definite invariant Hermitian form. The polarization on complex cohomology pairs each eigenspace with its conjugate, and the associated flat Hermitian form would be definite if the eigenspace had only one Hodge type. Each primitive eigenspace therefore has Hodge dimensions $(1,1)$.
+
+In fact the Higgs map of each such summand is nonzero at every point of $U$. Here is a direct check. Take the fractional exponents $a,b,c',d'$ of the character differential, each strictly between zero and one, choosing the indicated eigenspace for differentials. Their sum is two. Indeed the form
+\[
+            \eta=x^{-a}(x-1)^{-b}(x-t)^{-c'}dx
+\]
+and its polynomial multiples give all holomorphic forms of that character. At finite points no further poles of the multiplier are permitted by the local parameter on the cover. At infinity the allowed polynomial degree is at most $a+b+c'+d'-2$, by the same order calculation. Hence dimension one forces sum two. If the derivative of $\eta$ with respect to $t$ were proportional to it in cohomology at some ordinary $t$, the rational differential $(c'/(x-t)-\lambda)\eta$ on the cover would be exact. This derivative represents the Gauss--Manin derivative by differentiating on the punctured sphere with $x$ fixed. Restriction of compact cohomology is injective, and the chosen character has zero boundary contribution. Projecting a primitive to the character would give a rational function $R(x)$ satisfying
+\[
+ R'-\left(\frac a x+\frac b{x-1}+\frac{c'}{x-t}\right)R
+                   =\frac{c'}{x-t}-\lambda .
+\]
+A finite pole of $R$ gives a pole of order at least two on the left. Since $a+b+c'$ is not integral, the polynomial $R$ has degree at most one by inspection at infinity. The residues force $R(0)=R(1)=0$, impossible. This proves the assertion.
+
+\paragraph{The marked vector.}
+Work over a number field splitting the characters and spread out the family and the eigenspaces. Outside finitely many places the Hodge bundles are locally free with base change, the Hodge spectral sequence degenerates and all the preceding nonzero Higgs maps at the marked point remain nonzero. Katz's conjugate-filtration formula \cite[Theorem 4.2.1]{LL} identifies the shift of curvature in degree one with minus the Frobenius pullback of the Higgs map. The source character may be permuted by Frobenius, which is why every primitive character was checked. In the marked rank-two summand the kernel of curvature at the point is exactly its one-dimensional bottom conjugate piece, namely its intersection with the image of absolute Frobenius in de Rham cohomology of the marked curve.
+
+An integral jet through $p$ forces the fixed initial vector into this kernel by the truncated equation at order zero. If this held at almost all places it would contradict Lam--Litt \cite[Lemma 4.2.2]{LL} for the nonzero class of the marked smooth projective curve over a localized number ring. The vector is fixed over that number field before any prime is chosen. At all remaining good places coefficients below $p$ are integral by the ordinary recursion. This proves the sharper assertion, and the contradiction to the initial long-jet assumption completes the proof.
+\end{proof}
+
+\paragraph{Range.}
+The repeated eigenvalue assumption is used to force variation at all conjugate characters. Without it some characters can have just one Hodge type and the same all-primes argument does not apply. The proof does not use an abelian-type bound in higher weights. It does use the degree-one result for a fixed vector. The implication for Conjecture 1.3.1 here concerns the specified systems and algebraic marked data.
+
+\section{Grouping coefficients by residue class}\label{desc}
+Let $q y'=A y$ have rank $r$ over $\Q(z)$ with $q,A$ polynomial and $q(0)\ne0$. Fix a good prime $p>r$ and work over $\Z_{(p)}$. Put $\theta=z\,d/dz$, $\delta=u\,d/du$. A bar denotes reduction modulo $p$. Write the column in residue classes of the exponent:
+\[
+              y(z)=\sum_{i=0}^{p-1}z^i F_i(u),\qquad u=z^p.
+\]
+Here $F$ stacks the $p$ columns of length $r$. If the first $pL$ coefficients (orders $0$ to $pL-1$) of $y$ are integral, then $F\bmod u^L$ is integral. Throughout we reduce only this much of $F$.
+
+Let $Z$ denote multiplication by $z$ on the basis $1,z,\dots,z^{p-1}$ over $\Q(u)$, with $Z^p=uI$, extended by the identity on the $r$ coordinates. Put $\Delta=\operatorname{diag}_{0\le i<p}(i I_r)$. Use the natural matrix polynomial substitution $A(Z)$ on the stacked coordinates. Set
+\[
+        C=q(Z)^{-1}Z A(Z)-\Delta,\qquad
+        C_0=I,\qquad C_{j+1}=p\delta C_j+C_j C .
+\]
+Then
+\begin{equation}\label{packet}
+                    p\delta F=CF,\qquad p^j\delta^j F=C_jF .
+\end{equation}
+The first identity follows from $z\,d/dz$ acting on each summand, the others by induction. They are exact in characteristic zero and preserve jet length $L$.
+
+\begin{thm}\label{rank}
+Let $L\ge1$ and assume the first $pL$ coefficients of the given column are integral at $p$. Let $m$ be the algebraic multiplicity of zero in the $p$-curvature of the original system over $\F_p(z)$. Fix $J\ge0$. There is a bound $H$ depending only on $r,J$ and the degrees of $q,A$, independent of $p,L$, with the following property. For any $m+1$ scalar entries selected from the list $F,\delta F,\ldots,\delta^J F$, there is a nonzero polynomial row over $\F_p[u]$ of degree at most $H$ annihilating the selected tuple modulo $u^L$. Its coefficients can be chosen independently of $y$.
+
+In particular if the initial vector is nonzero modulo $p$ and $L$ is sufficiently large, $m\ge1$. Each entry of $F$ with unit constant term satisfies a nonzero differential equation of order at most $m$ and uniformly bounded degree modulo $u^L$, by taking $J=r$. If $y$ is integral to all orders, the relations hold on the complete series.
+\end{thm}
+
+\begin{proof}
+Over $k=\F_p(u)$ the operator $\bar C$ is $-\nabla_\theta$ on $\F_p(z)^r$ viewed over $k$. Since $\theta^{[p]}=\theta$,
+\[
+                  \bar C^p-\bar C=-\Psi_\theta.
+\]
+The latter endomorphism is $\F_p(z)$-linear. Its generalized zero space has $k$-dimension $pm$ since $\Psi_\theta=z^p\Psi_{\partial_z}$. On the left it is the sum of generalized eigenspaces for $\lambda\in\F_p$, since $X^p-X$ has simple roots. Multiplication by $z$ cyclically permutes these eigenspaces, using $\bar C Z=Z(\bar C-I)$. Hence the generalized zero space of $\bar C$ has dimension $m$. With $M=\max(J,r)+1$, the matrix $\bar C_M=\bar C^M$ has rank $pr-m$.
+
+We need degree bounds on large minors. Write $Q=q(Z)$, $B=ZA(Z)$. For $p$ larger than the fixed degree bounds, both matrices are affine in $u$, and the nonconstant rows are confined to a fixed number of top block rows. Indeed a shift by $j<p$ wraps only into the first $j$ blocks. Write $Q=Q(0)+uUV$, $B=B(0)+uUW$ with a common coordinate inclusion $U$ of fixed width. Then
+\[
+ C-C(0)=uQ(0)^{-1}U(I+uVQ(0)^{-1}U)^{-1}
+                         (W-VQ(0)^{-1}B(0)).
+\]
+The small determinant $b(u)=\det(I+uVQ(0)^{-1}U)$ has constant term one. Thus $C-C(0)$ has image in a constant subspace of bounded dimension, denoted by $E$, and entries of bounded degree over the common denominator $b$.
+
+For $j\le M$, $C_j-C(0)^j$ has image in $\sum_{i=0}^{M-1} C(0)^i E$ by the recursion, since $\delta$ preserves constant subspaces. Its entries have bounded degree over $b^M$. Indeed each differentiation increases the denominator exponent by at most one and each multiplication by $C$ does the same. Any square minor of the vertical stack of $C_0,\ldots,C_M$ consequently has bounded degree over a common bounded power of $b$. Expand by multilinearity in columns. Terms using more than the bounded rank of the variable part vanish. The same holds for the finitely many smaller good primes by direct degree bounds and denominators normalized to have constant term one. These calculations are integral at $p$ because $q(0)$ is a unit.
+
+Select $pr-m$ rows of $C_M$ independent modulo $p$. Adjoin the $m+1$ selected rows of the $C_j$ until there is a dependence over $\Q(u)$. Cramer's rule using a maximal nonzero minor gives a relation with polynomial coefficients of uniformly bounded degree by the preceding paragraph. At least one selected row occurs. Divide all coefficients by their common power of $p$. At least one multiplier on the selected rows is a unit for the Gauss valuation, since the other rows are independent modulo $p$.
+
+Multiply the relation by $F$. Each selected term of level $j$ has coefficient $p^j$ times its polynomial multiplier, while the side coming from $C_M$ is divisible by $p^M$. Divide by the minimum valuation of the selected coefficients, at most $J$, and reduce. This gives the assertion. No polynomial in $u$ was divided out of a truncated series. The last conclusions follow since a nonzero polynomial of degree at most $H$ cannot annihilate a series with unit constant modulo $u^L$ if $L>H$.
+\end{proof}
+
+\section{An obstruction to lifting the kernel line}\label{lift}
+
+We work with the same presentation. Define $\mathcal O$ to be the valuation ring for the Gauss valuation at $p$ on $\Q(u)$, with residue field $k=\F_p(u)$. The derivation $\delta$ preserves $\mathcal O$. Assume
+\[
+                \dim_k\ker\bar C=1,\qquad m\ge2 .
+\]
+The second hypothesis ensures $\ker\bar C\subset\operatorname{im}\bar C$ by Jordan form at zero. In rank two with nonzero nilpotent curvature these hypotheses always hold. Indeed $\ker\bar C$ consists of horizontal rational sections over $\F_p(z)$, viewed over $k$. The kernel of $\bar C^p-\bar C$ has $k$-dimension $p$ in that case, and its $p$ ordinary eigenspaces are permuted transitively as above.
+
+Choose a column $w$ and row $\ell$ of $\operatorname{adj} C$ nonzero on reduction, using a common nonzero reduced entry. Define the scalar
+\begin{equation}\label{ob}
+       \mathcal B=\overline{\ell\big(Cw/p-\delta w\big)}\ \in k.
+\end{equation}
+Here $Cw$ is divisible by $p$ over $\mathcal O$. Changing the lift of $\bar w$ has no effect since $\bar\ell\bar C=0$. Changing the residual generator multiplies the result by a unit, since $\bar\ell\bar w=0$ kills its derivative term. Changing the left generator likewise only rescales it.
+
+\begin{thm}\label{obstruction}
+If a formal column with unit initial vector (at least one unit coordinate) has integral coefficients through degree $pL-1$ for a sufficiently large $L$ depending only on rank and degree bounds, then $\mathcal B=0$. Furthermore $\mathcal B=0$ is equivalent to existence of a lift $W\in\mathcal O^{pr}$ of $\bar w$ with
+\[
+                          CW-p\delta W=0\pmod {p^2}.
+\]
+This last congruence is at the generic point. It does not specify a lift of the marked initial value at $u=0$.
+\end{thm}
+\begin{proof}
+The equivalence follows by writing $W=w+p b$ and solving
+$\bar C\bar b=-\overline{Cw/p-\delta w}$ using the left kernel.
+
+For the jet implication multiply $w,\ell$ by powers of the common denominator of minors in Section~\ref{desc}, normalized to be units at $u=0$, so they are polynomial vectors of bounded degree. Continue to write $w,\ell$ for the cleared vectors and $\mathcal B_0$ for the expression \eqref{ob} formed with them. The derivative of the clearing factor contributes zero on reduction by $\bar\ell\bar w=0$. Thus $\mathcal B_0$ is a nonzero rational multiple of $\mathcal B$. Write $w$ as a multiple of column $i$ of the adjugate and choose a coordinate $a$ where $d=w_a$ is nonzero modulo $p$. In $\F_p[[u]]/(u^L)$ one has
+\[
+                    \bar d\,\bar F=\bar w\,\bar F_a\pmod {u^L}.
+\]
+Indeed eliminate all columns except column $a$ in the rows other than $i$ using the cofactor determinant, without dividing by it. Since $\bar F$ has a unit coordinate, $\ord_u\bar F_a\le\deg d$ for $L>\deg d$. Lift this identity in $\Z_{(p)}[[u]]/(u^L)$ as $dF=wF_a+pG$. Apply $C-p\delta$ and multiply on the left by $\ell$. After division by $p$ and reduction we obtain
+\[
+            \mathcal B_0\,\bar F_a=-(\delta\bar d)\bar\ell\bar F
+                                      \pmod {u^L}.
+\]
+All terms are regular at the origin. In particular $Cw/p$ has integral Taylor expansion because the denominator is a unit at zero and the numerator is coefficientwise divisible by $p$. Multiplication by $\bar d$ kills the right side by the cofactor identity. The numerator degree of $\mathcal B_0$ is bounded independently of $p$ by the same minor estimate and the bounded degree of the denominator of $C$. Thus a nonzero $\mathcal B_0$ is impossible for large $L$, by adding the three bounded orders at zero.
+\end{proof}
+
+\paragraph{Two lifts of the same reduced equation.}
+For a fixed odd prime compare the two systems
+\[
+  (1-z)y'=M_b y,\qquad M_b=\begin{pmatrix}0&1\\ b&0\end{pmatrix},
+                \quad b=0,p,\qquad y(0)=e_1.
+\]
+They have the same nonzero nilpotent curvature modulo $p$ and the same reduced kernel generated by the constant $e_1$. Indeed the logarithmic primitive of $(1-z)^{-1}$ does not exist in $\F_p(z)$, by its residue. At $b=0$ the constant solution lifts. At $b=p$, a generic lift of $e_1$ modulo $p^2$ would require the second entry divided by $p$ to have derivative $(1-z)^{-1}$ modulo $p$, impossible. To see the equivalence of presentations here, replace $u$ by $z^p$ in a vector of coefficients and sum its terms against $1,z,\ldots,z^{p-1}$. Equation \eqref{packet} converts its congruence to the ordinary differential equation. The Gauss units used as denominators still have nonzero reductions after substitution.
+
+In the second system the first failure is exactly $2p$. The coefficient of degree $n$ is $\prod_{j=0}^{n-1}(M_b+jI)e_1/n!$. The factors with $p\nmid j$ are invertible modulo $p$. The factor at zero contributes $p e_2$ on the initial vector. At $2p$ the two exceptional factors give $(M_p+pI)M_p e_1=p(I+M_p)e_1$, of exact valuation one, whereas $(2p)!$ has valuation two. This control varies the equation with $p$ and supplies no counterexample for a fixed system.
+
+\paragraph{The unresolved cases.}
+The next level of the equation for a lift involves $\delta b$ and therefore the freedom to add a multiple of the kernel vector. A rank-two equation with nonzero nilpotent curvature still has $m=2$ in Theorem~\ref{rank}. Neither the bounded degree nor the existence of one lifted rational generator forces curvature to vanish. In particular the theorem does not replace an invertible fundamental matrix in the full-system formulation in \cite{GL}.
+
+\section{A consequence for the entire matrix of divided derivatives}\label{powers}
+
+The preceding obstruction has a consequence at \emph{all} derivative orders. Use the Gauss valuation ring $\mathcal R$ in $\Q(z)$ at $p$, with residue field $K=\F_p(z)$ and constant subfield $k=\F_p(z^p)$. The lattice is $\Lambda=\mathcal R^r$. Write $T=\nabla_{\partial_z}$, $P=T^p$. These additive operators preserve $\Lambda$ and commute with $p$. On reduction $P$ acts by $\Psi=\Psi_{\partial_z}$.
+
+\begin{thm}\label{power}
+Assume $r\ge2$ and $\Psi$ is regular nilpotent, that is, a single nilpotent Jordan block over $K$. Then $\mathcal B$ in \eqref{ob} is defined and the following assertions are equivalent.
+\begin{enumerate}
+\item $\mathcal B=0$.
+\item $P^{2r-1}\Lambda\subseteq p^2\Lambda$.
+\item For every $j\ge1$ one has
+\[
+          P^j\Lambda\subseteq
+             p^{\,\lfloor(j-1)/(r-1)\rfloor}\Lambda .
+\]
+\end{enumerate}
+If $\mathcal B\ne0$, the largest exponent $a$ with $P^j\Lambda\subseteq p^a\Lambda$ is precisely $\lfloor j/r\rfloor$ for every $j\ge0$.
+\end{thm}
+\begin{proof}
+In characteristic $p$, $\bar T$ is a nilpotent $k$-linear operator on the $rp$-dimensional restriction of scalars. It has a single block since $(\bar T^p)^{r-1}\ne0$ and $\dim_k\ker(\bar T^p)=p$. Indeed a nilpotent block of length at least $p$ accounts for all $p$ dimensions of this kernel. Choose a lift $h\in\Lambda$ of a nonzero vector of $\ker\bar T$. It generates $\ker\Psi$ over $K$. Write $Th=pw$. The obstruction to lifting $\bar h$ horizontally modulo $p^2$ is exactly the class of $\bar w$ modulo $\operatorname{im}\bar T$, or equivalently the vector $\bar T^{rp-1}\bar w$.
+
+This obstruction vanishes precisely when $\mathcal B$ does. In the $p$-residue presentation the Euler connection is $p\delta-C$, and multiplication by $z$ is a Gauss unit. The Gauss lattice decomposes freely over $\mathcal O$ on $1,z,\ldots,z^{p-1}$: leading coefficients after reduction cannot cancel because these powers are independent over $k$. The nonzero horizontal generators differ by a scalar in $k^\times$, whose lift $f(z^p)$ need not have zero derivative modulo $p^2$. The equivalence for all choices follows from $\bar\ell\bar w_{\rm ker}=0$ in Section~\ref{lift}, where $\bar w_{\rm ker}$ denotes a right kernel generator there.
+
+Since $P^r\Lambda\subseteq p\Lambda$, define the additive operator $D=P^r/p$ on $\Lambda$. It commutes with $P$, so its reduction preserves $\operatorname{im}\Psi$. For $x\in\Lambda$ write $P^{r-1}x=f h+p y$. Then
+\[
+       \bar D\bar x
+        =\bar f\,\bar T^{p-1}\bar w
+          +\overline{(\partial_z^p f)/p}\,\bar h+\Psi\bar y .
+\]
+Indeed in $T^p(fh)$ the mixed binomial coefficients are multiples of $p$ and every positive derivative of $h$ under $T$ is in $p\Lambda$. Also $\partial_z^p f\in p\mathcal R$ by reduction. The last two terms are in $\operatorname{im}\Psi$. Applying $\Psi^{r-1}$ gives
+\[
+          \Psi^{r-1}\bar D\bar x=\bar f\,\bar T^{rp-1}\bar w .
+\]
+Here $\Psi^{r-1}$ is $K$-linear and its kernel is $\operatorname{im}\Psi$. The coefficient $\bar f$ depends $K$-linearly on $\bar x$, and vanishes precisely on $\operatorname{im}\Psi$.
+
+If $\mathcal B\ne0$, the resulting map of $K^r/\operatorname{im}\Psi$ is an isomorphism of this one-dimensional $K$-space. For $j=ar+b$, $0\le b<r$, use $P^j=p^aP^b D^a$. Any vector starting outside $\operatorname{im}\Psi$ stays outside it under $\bar D^a$, and survives $\Psi^b$. This proves the exact exponent, in particular the failure of (2).
+
+If $\mathcal B=0$, the formula instead gives $P^r\Lambda\subset pP\Lambda+p^2\Lambda$. Multiplying by $P^{j-r}$ and using induction gives (3). Explicitly, the exponent $e(j)=\max(0,\lfloor(j-1)/(r-1)\rfloor)$ satisfies $e(j)=1+e(j-r+1)\le2+e(j-r)$ for $j\ge r$. Finally (3) implies (2).
+\end{proof}
+
+\begin{cor}\label{one}
+Suppose $r=2$ and $\Psi$ is nilpotent. One horizontal column, nonzero modulo $p$ at the ordinary point and integral through degree $pL-1$ for the uniform threshold of Theorem~\ref{obstruction}, implies
+\begin{equation}\label{gain}
+             H_n\equiv0\pmod{p^{\max(0,\lfloor n/p\rfloor-1)}}
+                    \qquad\text{for every }n\ge0
+\end{equation}
+coefficientwise as polynomial matrices. In general the missing digit at $n=p$ cannot be supplied by this local argument.
+\end{cor}
+\begin{proof}
+If $\Psi=0$ then $P\Lambda\subset p\Lambda$. Otherwise Theorems~\ref{obstruction} and \ref{power} apply. Thus $T^i$ maps the lattice into $p^{\max(0,\lfloor i/p\rfloor-1)}\Lambda$. On scalars $\partial_z^j$ gains at least $\lfloor j/p\rfloor$ digits by iteration. For a constant row $\lambda$ and a constant basis vector $e$ the repeated dual Leibniz rule gives
+\[
+   ((T^\vee)^n\lambda)(e)
+    =\sum_{i=0}^n(-1)^i\binom ni
+               \partial_z^{n-i}\big(\lambda(T^i e)\big).
+\]
+The valuation of the binomial restores a digit if the two floors for $i$ and $n-i$ lose one on addition, by the factorial formula. Since $q$ has Gauss valuation zero and the left entries are those of $q^{-n}H_n$, this proves \eqref{gain}. For $M_0$ in the control above, the marked column is constant and the other column has a logarithm. Its curvature is nonzero. This example is not minimal for the chosen column.
+\end{proof}
+
+\section{Sharp loss for a fixed minimal system}\label{sharp}
+
+The Legendre example at the end of M0065 \cite{Taylor} shows why one must use the primes together. We record the matching whole-matrix calculation. In variable $t$ put
+\[
+ q=t(1-t),\qquad
+ A=\begin{pmatrix}0&1-t\\t/4&t\end{pmatrix},\qquad y=(f,tf')^{\mathsf T}.
+\]
+Thus $t(1-t)f''+(1-2t)f'-f/4=0$. This is the irreducible Legendre equation, by \cite{BH}. At the ordinary point $-1$ prescribe $y(-1)=(1,-1/4)^{\mathsf T}$. The entries are independent over $\C(t)$. A rational relation would put this nonzero horizontal germ in a proper differential submodule by closing the space of relations under dual differentiation.
+
+\begin{prop}
+For every odd prime $p\equiv1\bmod 4$, the marked solution is integral to every order. Yet for every odd prime, on the entire matrix in this presentation,
+\[
+                  \min_{a,b,k}v_p([t^k](H_{jp})_{ab})=j-1
+                  \qquad(1\le j\le p).
+\]
+More generally with $\|\cdot\|_p$ the maximum coefficient norm of a polynomial matrix, for $N\ge1$ one has
+\[
+                \max_{1\le n\le N}\|H_n/n!\|_p
+                         =p^{\lfloor\log_p N\rfloor}.
+\]
+Thus neither a single prime nor even the split progression above suffices to recover full vanishing from this column.
+\end{prop}
+\begin{proof}
+For clarity the marked solution, with $x=t+1$, is
+\[
+ (1-x/2)^{-1/2}
+       {}_2F_1\left(\tfrac14,\tfrac14;\tfrac12;
+                             (x/(2-x))^2\right).
+\]
+Substitution of $f=(1-x/2)^{-1/2}g(s)$, $s=(x/(2-x))^2$, in the scalar equation gives the Gauss equation $s(1-s)g''+(1/2-3s/2)g'-g/16=0$ up to a nonzero rational factor and the displayed prefactor. The initial values are $1,1/4$ for $f,f'$. When $p\equiv1\bmod4$, in every block of $p^a$ consecutive factors starting at an index divisible by $p^a$, the upper rising factorials each have their first hit at index $(p^a-1)/4$, the lower one at $(p^a-1)/2$, and the factorial at $p^a-1$. Thus in every prefix the two upper counts dominate the two lower counts in sum at every level. The outer operations also preserve integrality.
+
+At the singular point $t=0$ use instead the unit solution $F=\sum_{n\ge0}\binom{2n}n^2(t/16)^n$. A formal second solution is $F I$ with $I'=1/(t(1-t)F^2)$. The solution matrix in the indicated frame factors as
+\[
+ Y(t)=U(t)\begin{pmatrix}1&I(t)\\0&1\end{pmatrix},
+ \qquad U=\begin{pmatrix}F&0\\ tF'&1/((1-t)F)\end{pmatrix}.
+\]
+Both $U$ and its inverse are integral power series for every odd prime. Use $I(t+X)-I(t)$ only as the formal primitive in $X$ with zero constant term. Its $X^n$ coefficient is the $X^{n-1}$ coefficient of $I'(t+X)$ divided by $n$. That numerator is an integral Laurent series with pole order at most $n$. In $Y(t+X)Y(t)^{-1}$ the $X^n$ coefficient is $q^{-n}H_n/n!$ by the Taylor recursion. Multiplication by $q^n$ therefore gives the upper bound $p^{\lfloor\log_p n\rfloor}$ for its polynomial coefficient norm after clearing $q^n$.
+
+On evaluating the polynomial recurrence at zero one gets
+\[
+             H_n(0)=(-1)^{n-1}(n-1)!\,A(0)
+\]
+since $q'(0)=1$ and $A(0)^2=0$. This gives equality at $n=p^a$, hence the maximum formula. At $n=jp$ with $j<p$ the upper norm bound and this constant term both give valuation $j-1$. For $j=p$ use $v_p((p^2)!)=p+1$ and the norm bound $p^2$.
+\end{proof}
+
+At $p\equiv3\bmod4$ the first nonintegral term in the inner Gauss series is at $(p+1)/2$, since the denominator parameter is hit earlier than the upper parameters. This gives index $p+1$ in $f$ and $p$ in $tf'$ at $t=-1$. Thus this system does not violate the cofinite condition of Lam and Litt.
+
+\section{An optional density bound from a fixed line}\label{density}
+
+This section alone takes the following estimate from the preprint M0064 as a hypothesis. For a nonzero fixed de Rham class $v$ in degree one of an abelian variety over a number field $K$, the upper weighted density of places at which $v$ reduces into the absolute Frobenius image is at most $1/2$. Weights are
+\[
+           \frac{[K_{\mathfrak p}:\Q_p]}{[K:\Q]}
+                         \frac{\log p}{p-1}
+\]
+at places over $p$, summed for $p\le X$ and divided by $\log X$. This is the line case of \cite[Theorem 1.1]{Rank}. It also applies to the cohomology of a smooth projective curve by its Jacobian.
+
+\begin{prop}\label{mix}
+Assume this line estimate. For an absolutely irreducible regular singular rank-two system on $U$ with quasi-unipotent local monodromies and infinite monodromy, the construction in Section~\ref{three} gives a positive rational number $\alpha$ such that every nonzero algebraic initial vector has a bad coefficient at degree $p$ on a set of lower weighted density at least $\alpha/2$. In particular the repeated-eigenvalue condition can be omitted from the first assertion of Theorem~\ref{ranktwo} under this additional arithmetic hypothesis, allowing finite monodromy as the algebraic alternative.
+\end{prop}
+\begin{proof}
+The cyclic realization did not require repeated eigenvalues. Take a normal number field of definition containing the roots of unity of order $m_0$ and all data. Among primitive characters let $\alpha$ be the fraction with Hodge dimensions $(1,1)$. It is positive. Otherwise all the primitive summands have definite flat Hermitian metrics. Their sum is defined over $\Q$ by the primitive projector, and monodromy preserves a lattice on it from integral cohomology. A compact group meets this lattice automorphism group in a finite group, contradicting infinite monodromy. Complex conjugation pairs $(2,0)$ and $(0,2)$ multiplicities here, where the two entries count the dimensions of types $(1,0),(0,1)$.
+
+For a fixed target character, the source under semilinear Frobenius ranges uniformly over the primitive characters in weighted density, by the prime number theorem in progressions modulo $m_0$. Indeed on roots of unity the permutation is multiplication by $p$, and the local degree weights over each unramified rational prime sum to one before the common factor $\log p/(p-1)$. At source multiplicities $(1,1)$ the argument of Section~\ref{three} applies, since the explicit nonvanishing of the Higgs derivative used only those multiplicities. Integrality through $p$ forces membership of the marked vector in the bottom conjugate piece. At source multiplicities with two dimensions in the Hodge quotient $H^1(\mathcal O)$, the entire target summand is already in that piece. This follows by the degree-one Cartier isomorphism, compatibly with the cyclic action. These two kinds of primes together have weighted density $(1+\alpha)/2$. The assumed estimate bounds the membership set by $1/2$ in upper density, so failure has lower density at least $\alpha/2$. At each failure the first bad coefficient has index $p$. Normalized weights descend for a vector and system defined over a smaller field since the property of integrality is unchanged by finite extension.
+
+For a system as in the first assertion of Theorem~\ref{ranktwo} with the repeated-eigenvalue condition omitted, a hypothetical integral jet through $(2D+1)p$ for almost all primes first forces regular singularities and quasi-unipotence as before. Infinite monodromy contradicts the density bound. In the finite case all solutions are algebraic by regular singular comparison.
+\end{proof}
+
+This uses only the fixed-line estimate of M0064. For the qualitative case of geometric tensor systems, M0065 is already a broader conditional route. Here the additional point is the first possible degree $p$ and the explicit fraction of primitive characters.
+
+\section{Filtrations with hypergeometric quotients}\label{length}
+For this section assume the quantitative nonsplitting assertion of M0072 \cite[Theorem 1.1]{Split}. We state precisely the input. Let
+\[
+ L=\prod_{i=1}^2(\theta+b_i-1)-t\prod_{i=1}^2(\theta+a_i),
+             \qquad \theta=t\,d/dt ,
+\]
+with rational parameters and $a_i-b_j\notin\Z$ for all $i,j$. For $g\in K(t)$, if $Lf=g$ has no rational solution, each Laurent solution at a specified algebraic point over $K$ has a coefficient with a denominator through index $Cp$ for an infinite set of places. This follows from the proposed bound along a reduced arithmetic progression in that paper. We need the quantitative assertion here because the set of primes with a denominator somewhere, without an index bound, would not exclude $\omega(p)$-integrality.
+
+\begin{thm}\label{iterated}
+Assume this input. Over a number field, let a rational differential system have a filtration over $K(t)$ with successive quotients trivial lines or the rank-two solution companions of the above operators, each with a repeated local monodromy eigenvalue at some puncture. At an algebraic ordinary point $s$ of the system with $s\notin\{0,1,\infty\}$, every $\omega(p)$-integral solution with algebraic initial data is rational over a finite extension of the constant field. For each nonrational germ there is a fixed $C$ giving a bad coefficient by degree $Cp$ at infinitely many places. No splitting of the original filtration is assumed.
+\end{thm}
+\begin{proof}
+Enlarge the number field once to contain the marked data. Fixed rational changes of frame, even meromorphic ones, preserve long integral jets up to a bounded shift of the index away from finitely many places. The same is true of a fixed number of derivatives. We may therefore work with Laurent germs in a rational basis adapted to the filtration. Say a Laurent germ has the long-jet property if for each fixed positive integer $m$ its coefficients through $mp$ are integral at almost every place. Failure is exactly the quantitative conclusion for some $m$.
+
+Proceed from the last quotient to the first submodule. Once the already projected coordinates are rational, the next block has rational forcing. For a trivial line this gives $f'=g$. Subtract derivatives of rational functions and split the poles over a number field. If nonzero residues $c_i$ remain at distinct points $t_i$, none is at $s$ by existence of a Laurent primitive. The coefficient of $(t-s)^{jp-1}$ of the remaining right side is
+\[
+                    -\sum_i c_i(t_i-s)^{-jp}.
+\]
+For $j=1,\ldots,\#\{i\}$ all these expressions must vanish modulo each sufficiently large prime by the long-jet property of the primitive. The Vandermonde on the nonzero distinct reductions of $(t_i-s)^{-p}$ makes this impossible. Thus the primitive is rational up to its algebraic integration constant.
+
+For a rank-two block, eliminate the second coordinate from the forced companion system. In companion coordinates $(f,\theta f)$ the first equation in the forced system expresses the second coordinate as $\theta f$ plus a rational term, so the scalar equation is $Lf=g$ for a rational $g$. The input gives a rational particular solution. The remaining Laurent solution of the homogeneous equation is regular at $s$ by ordinarity. If nonzero its companion has nonzero initial value. These rank-two hypergeometric systems are irreducible by the no-cross-congruence condition \cite{BH}, regular singular with quasi-unipotent local monodromies. Theorem~\ref{ranktwo} at the ordinary point therefore contradicts the long-jet property of that companion. The remaining solution vanishes. Both coordinates are rational, as required for the next step.
+\end{proof}
+
+For instance this permits arbitrarily long upper triangular couplings of the Legendre companion and trivial lines, with arbitrary rational off-diagonal blocks regular at the marked point. This consequence is restricted to the displayed filtration. There is no reduction here of an arbitrary irreducible connection of higher rank to such blocks.
+
+\section{A fixed test outside these results}
+
+The next example is reducible and has an irregular determinant. It lies outside Theorem~\ref{ranktwo} for both reasons. For fixed $c\in\Q$ consider the equation
+\[
+       f'=f+\frac1{1-t},\qquad f(0)=c.
+\]
+Zero is an ordinary point. The substitution $t=1-2x$ places the marked point at $x=1/2\in U$ and the finite pole at $x=0$. In this coordinate the system for $(1,f)$ is regular on $U$, but its determinant has an exponential solution at infinity. The scalar germ is transcendental for every $c$, since the primitive of $e^{-t}/(1-t)$ has a nonzero logarithmic term at $t=1$. In particular the two entries are linearly independent over $\Q(t)$. A constant basis change normalizes the initial column to $e_1$.
+
+Write $!n=\sum_{i=0}^{n-1}i!$. Direct recursion gives
+\[
+                   [t^n]f=\frac{c+!n}{n!}.
+\]
+At $p$ outside the denominator of $c$, the element $S_p=\sum_{i\ge0}i!$ exists in $\Z_p$. As $S_p-!n\in n!\Z_p$, the coefficient at $n$ is integral exactly when $v_p(c+S_p)\ge v_p(n!)$. Hence the full linear conjecture would imply
+\begin{equation}\label{factorial}
+ \forall c\in\Q\quad\exists j\ge1\quad\text{for infinitely many }p,
+              \qquad c+!(jp)\not\equiv0\pmod{p^j}.
+\end{equation}
+Indeed, if this failed for one $c$, the jet test would give $\omega(p)$-integrality, by taking a diagonal sequence of cutoffs and, for the completion convention, halving the resulting cutoff as in Section~\ref{reduction}. Conversely \eqref{factorial} would settle the conjecture for these initial conditions. The $c=0$ instance alone is weaker than prescribing $j=1$ for $c=0$. Related work on the $p$-adic Euler series uses simultaneous Pad\'e estimates \cite{Euler}. Equality in $\Z_p$ for almost every $p$ is a stronger assumption than $v_p(c+S_p)\to\infty$.
+
+At most one rational $c$ can defeat \eqref{factorial}, since two would have difference divisible by almost every prime. For every algebraic irrational initial constant the degree-$p$ test already fails at infinitely many places. Indeed, if all conjugates reduced to the same rational integer $-!p$ at all places for almost all $p$, their nonzero differences would be divisible at infinitely many places in a normal closure. This leaves open the possibility of one exceptional rational constant.
+
+For the two-dimensional system the first constant coordinate guarantees a zero curvature eigenvalue. The exponential determinant gives a nonzero trace of curvature at every good prime, so $m=1$ in Theorem~\ref{rank}. The grouped first-order relation alone is insufficient. In particular no step here proves \eqref{factorial} for all rational $c$. This leaves a rank-two case with an irregular determinant unresolved.
+
+\begin{thebibliography}{99}
+\bibitem{LL} Y. H. J. Lam and D. Litt, \href{https://arxiv.org/pdf/2501.13175v1}{Algebraicity and integrality of solutions to differential equations}, especially Conjecture 1.3.1, Definition 2.2.5, Theorem 4.2.1 and Lemma 4.2.2.
+\bibitem{FW} R. Feng and M. Wibmer, \href{https://arxiv.org/pdf/2209.01581v2}{Differential Galois groups, specializations and Matzat's conjecture}, Theorem B and Corollary 5.1.
+\bibitem{SZ} Z. Scherr and M. E. Zieve, \href{https://arxiv.org/pdf/1310.2555v1}{Separated Belyi maps}, Theorem 1.1.
+\bibitem{K70} N. M. Katz, \href{https://web.math.princeton.edu/~nmk/old/nilpconn.pdf}{Nilpotent connections and the monodromy theorem}, Theorems 10.0, 13.0 and 14.1.
+\bibitem{K72} N. M. Katz, \href{https://web.math.princeton.edu/~nmk/old/algsoln.pdf}{Algebraic solutions of differential equations ($p$-curvature and the Hodge filtration)}, Theorem 3.2.
+\bibitem{Del} P. Deligne, \emph{\'Equations diff\'erentielles \`a points singuliers r\'eguliers}, Lecture Notes in Mathematics 163, Springer, 1970.
+\bibitem{BH} F. Beukers and G. Heckman, \href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function $\,{}_nF_{n-1}$}, Propositions 3.2 and 3.3.
+\bibitem{Euler} T. Matala-aho and W. Zudilin, \href{https://arxiv.org/abs/1703.02633}{Euler's factorial series and global relations}.
+\bibitem{GL} \href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/PCurvature/Defs.lean}{constantterm/gln}, revision 9924a35, \texttt{PCurvature/Defs.lean}, especially \texttt{Sys.Flat}.
+\bibitem{Rank} \href{https://github.com/muaddiberrant/math/blob/5743d1ca6bdced2d19db3a7398f95f64fa91ec4e/preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/paper.pdf}{A rank bound for the conjugate filtration on abelian varieties}, preprint M0064.
+\bibitem{Taylor} \href{https://github.com/muaddiberrant/math/blob/5743d1ca6bdced2d19db3a7398f95f64fa91ec4e/preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/build/main.tex\#L328-L343}{Taylor denominators for Gauss--Manin connections with a fibre of abelian type}, M0065, final example.
+\bibitem{Split} \href{https://github.com/muaddiberrant/math/blob/5743d1ca6bdced2d19db3a7398f95f64fa91ec4e/preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/paper.pdf}{Integral solutions of inhomogeneous hypergeometric equations}, preprint M0072.
+\end{thebibliography}
+\end{document}

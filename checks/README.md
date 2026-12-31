@@ -10,6 +10,22 @@ python3 -B hypergeometric_frobenius.py
 
 For [M0073](../CONTENTS.md#m0073), the Python standard-library program reconstructs the Frobenius blocks and checks the finite part of Proposition 9.1. It covers each original series separately at primes up to 211 outside its parameter denominator, including the constant reduction of the rank-four series at 2. The 91 cases include 44 pairs of split and nonsplit specializations. The program verifies 160 monic divisor certificates found with PARI/GP, by division and coprimality over the prime field. It also checks 6,342 crossing endpoints, 533,262 digit recursions and 960,838 coefficients from the two-step transitions. These checks do not prove the asymptotic result, supply an exceptional-prime cutoff or test every rational substitution.
 
+## One horizontal solution
+
+The three programs for [M0074](../CONTENTS.md#m0074) use integer and rational arithmetic. Run the following commands from this directory.
+
+```sh
+python3 -B horizontal_tensors.py
+python3 -B horizontal_lifts.py
+python3 -B horizontal_legendre.py
+```
+
+- The tensor check compares two recurrences for the Legendre system at 2 through degree 93. It checks endomorphism jets and their scalar controls at the nine primes from 5 to 31. It also compares sparse and full integrality tests on 144 exponential prefixes.
+- The lift check compares two logarithmic systems with the same reduction at those nine primes. It evaluates the obstruction at a single value of the new variable, tests numerator valuations at the first six multiples of each prime, and checks the Legendre curvature matrix at 2. There are 324 factorial-series controls.
+- The sharpness check compares the marked solution at −1 with the polynomial matrix recurrence. For the seven odd primes up to 19 it checks the first bad coefficient, if present, and the matrix norm bounds through degree $p^2$.
+
+A specialization does not verify the generic lift. The checks establish neither the general integrality criterion nor any assertion about infinitely many primes.
+
 ## Inhomogeneous hypergeometric equations
 
 Run `python3 -B inhomogeneous_jets.py` for [M0072](../CONTENTS.md#m0072). The program checks the four residue rows and a choice of unit for every reduced twist modulo one of denominator at most 60. It tests the equality case at a wrapping position and a nearby failing choice.
@@ -246,3 +262,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0070 · Exact Taylor denominators at a Hodge–Tate limit](../preprints/exact-taylor-denominators-at-a-hodge-tate-limit-2026-12-30/README.md) — tate_jets.py
 - [M0072 · Integral solutions of inhomogeneous hypergeometric equations](../preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/README.md) — inhomogeneous_jets.py
 - [M0073 · Frobenius jumps and Galois groups of two hypergeometric series](../preprints/frobenius-jumps-and-galois-groups-of-two-hypergeometric-series-2026-12-30/README.md) — hypergeometric_frobenius.py
+- [M0074 · One horizontal solution and the Lam–Litt integrality conjecture](../preprints/one-horizontal-solution-and-the-lam-litt-integrality-conjecture-2026-12-30/README.md) — horizontal_tensors.py, horizontal_lifts.py, horizontal_legendre.py

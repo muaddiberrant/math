@@ -24,7 +24,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
-- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (6)
+- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (7)
 
 ## Logarithmic connections
 
@@ -1132,3 +1132,18 @@ The rank-three result addresses the sufficiently-large-prime version of the pred
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [hypergeometric_frobenius.py](checks/hypergeometric_frobenius.py)
+
+### M0074
+
+**[One horizontal solution and the Lam–Litt integrality conjecture](preprints/one-horizontal-solution-and-the-lam-litt-integrality-conjecture-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+Consider an absolutely irreducible rank-two connection over a number field on the three-punctured line. Suppose its determinant is regular singular with finite monodromy and at least one local monodromy has a repeated eigenvalue. At an algebraic ordinary point, the paper gives an argument that every nonzero algebraic initial vector produces a Taylor denominator by degree $Cp$ at infinitely many finite places of residue characteristic $p$. The paper reduces the general linear question to a rational test on one column, allowing the rank to increase. It also treats certain Gauss–Manin tensors and relates a lift of the reduced kernel line to divisibility of the full derivative matrix. A fixed Legendre system exhibits a sharp loss of one power of $p$.
+
+The full Lam–Litt conjecture remains open in this work. Proposition 9.1 assumes the fixed-line estimate of M0064. Theorem 10.1 assumes the quantitative splitting assertion of M0072. ChatGPT generated the arguments, text and finite checks. Internal AI review only. No independent human verification or priority claim.
+
+[M0074 record and build](preprints/one-horizontal-solution-and-the-lam-litt-integrality-conjecture-2026-12-30/README.md) · [LaTeX](preprints/one-horizontal-solution-and-the-lam-litt-integrality-conjecture-2026-12-30/build/main.tex) · Related [M0064](#m0064) · [M0065](#m0065) · [M0069](#m0069) · [M0070](#m0070) · [M0072](#m0072)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [horizontal_tensors.py](checks/horizontal_tensors.py), [horizontal_lifts.py](checks/horizontal_lifts.py), [horizontal_legendre.py](checks/horizontal_legendre.py)
