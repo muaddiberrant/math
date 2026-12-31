@@ -2,6 +2,12 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Inhomogeneous hypergeometric equations
+
+Run `python3 -B inhomogeneous_jets.py` for [M0072](../CONTENTS.md#m0072). The program checks the four residue rows and a choice of unit for every reduced twist modulo one of denominator at most 60. It tests the equality case at a wrapping position and a nearby failing choice.
+
+For the equation with forcing $t(1-t)^q/(1-2t)$, the program computes the zero-initial solution through index 1,600 for $q=0,1/2$. It looks for a denominator divisible by $p^j$ by index $2p^j$ for $7\le p\le101$ prime, $2p^j\le1600$ and the applicable unit condition. The half-power test takes $j=1$ only. A separate control recovers the rational particular solution minus the standard branch. These finite tests establish neither a uniform constant of two nor the general theorems.
+
 ## Volume orbits on K3 powers
 
 Run `python3 -B volume_orbits.py` for [M0066](../CONTENTS.md#m0066). The script enumerates the nonzero orbits on binary vectors modulo complementation for the cyclic group on three letters and the symmetric group on six letters. It checks that the least odd orbit size in the six-letter example is 15. Realization by a K3 surface remains open.
@@ -230,3 +236,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0065 · Taylor denominators for Gauss–Manin connections with a fibre of abelian type](../preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) — legendre_jets.py
 - [M0069 · Integral horizontal germs at a semistable limit of abelian type](../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md) — semistable_jets.py, christol_jumps.py
 - [M0070 · Exact Taylor denominators at a Hodge–Tate limit](../preprints/exact-taylor-denominators-at-a-hodge-tate-limit-2026-12-30/README.md) — tate_jets.py
+- [M0072 · Integral solutions of inhomogeneous hypergeometric equations](../preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/README.md) — inhomogeneous_jets.py

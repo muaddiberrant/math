@@ -1548,6 +1548,28 @@
       "checks": [],
       "report": false,
       "versions": []
+    },
+    "M0072": {
+      "family": "Arithmetic of flat sections",
+      "directory": "integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30",
+      "title": "Integral solutions of inhomogeneous hypergeometric equations",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "Let $L$ be a balanced hypergeometric operator with rational parameters and no upper and lower pair congruent modulo integers. The proposed splitting theorem says that if $Lf=g$ with $g$ rational has a Laurent solution at an algebraic point integral outside a fixed finite set of places, then it has a rational particular solution.",
+      "result": "If no rational particular solution exists, denominators appear by degree $Cp$ in a specified progression of primes. Under an additional numerical condition, at every sufficiently large prime one sees a denominator divisible by $p^j$ by degree $Cp^j$ for every $j\\ge1$. Section 5 gives a case of André’s conjecture at zero. For the rank-four operator in M0059, Section 6 allows any rational power of $1-t$ times a rational right-hand side and reduces diagonality to the homogeneous branch.",
+      "note": "The diagonal for that homogeneous rank-four series and both general conjectures remain open here. The height-two diagonal corollary uses Jordan’s Theorem A. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No independent human review or priority claim.",
+      "related": [
+        "M0069",
+        "M0070",
+        "M0059",
+        "M0044"
+      ],
+      "lean": [],
+      "checks": [
+        "inhomogeneous_jets.py"
+      ],
+      "report": false,
+      "versions": []
     }
   }
 }

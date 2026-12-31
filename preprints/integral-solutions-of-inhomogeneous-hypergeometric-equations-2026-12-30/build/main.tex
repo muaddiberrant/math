@@ -1,0 +1,732 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Integral solutions of inhomogeneous hypergeometric equations}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fracp}[1]{\{#1\}}
+\newcommand{\punit}{(\Z/D\Z)^\times}
+\setlength{\emergencystretch}{2em}
+\title[Integral solutions of inhomogeneous equations]{Integral solutions of inhomogeneous\\hypergeometric equations}
+\date{30 December 2026}
+\thanks{ChatGPT generated the arguments, manuscript and computational checks. Research preprint with internal AI review. No independent human review or priority claim.}
+\begin{document}
+\begin{abstract}
+We propose a splitting theorem for a nonresonant balanced hypergeometric
+operator $L$ with rational parameters. If $Lf=g$ with $g$ rational
+has a Laurent solution at any algebraic point that is integral outside
+a fixed finite set of places, then it has a rational particular solution.
+In the nonsplit case a coefficient through degree $Cp$ has a denominator
+at every sufficiently large prime in a specified progression.
+Under a further numerical condition, at every large prime one sees
+denominators of order at least $j$ through degree $Cp^j$ for all $j\ge1$.
+The proof uses the splitting of a logarithmic bundle on the projective
+line and a polynomial row of a Frobenius matrix. At zero we obtain
+a case of Andr\'e's conjecture and a reduction of Christol's conjecture
+to the homogeneous branch. For one rank-four family the reduction
+allows any rational power of $1-t$ times a rational right-hand side.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The splitting theorem}
+Let $A,B$ be two lists of $r\ge1$ rational numbers with
+$\alpha-\beta\notin\Z$ for every $\alpha\in A$, $\beta\in B$. Write
+\[
+ L=\prod_{\beta\in B}(\theta+\beta-1)
+        -t\prod_{\alpha\in A}(\theta+\alpha),
+ \qquad \theta=t\,\dd/\dd t.
+\]
+We include the factorial parameter in $B$ when present.
+Fix a number field $K$, a point $a\in\PP^1(K)$ and $g\in K(t)$.
+Take $x=t-a$ at a finite point and $x=1/t$ at infinity.
+Write $v$ for a finite place above $p$, with $v(p)=1$.
+
+\begin{thm}\label{main}
+Suppose $Lf=g$ has a solution $f=\sum f_n x^n\in K((x))$
+whose coefficients are integral outside a single finite set of places.
+Then $Lh=g$ has a solution $h\in K(t)$.
+
+More precisely, let $D$ clear all parameter denominators. For any unit $k$
+modulo $D$ put
+\[
+ s_k=\sum_{\beta\in B}\fracp{k\beta}
+          +\sum_{\alpha\in A}\fracp{-k\alpha},
+ \qquad \fracp{y}=y-\lfloor y\rfloor .
+\]
+If $Lh=g$ has no rational solution, there is a constant $C$ such that
+every Laurent solution in $K((x))$, without any integrality assumption,
+satisfies
+\begin{equation}\label{one}
+ \min_{n\le Cp}v(f_n)\le-1
+ \qquad\text{if }pk\equiv1\pmod D,\quad s_k\le r
+\end{equation}
+at every sufficiently large $p$ and every $v\mid p$.
+At least one of $k=1,-1$ works since $s_1+s_{-1}\le 2r$.
+If there is no rational solution and $s_k\le r$ for all units, then simultaneously
+\begin{equation}\label{all}
+ \min_{n\le Cp^j}v(f_n)\le-j
+ \qquad (j\ge1)
+\end{equation}
+at every sufficiently large $p$ and every $v\mid p$.
+\end{thm}
+
+The constant and prime exclusions may depend on the equation, field and
+center. Dirichlet's theorem gives the first assertion from \eqref{one}.
+The particular solution is unique by irreducibility and nontriviality
+of the homogeneous monodromy. The theorem concerns the forcing term.
+It leaves the choice of homogeneous solution unrestricted.
+
+\subsection{Algebraic right-hand sides}
+Write $\chi=(1-t)^q$ for $q\in\Q$, and $L_q=\chi^{-1}L\chi$,
+an operator over $\Q(t)$. For $q\ne0$ we assume $r\ge2$.
+Include $q$ in the denominators cleared by $D$. Define
+\[
+ b_k=\fracp{kq},\qquad
+ d_k=\left\lceil
+  \sum_{\beta\in B}\fracp{k\beta}+
+  \sum_{\alpha\in A}\fracp{-k\alpha-b_k}+(r-1)b_k
+ \right\rceil .
+\]
+\begin{thm}\label{twist}
+For $L_q u=g$, the conclusions \eqref{one} and \eqref{all}
+hold with $d_k\le r$ in place of $s_k\le r$.
+In particular, if even one unit has $d_k\le r$, an integral
+Laurent solution away from finitely many places implies a rational
+particular solution. At zero this applies to $Lf=\chi g$ by
+putting $u=\chi^{-1}f$ with $\chi(0)=1$.
+\end{thm}
+The binomial series for both $\chi$ and its inverse
+are integral at $p$ outside the denominator of $q$ by $p$-adic
+continuity of binomial coefficients. Thus the quantitative bounds
+at zero also transfer.
+
+\subsection{Relation to the conjectures}
+At zero, for ordinary hypergeometric lists, we obtain
+$f=\chi h+cF$ with $h$ rational and $F$ the standard homogeneous
+series. Section~\ref{applications} gives the consequences for
+Andr\'e and Christol in the formulation of
+\cite[Conjecture 10]{BSS}. The example with upper numerators
+$2,6,8,9$ over $15$ permits \emph{every} $q$. In that case we
+still need a diagonal for $F$ itself.
+
+Dwork's Frobenius intertwiners are discussed in
+\cite[Remark 2.3.7 and Theorem 4.1.2]{Ked}.
+We construct the map we use on the whole logarithmic bundle by
+rigidity. We use only a primitive integral scaling of this map.
+The key observation is that the reduction of a nonzero row,
+separated by degrees modulo $p$, gives a row of degree at most one
+on the source. This permits a uniform test for an inhomogeneous
+solution even when that row varies with the prime.
+\section{The canonical bundles}\label{bundles}
+Use solution columns. For a unit $k$ let $V_k$ be the connection
+of the lists $kA,kB$ twisted on solution columns by $(1-t)^{-kq}$.
+Use $V_1$ for the target. We may change all parameters by integers.
+Indeed the monodromy matrices at infinity and at zero inverted have
+spectra $\exp(2\pi i kA)$ and $\exp(2\pi i kB)$ before twisting,
+and the matrix at one differs from the identity by rank one.
+The representation is irreducible and determined by these data
+\cite[Propositions 3.2, 3.3 and Theorem 3.5]{BH}.
+The isomorphism of regular singular connections is rational.
+For instance the single-valued comparison of fundamental matrices
+has moderate growth at the punctures and hence is meromorphic.
+It descends to the field of definition by linear algebra on rational
+maps with bounded poles. Equivalently one can use contiguity.
+The twist is scalar and its integer shifts are rational gauges.
+In all cases $V_k$ is irreducible and nontrivial.
+
+On $X=\PP^1$ use the logarithmic extension $E_k$ with residue
+eigenvalues in $[0,1)$. We compute it in a companion model.
+Fix $k$ and abbreviate $b=b_k$. Choose lower parameters
+$1+\fracp{k\beta}$ and upper parameters
+$-b-\fracp{-k\alpha-b}$. In the column of successive Euler
+derivatives before the scalar twist, the resulting connection
+after twisting has the form
+\[
+ \nabla=\dd+R_0\frac{\dd t}{t}+(R_1+bI)\frac{\dd t}{t-1}.
+\]
+Indeed only the last row of the companion matrix can have a pole
+at one. The spectra at zero and infinity are respectively
+$\fracp{k\beta}$ and $\fracp{-k\alpha-b}$.
+The rank-one matrix $R_1$ has trace $-s$, where
+\[
+ s=\sum_{\beta\in B}\fracp{k\beta}
+      +\sum_{\alpha\in A}\fracp{-k\alpha-b}+rb .
+\]
+We have $s>b$ by disjointness if $b=0$ and by $r\ge2$ if $b>0$.
+In particular $R_1$ is nonzero. Put $d=\lceil s-b\rceil=d_k$.
+
+\begin{lem}\label{split}
+The bundle $E_k$ is a subsheaf of $\OO_X^r$, equal to it away
+from one. If $d_k\le r$ then
+\[
+ E_k\simeq\OO_X(-1)^{d_k}\oplus\OO_X^{r-d_k}.
+\]
+\end{lem}
+\begin{proof}
+In $z=t-1$ choose a nonzero row $\ell_0$ with $\ell_0 R_1=-s\ell_0$.
+Determine $\ell(z)=\sum_{n<d}\ell_n z^n$ by the recurrence
+\[
+ (n-s)\ell_n-\ell_n R_1=
+ \sum_{i=0}^{n-1}(-1)^{n-1-i}\ell_i R_0,\qquad 0<n<d.
+\]
+The eigenvalues on the left are among $n,n-s$, both nonzero
+since $n< s-b\le s$. The canonical lattice is the kernel of
+$y\mapsto\ell(z)y\bmod z^d$ on the original regular lattice.
+In fact
+\[
+ \ell\nabla y=\dd(\ell y)+(b-s)(\ell y)\frac{\dd z}{z}
+                     \pmod {z^d\OO\,\dd z/z}.
+\]
+Complete $\ell$ to an invertible frame of rows and replace the
+first coordinate by $z^{-d}\ell y$. The new connection is logarithmic
+with triangular residue of diagonal blocks $d+b-s$ and $bI_{r-1}$.
+This allows coincidence of the two eigenvalues.
+
+The first $r$ rows $\ell_0 R_0^j$, $0\le j<r$, are independent.
+Otherwise their common kernel is nonzero, stable under $R_0$ by
+Cayley--Hamilton and killed by $R_1$, contradicting irreducibility.
+Modulo preceding rows, $\ell_n$ equals
+$\ell_0 R_0^n/\prod_{i=1}^n(i-s)$, since any row times $R_1$
+is a multiple of $\ell_0$. Thus when $d\le r$ constant sections
+surject onto $\OO_{X,1}/(z^d)$. The kernel bundle has $H^1=0$,
+degree $-d$ and no positive summand. Splitting on the projective
+line gives the claim.
+\end{proof}
+
+\subsection{Representing the forcing term}
+Enlarge $K$ to split the finite set $S$ of marks consisting of
+$0,1,\infty,a$, all poles of the equation and any extra points
+needed for the rational gauges. Rational solvability descends
+by normalized trace, and normalized valuations are unchanged
+on old coefficients. Put
+\[
+ H_k=\HH^1(X,[E_k\xrightarrow{\nabla_k}
+                         E_k\otimes\Omega^1_X(\log S)]).
+\]
+Use two terms in degrees zero and one. In characteristic zero
+this computes ordinary de Rham cohomology on the complement.
+At a mark with residue $R$, the successive leading maps on
+principal parts in the logarithmic frame are $R-nI$ for $n>0$.
+All these maps are invertible. Thus the meromorphic and logarithmic complexes
+agree in cohomology. Degree zero vanishes by absence of invariants,
+and degree two by affineness of the complement. Riemann--Roch gives
+$\dim H_k=r(|S|-2)$ for every $k$.
+
+The companion system of $L_q u=g$, followed by the chosen rational
+gauge, has the form $\nabla_1 y=\omega$. The class $w$ of this
+meromorphic form vanishes exactly when there is a rational particular
+solution. A rational primitive can have no pole at an unmarked
+ordinary point, and the companion equations recover the scalar
+solution. To produce logarithmic representatives, subtract covariant
+derivatives of local principal parts at the marks and keep their
+differences on overlaps. This gives a \v Cech cocycle of local forms
+and overlap sections. At $a$ the correspondingly adjusted Laurent
+solution is regular, again by invertibility of $R-nI$.
+
+Fix bases of the $H_k$ and representative cocycles linear in the
+coordinates. For $d_k\le r$ use global logarithmic forms, possible
+by Lemma~\ref{split} and the two-term complex. Replace $\omega$ by
+the representative of $w$, adjusting the local solution by a fixed
+section. In passing from $u$ to this $y$, integrality of the scalar
+coefficients through order $m+c_0$ implies integrality through order
+$m$ for the vector, with fixed $c_0$, away from finitely many places.
+The same assertion holds for an upper norm bound at least one.
+Indeed all operators here use fixed rational multipliers,
+differentiations and fixed rational corrections. Rational functions
+have integral Laurent expansions away from a fixed finite set.
+The order of any pole in $u$ is bounded in terms of the equation,
+as also follows by recovering it from the regular vector.
+
+Spread the data over the integers with finitely many primes
+inverted. All marks are disjoint sections, and we use a cover by
+affine charts with just one mark on each. For large $p$ the fixed
+cocycles give integral bases after completion at $v$. This follows
+by coherent cohomology and base change on the two individual bundles,
+then the two-column spectral sequence, excluding torsion at the
+finitely many steps. The same argument gives comparison with the
+complex on the $p$-adic formal completion, using formal functions
+term by term. In particular an integral cocycle of class zero has
+an integral \v Cech primitive there. If its entries are divisible
+by $p$ the primitive can be taken divisible by $p$, by dividing
+first and using torsion-freeness.
+\section{Frobenius over the marked line}
+At a sufficiently large $p$ choose units $k,l$ with
+$pk\equiv l\bmod D$. We call $k$ the source and $l$ the target.
+Assume $d_k\le r$. Work over the unramified integer ring
+$W=\OO_{K_v}$ with Witt Frobenius $\sigma$. All absolute values
+have $|p|=p^{-1}$.
+
+\begin{lem}\label{frobenius}
+On the completed charts there are compatible horizontal maps
+\[
+       \Phi_i:\phi_i^* E_k\longrightarrow E_l
+\]
+for lifts $\phi_i$ of absolute Frobenius taking the marked
+coordinate to its $p$-th power. They are integral and reduce
+to a single nonzero bundle morphism $F_{\rm abs}^*\bar E_k\to\bar E_l$
+on the special fibre. At each mark the matrix is invertible over
+$K_v((x))$ in the local coordinate.
+\end{lem}
+\begin{proof}
+Use $\sigma$ on coefficients and $\phi_i(t)=(t-c)^p+\sigma(c)$
+at the mark $c$, or $\phi_i(1/t)=1/t^p$ at infinity.
+On overlaps all marks are inverted. Identify the pullbacks by
+Taylor transport. More explicitly a section evaluated at one
+lift is transported to the sum at the other lift of its iterated
+covariant derivatives in $t$, multiplied in order $n$ by
+the $n$-th power of the coordinate difference divided by $n!$.
+Use the first coordinate minus the second for this transport
+of sections from the first evaluation to the second.
+The terms of positive order have valuation at least
+$n-v_p(n!)>0$ tending to infinity for $p>2$. The Leibniz rule
+gives linearity over the chart and compatibility with the pullback
+connections. Addition of increments gives the cocycle identity
+by the binomial formula. The glued bundle with log connection
+reduces as a bundle to the absolute Frobenius pullback.
+
+By formal existence on a projective scheme over a complete
+Noetherian ring \cite[Tag 0885]{Stacks}, the bundle and connection
+algebraize. For the connection use the linear map on first principal
+parts with values in the bundle tensored with log differentials.
+Its symbol is the natural inclusion on differentials by full
+faithfulness. The algebraized sheaf is locally free along the
+special fibre by completion, hence everywhere by properness.
+
+In characteristic zero the residues of this pullback at the
+marks are $p\sigma(R)$ for the corresponding source residues $R$.
+Two distinct eigenvalues in the source strip have nonintegral
+difference even after multiplication by $p$, for $p$ prime to $D$.
+After a field embedding into $\C$, the regular singular normal
+form therefore gives monodromy conjugate to the $p$-th power
+of the corresponding source monodromy. Indeed a constant residue
+model is obtained by the regular singular gauge recursion with
+operators $nI+\operatorname{ad}R$ for $n\ge1$, and likewise for
+$p\sigma(R)$. The eigenvalues of $R$ are rational and its Jordan
+sizes are unchanged by $\sigma$. This argument uses the algebraic
+residues, without transporting convergence through a field embedding.
+
+The extra marks have trivial monodromy. Undo the scalar twist
+of the target. At zero and infinity we now have the desired
+spectra by $pk\equiv l$. At one we still have a reflection, since
+a nontrivial unipotent reflection stays nontrivial and the order
+of a nontrivial semisimple reflection is prime to $p$.
+Levelt's theorem gives the target representation. As in
+Section~\ref{bundles}, regular singular comparison and linear
+descent give a meromorphic isomorphism over $K_v$.
+It extends as a bundle map to $E_l$. In fact a leading pole of
+order $n>0$ would require a target residue eigenvalue to exceed
+a pullback residue eigenvalue by $n$. The former are below one
+and the latter nonnegative. Finally scale the map in the finite
+free lattice of global bundle homomorphisms over $W$ to be integral
+and primitive. If its reduction were zero it would be divisible
+by $p$ in that lattice. The generic isomorphism gives the final
+local assertion.
+\end{proof}
+
+\subsection{The map on the forcing classes}
+Write $\eta(c)$ for the global source form representing a column $c$
+in $H_k$. There is a $\sigma$-linear map $T:H_k\to H_l$ over the
+local field such that
+\begin{equation}\label{small}
+             \|Tc\|\le p^{-1}\|c\|
+\end{equation}
+in the fixed maximum norms. To construct it, give $E_k\oplus\OO$
+the block connection
+\[
+      (u,z)\longmapsto(\nabla_k u-z\eta(c),\dd z).
+\]
+Apply the same local pullbacks and Taylor transport. On the overlaps
+the differences of the local lifts $(0,1)$ are sections of the
+glued pullback of $E_k$. They are divisible by $p$ for $c$ integral
+by the positive-order Taylor estimate. Their covariant derivatives
+are the corresponding differences of $-\phi_i^*\eta(c)$.
+Each $\phi_i^*\eta(c)$ is also divisible by $p$, since even the
+log differential of the local coordinate pulls back with factor
+$p$. Applying $\Phi_i$ to the local forms and using the overlap
+differences with the corresponding sign gives the target cocycle.
+Its class is $Tc$. This is linear in $\sigma c$ by the triangular
+block form. The divisibilities prove \eqref{small}.
+
+For a class $w=Tc$ let $y$ solve the equation with the chosen
+local representative of $w$ at $a$. Subtract the preceding
+cocycle from the fixed representative of $w$. The difference
+has a \v Cech primitive whose local component $h$ at $a$ satisfies
+\[
+ \|h\|_{\rm coeff}\le p^{-1}\|c\| .
+\]
+Here the norm bounds all the coefficients of $h$. This follows
+by scaling $c$ to be integral and using the last paragraph of
+Section~\ref{bundles}. In regular local frames we have
+\begin{equation}\label{relation}
+             y-h=\Phi(x)(\sigma u)(x^p),
+       \qquad \nabla_k u=\eta(c).
+\end{equation}
+Indeed apply $\Phi^{-1}$ in the Laurent field to the left side.
+The result solves the pullback equation and has no negative
+powers because the pullback residue has nonnegative eigenvalues.
+Only multiples of $p$ can occur. In the logarithmic differential
+equation the matrix and forcing have just those exponents, and
+the recursion matrix in any positive degree $n$ is
+$nI+p\sigma(R)$, invertible in characteristic zero.
+Untwisting gives $u$. This includes the case $w=0$, $y=0$.
+\section{Detecting the source by a row}\label{detection}
+Take splitting frames of the two bundles on the affine $x$-line
+containing $a$ at $x=0$. They are fixed over the number field
+and spread after finitely many exclusions. Put
+$J_m(y)=\max_{0\le n\le m}\|[x^n]y\|$.
+We claim there is an integer $B_0\ge1$, independent of the large
+prime, such that in \eqref{relation}
+\begin{equation}\label{estimate}
+ \max(\|c\|,J_m(u))\le J_{p(m+B_0)}(y)\qquad(m\ge0).
+\end{equation}
+
+\subsection{Two finite jet tests}
+First consider all source solutions $\nabla_k u=\eta(c)$
+in regular series at $a$. Their data are $(c,u(0))$ subject
+to residue compatibility, namely $R u(0)$ equals the constant
+coefficient of the form in the frame $\dd x/x$.
+This is a fixed linear space. The rest of the series is determined
+by the recursion with matrices $nI+R$ for $n>0$.
+For nonzero data there is no nonzero polynomial row $P(x)$ of
+degree at most one with $Pu=0$ over $\C$.
+In fact the series converges by regular singular theory.
+Differences of continuations around loops from the starting
+germ span an invariant subspace of the homogeneous system.
+If this span is full, the row kills a fundamental system and
+is zero. Otherwise irreducibility makes it zero-dimensional.
+The solution is then single-valued and meromorphic on the
+projective line by regular singular growth of the block system.
+It is a rational primitive. Hence $c=0$ by independence in
+cohomology, and $u=0$ by absence of invariants.
+
+Second, for each residue eigenvalue $\lambda$ use ordinary power
+series $v$ for which $x^{-\lambda}v$ is homogeneous horizontal.
+Their data are $v(0)\in\ker(R-\lambda I)$. The positive recursion
+matrices are $nI+R-\lambda I$ and are invertible. Again no
+nonzero row of degree at most one kills a nonzero $v$, by
+irreducibility after removing the scalar power.
+
+\subsection{An explicit jet length}
+For both tests it suffices to use coefficients through degree
+\begin{equation}\label{length}
+               J=r+1+(|S|-1)r(r+1)/2 .
+\end{equation}
+Indeed infinity in the $x$-coordinate is marked, as is $x=0$.
+Let $\Delta$ be the product of the linear factors of the finite
+marks, and $\delta=\Delta\partial_x$. If $c\ne0$, use the block
+system on $E_k\oplus\OO$ above with column $Y=(u,1)^{\rm t}$
+in block notation and extend $P$ by a zero entry.
+If $c=0$ use the homogeneous system on $E_k$ with $Y=u$,
+and in the second test use $Y=x^{-\lambda}v$.
+In each case the chosen solution has continuations spanning the
+entire system. In the block case the differences span the
+homogeneous system, since otherwise $c$ would give a rational
+primitive. The chosen column supplies the last dimension.
+
+Write the equation as $\delta Y+M(x)Y=0$. The matrix is polynomial
+of degree at most $|S|-1$. To see this, the log poles at finite
+points are cleared by $\Delta$. At infinity the matrix for
+$\partial_x$ in a regular frame is $O(1/x)$, and changing to the
+splitting frame costs at most one power of $x$ since the summand
+degrees are $0,-1$. Starting with $P_0=P$, form
+$P_{j+1}=\delta P_j-P_jM$ so that $P_jY=\delta^j(PY)$.
+These rows have degrees at most $1+j(|S|-1)$.
+
+For system rank $m$ the first $m$ rows are independent over
+$\C(x)$. Otherwise the first dependence closes the row span under
+this recursion, so the rows annihilate a nonzero horizontal germ
+at a generic point. More explicitly, start with a nonzero column
+in their common kernel there. All derivatives of its scalar output
+vanish. In the homogeneous case this contradicts irreducibility.
+In the block case this kernel of horizontal germs is invariant,
+meets the homogeneous system trivially by irreducibility and
+$P\ne0$, and so would give a horizontal lift of the constant
+line. Such a lift is single-valued and rational, impossible for
+$c\ne0$.
+
+The determinant is thus nonzero of degree at most
+$m+(|S|-1)m(m-1)/2\le J$. As $\Delta(0)=0$, the operator
+$\delta$ preserves every lower bound on order, also with the
+scalar power $x^{-\lambda}$. If the output vanishes through $J$
+after removal of that power, multiplication by the adjugate
+forces the determinant to vanish through $J$, since the column
+after removal of the power has a nonzero constant entry.
+This proves \eqref{length} in characteristic zero.
+
+The equations for vanishing through $J$ define closed sets in the product of the projective data space and the projective
+row space. These sets are empty by the preceding bound. Spread these spaces, the recursions through $J$ and the
+equations. Properness excludes new pairs in all sufficiently large
+residue characteristics. There are only finitely many source
+systems and eigenvalues.
+
+\subsection{Proof of the estimate}
+By Lemmas~\ref{split} and \ref{frobenius}, the reduction of $\Phi$
+has a nonzero row whose entries on the affine line are polynomials
+of degree at most $p$. Indeed the source summands after Frobenius
+have degrees $0,-p$, and the target degrees are nonpositive.
+Write this row as
+\[
+                    \sum_{i=0}^{p-1}x^i P_i(x^p).
+\]
+At least one $P_i$ is nonzero and all have degree at most one.
+The formal matrix at $a$ reduces to this same global morphism,
+because the Taylor transitions reduce to the identity in common
+frames. We may untwist the coefficients of $P_i$ by residue
+Frobenius.
+
+Suppose \eqref{estimate} fails, taking $B_0=J+1$.
+Scale the identity by a power of $p$ so the left norm is one.
+The new $h$ vanishes modulo $p$, and $y$ reduces to zero through
+$p(m+J+1)$. If $(c,u(0))$ is primitive, the initial coefficients
+of $u$ through $J$ are integral. Reading the indices $i+pj$,
+$0\le j\le J$, forces the product with the untwisted nonzero row
+to vanish through $J$, a contradiction to the first test.
+
+Otherwise let $n\le m$ be the first index with $u_n$ primitive.
+All previous coefficients and $c$ reduce to zero. The degree $n$
+equation gives $(nI+\bar R)\bar u_n=0$, so $n\equiv-\lambda\bmod p$
+for a residue eigenvalue $\lambda$. The next $J$ coefficients
+are integral even if $n+J>m$. Their recursion matrices reduce
+to $jI+\bar R-\bar\lambda I$, $1\le j\le J$, and the shifted
+block modulo $p$ is precisely the second test starting at
+$\bar u_n$. Now read the indices $i+p(n+j)$ in \eqref{relation}.
+All earlier terms vanish on reduction. The same nonzero row
+contradicts the second test. This proves \eqref{estimate}.
+
+\subsection{Conclusion}
+Taking $w=0$ and $y=0$ in \eqref{relation} proves injectivity
+of $T$, hence bijectivity by equal dimensions. For a fixed nonzero
+target class $w$ the norm is one outside finitely many places.
+Then $\|T^{-1}w\|\ge p$. Apply \eqref{estimate} at $m=0$ with
+$l=1$ to obtain \eqref{one}, absorbing the fixed scalar index
+shift in the constant.
+
+If all $d_k\le r$, follow the units
+$1,p^{-1},p^{-2},\ldots\bmod D$ at the same place. Each stage
+uses the chosen representative of the previous source as its
+target. The new class norm increases by a factor of at least $p$
+at every inverse step by \eqref{small}. Iterating \eqref{estimate}
+therefore gives
+\[
+              J_{B_0(p+p^2+\cdots+p^j)}(y)\ge p^j .
+\]
+The index is at most $B_0 p^j(1+1/(p-1))$. Thus even after
+the fixed loss $c_0$, one may take $C=J+2$ by enlarging the
+exceptional set of primes. This proves \eqref{all} and completes the two theorems.
+\section{Consequences at zero}\label{applications}
+Suppose $B$ contains a $1$ and no nonpositive integer.
+Let $h_0$ be the number of integral members of $B$, including
+the implicit factorial, and put
+\[
+ F(t)=\sum_{n\ge0}
+   \frac{\prod_{\alpha\in A}(\alpha)_n}
+        {\prod_{\beta\in B}(\beta)_n}t^n .
+\]
+For this section take $K=\Q$. Global boundedness of a Taylor
+series means positive radius of convergence and integrality
+after one integer dilation and multiplication by a nonzero rational
+constant. A diagonal means the complete equal-index diagonal of a
+rational function over $\Q$ regular at the origin.
+
+\begin{cor}\label{andre}
+Suppose that $f\in\Q[[t]]$ is globally bounded and
+$Lf=(1-t)^qg(t)$, $g\in\Q(t)$. Assume either $q=0$ or
+$r\ge2$ and $d_k\le r$ for some unit $k$. Then
+\begin{equation}\label{classify}
+             f=(1-t)^q h+cF,\qquad h\in\Q(t)\cap\Q[[t]],
+             \quad c\in\Q.
+\end{equation}
+If the minimal homogeneous equation of $f$ has a logarithm-free
+fundamental system at zero, then $f$ is algebraic.
+If $c\ne0$, the series $f$ is a diagonal exactly when $F$ is.
+In particular $f$ is a diagonal for $h_0=1$ or $h_0=r$,
+and also for $h_0=2$ using Jordan's height-two theorem.
+\end{cor}
+\begin{proof}
+The splitting theorem supplies $h$. In the difference
+$f-(1-t)^q h$ a negative leading order $n$ would require
+$\prod_{\beta\in B}(n+\beta-1)=0$. This can occur for positive
+integral lower parameters larger than one. In that case let $n<0$
+be the leading order. The coefficient recursion propagates nonzero
+coefficients until the next zero of that product, at the latest at
+zero, where it becomes inconsistent. Indeed there are no integral
+upper parameters. Thus the difference is regular. Positive orders
+are determined by the constant, giving \eqref{classify}.
+
+For $c\ne0$, global boundedness passes to $F$ by Eisenstein's
+theorem. If $f$ has a logarithm-free fundamental system, take the
+space spanned by its continuations together with the continuations
+of the algebraic term. The local monodromy at zero on this space
+is semisimple. The space contains the full solution representation
+of $L$ by irreducibility. The companion description in
+\cite[Theorem 3.5]{BH} gives one block of size $h_0$ for eigenvalue
+one, so $h_0=1$.
+
+For each unit $k$, on the interval $(0,1)$ count upper parameters
+minus lower parameters strictly before the running point after
+multiplication by $k$ and reduction to $(0,1]$. Write $D_k(y)$
+for this count off the jumps. Global boundedness of $F$ gives
+$D_k\ge0$ by Christol's criterion \cite[Theorem 2.3]{FY}.
+Negating $k$ reverses all nonintegral steps, so
+$D_k(y)=h_0-D_{-k}(1-y)\le h_0$.
+For $h_0=1$ this is strict interlacing for every conjugate,
+hence algebraicity by \cite[Theorem 4.8]{BH}.
+This proves the algebraicity assertion including the case $c=0$.
+
+We recall the univariate diagonal argument of Furstenberg
+\cite{Fur}. For an algebraic series $a(t)$ with minimal polynomial
+$P(t,Y)$ in polynomial form, let $e=\ord_t P_Y(t,a(t))$.
+Take $N>e$ and write $a=S+t^N b$ with $S$ its truncation
+through degree $N$ and $b(0)=0$. Then
+$Q(t,Y)=t^{-N-e}P(t,S+t^N Y)$ is polynomial with
+$Q(0,0)=0$ and $Q_Y(0,0)\ne0$, by Taylor expansion at $a$.
+The rational function
+$y^2 Q_Y(xy,y)/Q(xy,y)$ is regular after cancelling $y$
+and has diagonal $b$. Indeed the factor $y-b(xy)$ contributes
+$y\sum_{j\ge0}(b(xy)/y)^j$, in which only $j=1$ contributes
+to the diagonal, and the logarithmic derivative of the unit
+factor multiplied by $y^2$ contributes nothing. Multiplying
+by $(xy)^N$ and adding $S(xy)$ recovers $a$.
+Rational diagonals are closed under linear combinations
+by padding with geometric series in unused variables.
+This proves the equivalence. For $h_0=r$ take the Hadamard product
+of the algebraic series with coefficients $(\alpha)_n/(m)_n$
+for a pairing with the positive integer lower parameters $m$.
+Each series is a shifted tail of the binomial series with parameter
+$\alpha-m+1$, up to a nonzero scalar. Disjoint variable sets
+realize the Hadamard product. For $h_0=2<r$ apply
+\cite[Theorem A]{Jordan}, which allows an arbitrary positive
+integral second lower parameter.
+\end{proof}
+
+For rational forcing, whenever $F$ is globally bounded the hypothesis
+for the all-prime estimate \eqref{all} is automatic. Indeed integrating
+the count just used gives
+\[
+                 s_k=r-h_0+\int_0^1 D_k(y)\,\dd y\le r.
+\]
+Consequently any rational forcing outside $L(\Q(t))$ leads to
+\eqref{all} for every Laurent solution, even at centers other
+than zero. In recurrence terminology, the splitting at zero
+allows any rational generating function for the right-hand side of
+\[
+ \prod_{\beta\in B}(n+\beta-1)f_n
+       -\prod_{\alpha\in A}(n-1+\alpha) f_{n-1}=g_n,\quad f_{-1}=0 .
+\]
+Thus a globally bounded solution sequence is the sum of a sequence
+satisfying an eventual constant-coefficient linear recurrence and
+a scalar multiple of the homogeneous hypergeometric sequence.
+
+\section{A rank-four application}\label{four}
+Put
+\[
+ A=(2,6,8,9)/15,\qquad B=(1/3,1,1,1),
+ \qquad L_*=\theta^3(\theta-2/3)
+                -t\prod_{\alpha\in A}(\theta+\alpha).
+\]
+Denote the standard series here by $F_*$. For $k$ prime to $15$
+write $X_k$ for the sorted list of $\fracp{-k\alpha}$.
+The following table gives the untwisted sums and the lists.
+\[
+\begin{array}{c|c|c}
+ k\bmod 15 &15 X_k &s_k\\ \hline
+ 1,4   &6,7,9,13 &8/3\\
+ 2,8   &3,11,12,14 &10/3\\
+ 7,13  &1,3,4,12 &5/3\\
+ 11,14 &2,6,8,9 &7/3
+\end{array}
+\]
+In every row $\{k/3\}$ lies strictly between the smallest and
+largest upper positions $1-X_k$. This gives the prefix condition
+for global boundedness of $F_*$.
+
+\begin{cor}\label{rankfour}
+For every $q\in\Q$ and $g\in\Q(t)$, every globally bounded Taylor
+solution of $L_*f=(1-t)^qg$ at zero has the form
+\[
+                   f=(1-t)^q h+cF_*
+\]
+with $h$ rational and regular at zero. Such a solution is algebraic
+exactly when $c=0$. For every $q$ the equation
+\[
+                  L_*f=(1-t)^q\,\frac{t}{1-2t}
+\]
+has a unique Taylor solution for each specified rational constant
+term, and none is globally bounded. For $q=0$ every such solution
+satisfies \eqref{all} with $C=37$.
+\end{cor}
+\begin{proof}
+For the twist put $b=\fracp{kq}$. The number whose ceiling is
+$d_k$ is
+\[
+              s_k-b+\#\{u\in X_k:u<b\}.
+\]
+The strict inequality matters when a position lands at zero.
+Let $m$ be the reduced denominator of $q$ and take
+$D=\operatorname{lcm}(15,m)$. For $m\ge5$ choose a unit $k$
+modulo $D$ with $b=1/m$. This is possible by lifting the inverse
+of the numerator modulo $m$. In the table, for $b\le1/5$ the
+four counts are at most $0,0,1,1$ respectively. Thus $d_k\le4$.
+For $m=1$ use $k=1$. For $m=2$ use $11$. For $m=3$ use $1,2$
+for numerators $1,2$ modulo three, respectively. For $m=4$ use
+$1,7$ for numerators $1,3$ modulo four. Substitution gives
+$d_k\le4$ in each case.
+
+Apply Corollary~\ref{andre}. The size-three block and irreducibility
+preclude algebraicity of $F_*$, since the continuations of an
+algebraic function give a finite representation. For the displayed
+forcing, $t=1/2$ is ordinary and the right-hand side has a simple
+pole. A candidate $(1-t)^q h$ is meromorphic there on any branch.
+If it has a pole of order $e>0$, its image has pole order $e+4$.
+If regular, its image is regular. Hence splitting is impossible.
+The Taylor recurrence at zero permits every constant term,
+and the untwisted table gives \eqref{all}. Four marks suffice,
+$0,1/2,1,\infty$, since the regular singular gauges between
+companions have no poles outside $0,1,\infty$ by ordinary
+horizontal uniqueness. Thus $J=5+3\cdot10=35$ and $J+2=37$.
+This gives no explicit prime cutoff.
+\end{proof}
+
+The splitting theorem is silent on constructing a diagonal for
+$F_*$. For $g=0$ its rational particular solution is simply zero.
+Neither a general construction for homogeneous hypergeometric
+series of intermediate height nor a reduction of arbitrary
+globally bounded $D$-finite series to this class is proved here.
+
+\begin{thebibliography}{9}
+\bibitem{BH} F. Beukers and G. Heckman,
+\href{https://doi.org/10.1007/BF01393900}{Monodromy for the hypergeometric function $\,{}_nF_{n-1}$},
+Invent. Math. 95 (1989), 325--354.
+\bibitem{BSS} A. Bostan, B. Salvy and M. F. Singer,
+\href{https://arxiv.org/pdf/2504.16697v2}{On deciding transcendence of power series},
+Conjecture 10.
+\bibitem{Fur} H. Furstenberg, Algebraic functions over finite fields, J. Algebra 7 (1967), 271--277.
+\bibitem{FY} F. F\"urnsinn and S. Yurkevich,
+\href{https://arxiv.org/pdf/2308.12855v3}{Algebraicity of hypergeometric functions with arbitrary parameters},
+Theorem 2.3.
+\bibitem{Jordan} D. Jordan,
+\href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two},
+Hexagon 2611.00628v2, Theorem A.
+\bibitem{Ked} K. S. Kedlaya,
+\href{https://arxiv.org/pdf/1912.13073v3}{Frobenius structures on hypergeometric equations},
+Remark 2.3.7 and Theorem 4.1.2.
+\bibitem{Stacks} The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/0885}{Grothendieck's existence theorem for a projective scheme},
+Tag 0885.
+\end{thebibliography}
+\end{document}

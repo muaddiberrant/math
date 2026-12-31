@@ -2,6 +2,8 @@
 
 ## 30 December 2026
 
+- Added [M0072](CONTENTS.md#m0072) on integral solutions of inhomogeneous hypergeometric equations. For the rank-four family the splitting theorem separates the algebraic term from the open diagonal problem for the homogeneous solution.
+
 - Added [M0071](CONTENTS.md#m0071) on odd toric rank, mixed fibre powers of abelian schemes and the arithmetic comparison.
 
 - [M0069](CONTENTS.md#m0069), revision 1. [Section 9](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=12) proves the comparison with Christol’s integrality criterion. [Section 10](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=14) gives denominator jumps, the rank-four example at every prime and restrictions on possible surface realizations. The [first edition](https://github.com/muaddiberrant/math/blob/dbf898d1aec6d33477706c4b8205f67d7dae62ad/preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf) remains available.

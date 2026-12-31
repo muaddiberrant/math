@@ -24,7 +24,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
-- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (4)
+- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (5)
 
 ## Logarithmic connections
 
@@ -1102,3 +1102,18 @@ The rank-four companion in M0059 has different growth exponents in two prime cla
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [tate_jets.py](checks/tate_jets.py)
+
+### M0072
+
+**[Integral solutions of inhomogeneous hypergeometric equations](preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+Let $L$ be a balanced hypergeometric operator with rational parameters and no upper and lower pair congruent modulo integers. The proposed splitting theorem says that if $Lf=g$ with $g$ rational has a Laurent solution at an algebraic point integral outside a fixed finite set of places, then it has a rational particular solution. If no rational particular solution exists, denominators appear by degree $Cp$ in a specified progression of primes. Under an additional numerical condition, at every sufficiently large prime one sees a denominator divisible by $p^j$ by degree $Cp^j$ for every $j\ge1$. Section 5 gives a case of André’s conjecture at zero. For the rank-four operator in M0059, Section 6 allows any rational power of $1-t$ times a rational right-hand side and reduces diagonality to the homogeneous branch.
+
+The diagonal for that homogeneous rank-four series and both general conjectures remain open here. The height-two diagonal corollary uses Jordan’s Theorem A. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No independent human review or priority claim.
+
+[M0072 record and build](preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/README.md) · [LaTeX](preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/build/main.tex) · Related [M0069](#m0069) · [M0070](#m0070) · [M0059](#m0059) · [M0044](#m0044)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [inhomogeneous_jets.py](checks/inhomogeneous_jets.py)
