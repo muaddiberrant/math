@@ -1,6 +1,6 @@
 # [Rational diagonals for tensor constructions on abelian schemes](paper.pdf)
 
-[M0077](../../CONTENTS.md#m0077) · Preprint · 30 December 2026
+[M0077](../../CONTENTS.md#m0077) · Preprint · 31 December 2026 (revision 1)
 
 **Diagonals and monodromy** · Local monodromy constrains the number of variables needed to represent a power series as a diagonal.
 
@@ -8,9 +8,9 @@
 
 Assume that the solution system of a globally bounded series occurs in tensor constructions on first cohomology of abelian schemes over a curve after finite base change.
 
-Using the arithmetic criterion of M0069, the paper derives the rational diagonal conclusion for differential order at most 19, ambient abelian dimension at most five or toric rank at most three. It also treats unrestricted orders under the stated endomorphism or representation hypotheses, including the families of M0071.
+Using the arithmetic criterion of M0069, the paper derives the rational diagonal conclusion for differential order at most 19, ambient abelian dimension at most five or toric rank at most three. It also treats unrestricted orders under the stated endomorphism or representation hypotheses, including the families of M0071. Section 1.2 explains how [Jordan’s earlier theorem for Christol’s ninths series](https://hexagonmath.org/pdf/2611.00628v2#page=4) fits the order-three case. Section 5 details the local parameter change and descent of coefficients. No explicit formula for the ninths series is given.
 
-The conclusions depend on preprint inputs, including M0064 through M0069. The rank-four system of M0059 does not admit this abelian tensor realization. The paper gives a separate degree-two application under the limit hypothesis of M0069. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.
+The general results depend on preprint inputs, including the use of M0064 in M0069. The rank-four system of M0059 lies outside the abelian tensor hypothesis. The paper gives a separate degree-two application under the limit hypothesis of M0069. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.
 
 ## Verification
 
@@ -34,3 +34,9 @@ The source includes its bibliography and figures. With TeX Live and Latin Modern
 cd build
 latexmk -pdf -halt-on-error main.tex
 ```
+
+## Archived files
+
+PDF snapshots include presentation changes. Only revisions stated above count as manuscript revisions.
+
+[cdff7731](https://github.com/muaddiberrant/math/blob/cdff77318f79f02a93180c0c69693016a48a6f98/preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/paper.pdf)

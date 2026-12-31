@@ -46,11 +46,11 @@
 \newcommand{\Zar}{\mathrm{Zar}}
 \newcommand{\Gal}{\operatorname{Gal}}
 \title[Diagonals and abelian schemes]{Rational diagonals for tensor constructions\\ on abelian schemes}
-\date{30 December 2026}
+\date{31 December 2026 (revision 1)}
 \thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.}
 \begin{document}
 \begin{abstract}
-We apply the proposed semistable integrality criterion of M0069 to Christol's conjecture. For equations in the tensor category of abelian schemes we obtain a rational diagonal in the predicted number of variables if the order is at most 19, the abelian dimension is at most five, or the toric rank at the chosen limit is at most three. We also give unrestricted-order cases, including the full symplectic families of M0071. The geometric argument realizes the required representation in as many weight-one factors as its largest logarithm exponent. It leaves an exterior-cube obstruction in type A starting in dimension twenty. A separate application gives a criterion in degree two under the limit hypothesis of M0069. These implications depend on research preprints, and the general diagonal conjecture remains open.
+We apply the proposed semistable integrality criterion of M0069 to Christol's conjecture. For equations in the tensor category of abelian schemes we obtain a rational diagonal in the predicted number of variables if the order is at most 19, the abelian dimension is at most five, or the toric rank at the chosen limit is at most three. We also give unrestricted-order cases, including the full symplectic families of M0071. The geometric argument realizes the required representation in as many weight-one factors as its largest logarithm exponent. It leaves an exterior-cube obstruction in type A starting in dimension twenty. A separate application gives a criterion in degree two under the limit hypothesis of M0069. These implications depend on research preprints, and the general diagonal conjecture remains open. We explain how Jordan's earlier theorem for Christol's height-two example fits this framework and how to recover the original germ after ramification.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -91,6 +91,27 @@ We use the implication from integrality to the top monodromy image and equal wid
 
 This does not establish the abelian tensor hypothesis for arbitrary $D$-finite equations. For the specific test series $K$ with upper parameters $(2,6,8,9)/15$, the hypothesis is impossible by the adjoint nilpotence argument of \cite[\S5]{Surface}. Theorem~\ref{two} requires an actual realization that has not been obtained for that example.
 
+
+\subsection{Comparison with Jordan's height-two theorem}\label{ninths}
+David Jordan \cite[Theorem A and Corollary B]{Jordan} already gives the three-variable conclusion for Christol's example
+\[
+ F_9(z)={}_3F_2(1/9,4/9,5/9;1/3,1;z).
+\]
+His proof of existence is independent of M0064 and M0069. The following comparison clarifies the hypotheses of Theorem~\ref{main}. It does not supply an explicit rational function for $F_9$.
+
+Including the factorial gives the lower list $(1/3,1,1)$. No upper and lower entries are congruent modulo $\Z$. For the six multipliers $k=1,2,4,5,7,8$ modulo nine, the ordered upper numerators in ninths are respectively
+\[
+ (1,4,5),\ (1,2,8),\ (2,4,7),\ (2,5,7),\ (1,7,8),\ (4,5,8).
+\]
+The lower cut has numerator $3$ for $k\equiv1\bmod3$ and $6$ otherwise. Exactly one upper entry precedes the cut in the first case and two in the second. Thus the walk of \cite[\S9]{M69} stays between zero and two in every row. This is Jordan's rank-three test \cite[Corollary 3.2 and \S9.1]{Jordan}. It gives global boundedness and two adjacent Hodge levels at each embedding.
+
+The weight-one construction uses the full integral lattice obtained by restriction of scalars from $\Q(\zeta_9)$, of rank $3\varphi(9)=18$. Jordan \cite[Theorem 4.3 and Proposition 5.1]{Jordan} constructs the polarization and obtains an abelian scheme of relative dimension nine over the original three-punctured line. Its complex first homology contains the solution system, and polarization identifies homology with cohomology as complex local systems. Hence the hypothesis on $H$ holds, and the order $r=3$ meets the first bound of Theorem~\ref{main}.
+
+In this case one can bypass the arithmetic step. With $\theta=z\,\dd/\dd z$ the irreducible operator is
+\[
+ \theta^2(\theta-2/3)-z(\theta+1/9)(\theta+4/9)(\theta+5/9).
+\]
+At zero its monodromy $T$ has one block of size two at eigenvalue one and a simple eigenvalue of order three \cite[Lemmas 2.5--2.6]{Jordan}. Thus $n=1$. For each positive multiple $m$ of three, $\im(T^m-I)$ is precisely the invariant line spanned by the normalized germ $F_9$. The period argument therefore starts with the required vector. Jordan \cite[Propositions 6.2, 7.1 and 7.3]{Jordan} uses a power cover at zero and the vanishing cycles of a semistable family of curves. This gives a diagonal of an algebraic series in two variables and of a rational function in three, both over $\Q$. Irreducibility and the nontrivial unipotent block imply transcendence, so two rational variables cannot suffice. The local descent in Section~\ref{finish} also explains how arbitrary finite covers used elsewhere in this paper are handled.
 
 \section{From arithmetic to an intrinsic condition}\label{reduce}
 The systems under discussion are semisimple. This holds for tensor constructions on polarizable integral variations after the indicated cover by \cite[\S4]{Hodge}, and descends by averaging a splitting over a finite normal refinement. Each simple type has a model over $\overline\Q$ in the Betti realization. For the cover this follows by splitting the rational semisimple representation; downstairs use the inclusion in the pushforward of its pullback. The latter pushforward is a constituent of a rational system as well. We may choose a model over algebraic numbers for each multiplicity-free representative, independently of any de Rham splitting.
@@ -239,9 +260,22 @@ For a local torus take algebraic \'etale coordinates $s=x_0\cdots x_d$. On the o
 \begin{proof}[Proof of Theorem~\ref{main}]
 For each nonzero projection use Proposition~\ref{use} and Section~\ref{table}, also for the dual which has the same widths and logarithm degrees. Outside the two specified failures we obtain $U^\vee$ in exactly $n_U$ weight-one factors on a finite cover. By Lemma~\ref{weightone} these factors occur in $H^1$ of abelian schemes. Cut by relative smooth ample sections to curves to retain degree one, and take the product. K\"unneth gives a projective realization of the required dimension. The trivial case gives algebraic functions by finite monodromy and regular singularity.
 
-The scalar evaluation from the original companion system is the sum of the observations on these summands. Work on one common cover near the chosen point, using $z=s^e$ by extracting the root of a unit. Lemma~\ref{period} yields a common algebraic-series presentation of $s^b f(s^e)$ in $n+1$ variables after taking a common shift and padding by geometric series in unused variables. No separate Puiseux term was required to be a series downstairs. To undo the shift take tails in all variables and shift the indices down by $b$. This preserves algebraicity by subtraction, differentiation and specialization. Then average by roots of unity in each variable and rename the $e$th powers to undo the ramification.
+The scalar evaluation from the original companion system is the sum of the observations on these summands. Work on one common cover at the chosen point and write $z=t^e u(t)$ in an algebraic local parameter $t$, with $u(0)\ne0$. On an \'etale neighbourhood extract an $e$th root of the unit and put $s=t u(t)^{1/e}$. Then $z=s^e$ and the change of local coordinate has an algebraic inverse. The cover itself need not be cyclic.
 
-The rational lift gives $n+2$ variables over $\C$ by \cite[Lemma 3.2]{HK}. Descend to $\Q$ by fixing the finite numerator and denominator supports and a denominator with constant term one. Matching the rational target coefficients imposes polynomial equations on these coefficients. The ideal is proper by the complex solution, so there is a solution over a number field by the Nullstellensatz. Average the resulting rational function over a Galois closure. The lower bound for a nonrational diagonal follows from \cite[Theorem 2.5]{HK} or \cite[Theorem 1.1]{M44}. The minimal equation is indeed the one tested here: the span of continuations of $f$ is full by minimality and regular singular Riemann--Hilbert. Equivalently a shorter equation obtained over $\C(z)$ would descend by fixing a degree bound, clearing denominators and solving the rational linear equations on its coefficients.
+After taking a common shift and padding by geometric series in unused variables, Lemma~\ref{period} gives an algebraic Taylor series $A$ in $n+1$ variables with $\Dg A(s)=s^b f(s^e)$ for some $b\ge0$. Assemble the sum before passing to the original variable. For $\mathbf 1=(1,\ldots,1)$ define
+\[
+ B(X)=\sum_{\nu\in\Z_{\ge0}^{n+1}}
+          [X^{e\nu+b\mathbf 1}]A(X)\,X^\nu .
+\]
+Then $\Dg B=f$. To see that $B$ is algebraic, remove the terms of degree below $b$ in each variable successively and shift the remaining degrees down by $b$ in that variable. These operations preserve algebraicity by differentiation and specialization. Average the shifted series independently over $e$th roots of unity in each variable to obtain $B(X_0^e,\ldots,X_n^e)$. Algebraicity descends along the finite extension of rational function fields obtained by adjoining the roots of these new variables. Compare \cite[Lemmas 2.2 and 2.3]{Jordan}.
+
+To apply \cite[Lemma 3.2]{HK} over a number field, first specialize the coefficients of $B$ while preserving its diagonal. Take a polynomial $P(X,T)$ over $\C$ with $P(X,B)=0$ and $P_T(X,B)\ne0$. Write $B_j$ for the homogeneous parts and $D$ for the first nonzero homogeneous part of $P_T(X,B)$, of degree $a$. For $j>a$ the degree-$(j+a)$ identity is
+\[
+ D B_j=-\bigl[P(X,\textstyle\sum_{i<j} B_i)\bigr]_{j+a}.
+\]
+Indeed quadratic terms in the tail start in degree $2j>j+a$. By exact polynomial division in a fixed monomial order, all coefficients belong to the $\Q$-algebra generated by the coefficients of $P$, of $B_0,\ldots,B_a$, and the inverse leading coefficient of $D$. Its quotient by a maximal ideal is a number field. The specialized polynomial still has nonzero derivative along the specialized series since the chosen coefficient of $D$ is a unit. The diagonal remains $f$ because its coefficients are rational. The rational lift now gives $n+2$ variables over a number field. Taking the normalized trace of the rational function from a normal closure gives a rational function over $\Q$ with the same diagonal and with no pole at the origin.
+
+The lower bound for a nonrational diagonal follows from \cite[Theorem 2.5]{HK} or \cite[Theorem 1.1]{M44}. The minimal equation is indeed the one tested here: the span of continuations of $f$ is full by minimality and regular singular Riemann--Hilbert. Equivalently a shorter equation obtained over $\C(z)$ would descend by fixing a degree bound, clearing denominators and solving the rational linear equations on its coefficients.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{two}]
@@ -259,6 +293,7 @@ The accompanying standard-library program \texttt{abelian\_widths.py} compares t
 \bibitem{Del} P.~Deligne, \href{https://publications.ias.edu/sites/default/files/56_Untheoremede.pdf}{Un th\'eor\`eme de finitude pour la monodromie}, Proposition 1.13.
 \bibitem{Hodge} P.~Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II}, \S4.
 \bibitem{HK} A.~Harder and J.~Kramer-Miller, \href{https://arxiv.org/pdf/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, v1, Theorem 2.5 and Lemma 3.2.
+\bibitem{Jordan} D.~Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, Hexagon 2611.00628v2, manuscript dated 23 November 2026, Corollary B and \S\S4--7, 9.1.
 \bibitem{Milne} J.~S.~Milne, \href{https://arxiv.org/pdf/1105.0887v1}{Shimura varieties and moduli}, Theorem 7.13 and \S10.
 \bibitem{Sch} W.~Schmid, \href{https://www.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf}{Variation of Hodge structure, the singularities of the period mapping}, Invent.\ Math.\ 22 (1973), 211--319.
 \bibitem{M44} \emph{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, M0044, revision 2.
