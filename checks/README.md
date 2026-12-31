@@ -2,6 +2,15 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Frobenius and Taylor denominators
+
+~~~sh
+python3 -B conjugate_rank.py
+python3 -B legendre_jets.py
+~~~
+
+For [M0064](../CONTENTS.md#m0064), the first program checks 500 Cartier matrices in genera one through sixteen, the symmetry for 222 unit labels and 1,440 finite-place factorial bounds. For [M0065](../CONTENTS.md#m0065), the second compares two independent expansions through degree 128 and checks the first denominator in the Legendre example for 96 odd primes through degree 520. These finite tests do not certify the geometric arguments, density estimates or conjectural scope.
+
 ## Cyclotomic K3 zero-cycles
 
 Run `python3 -B voisin_checks.py` for [M0063](../CONTENTS.md#m0063). The standard-library script checks the age inequalities for 32 slopes in orders 17 and 19, the cyclic group sums for 812 ordered pairs of distinct nontrivial characters and the 6,488 triple cases in orders 3, 5, 7 and 11. Exactly 22 triples survive. It also verifies the two surviving Gaussian triples. The calculations test character bookkeeping, not rational connectedness, motivic transfer or the Chow equalities.
@@ -175,3 +184,5 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0061 · Permutation projectors and numerical vanishing for Chow motives](../preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/README.md) — permutation_checks.py
 - [M0063 · Symmetry of zero-cycles on K3 surfaces with cyclotomic action](../preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md) — voisin_checks.py
 - [M0058 · The least degree of a support on a very general cubic threefold complement](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) — cubic_support.py
+- [M0064 · A rank bound for the conjugate filtration on abelian varieties](../preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md) — conjugate_rank.py
+- [M0065 · Taylor denominators for Gauss–Manin connections with a fibre of abelian type](../preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) — legendre_jets.py

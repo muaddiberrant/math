@@ -1,0 +1,373 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Taylor denominators for Gauss-Manin connections with a fibre of abelian type}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathbb G}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\DR}{\mathrm{dR}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\setlength{\emergencystretch}{2em}
+\title[Taylor denominators and abelian type]{Taylor denominators for Gauss--Manin connections\\ with a fibre of abelian type}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Research preprint with internal AI review. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+We propose an algebraicity criterion for horizontal germs in tensor constructions on a smooth projective Gauss--Manin connection at a point where the fibre cohomology is of abelian type. We impose no cycle class condition on the initial vector. For a nonalgebraic germ over a number field we obtain a positive lower weighted density of places at which some coefficient of order at most $Cp$ has a denominator, using the tensor estimate of the companion preprint. The proof moves a tensor power of the germ to the adjoint of connected monodromy, where the Hodge action is inner. We give the dependence of the prime-distribution term on a Dedekind zeta hypothesis separately.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statement and scope}
+Let $S$ be a smooth geometrically connected quasi-projective variety over a number field $K$, let $s\in S(K)$ and let $f:Y\to S$ be smooth projective. Write $\HH=R^d f_*\Omega^\bullet_{Y/S}$ with its Gauss--Manin connection and use $\mathbb H$ for its Betti local system. Tensor constructions allow finite direct sums, tensor products, duals and subquotients as flat bundles. The operation of extension by an unrelated connection is not included. Fix a tensor construction $\VV$ over $K$, local \'etale coordinates $t=(t_1,\ldots,t_h)$ at $s$, and an algebraic frame near $s$. For $x\in\VV_s(K)$ let $u_x(t)$ be the unique horizontal power series with constant coefficient $x$. A germ is algebraic if the entries are algebraic over the function field.
+
+Assume that the degree-$d$ motive of $Y_s$ is of abelian type for motivated correspondences in the sense of Andr\'e \cite{And}, after a finite extension. Concretely the two realization properties actually needed are stated in Section~\ref{crys}. The assumption applies, for example, to abelian varieties, curves, K3 surfaces and products of these. No abelian-type hypothesis at any other fibre is required.
+
+For a finite place $v$ above $p$, define
+\[
+   \omega_v=\frac{[K_v:\Q_p]}{[K:\Q]}\frac{\log p}{p-1}.
+\]
+We use lower weighted density, the limit inferior of the sum over $p(v)\le X$ divided by $\log X$ as $X\to\infty$. The total weight is $\log X+O(1)$. For a positive integer $C$ write
+\[
+ \mathcal B_C(x)=\{v:\text{some coefficient of }u_x
+             \text{ of total degree at most }Cp(v)
+             \text{ is not integral at }v\}.
+\]
+Changing coordinates or regular frame alters this set at most at finitely many places since the formal changes and their inverses are integral away from a finite set.
+
+
+\begin{thm}\label{main}
+Under the preceding hypotheses either $u_x$ is algebraic, in which case all its coefficients are integral away from a fixed finite set, or there exist $C\ge1$ and $\delta>0$ for which $\mathcal B_C(x)$ has lower weighted density at least $\delta$. This uses the arithmetic tensor estimate of \cite{Rank}. For fixed data the constants $C$ and $\delta$ can be chosen independently of $x$. The omitted finite set may depend on $x$.
+\end{thm}
+
+\begin{cor}\label{spread}
+Over $\C$, at a smooth point of a smooth projective family whose fibre cohomology is of abelian type as above, the following are equivalent for a horizontal germ in a tensor construction.
+\begin{enumerate}
+\item The germ is algebraic.
+\item The coefficients belong to one finitely generated subring of $\C$.
+\item There are a finitely generated integral $\Z$-subalgebra $R\subset\C$ and a function $b(p)$ with $b(p)/p\to\infty$ such that all coefficients lie in $R\otimes\Q$ and those through order $b(p)$ lie in $R\otimes\Z_{(p)}$ for every sufficiently large prime $p$.
+\end{enumerate}
+\end{cor}
+
+Here $\Z_{(p)}$ inverts the primes other than $p$. In particular this gives the implication from the $\omega(p)$-integrality of Lam--Litt \cite[Definition 2.2.5 and Remark 2.2.6]{LL} for the indicated class of connections. We prove the specialization assertion separately. The theorem applies to all tensor constructions on the first cohomology of an abelian scheme, with no rank or generic endomorphism hypothesis.
+
+\subsection{Relation with other questions}
+Lam and Litt \cite[Conjecture 1.3.1]{LL} ask for algebraicity of integral horizontal germs. Their Theorems 1.3.3 and 4.1.1 treat cycle initial conditions for Picard--Fuchs systems and symmetric powers in the elliptic case, respectively. Ren \cite[Theorems 1.1 and 6.2]{Ren} treats the Hodge line in K3 families, including a geometric criterion there. We use their crystalline setup and a different test at the initial fibre. The argument requires the arithmetical result \cite{Rank} and does not assume the reverse direction of Ogus's absolute Tate conjecture.
+
+
+Christol's conjecture asks whether globally bounded D-finite germs over $\Q$ are rational diagonals. In the setting of Corollary~\ref{spread}, any such horizontal germ is already algebraic. A scalar application needs a horizontal realization of its companion vector, as explained in Section~\ref{scalar}. A germ at a degeneration with infinite local monodromy need not be algebraic even for elliptic families. We treat here the smooth-point problem.
+
+\section{Passing to the adjoint}\label{adj}
+Fix an embedding into $\C$. We may replace the base by a connected finite \'etale cover to arrange connected algebraic monodromy, choosing a point above $s$. Such a cover is defined over a finite extension by invariance of geometric finite \'etale covers under algebraically closed extension in characteristic zero. Local coordinates pull back to coordinates. All estimates about integrality of the original germ descend because the local degree weights add over places above a given place. Algebraicity is unchanged by finite base extension.
+
+Let $G$ be the resulting connected algebraic monodromy group of $\mathbb H$, defined over $\Q$ in the Betti realization. It is semisimple by Deligne \cite[Corollary 4.2.9]{Del}. All the local systems under consideration are consequently semisimple. By regular singular Riemann--Hilbert a horizontal germ is algebraic precisely when its monodromy orbit is finite. Indeed algebraicity gives finite branching. Conversely pass to the finite \'etale cover trivializing that orbit. A single-valued horizontal section is a morphism from the trivial local system and is algebraic by full faithfulness for regular singular connections \cite{RH}. Thus after the connected cover exactly the vectors fixed by $G$ have algebraic germs. In that case integrality off a finite set follows from the finite \'etale description by spreading out, or from Eisenstein's theorem for algebraic series.
+
+
+\subsection{The Hodge action}
+Let $\g\subset\End(\mathbb H)$ be the Lie algebra of $G$, transported as a rational local system by conjugation. It is a subvariation of weight zero. Here is the normalization argument. In a finite direct sum of tensors in $\mathbb H$ and its dual, the $G$-invariant space is a Hodge substructure at every point by the theorem of the fixed part \cite[\S4]{Del}, applied weight by weight. The group $G$ is the common pointwise stabilizer of its invariant tensors. To see this, use Chevalley's stabilizer line in a representation of the general linear group, embedded into a direct sum of mixed tensors. The connected semisimple group acts trivially on the line. The pointwise stabilizer of the full invariant space is contained in the line stabilizer and contains $G$. Thus the Hodge action normalizes $G$ and preserves $\g$. The tensor polarization yields a rational flat orthogonal projection onto $\g$, since the restriction to a Hodge substructure is nondegenerate.
+
+As the outer automorphism group of a semisimple Lie algebra is finite, the Hodge action on $\g$ is inner. In particular every $G$-equivariant endomorphism of $\g^{\otimes m}$ commutes with the Hodge action. This includes maps on the multiplicity spaces. Use the rational orthogonal projector to regard these endomorphisms as tensors on the original cohomology.
+
+For fixed $m>0$ decompose $\g^{\otimes m}$ over $\overline\Q$ into isotypic components. Each is the sum of all copies of a particular simple representation. Their projectors $P_i$ are linear combinations
+\begin{equation}\label{combo}
+                         P_i=\sum_j a_{ij}T_j
+\end{equation}
+with algebraic coefficients of rational flat Hodge tensors $T_j$. Indeed formation of the commutant commutes with field extension and its rational basis consists of Hodge tensors by innerness. Coefficient Galois conjugation permutes the projectors. Extend $P_i$ by zero on the orthogonal complement of $\g^{\otimes m}$. Denote the corresponding components by $\WW_i$.
+
+
+\begin{lem}\label{bottom}
+Let $b_i$ be the smallest Hodge filtration index of $\WW_i$ with nonzero graded piece. Then $b_i\le0$ and no nonzero flat subsystem of $\WW_i$ is contained in $F^{b_i+1}$. For each orbit of nontrivial isotypes, the mean of $-b_i$ over that orbit is positive.
+\end{lem}
+\begin{proof}
+The Hodge cocharacter on the adjoint tensor acts through the adjoint group. The determinant on each simple summand is therefore one. The indices have sum zero with multiplicities, yielding the first assertion. The cocharacter acts on every copy with the same grading, so every nonzero submodule attains the minimum. The ranks of the filtration steps are constant since the projectors preserve the filtration and have locally constant rank on each graded piece. If all minima on an orbit were zero, the sum over that orbit would be a rational subvariation of type $(0,0)$. Its polarization is definite and monodromy preserves a full integral lattice obtained by intersection with a tensor lattice. This gives finite monodromy and hence trivial connected action. This contradicts nontriviality.
+\end{proof}
+
+\subsection{Reaching a nontrivial isotype}
+We first work in complex representations. Every nontrivial irreducible $U$ appearing in $\VV$ has a positive integer $a$ such that the irreducible representation of highest weight $a\lambda$, where $\lambda$ is the highest weight of $U$, factors through $G_{\rm ad}$. Take a multiple killing the finite centre. The projection from $\Sym^a U$ to this Cartan component is nonzero on every nonzero pure power $v^a$. Indeed, powers of translates of a highest weight covector belong to the dual Cartan component, and these translates before taking powers span $U^\vee$.
+
+Every such representation of $G_{\rm ad}$ embeds in some $\g^{\otimes m}$. The adjoint is faithful and self-dual. Matrix coefficients of a faithful representation and its dual generate the coordinate algebra, so every simple representation occurs in tensor products of the two, by semisimplicity.
+
+
+Suppose $u_x$ is nonalgebraic. Its initial vector projects nontrivially to some such $U$. Thus the preceding operations give a horizontal map
+\begin{equation}\label{cartan}
+                         \VV^{\otimes a}\longrightarrow\WW_j
+\end{equation}
+nonzero on $x^{\otimes a}$ for some nontrivial $j$. Only finitely many pairs $(a,m)$ are needed for fixed $\VV$. To apply the construction to coefficients, one must produce a map over a number field. The complex Cartan projection alone would not justify this step.
+
+\section{The two realization inputs}\label{crys}
+Enlarge the number field a finite number of times, finally taking a normal extension of $\Q$ and denoting it again by $K$. We use the following data at $s$.
+
+\begin{enumerate}
+\item Each of the finitely many rational Hodge tensors $T_j$ of \eqref{combo} at $s$ has de Rham coordinates in $K$ and is fixed by the \emph{semilinear absolute} crystalline Frobenius outside finitely many places. In endomorphism notation this means that Frobenius intertwines the pulled back and target endomorphisms.
+\item Put $\EE=\End(\HH)^{\otimes m}$. There is an injection of de Rham spaces at $s$, defined over $K$, from $\EE_s$ into a finite sum of
+\[
+                 H^1_{\DR}(A/K)^{\otimes 2q}(q)
+\]
+for abelian varieties $A/K$, intertwining the same Frobenius outside finitely many places. Different terms may have different $q\ge0$.
+\end{enumerate}
+
+These properties hold under the stated hypothesis on the fibre motive. Indeed choose a motivated splitting of its degree-$d$ part into abelian tensors with Tate twists by the hypothesis. The required operations on the degree-zero-weight endomorphism tensors give (2), by the polarization identification of the dual of $H^1$ and the parity of its tensor degrees in weight zero.
+
+Motivated maps and their retractions have the required de Rham and crystalline compatibilities, as recalled in \cite[Corollary 7.1]{Rank}. This uses the descriptions by algebraic correspondences and Lefschetz inverses. Send each rational Hodge tensor to a Hodge tensor of a product abelian variety using the splitting. Apply Deligne--Ogus--Blasius, in the form \cite[Definition 2.1.1, Remark 2.1.2 and Theorem 2.1.6]{Tang}, and retract. This gives (1). It is essential here to use absolute Frobenius, not just a residue-degree power. We do not use any converse to the assertion that Hodge tensors on abelian varieties are absolute Tate.
+
+All horizontal Hom spaces in what follows are on the connected-monodromy cover. Each horizontal projector in \eqref{combo} now descends in the de Rham connection to $K$. Indeed horizontal Hom spaces of algebraic connections commute with extension of constants, by taking kernels on affine opens and imposing gluing on a finite cover. Regular singular Riemann--Hilbert gives the maps over $\C$. Evaluation at $s$ is injective on horizontal maps, so the algebraic values at $s$ descend the maps by linear algebra. Use the same argument on the Hom space in \eqref{cartan}. After taking a basis over $K$ at least one basis map is nonzero on $x^{\otimes a}$. This proves the required descent without assuming that any specified complex Cartan projector is a rational Hodge tensor.
+
+Fix such a map and write $y(t)$ for the resulting horizontal germ. This is a germ in the de Rham version of $\WW_j$ with $y(0)$ a nonzero $K$-vector. Its integrality through any given order follows from that of $u_x$ through the same order outside a fixed finite set. This assertion uses only products and horizontal bundle maps regular at $s$.
+
+\subsection{Frobenius permutation}
+Let $\Gamma=\Gal(K/\Q)$ and index the orbit of $P_j$ in \eqref{combo} by $I$. For large unramified $v$ write $\sigma_v$ for the arithmetic Frobenius in $\Gamma$ at that place, lifting the $p$-power map on the residue field. Set
+\[
+                   i(v)=\sigma_v^{-1}j,\qquad d_i=-b_i,\qquad
+       \bar d=|I|^{-1}\sum_{i\in I}d_i>0 .
+\]
+
+
+The isotype $i(v)$ is the source mapped to $\WW_j$ by Frobenius. At $s$ this follows from (1) and semilinearity applied to \eqref{combo}. It holds over the whole formal neighbourhood as well, by horizontality. More precisely work over $R_v=\OO_{K_v}[[t]]$ with the Frobenius lift $\sigma$ acting by Witt Frobenius on coefficients and $t_i\mapsto t_i^p$. Denote the crystalline isogeny on $\EE$ by $\Phi_\EE:\sigma^*\EE\to\EE[1/p]$. On passing to $K_v[[t]]$, the two horizontal maps
+\[
+                  P_j\Phi_\EE,\qquad \Phi_\EE\,\sigma^*P_{i(v)}
+\]
+agree at zero and hence agree everywhere. The two maps on the integral base after clearing $p$-powers agree by injectivity into this characteristic-zero power series ring. No statement about Frobenius at nonalgebraic nearby fibres is needed.
+
+\section{Short jets and conjugate filtration}\label{jets}
+Use the Hodge filtration $F^\bullet$ and local models near $s$ with locally free Hodge graded bundles. The tensor projectors preserve the filtration in characteristic zero, because the corresponding flat tensors are Hodge at every point. After one localization all the filtrations, direct summands and ranks occurring below spread out compatibly, also on passing to the completed local ring.
+
+\begin{lem}\label{divide}
+For $i=i(v)$ put $\Phi'=p^{-b_i}\Phi_\EE$ on $\sigma^*\WW_i$. This maps integrally to $\WW_j$, with reduction having kernel exactly the pullback of $F^{b_i+1}\WW_i$ and inducing a split injection on the quotient locally at $s$ over $R_v/p$.
+\end{lem}
+
+\begin{proof}
+In a local basis adapted to $F$ write $a_j'$ for the index of a basis vector of $\HH$. Under the relative crystalline Frobenius divide its column by $p^{a_j'}$. The resulting columns are an integral basis. Indeed we use relative strong divisibility for smooth projective cohomology, in the precise form \cite[Theorem 3.2.1 and Remark 3.2.2]{LL}, from Berthelot--Ogus and Faltings. The Hodge and de Rham groups are locally free with base change and degeneration at the primes considered. We take $p>d+1$. The displayed sum of the divided images in that theorem says exactly that the divided columns are integral and generate. On duals the inverse transpose of this factorization gives the corresponding basis with negated indices. On tensor products indices add. In particular the column assertion holds on $\EE$, with possibly negative powers of $p$ before normalization.
+
+Consequently $p^{-b_i}\Phi_\EE$ on the pullback of $F^{b_i}\EE$ is integral, and modulo $p$ factors through a split injection of the graded quotient at $b_i$. The source $\WW_i$ lies in $F^{b_i}$, and its graded quotient is a direct summand of the ambient graded quotient by the projector. The target is contained in the integral $\WW_j$ by the permutation identity. This proves the lemma.
+\end{proof}
+
+\begin{lem}\label{jetslemma}
+For a fixed integer $C$ sufficiently large, outside a fixed finite set of places, integrality of $y(t)$ through total order $Cp$ implies
+\[
+                  y(0)=p^{-b_{i(v)}}\Phi_{\EE,s}(w_v)
+\]
+with $w_v$ integral in the source. Here $\Phi_{\EE,s}$ is written as a semilinear map.
+\end{lem}
+\begin{proof}
+At each possible source $\WW_i$ consider the map taking an initial vector to the jets of the projection of its horizontal series to $\WW_i/F^{b_i+1}\WW_i$. The kernel for all orders is zero. Indeed a germ remaining in that filtration would remain there under all analytic continuation by the identity theorem. Its orbit would span a flat subsystem in the filtration, contrary to Lemma~\ref{bottom}.
+
+
+These maps are linear in a finite-dimensional initial space, so for some common $C$ the jets through order $C$ already give injections. Each uses only a fixed finite Taylor computation over $K$. In particular the initial coefficients of an integral vector are integral through this fixed order outside a finite set, and the projected jet maps remain injective on reduction by nonvanishing of fixed minors.
+
+At $v$ solve for the unique $w_v$ in the displayed equation over $K_v$, and let $u(t)$ be its horizontal series. Horizontality gives
+\[
+                       y(t)=\Phi'(t)\,(\sigma u)(t^p)
+\]
+where on the right $\sigma$ acts on the coefficients. Suppose $w_v$ is nonintegral, and choose $l\ge1$ so that $p^l w_v$ is integral with nonzero reduction. Multiply the identity by $p^l$. Its left side vanishes modulo $p$ through order $Cp$, while the right side uses only the integral $C$-jet of $p^l u$ through that order. Lemma~\ref{divide} now forces the projected $C$-jet of $p^l u$ to vanish modulo $p$. Indeed the split injection survives truncation and the substitution $t_i\mapsto t_i^p$ takes every term of degree at most $C$ to one of degree at most $Cp$ with distinct exponent vectors. This contradicts the reduced jet injection.
+\end{proof}
+
+Fix a nonzero component $z$ of the image of $y(0)$ under realization property (2), in $H^1_{\DR}(A/K)^{\otimes 2q}(q)$. One may take $q>0$, inserting a polarization tensor to embed a trivial term in length two if necessary. For all large places the map is integral and $z_v$ is nonzero. Let $u_v(z)$ be the maximal number of slots in the degree-one Frobenius image in the sense of the tensor filtration of \cite[Theorem 1.3]{Rank}. We have
+\begin{equation}\label{weight}
+      2u_v(z)-2q\ \ge\ 2d_{i(v)}
+                       \qquad(v\notin\mathcal B_C(x))
+\end{equation}
+outside a finite set.
+
+Indeed by Lemma~\ref{jetslemma}, with $\Phi_A$ the absolute degree-one Frobenius,
+\[
+                   p^{q-d_{i(v)}}z
+                         =\Phi_A^{\otimes 2q}(\widetilde w_v)
+\]
+for an integral $\widetilde w_v$. If $q-d_{i(v)}<0$ this is already impossible. Otherwise use an integral basis beginning with lifts of a basis of the mod-$p$ Frobenius image. Every output coordinate outside those basis directions costs a factor of $p$. Thus a word with more than $q-d_{i(v)}$ such letters contributes zero after division and reduction. This proves \eqref{weight}.
+
+\section{Prime distribution and the quantitative bound}\label{prime}
+The arithmetic estimate from \cite[Theorem 1.3]{Rank} reads
+\[
+        \sum_{p(v)\le X}\omega_v(2u_v(z)-2q)
+                         \le 2q\log\log X+O(1).
+\]
+Put $d_*=\max_{i\in I}d_i$. Outside the good set of \eqref{weight} we always have the lower bound $-2q$ on the signed weight. Consequently, for $X\ge3$,
+\begin{equation}\label{estimate}
+ (q+d_*)\sum_{\substack{p(v)\le X\\v\in\mathcal B_C(x)}}\omega_v
+ \ \ge\ \sum_{\substack{p(v)\le X\\p(v)\ \mathrm{unramified}}}
+            \omega_v d_{i(v)}-q\log\log X-C_x .
+\end{equation}
+Here unramified means in $K/\Q$, and $C_x$ is independent of $X$. All fixed omitted places have been absorbed in $C_x$.
+
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At each unramified rational prime the Frobenius elements at all the places over it are uniformly distributed over the associated conjugacy class, with the local degree weights. By Chebotarev and partial summation, the mean of $d_{i(v)}$ with weights $\omega_v$ is therefore the mean over $\Gamma$, which is $\bar d$. This use of all places matters even when some of the minima $b_i$ are zero. Inequality~\eqref{estimate} now gives a lower weighted density of at least
+\begin{equation}\label{delta}
+                  \delta=\frac{\bar d}{q+d_*}>0.
+\end{equation}
+Returning to the original field preserves the lower bound. To see uniformity in $x$, take the finitely many required tensor powers for the simple constituents of $\VV$, bases of the relevant spaces of horizontal maps and all target components of (2). Take a common jet bound over these choices and the minimum of the resulting positive density bounds. Only the finite exceptional set and the additive estimate need depend on nonvanishing minors involving the actual initial vector.
+\end{proof}
+
+\subsection{An explicit Chebotarev term}
+We give the finite-range contribution of prime distribution. Use the extended Riemann hypothesis for the Dedekind zeta functions in the Chebotarev estimate, the assertion of \cite{ERH}. This is a separate external input to this subsection. Write $D_K$ for the absolute discriminant and $n_K=[K:\Q]$. For $u\ge2$ put
+\begin{align*}
+ L_K(u)&=\left(\frac{\log u}{2\pi}+2\right)\log D_K
+                      +\left(\frac{(\log u)^2}{8\pi}+2\right)n_K,\\
+ E(u)&=\sqrt{u}\big(\bar d L_K(u)+d_*\log u\big),\\
+ B(Y,X)&=\frac{E(Y)}Y+\frac{E(X)}X+\int_Y^X\frac{E(u)}{u^2}\,\mathrm du.
+\end{align*}
+
+
+\begin{prop}\label{grh}
+Under this zeta hypothesis, for $X\ge Y\ge3$,
+\[
+ (q+d_*)\sum_{\substack{p(v)\le X\\v\in\mathcal B_C(x)}}\omega_v
+ \ge\bar d\log(X/Y)-B(Y,X)-q\log\log X-C_x.
+\]
+\end{prop}
+\begin{proof}
+For a conjugacy class $D$ of $\Gamma$ let $a_D$ be the average of $d_{\gamma^{-1}j}$ over $\gamma\in D$. At an unramified $p$ in this class the local degree average is exactly $a_D$. Apply Greni\'e--Molteni \cite[Theorem 1.1, (1.5)]{GM} to the functions $\psi_D$ counting unramified prime powers. Multiply by $a_D$ and sum. Since $\sum_D a_D |D|/|\Gamma|=\bar d$, the total differs from $\bar d u$ by at most $\bar d\sqrt u L_K(u)$. The prime powers of exponent at least two contribute at most $d_*\sqrt u\log u$, by summing the trivial $\log u$ bound at each prime up to $\sqrt u$. Thus the weighted first-power sum with weights $a_D\log p$ differs from $\bar d u$ by at most $E(u)$. Apply partial summation with $1/u$ on $(Y,X]$. Replacing $1/p$ by $1/(p-1)$ can only increase the sum. Apply \eqref{estimate}.
+\end{proof}
+
+Here $B(Y,X)$ is bounded as $X\to\infty$ for fixed $Y$. The formula makes the prime-distribution error explicit. The constants $C$ and $C_x$ also involve the connection, the integral models, the maps and the arithmetic determinant estimate. This formula alone does not provide a numerical first bad prime for an arbitrary given system.
+
+
+\subsection{Growth of denominator support}
+For $N\ge1$ let $D_N$ be the least positive integer clearing all coefficients of $u_x$ of total degree at most $N$, and put $R_N=\prod_{p\mid D_N}p$.
+
+\begin{cor}
+In the nonalgebraic case one has
+\[
+                  \limsup_{N\to\infty}\frac{\log R_N}{N}\ge\frac{\delta}{C}.
+\]
+For every $\epsilon>0$ one has $\log R_N\gg_\epsilon N^{\delta-\epsilon}$. More precisely one has the unconditional fixed-field bound
+\[
+                 \log R_N\gg
+                       N^\delta(\log N)^{-q/(q+d_*)}.
+\]
+All implied constants may depend on the germ.
+\end{cor}
+\begin{proof}
+Sum over the rational primes underlying at least one place of $\mathcal B_C(x)$. Their weight with $\log p/(p-1)$ is at least the place sum. Write $\vartheta_b(X)$ for the sum of $\log p$ over these primes up to $X$. By partial summation $\limsup \vartheta_b(X)/X\ge\delta$. All these primes divide $D_{\lceil CX\rceil}$, giving the first claim. For the remaining bounds, a finite set of rational primes with total log product $L$ has total weight at most $\log(2+L)+O(1)$ by Mertens up to $2+L$ and the trivial bound above it. Apply this to the primes dividing $D_N$ with $X=\lfloor N/C\rfloor$. For a fixed number field the sum on the right of \eqref{estimate} before the error terms is $\bar d\log X+O_K(1)$, allowing dependence also on the fixed weights. Indeed apply unconditional effective Chebotarev \cite[Th\'eor\`eme 1.1]{Win} and partial summation with $\log t/(t-1)$. The possible exceptional term $O_K(t^\beta)$ with $\beta<1$ and the error $O_K(t\exp(-c_K\sqrt{\log t}))$ both give bounded contributions. The main logarithmic integral gives $\log X+O(1)$. This proves the last two estimates.
+\end{proof}
+
+
+\subsection{A prime-by-prime conclusion}
+The density estimate admits a useful strengthening when a polynomial invariant detects the initial value. We use the term \emph{semistable vector} in the sense that the Zariski closure of its complex $G$-orbit does not contain zero.
+
+\begin{prop}\label{pointwise}
+Suppose $x$ has a nonzero projection which is semistable in some nontrivial irreducible summand $U$ for connected monodromy. One can take the output of \eqref{cartan} so that, outside a fixed finite set,
+\[
+                  d_{i(v)}>0\quad\Longrightarrow\quad
+                         v\in\mathcal B_C(x).
+\]
+If $d_j>0$ at the output itself, every sufficiently large place has a nonintegral coefficient of $u_x$ through order $Cp^{|I|}$. Here the assertions on places are made over the chosen normal field of definition, with original coordinates and coefficients pulled back.
+\end{prop}
+\begin{proof}
+One may use a single Cartan projection of the chosen simple representation followed by an embedding into the appropriate adjoint isotype. To arrange this over a number field, the primitive idempotent giving $U$ can be chosen over a finite extension by base change on horizontal endomorphisms and the structure of split semisimple algebras. More explicitly, work in a fixed isotypic component. Arbitrary projections onto one copy are parametrized by nonzero rows on its multiplicity space. The condition of semistability for the image of $x$ is open, and a row over an algebraic extension can be chosen since these are dense after scalar extension. Inside $\Sym^a U$ the Cartan component has multiplicity one, so its projector also descends after extension by the same split-algebra argument. A nonzero map on it into $\WW_j$ is injective, and can likewise be chosen over a finite extension.
+
+
+The homogeneous Cartan map on $U$ is finite onto its image. Indeed its coordinates of degree $a$ have no common zero off zero, so the graded quotient ring by their ideal vanishes in sufficiently high degrees. Induction on degree gives a finite set of generators of the polynomial ring as a module over the coordinate subalgebra. The map is closed with only zero above zero. Hence $y(0)$ is semistable.
+
+There is a homogeneous $G$-invariant polynomial $P$ of positive degree $k$ on $\g^{\otimes m}$ with $P(y(0))\ne0$. To see this, take a polynomial zero on the orbit closure and one at the origin, average over a compact form, and use a positive-degree homogeneous component. The space of invariants is defined over $\Q$ in Betti coordinates, so some rational invariant works. As a tensor extended using the projection onto $\g^{\otimes m}$, it is Hodge by the inner action. Add it to the finite list of rational tensors in realization input (1). Its value at $y(0)$ is a nonzero algebraic number, hence a unit away from finitely many places.
+
+Now integrality through $Cp$ gives
+\[
+                 P(y(0))=p^{k d_{i(v)}}\sigma_v\big(P(w_v)\big)
+\]
+by Lemma~\ref{jetslemma}. This is impossible when $d_{i(v)}>0$. If $d_{i(v)}=0$, the entire source has type $(0,0)$ by the determinant argument. The matrix in Lemma~\ref{divide} is then integral and invertible over the formal ring, since it is an isomorphism on reduction at the centre. Its inverse shows that integrality of the target through order $Cp^l$ implies integrality of the incoming horizontal series through order $Cp^{l-1}$. The invariant evaluated on its initial value is again a unit. Iterate around the permutation of isotypes. If $d_j>0$, one meets a positive incoming index within at most $|I|$ steps, which gives the second assertion.
+\end{proof}
+
+
+For example, if $\g_\C$ is simple and nonzero, one may take $\VV=\g$ and a vector on which its Killing form is nonzero. Then $\g$ is itself an irreducible rational isotype, $|I|=1$, and the conclusion holds at every sufficiently large place through $Cp$.
+
+Put $\eta=|\{i\in I:d_i>0\}|/|I|$. Under the hypothesis of Proposition~\ref{pointwise}, the rational primes at which the test fails at some place have lower natural density at least $\eta$, by ordinary Chebotarev. In particular $\liminf_N \log R_N/N\ge \eta/C$. Moreover let $Y$ exceed the fixed exceptional primes in that proposition. Under the zeta hypothesis of Proposition~\ref{grh}, put
+\[
+                   E_\eta(t)=\sqrt t\big(\eta L_K(t)+\log t\big).
+\]
+The sum of $\log p$ over these rational primes in $(Y,X]$ is at least
+\[
+                      \eta(X-Y)-E_\eta(X)-E_\eta(Y).
+\]
+Indeed use the proof of Proposition~\ref{grh} with the indicator of $d_i>0$ in place of $d_i$ and no partial summation. The weight of a qualifying class is at most one. In particular positivity of this expression guarantees a denominator prime in the indicated interval. The threshold for excluding the finitely many bad primes is still data-dependent.
+
+
+\section{Complex parameters and scalar equations}\label{scalar}
+\begin{proof}[Proof of Corollary~\ref{spread}]
+Algebraicity implies the stated integrality by the finite \'etale description after spreading the finite cover and the horizontal section. The second condition implies the third immediately. Assume the third and suppose the germ nonalgebraic. We explain why one can specialize the data while preserving this last property.
+
+Embed the flat subquotient into the ambient tensor sum by a horizontal splitting over $\C$, using semisimplicity. The same hypotheses on the coefficients hold for the image after enlarging the coefficient ring by finitely many data, since regular algebraic entries at $s$ have integral formal expansions after localization. Spread out the smooth pointed base, the family, the initial vector in the ambient tensor sum, the chosen coordinates and all comparison data at the marked fibre over a finitely generated subring of $\C$ containing $R$. Include presentations of the motivated inclusions and retractions of that fibre, with auxiliary varieties, polarizations, cycles and maps as in \cite[\S7]{Rank}. After shrinking the parameter scheme the formulas give flat relative cohomological maps on its characteristic-zero locus. Hence the identities between these maps at the initial complex parameter persist on a connected neighbourhood. This step requires a realization by motivated correspondences at the marked fibre, as assumed.
+
+
+Choose a smooth projective compactification of the base with simple normal crossings boundary in characteristic zero, include it in the spread, and shrink until it is a smooth proper family with relative normal crossings boundary over a smooth parameter open. All spread data can be chosen to contain the original complex point because it lies over the generic point of its ring of definition. On a sufficiently small contractible analytic neighbourhood of that parameter the pairs are topologically trivial by proper stratified local triviality. The cohomology local systems of the smooth projective maps over the interiors thus identify their monodromy representations up to transport at the marked section. More explicitly, the total Betti local system restricts along a product of the interior with the contractible neighbourhood, which retracts onto one parameter fibre. The finite-orbit subspace of the ambient tensor system, the fixed space of connected algebraic monodromy, is therefore a fixed complex linear subspace in this identification. The initial value in Betti coordinates varies continuously by de Rham comparison. Lying outside that subspace persists on a smaller neighbourhood.
+
+Points defined over number fields are dense there by \'etale coordinates. Choose one, and include any required finite extension in the specialization. The coefficient condition survives at this point. Indeed the ring defining the spread maps to a ring of integers with only finitely many primes inverted. The Taylor equations are compatible with the specialization in characteristic zero. Thus for each sufficiently large $p$ the coefficients through degree $b(p)$ are integral at every place over $p$. The specialized germ is nonalgebraic by the orbit condition, contradicting Theorem~\ref{main}.
+\end{proof}
+
+\begin{cor}\label{scalars}
+Let a regular singular scalar equation over a number field be ordinary at the origin. Suppose its solution local system is a tensor subquotient of the cohomology of a smooth projective algebraic family over a Zariski neighbourhood of zero, with abelian-type fibre as above. Then a Taylor solution with algebraic coefficients integral away from a fixed finite set is algebraic. The density statement applies to its coefficients when the data are over number fields.
+\end{cor}
+
+\begin{proof}
+The companion vector consists of a fixed finite number of derivatives. Its coefficients belong to one number field by the ordinary recurrence. The correspondence with a horizontal summand is algebraic by regular singular Riemann--Hilbert. Over number fields a full-rank embedding descends after finite extension by base change on horizontal Hom and the open rank condition at the origin. Taking derivatives costs a fixed number of terms and no new denominators. Thus an order-$Cp$ test for the vector is supplied by an order-$(C+1)p$ test for the scalar for large $p$. Apply the theorem or its complex form.
+\end{proof}
+
+\subsection{An example at a smooth elliptic fibre}
+The prime density $\tfrac12$ already occurs on a rank-two system. For
+\[
+ y^2=x(x-1)(x-\lambda),\qquad \lambda=-1+t
+\]
+take the scalar Legendre equation at $t=0$ with initial values $f(0)=1$, $f'(0)=1/4$. Its equation is
+\[
+                 (-2+3t-t^2) f''+(3-2t)f'-\tfrac14 f=0.
+\]
+The solution is nonalgebraic by irreducibility and the nontrivial unipotent monodromy at the singularities of the Legendre equation. It has the expression
+\[
+ f(t)=(1-t/2)^{-1/2}
+           \sum_{n\ge0}\frac{(1/4)_n^2}{(1/2)_n n!}
+                        \left(\frac{t}{2-t}\right)^{2n},
+\]
+where $(a)_n=a(a+1)\cdots(a+n-1)$. This follows by substitution and the indicated initial values.
+
+
+For $p\equiv1\bmod4$ the rising factorials have their first multiples of $p^a$ at indices $(p^a-1)/4$ for the upper parameter, $(p^a-1)/2$ for the nonintegral lower one, and $p^a-1$ for the factorial, indexing factors from zero. Each list repeats its hit at intervals $p^a$, so the coefficient valuations are nonnegative by counting the hits for every $a$. For $p\equiv3\bmod4$ the first numerator hit for $p$ is at $(3p-1)/4$, later than the denominator hit at $(p-1)/2$. Thus the first bad term of the inner series is $n=(p+1)/2$. The outside factor and substitution are $p$-integral with unit constant and unit leading coefficient, respectively. The first denominator in $f$ at such a prime occurs at order $p+1$. This illustrates the linear scale without any use of the general theorem. It makes no assertion that all the constants in \eqref{delta} are sharp.
+
+
+\begin{thebibliography}{99}
+\bibitem{And}
+Y. Andr\'e, \emph{Pour une th\'eorie inconditionnelle des motifs}, Publ. Math. IH\'ES 83 (1996), 5--49. See also \href{https://doi.org/10.1007/BF01444219}{On the Shafarevich and Tate conjectures for hyperk\"ahler varieties}, Math. Ann. 305 (1996), for Kuga--Satake.
+\bibitem{Rank}
+\emph{A rank bound for the conjugate filtration on abelian varieties}, companion preprint, Theorems 1.1 and 1.3 and \S7.
+\bibitem{Bla}
+D. Blasius, \href{https://doi.org/10.1090/pspum/055.2/1265557}{A $p$-adic property of Hodge classes on abelian varieties}, Proc. Sympos. Pure Math. 55, Part 2 (1994), 293--308.
+\bibitem{RH}
+P. Deligne, \emph{\'Equations diff\'erentielles \`a points singuliers r\'eguliers}, Lecture Notes in Mathematics 163.
+\bibitem{Del}
+P. Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0/}{Th\'eorie de Hodge II}, Publ. Math. IH\'ES 40 (1971), 5--57.
+\bibitem{GM}
+L. Greni\'e and G. Molteni, \href{https://sites.unimi.it/molteni/research/papers-pdf/44-molteni-An_explicit_Chebotarev_density_theorem_under_GRH.pdf}{An explicit Chebotarev density theorem under GRH}, Theorem 1.1.
+\bibitem{LL}
+Y. H. J. Lam and D. Litt, \href{https://arxiv.org/abs/2501.13175v1}{Algebraicity and integrality of solutions to differential equations}, v1, \S\S1--4.
+\bibitem{ERH}
+OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/CONTENTS.md\#family-384}{The extended Riemann hypothesis for Dedekind zeta functions}, December 2026, family 384. The zeta statement is used only in the separate finite-range estimate.
+\bibitem{Ren}
+F. Ren, \href{https://arxiv.org/abs/2611.31120}{K3 Picard--Fuchs equations with initial conditions in the Hodge line}.
+\bibitem{Win}
+B. Winckler, \href{https://arxiv.org/abs/1311.5715}{Th\'eor\`eme de Chebotarev effectif}.
+\bibitem{Tang}
+Y. Tang, \href{https://arxiv.org/abs/1510.01357}{Cycles in the de Rham cohomology of abelian varieties over number fields}, Theorem 2.1.6.
+\end{thebibliography}
+\end{document}

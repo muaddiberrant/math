@@ -172,6 +172,12 @@
 
 [M0058](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) · [The least degree of a support on a very general cubic threefold complement](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/paper.pdf)
 
+## Arithmetic of flat sections
+
+[M0064](../preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md) · [A rank bound for the conjugate filtration on abelian varieties](../preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/paper.pdf)
+
+[M0065](../preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) · [Taylor denominators for Gauss–Manin connections with a fibre of abelian type](../preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

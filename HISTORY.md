@@ -2,6 +2,9 @@
 
 ## 30 December 2026
 
+- Added [M0064](CONTENTS.md#m0064) on intersections with the conjugate filtration and a tensor estimate.
+- Added [M0065](CONTENTS.md#m0065) on algebraicity and denominator growth for smooth Gauss–Manin germs.
+
 - Added [M0057](CONTENTS.md#m0057) on dense variation of higher Chow images with fixed marked support.
 - Added [M0058](CONTENTS.md#m0058) on the least support degree for a very general cubic threefold complement.
 - Added [M0059](CONTENTS.md#m0059) on middle convolution and binomial factors.

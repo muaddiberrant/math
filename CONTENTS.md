@@ -24,6 +24,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
 - [Chow motives](#chow-motives) (10)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
+- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (2)
 
 ## Logarithmic connections
 
@@ -980,3 +981,37 @@ The lower bound uses the geometry of the intermediate Jacobian and the Fano surf
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [cubic_support.py](checks/cubic_support.py)
+
+## Arithmetic of flat sections
+
+Reduction modulo primes tests integrality of differential equations and the position of fixed classes in filtered cohomology.
+
+### M0064
+
+**[A rank bound for the conjugate filtration on abelian varieties](preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+Let $D$ be a fixed subspace of first de Rham cohomology of an abelian variety over a number field. The paper proposes that the upper prime-weighted mean dimension of its intersection after reduction with the Frobenius image is at most $\dim(D)/2$. The leading constant is attained in every dimension. A tensor extension gives the vanishing in the above-middle range of Ogus’s conjugate-filtration problem for cohomology of abelian type.
+
+The argument uses jet interpolation on an additive extension and estimates from arithmetic geometry. It leaves the middle-index algebraicity problem open. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0064 record and build](preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md) · [LaTeX](preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/build/main.tex) · Related [M0065](#m0065) · [M0040](#m0040)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [conjugate_rank.py](checks/conjugate_rank.py)
+
+### M0065
+
+**[Taylor denominators for Gauss–Manin connections with a fibre of abelian type](preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+At a smooth point of a smooth projective family, suppose the marked fibre cohomology is of abelian type for motivated correspondences. For horizontal germs in tensor constructions the paper proposes the algebraicity criterion of Lam and Litt with arbitrary initial vector. Over a number field a nonalgebraic germ must have a denominator through degree $Cp$ at a set of places of positive lower weighted density.
+
+The density proof uses M0064. The explicit prime-distribution error uses the extended Riemann hypothesis separately. The theorem makes no assertion for arbitrary singular points or for nongeometric equations. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0065 record and build](preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) · [LaTeX](preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/build/main.tex) · Related [M0064](#m0064) · [M0047](#m0047)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [legendre_jets.py](checks/legendre_jets.py)
