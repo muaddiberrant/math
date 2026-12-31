@@ -1667,9 +1667,9 @@
       "directory": "rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30",
       "title": "Rational diagonals for tensor constructions on abelian schemes",
       "published": "2026-12-30",
-      "edition": "31 December 2026 (revision 1)",
+      "edition": "31 December 2026 (revision 2)",
       "abstract": "Assume that the solution system of a globally bounded series occurs in tensor constructions on first cohomology of abelian schemes over a curve after finite base change.",
-      "result": "Using the arithmetic criterion of M0069, the paper derives the rational diagonal conclusion for differential order at most 19, ambient abelian dimension at most five or toric rank at most three. It also treats unrestricted orders under the stated endomorphism or representation hypotheses, including the families of M0071. Section 1.2 explains how [Jordan’s earlier theorem for Christol’s ninths series](https://hexagonmath.org/pdf/2611.00628v2#page=4) fits the order-three case. Section 5 details the local parameter change and descent of coefficients. No explicit formula for the ninths series is given.",
+      "result": "Under the arithmetic criterion of M0069 the paper obtains a rational diagonal in the predicted number of variables for order at most 19, ambient abelian dimension at most five or toric rank at most three, with further cases in arbitrary order. [Jordan’s Corollary B](https://hexagonmath.org/pdf/2611.00628v2#page=4) already gives existence in three variables for Christol’s ninths series. Independently of M0069, Sections 7 and 8 exclude a full rank-three cyclic character space and require at least nine interior lattice points in the projected denominator polygon of any three-variable formula. Proper subsystems of larger character spaces remain possible. No explicit rational function for the ninths series is given.",
       "note": "The general results depend on preprint inputs, including the use of M0064 in M0069. The rank-four system of M0059 lies outside the abelian tensor hypothesis. The paper gives a separate degree-two application under the limit hypothesis of M0069. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.",
       "related": [
         "M0069",
@@ -1679,11 +1679,13 @@
       ],
       "lean": [],
       "checks": [
-        "abelian_widths.py"
+        "abelian_widths.py",
+        "ninths_covers.py"
       ],
       "report": false,
       "versions": [
-        "cdff77318f79f02a93180c0c69693016a48a6f98"
+        "cdff77318f79f02a93180c0c69693016a48a6f98",
+        "d77f42b5ccf2cc278e28a1ddb42feaa93c851852"
       ]
     }
   }

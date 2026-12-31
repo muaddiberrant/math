@@ -41,16 +41,19 @@
 \newcommand{\adg}{\mathrm{ad}}
 \newcommand{\LL}{\mathbb L}
 \newcommand{\V}{\mathbb V}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\ord}{ord}
 \newcommand{\Dg}{\operatorname{Diag}}
 \newcommand{\wt}{\operatorname{wt}}
 \newcommand{\Zar}{\mathrm{Zar}}
 \newcommand{\Gal}{\operatorname{Gal}}
 \title[Diagonals and abelian schemes]{Rational diagonals for tensor constructions\\ on abelian schemes}
-\date{31 December 2026 (revision 1)}
+\date{31 December 2026 (revision 2)}
 \thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.}
 \begin{document}
 \begin{abstract}
-We apply the proposed semistable integrality criterion of M0069 to Christol's conjecture. For equations in the tensor category of abelian schemes we obtain a rational diagonal in the predicted number of variables if the order is at most 19, the abelian dimension is at most five, or the toric rank at the chosen limit is at most three. We also give unrestricted-order cases, including the full symplectic families of M0071. The geometric argument realizes the required representation in as many weight-one factors as its largest logarithm exponent. It leaves an exterior-cube obstruction in type A starting in dimension twenty. A separate application gives a criterion in degree two under the limit hypothesis of M0069. These implications depend on research preprints, and the general diagonal conjecture remains open. We explain how Jordan's earlier theorem for Christol's height-two example fits this framework and how to recover the original germ after ramification.
+We apply the proposed semistable integrality criterion of M0069 to Christol's conjecture. For equations in the tensor category of abelian schemes we obtain a rational diagonal in the predicted number of variables if the order is at most 19, the abelian dimension is at most five, or the toric rank at the chosen limit is at most three. We also give unrestricted-order cases, including the full symplectic families of M0071. The geometric argument realizes the required representation in as many weight-one factors as its largest logarithm exponent. It leaves an exterior-cube obstruction in type A starting in dimension twenty. A separate application gives a criterion in degree two under the limit hypothesis of M0069. These implications depend on research preprints, and the general diagonal conjecture remains open. Jordan already obtained existence in three rational variables for Christol's ninths series. We give two restrictions on such a realization, independent of the arithmetic criterion. The rank-three system cannot be a full character space of a cyclic cover of the projective line, and any three-variable rational denominator must have at least nine interior lattice points after projection along the diagonal.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -91,7 +94,6 @@ We use the implication from integrality to the top monodromy image and equal wid
 
 This does not establish the abelian tensor hypothesis for arbitrary $D$-finite equations. For the specific test series $K$ with upper parameters $(2,6,8,9)/15$, the hypothesis is impossible by the adjoint nilpotence argument of \cite[\S5]{Surface}. Theorem~\ref{two} requires an actual realization that has not been obtained for that example.
 
-
 \subsection{Comparison with Jordan's height-two theorem}\label{ninths}
 David Jordan \cite[Theorem A and Corollary B]{Jordan} already gives the three-variable conclusion for Christol's example
 \[
@@ -111,7 +113,7 @@ In this case one can bypass the arithmetic step. With $\theta=z\,\dd/\dd z$ the 
 \[
  \theta^2(\theta-2/3)-z(\theta+1/9)(\theta+4/9)(\theta+5/9).
 \]
-At zero its monodromy $T$ has one block of size two at eigenvalue one and a simple eigenvalue of order three \cite[Lemmas 2.5--2.6]{Jordan}. Thus $n=1$. For each positive multiple $m$ of three, $\im(T^m-I)$ is precisely the invariant line spanned by the normalized germ $F_9$. The period argument therefore starts with the required vector. Jordan \cite[Propositions 6.2, 7.1 and 7.3]{Jordan} uses a power cover at zero and the vanishing cycles of a semistable family of curves. This gives a diagonal of an algebraic series in two variables and of a rational function in three, both over $\Q$. Irreducibility and the nontrivial unipotent block imply transcendence, so two rational variables cannot suffice. The local descent in Section~\ref{finish} also explains how arbitrary finite covers used elsewhere in this paper are handled.
+At zero its monodromy $T$ has one block of size two at eigenvalue one and a simple eigenvalue of order three \cite[Lemmas 2.5--2.6]{Jordan}. Thus $n=1$. For each positive multiple $m$ of three, $\im(T^m-I)$ is precisely the invariant line spanned by the normalized germ $F_9$. The period argument therefore starts with the required vector. Jordan \cite[Propositions 6.2, 7.1 and 7.3]{Jordan} uses a power cover at zero and the vanishing cycles of a semistable family of curves. This gives a diagonal of an algebraic series in two variables and of a rational function in three, both over $\Q$. Irreducibility and the nontrivial unipotent block imply transcendence, so two rational variables cannot suffice. Section~\ref{finish} gives the local descent for arbitrary finite covers. Sections~\ref{cyclic} and \ref{denom} address the separate problem of finding an explicit presentation for $F_9$ by giving necessary conditions. These sections use neither the arithmetic criterion nor the existence of a diagonal for $F_9$.
 
 \section{From arithmetic to an intrinsic condition}\label{reduce}
 The systems under discussion are semisimple. This holds for tensor constructions on polarizable integral variations after the indicated cover by \cite[\S4]{Hodge}, and descends by averaging a splitting over a finite normal refinement. Each simple type has a model over $\overline\Q$ in the Betti realization. For the cover this follows by splitting the rational semisimple representation; downstairs use the inclusion in the pushforward of its pullback. The latter pushforward is a constituent of a rational system as well. We may choose a model over algebraic numbers for each multiplicity-free representative, independently of any de Rham splitting.
@@ -144,7 +146,6 @@ The condition on a vector is unchanged if we change splitting within an isotype.
 Finally, if an abelian tensor realization is given only over $\C$, first replace it by a geometric tensor representation on the original open. The finite pushforward of a tensor power is the same-sheet summand inside the tensor power of the pushforward. The latter weight-one source is the cohomology of a Weil restriction of the abelian scheme on the finite \'etale locus. Degree-zero finite sheet data can be supplied by including a constant elliptic curve on the cover. The original system embeds into the pushforward of its pullback and the required retraction exists by semisimplicity. The maps are algebraic horizontal maps by regular singular Riemann--Hilbert. Spread the abelian scheme, open, maps and splitting equations over a finite type algebra over $\overline\Q$, retaining the fixed original equation. After shrinking, specialization at an algebraic point gives the same splitting on a nonempty open with the same original equation. This supplies an arithmetic realization. The preceding intrinsic descent and ascent then allow us to use the given complex geometry to construct the diagonal. Neither its dimension nor its endomorphisms need to be preserved by specialization.
 \end{proof}
 
-
 \section{A weight-one source}\label{one}
 We describe the weight-one construction also for representations introduced only after lifting the group. Let $G/\Q$ be the connected algebraic monodromy of a rational polarizable variation of pure cohomological weight. A product with common weight will suffice. Take a monodromy-stable integral lattice, and let $\g=\Lie G$. The group is semisimple by \cite[Corollary 4.2.9]{Hodge}. The Hodge action normalizes $G$. Indeed the invariant tensors in each mixed tensor construction, considered weight by weight, are Hodge substructures by the fixed part. Their common pointwise stabilizer is $G$, using a Chevalley line and the absence of characters of $G$. In particular $\g$ is a rational variation of weight zero. Its grading action is inner, by finiteness of outer automorphisms. At each point write $D\in\g_\C$ for the element acting by the first Hodge index on $\g$. It is semisimple with $\overline D=-D$. In any ambient tensor the difference between the actual first-index operator and the action of $D$ commutes with $G$. On isotypic factors it thus contributes only a grading on the multiplicities.
 
@@ -172,7 +173,6 @@ We include details of polarization. At one point the Weil operator induces a Car
 
 Invariant alternating forms are a rational linear space in this representation. Approximate this real form by a rational one positive at the chosen point. It is invariant under the connected algebraic group by density. It vanishes on two positive spaces or on two negative spaces at every point by infinitesimal invariance under $D$. Nondegeneracy and isotropy now keep the Hermitian metric nondegenerate, so the signature is constant. Clear denominators on the chosen lattice. Applying \cite[Theorem 7.13]{Milne} to the integral dual of this polarizable weight-one variation gives the desired abelian scheme and hence the realization in cohomology.
 \end{proof}
-
 
 \section{Counting the required degree}\label{table}
 Work now with the given $H^1$ geometry. Let $H_N$ be the dominant grading element for an $\sll_2$ triple of $N$ in $\g$, using the sign for which $N$ has degree two, and zero on the factors where $N=0$. The logarithm lies in $\g$ by the closure of local powers. The logarithm degree on an irreducible of highest weight $\lambda$ is
@@ -230,7 +230,6 @@ Take opposite pairs of spin coefficients first. Their sum $\omega_{\ell-1}+\omeg
 \emph{Exceptional types.}
 There is no allowed grading for $G_2,F_4,E_8$. At node 1 or 6 of $E_6$ the fundamental widths are $2,2,3,4,3,2$. At node 7 of $E_7$ they are $2,3,4,6,5,4,3$. These follow by the pairing with the inverse Cartan matrix, adding the column or row for the opposite marked node as appropriate. None gives a width-one source.
 
-
 \subsection{Numerical consequences}
 The first possible failure in \eqref{Adefect} requires $m\ge6$ and $3\le j\le m-3$, hence rank at least $\binom63=20$. Weyl dimension is nondecreasing in each Dynkin coefficient. The active type-A factor then occurs in $H$ via the standard or its dual. Indeed all other fundamentals have width at least two at this interior marking. Both standard and dual must occur by polarization, so $g\ge m\ge6$. If the rank of $N$ on the standard is $u$, its $\sll_2$ grading has $u$ entries 1 and $u$ entries $-1$, with the rest zero. The logarithm degree of $\omega_j$ is $\min(j,m-j,u)$. Equality with the width in \eqref{Adefect} forces $u=c\ge2$, so $R\ge2u\ge4$.
 
@@ -282,14 +281,227 @@ The lower bound for a nonrational diagonal follows from \cite[Theorem 2.5]{HK} o
 The widths are at most two. For a nonzero projection of logarithm degree two the given projective family supplies the required degree, using polarization for the dual. For degree one all conjugate widths are one by Proposition~\ref{use}, so apply Lemma~\ref{weightone} on connected monodromy and cut to a curve. Degree zero has only finite monodromy: all conjugate widths are zero and the rational orbit summand is definite after shifting conjugate copies, or use the no-logarithm theorem of \cite{M69} on that summand. More directly, on the connected cover a nontrivial simple would require a nonzero Lie factor, with nonzero Hodge grading at some conjugate as in Section~\ref{table}. Its width there would be positive. The same scalar assembly proves the theorem.
 \end{proof}
 
-
 \section{Where the argument stops}
 At a marking $(2,4)$ of a type-$A_5$ factor, the third exterior power of the standard has dimension 20 and width two. At a square-zero logarithm of rank two it has logarithm degree two. But the only width-one fundamental sources there are the standard and its dual. No product of two such modules contains the third exterior power, already by their central characters modulo six. Thus the equality of widths and logarithm degrees can coexist with a failure of the prescribed tensor construction. This does not preclude a different geometric surface realization. In particular it gives no negative instance of Christol's conjecture.
 
 The application to order four in Theorem~\ref{main} should be read with the geometric hypothesis. The $\SL_4$ system of the rank-four series of M0059 has a logarithm with $N^2\ne0$. Thus $(\operatorname{ad}N)^4$ on $\sll_4$ is nonzero. If this system were a tensor subquotient of $H^1$ of abelian schemes, its Lie algebra would be a quotient of the Lie algebra on those generators. On the latter $(\operatorname{ad}N)^3=0$ since $N^2=0$ there. This contradiction survives every finite change of parameter. The deficiency in the explicit Kummer model for that series remains the missing passage from degree four with a CM factor to a degree-two realization.
 The accompanying standard-library program \texttt{abelian\_widths.py} compares the type-A formula with subset enumeration through standard dimension twelve. It tests the signed half-spin sums at 22 markings and computes the two exceptional width rows from the Cartan matrices. These checks concern the numerical representation formulas. They do not verify the arithmetic criterion or any geometric realization.
 
+\section{Christol's ninths and cyclic covers}\label{cyclic}
+
+Let $\sol$ be the complex solution system of the equation for $F_9$ in Section~\ref{ninths}. Jordan \cite[\S10(1)]{Jordan} suggests looking for cyclic covers whose Jacobians contain the requisite abelian scheme up to isogeny. We treat the case when one character supplies exactly the required rank. A branch point is \emph{active} for a character if the character's restriction to the inertia group is nontrivial.
+
+Work over a nonempty Zariski open of a smooth connected projective complex curve with a nonconstant rational function $z$. Shrinking the open and passing to further finite covers is allowed. In an algebraic family of cyclic covers one can thus label the branch points, identify the cyclic group and trivialize the genus-zero quotient over a smaller open. We compare local systems on this common base.
+
+\begin{thm}\label{five}
+Neither the pullback of $\sol$ nor its dual is isomorphic to a rank-three full character space in $H^1$ of a family of smooth projective cyclic covers of $\PP^1$. The branch points may move algebraically and the cyclic degree is arbitrary. The result also holds after twisting by a finite scalar character.
+\end{thm}
+
+Here \emph{full} means the entire eigenspace of the specified deck character. The trivial character gives $H^1(\PP^1)=0$. For a nontrivial character its space has rank three precisely when five points are active. Indeed, pass to the quotient by the kernel of the character and take the cohomology of the corresponding rank-one system on the punctured sphere. The nontrivial local characters imply that the punctured and projective character cohomologies agree. The rank is the number of active points minus two, by Euler characteristic. One can kill a finite twist on a further cover, and duality exchanges inverse characters. We treat $\sol$.
+
+\subsection{The three coefficient embeddings with a top line}
+Write $\e(t)=\exp(2\pi i t)$. Let $k$ be any integer prime to nine. The companion model of \cite[Theorem 3.5]{BH} is over $\Q(\zeta_9)$. Conjugate its coefficients by $\zeta_9\mapsto\zeta_9^k$ and denote the system by $\sol_k$. Write $A_k$ for the sorted list of residues of $k(1,4,5)/9$ in $(0,1)$ and $b_k$ for the residue of $k/3$ there. The two lists used in \cite[Propositions 2.1--2.6 and Theorem 1]{Fed} are
+\[
+       \alpha=(0,0,1-b_k),\qquad
+       \beta=\operatorname{sort}\{1-a:a\in A_k\}.
+\]
+Indeed the monodromy spectra at zero and infinity are respectively $\e(\alpha)$ and $\e(-\beta)$, with one block for each distinct eigenvalue, and the operator at one is a reflection. The lists are disjoint, so rigidity identifies this convention with the solution system. Fedorov gives a polarizable complex variation, with Hodge levels up to shift given by
+\[
+ \rho_j=\#\{i:\alpha_i<\beta_j\}-j
+ \qquad(1\le j\le3).
+\]
+The rows of Section~\ref{ninths} give $(1,0,0)$ for $k=1,4,7\bmod9$, and $(1,1,0)$ for the other three units. Thus the first three conjugates have a one-dimensional highest Hodge piece, called the top line below.
+
+\subsection{Projective orders at infinity}
+For a holomorphic line in a rank-three system with finite local monodromy, express a generator in a multivalued flat frame. After ramification at a finite-monodromy point take constant linear combinations of the three components with strictly increasing vanishing orders. This is elimination of leading terms. We use the differences between each of the last two orders and the first, divided by the ramification index. The components are independent as functions in our applications. Their filtration by order is intrinsic, scalar multiplication adds the same order to all, and a further pullback of local degree $e$ multiplies both differences by $e$.
+
+\begin{lem}\label{orders}
+For $k\equiv1\bmod3$ prime to nine, the intrinsic top Hodge line of $\sol_k$ has order differences $(g_k,h_k)/9$ at infinity, where
+\[
+\begin{array}{c|c|c|c|c}
+ k\bmod9 &9A_k &9\eta_k &(g_k,h_k)&
+     D_k=\{g_k,h_k,h_k-g_k,-g_k\}\\\hline
+ 1&(1,4,5)&2&(1,4)&\{1,4,3,-1\}\\
+ 4&(2,4,7)&8&(3,5)&\{3,5,2,-3\}\\
+ 7&(1,7,8)&5&(1,7)&\{1,7,6,-1\}
+\end{array}
+\]
+Here $\e(\eta_k)$ is the exceptional eigenvalue at $1$.
+\end{lem}
+
+\begin{proof}
+Irreducibility survives finite base change. On a normal finite-index subgroup the translates of a simple submodule span the restriction. It is semisimple with constituents of equal dimension. In rank three, reducibility would force a sum of lines. A power of the nontrivial unipotent at zero rules this out. General finite-index subgroups reduce to their normal cores. Remove branch values before taking a cover. Uniqueness up to shift for irreducible polarized complex variations on punctured curves \cite[Proposition 1.13]{Del} identifies the top lines on such covers. The base after a finite cover is again a Zariski open in a compact complex curve, and the simple systems under consideration are semisimple, as required in \cite[\S\S1.11--1.13]{Del}. The monodromy at $1$ follows by determinants and the reflection property.
+
+We give the order computation, since the exponents of a scalar equation alone do not identify its Hodge line. Choose the sign of the invariant Hermitian form to have signature $(1,2)$ and positive top line. In flat coordinates the map to the ball of positive lines is nonconstant and its components are independent over the constants. Otherwise continuation would give a proper nonzero invariant span. At each finite-monodromy puncture the ball map extends after ramification by boundedness. Its value is interior by the maximum principle applied to a supporting linear functional if it met the boundary. With local parameter $t$, an eigenvalue $\e(a)$ on the flat frame gives components
+\[
+                       t^{-a}f_a(t),\qquad 0\le a<1
+\]
+of a local generator in the extension with residues in $(-1,0]$. Indeed the components have inverse monodromy. One can normalize a nonzero eigen-coordinate of the limiting line upstairs and descend after the corresponding scalar power. Choose the $f_a$ holomorphic with at least one a unit, equivalently saturate the line in this extension. The squared norm is asymptotic to a positive constant times $|t|^{-2\mu}$, where $\mu$ is the largest $a$ for which some $f_a$ is a unit.
+
+At zero the two generalized eigenspaces are orthogonal and nondegenerate. The size-two block cannot be unitary for a definite form. Its fixed line is isotropic, since adding a nonzero multiple of its eigenvector to a generalized eigenvector preserves their pairing. The complementary eigenline is negative. In an isotropic basis for the plane, normalize the coordinate in the generalized direction to one, which is possible throughout the ball. Up to constant changes the other coordinates are $Y,V$ with $2\Re Y>|V|^2$. The inverse action around zero translates $Y$ by a nonzero imaginary constant and multiplies $V$ by $\e(1/3)$. Consequently
+\[
+           Y=b\log t+G(t),\qquad V=t^{1/3}J(t)
+\]
+with $b$ real nonzero and $G,J$ holomorphic at zero. Indeed $\Re Y$ is a positive harmonic function on the punctured disc. Its circular mean is affine in $\log|t|$ and bounds its Fourier coefficients, excluding negative radial powers. Subtracting the log term gives a single-valued holomorphic function with bounded real part, so the singularity is removable. The inequality bounds $V$ by a constant times $\sqrt{1+|\log |t||}$, giving the asserted expansion on the cubic cover. This gives a primitive generator at zero whose squared norm grows as a positive constant times $-\log|t|$.
+
+Let $d$ be the degree of the resulting extended line on $\PP^1$. We have
+\begin{equation}\label{degree}
+                            d-\mu_1-\mu_\infty>0.
+\end{equation}
+Indeed in ball coordinates $(1,v)$ the metric is $1-\|v\|^2$ up to a squared scalar. Its first Chern form is nonnegative, positive wherever the ball map is immersive. Integrating on the punctured sphere gives the left side by applying the argument principle to the norm of a meromorphic section. A local norm square $|t|^{2a}$ contributes $a$ to the sum of boundary orders and the logarithmic factor at zero contributes zero. After finite ramification the finite-monodromy unit factors are smooth and positive. Thus $d\ge1$.
+
+Take the Wronskian of the three flat components of a meromorphic section. It is a cubic differential up to the determinant character, which has finite order. In a local parameter the determinant uses derivatives of orders zero, one and two. Multiplication by the cube of the coordinate differential cancels the coordinate change, and the determinant character can be removed by a finite power. The local expansions show that this power is meromorphic, including at zero where the first normalized component is constant and the logarithm in the second is differentiated. Thus the total order before taking the power is $-6$. At a point where the section has order $j$ in the extended line, its Wronskian has an extra $3j$, summing to $3d$. For primitive generators the ordinary-point orders are nonnegative. At zero the Wronskian has order at least $1/3-3$, by the three displayed components and differentiation. At one use exponents $0,0,-\eta_k$ with holomorphic coefficients. The first two independent functions have orders at least zero and one after leading-term elimination. The resulting lower bound for the Wronskian is $1-\eta_k-3$, with one extra if the exceptional coefficient is a nonunit. At infinity use the three exponents $-a$, $a\in A_k$, which are distinct modulo one. The lower bound there is $-\sum a-3$, with one extra for each nonunit. If $E_1,E_\infty$ count these extras, we have proved
+\[
+       3d+4/3-\eta_k-\sum_{a\in A_k}a+E_1+E_\infty\le3 .
+\]
+For $k=1$ this gives $d=1$ and no extras. In the other two rows $d=1$ and $E_1+E_\infty\le1$. In either of these two rows, if $E_1=0$, then $\mu_1=\eta_k$ and $\mu_\infty$ is at least the second largest upper fraction. For $k=4,7$ the resulting sum is at least $12/9$, contrary to \eqref{degree}. Thus $E_\infty=0$ in all rows. The orders at infinity are exactly $-a$ up to a common shift. Sorting and subtracting the least gives the claimed differences.
+\end{proof}
+
+\subsection{Five points and their periods}
+Assume the contrary in Theorem~\ref{five}. Make a further cover to label the branch points and choose a coordinate on the quotient projective line. Both representations have algebraic models in the Betti realization, by the companion matrices and the deck projector on rational cohomology. An intertwiner can be taken over algebraic numbers by solving linear equations, since invertibility is open. For any unit $k$ modulo the common denominator of nine and the character orders we may conjugate the matrices simultaneously. The positions of the points on the base curve are unchanged. By Lemma~\ref{orders} and uniqueness of the Hodge grading on the punctured base curve, for $k\equiv1\bmod3$ the cyclic eigenspace has a top line in $H^{1,0}$ and two lower dimensions. These are the only degrees available.
+
+Put the five branch points $p_j$ in a finite chart. In the original character write its eigen-differential as
+\[
+                  \omega=f(x)\,\dd x,\qquad
+                  f(x)=\prod_{j=1}^5(x-p_j)^{-\mu_j},
+            \qquad 0<\mu_j<1,\qquad\sum\mu_j=2 .
+\]
+To see this, write a character generator locally as a product of powers of the linear factors, up to a rational multiplier, by the cyclic equation of the cover. Reduce its exponents modulo integers into $(-1,0)$. On the cover a power $-\mu$ contributes order $m-1-m\mu\ge0$ to the pulled-back differential at a finite branch of index $m$. The sum is integral, and any other eigenform differs by a rational function downstairs. A pole of that multiplier at a finite point would remain a pole on the cover. At infinity the allowed polynomial degree is at most $\sum\mu_j-2$, so the one-dimensional space forces sum two. In the $k$th character the weights are $\{k\mu_j\}$, with the same sum whenever $k\equiv1\bmod3$. A change of coordinate on the projective line affects this differential only by a scalar on the base. The flat components of the top line are its periods.
+
+We recall two elementary facts about the periods needed at a collision. For $m=3,4,5$ distinct points use nonintegral positive rational weights $\lambda_j$ of sum two. One can allow a merged weight greater than one. The form $f\,\dd x$ and its derivatives with respect to $m-3$ moving points, the other three fixed, have independent twisted period vectors. Indeed a linear combination with zero periods would have a primitive $fR$ with $R$ rational. To justify this, pass to the finite cyclic cover. Vanishing on the corresponding character cycles is vanishing of all periods there, since the other character pairings are zero. The meromorphic differentials have no residues at the branch points by nontrivial inertia and are regular at infinity. Integrating gives a meromorphic primitive, which can be projected to the same character. Its ratio with $f$ is invariant. Hence
+\[
+           R'-\sum_j\frac{\lambda_j R}{x-p_j}
+             =c_0+\sum_{j\ {\rm moving}}\frac{c_j\lambda_j}{x-p_j}.
+\]
+The leading polar term shows $R$ is polynomial, and it vanishes at the three fixed points. At infinity a term of degree $l>2$ gives a nonzero term of degree $l-1$ on the left since $l-\sum\lambda_j=l-2$. Thus $R=0$, proving independence. In particular at an interior five-point configuration the projective period map is locally immersive in both coordinates. Here differentiation can be taken along fixed compact paths away from the moving punctures, so it computes the derivatives of flat period coordinates. At a four-point configuration the ratio of two independent periods has nonzero derivative in the one modulus, using a nonvanishing denominator.
+
+Fix a base point over $z=\infty$ of ramification index $e$. Use a local parameter $\tau$. Arrange that only disjoint pairs of labels can coincide in the central configuration. In fact, fix three labels by a M\"obius transformation. If a triple coincides, its complement consists of two distinct points. Rescale at the triple by the smallest pairwise order of separation within it. The triple splits into at least two groups and the other two points now coincide at infinity. A final constant coordinate change keeps all limits finite. Thus we have zero, one or two disjoint collisions. These choices are independent of the coefficient embedding.
+
+A collision with weights summing to one is impossible. The condition that the sum be integral is invariant under simultaneous conjugation. At most one pair can have that sum. The integral between its two points tends to a nonzero constant by rescaling to the beta integral. An integral from one member to a remaining isolated point has a nonzero logarithmic term, by integrating a nonzero multiple of $\dd x/(x-p)$ on the annulus outside the pair. More precisely, on a radial segment from a large fixed multiple of the pair separation to a small fixed radius the relative errors from the pair are $O(|p_i-p_j|/|x-p_i|)$ and the other factors have variation $O(|x-p_i|)$ after their common nonzero factor is removed. The integrated errors are bounded. Choose the rest of the path away from the other pair if present. These integrals are periods up to nonzero constants by closing a lifted arc with deck translates, or by taking Pochhammer contours around its endpoints. Their ratio has logarithmic growth, impossible for a quotient of components in Lemma~\ref{orders} after ramification.
+
+If there are no collisions then the first difference of orders is the minimum order of variation of the two coordinates, independently of $k$, by the immersion just proved. This contradicts $g_1\ne g_4$. In the remaining cases let $P=(i,j)$ be a colliding pair, and put
+\[
+ d_P=\ord_\tau(p_i-p_j),\quad R_P=\frac{9d_P}{e},\quad
+ x_{P,k}=1-\{k\mu_i\}-\{k\mu_j\},\quad v_{P,k}=R_P x_{P,k}.
+\]
+Then $0<|x_{P,k}|<1$ and $x_{P,k}\equiv k x_{P,1}\pmod1$. From now on use orders multiplied by $9/e$. The pair contributes one period of order exactly $v_{P,k}$. Substituting $x=p_i+(p_j-p_i)y$ gives, apart from the separation power, a holomorphic unit with nonzero beta-integral leading coefficient, after continuing the chosen powers along a sector.
+
+The other periods can be taken on the sphere with a disc removed about each pair and the remaining punctures deleted. Their extensions are holomorphic in the separation and the other configuration variables, and limits are the periods with each pair replaced by its sum. To see completeness, each separating annulus has nontrivial character and hence zero twisted homology in all degrees. Mayer--Vietoris gives the direct sum of the inner pieces, one dimension for each pair, and the outer piece of dimension three minus the number of pairs. The periods on the latter can be computed on fixed compact paths off the limiting punctures, giving the stated holomorphic dependence. Our calculation for the merged system supplies a period of order zero.
+
+For two pairs the orders before elimination are $0,v_{P,k},v_{Q,k}$. At most one of the two orders can be negative since the five weights have sum two. If the three orders are distinct, they already give the vanishing sequence. In particular a negative order then equals $-g_k$. When the two positive orders coincide, cancellation can raise the last order, and the first difference is still their common value. If one order is negative, the other positive order is $h_k-g_k$. In all cases
+\begin{equation}\label{allowed}
+                      v_{P,k}\in D_k=\{g_k,h_k,h_k-g_k,-g_k\}.
+\end{equation}
+
+With a single pair the two outer periods can be reduced to orders $0,B_k$ with $B_k>0$. Then
+\begin{equation}\label{onepair}
+ v_{P,k}\in\{g_k,h_k,-g_k\},\qquad
+ \begin{cases}
+ B_k=h_k-g_k&\text{if }v_{P,k}=-g_k,\\
+ B_k=g_k&\text{if }v_{P,k}=h_k,\\
+ B_k\in\{g_k,h_k\}&\text{if }v_{P,k}=g_k .
+ \end{cases}
+\end{equation}
+The last option includes a tie at $g_k$. In addition
+\begin{equation}\label{trunc}
+                            \min(B_k,R_P)\ \text{is independent of }k .
+\end{equation}
+Indeed put the first point of the pair and two others at fixed distinct positions. Let $y$ be the remaining singleton coordinate and $\delta$ the separation. The ratio of the two outer periods, after subtracting its limit, is a nonzero constant times $y-y(0)$ plus $O((y-y(0))^2)+O(\delta)$ by the four-point derivative computation. Its order truncated at $d_P$ is thus the order of $y-y(0)$ truncated at $d_P$. This also covers a stationary $y$ and cancellation at order $d_P$.
+
+\subsection{A denominator-free elimination}
+\begin{proof}[Proof of Theorem~\ref{five}]
+Drop $P$ from the notation. For each pair write $x_1=a/b$ in lowest terms with $b>0$. From $v_1=R x_1$ and $x_k\equiv kx_1\bmod1$ we get $a(v_k-kv_1)=b v_1(x_k-k x_1)\in b v_1\Z$. Since $\gcd(a,b)=1$,
+\[
+                            v_k\equiv k v_1\pmod b .
+\]
+Here \eqref{allowed} makes all the $v_k$ integers. If $9\mid b$, none of the four entries in $D_1$ can work. The entries $1,4$ fail in $D_4$ modulo nine and $3,-1$ fail in $D_7$. Unit multipliers congruent to 4 or 7 modulo nine always exist over the common coefficient field.
+
+Thus no $b$ is divisible by nine. Choose multipliers representing $4,7$ modulo nine, both congruent to $1$ modulo the least common multiple of all the $b$'s and coprime to the full modulus. This is possible by the Chinese remainder theorem, as the common divisor with nine divides three. Denote the resulting values by $v_4,v_7$. Then for each pair $x_4,x_7$ equal $x_1$ or $x_1-\operatorname{sgn}(x_1)$, because all three lie in $(-1,1)$. Thus each of $v_4,v_7$ equals either $v_1$ or a single alternative value of opposite sign. Intersecting with the last column in Lemma~\ref{orders} leaves five possible rows.
+\[
+ \begin{array}{c|c|rrr}
+ x_1 & R&v_1&v_4&v_7\\\hline
+ 1/4&4& 1&-3& 1\\
+ 3/4&4& 3& 3&-1\\
+ -1/3&3&-1& 2&-1\\
+ -1/4&4&-1& 3&-1\\
+ -1/6&6&-1& 5&-1
+ \end{array}
+\]
+Indeed $v_1=4$ would require two different negative alternatives. If $v_1=1$ the alternative must be $-3$, and if $v_1=3$ it must be $-1$. For $v_1=-1$ the alternatives are $2,3,5$. In each case $R$ is the distance between the two possible values.
+
+For two pairs both $v_7$'s must equal $1$. Two negatives are impossible and opposite signs give gaps $(1,2)$ instead of $(1,7)$. Both pairs would then have $v_4=-3$, again impossible. This argument allows arbitrary cancellation at a tie.
+
+For one pair \eqref{onepair} removes the second and third rows. The first row requires $B_4=2$ and $B_1\in\{1,4\}$, contrary to \eqref{trunc} with $R=4$. Both last rows require $B_1=3$ and $B_7=6$, impossible at their respective cutoffs $4,6$. This finishes the proof.
+\end{proof}
+
+\section{A denominator bound for the ninths series}\label{denom}
+
+The six conjugates give a useful bound before trying to guess coefficients. For a nonzero polynomial $Q(X,Y,W)$ let $\Delta$ be the convex hull of the pairs $(i-l,j-l)$ from its monomials $X^iY^jW^l$. Interior is taken in $\mathbb R^2$. The following is the curve version of the projected-polytope argument of \cite[\S4]{Surface}, with a different orbit calculation.
+
+\begin{prop}\label{polygon}
+Suppose $F_9=\Dg(P/Q)$ with $P,Q\in\C[X,Y,W]$ and $Q(0,0,0)\ne0$. Then at least one geometric irreducible component of $Q(X,Y,z/(XY))=0$ in the two-torus over the general parameter has smooth projective model of genus at least nine. Consequently
+\[
+       \#(\operatorname{int}\Delta\cap\Z^2)\ge9 .
+\]
+If $a,b,c$ are the partial degrees of $Q$, they must be positive and
+\[
+               abc-(a-1)(b-1)(c-1)\ \ge\ 9 .
+\]
+In particular no denominator of degree at most two in each variable can work, irrespective of the numerator or repeated factors.
+\end{prop}
+\begin{proof}
+The systems $\sol_1,\sol_4,\sol_7$ stay pairwise distinct on every common finite cover, by their different pairs of projective orders in Lemma~\ref{orders}. The other three are the respective duals by the invariant Hermitian form. They have top dimension two rather than one and are pairwise distinct by duality. Irreducibility on finite covers and uniqueness of the Hodge grading therefore give six distinct rank-three constituents for any rational cohomology representation containing one. Indeed all coefficient conjugates occur by conjugating the matrices of a subquotient, with no change of geometric parameter.
+
+The coefficient integral of $(P/Q)(X,Y,z/(XY))\,\dd X/X\wedge\dd Y/Y$ on small circles, divided by $(2\pi i)^2$, is $F_9(z)$ for sufficiently small $|z|$. Its continuations span $\sol$, by irreducibility. The integral identifies that span as a quotient of the subspace of second homology swept out by continuation of the torus on the complement of the specialized denominator. All these objects are local systems over a smaller open by compactifying, resolving and shrinking the base. Thus $\sol^\vee$ occurs in the second cohomology of that complement.
+
+Separate the geometric components after finite base change. First remove the singular and intersection points of the reduced denominator from the ambient two-torus. This leaves second cohomology unchanged by the Gysin sequence in codimension two. The original torus cohomology is constant. Next remove the disjoint smooth curves. The same sequence puts our infinite-monodromy simple in first cohomology of some one open curve, up to a Tate twist. The missing points on its smooth projective model contribute only finite monodromy by localization. That projective curve therefore has first Betti number at least $6\cdot3=18$.
+
+For completeness, let $q$ cut out the selected irreducible component. Its polygon translates by a lattice vector into $\Delta$, by the Minkowski sum rule. Monomials with the same projected pair have distinct powers of the generic $z$, so none of the original exponents is lost. A lower-dimensional polygon for $q$ gives a translated subtorus after a monomial coordinate change, impossible by the genus bound. Otherwise take a smooth projective toric refinement of the normal fan of its polygon. The closure $D$ in this rational surface $B$ is the divisor of that polygon since no boundary divisor is an extra component of the section. The normalization sequence and Serre duality give
+\[
+ g(\widetilde D)\le h^1(D,\mathcal O_D)
+       =h^2(B,\mathcal O_B(-D))=h^0(B,\omega_B(D)).
+\]
+Indeed the normalization quotient has finite support and $H^1(B,\mathcal O_B)=H^2(B,\mathcal O_B)=0$. On the torus, sections of $\omega_B(D)$ are of the form
+\[
+           \frac{f(X,Y)}{q(X,Y)}\frac{\dd X}X\wedge\frac{\dd Y}Y
+\]
+for Laurent polynomials $f$. At each boundary ray the logarithmic volume has a simple pole and the order of $q$ equals the minimum pairing of its exponents with the primitive ray vector. Thus the minimum for $f$ must be strictly greater than that for $q$ at each ray. Equivalently every monomial of $f$ satisfies the strict inequalities. These monomials count the interior points. This proves the inequality even with singular components.
+
+If a variable is missing in $Q$, the full diagonal is polynomial by bounded degree of the numerator in that variable. Otherwise represent a lattice class modulo $(1,1,1)$ by its unique integral vector with minimum zero. It is interior to the projected degree box exactly if each coordinate is strictly below the corresponding degree, since some common positive real displacement must put it inside the open box. Subtracting the vectors with all coordinates positive gives the stated difference. For $(2,2,2)$ this is $7$.
+\end{proof}
+
+\subsection{A genuine cyclic neighbour}
+Change $5/9$ in $F_9$ to $7/9$ and call the result $J$. In the annulus $|z|<|x|^3<1$,
+\[
+ J(z)=\frac1{2\pi i}\int_{|x|=r}
+             (1-x)^{-1/3}(1-z/x^3)^{-2/3}\,\frac{\dd x}{x}.
+\]
+Indeed its $n$th coefficient is $(1/3)_{3n}(2/3)_n/((3n)!\,n!)$, which gives the required quotient by triplication. The integral uses a cubic cover with active points $1$, the three cube roots of $z$, and $\infty$. The integrand has the form $x(1-x)^{-1/3}(x^3-z)^{-2/3}\dd x$. At the branch points the possible poles in the downstairs expression do not prevent holomorphicity on the smooth cover, as the fractional orders are less than one in absolute value. The contour lifts to a closed cycle. The differential provides a nonzero period, and irreducibility and dimension identify the corresponding character system up to dual. After $x=z^{1/3}X$ the five points have distinct limits at infinity. This is consistent with equal first differences for the conjugates with one top dimension. For the top line of the inverse character the immersion calculation gives first order $1/3$ from the coordinate $z^{-1/3}$. The other embeddings with one top dimension have the same character on this cubic cover.
+
+For an explicit rational control one can set $a=1$ in the computation of \cite[\S5.3]{M44}, whose displayed applications use $a=2,4$. Set
+\[
+ \begin{aligned}G(X,Y,W)&=\frac{3(1+W)^4}{(1+W)^3(3+3W+W^2+Y)+X/27},
+ \\ R(X,Y,W^2)&=\tfrac12\bigl(G(X,Y,W)+G(X,Y,-W)\bigr).\end{aligned}
+\]
+The even part is rational with a unit denominator at zero. Extracting $X^nY^n$ and substituting $s=(1+W)^3-1$ in the remaining formal residue gives
+\[
+ [z^n]\Dg R=27^{-n}\binom{2n}{n}[s^{2n}](1+s)^{-n-1/3}
+ =\frac{(n+1/3)_{2n}}{27^n(n!)^2}=[z^n]J .
+\]
+The two expressions can be checked term by term, or by the same triplication identity. This is only a control for the nearby series. Normalizing the linear terms still leaves distinct quadratic coefficients.
+\[
+             \frac{[z^2]F_9}{([z]F_9)^2}=\frac{91}{16},\qquad
+             \frac{[z^2]J}{([z]J)^2}=\frac{65}{14}.
+\]
+
+\subsection{Scope and checks}
+The program \texttt{ninths\_covers.py} reconstructs the six Hodge rows and the three pairs of order differences from the parameters. It checks the five possibilities for a single pair and the fifteen combinations for two pairs. It also tests the projected box formula for $1\le a,b,c\le 7$ and compares 512 coefficients from the displayed rational control with the recurrence for $J$. The finite calculations do not verify the geometric steps. The proofs above do not require a search over cyclic degrees or any inference from a finite Taylor prefix.
+
+Theorem~\ref{five} leaves open a proper rank-three subsystem of a larger character space. Such a subsystem need not have its top line generated by the full character differential used in the proof. Proposition~\ref{polygon} is only a necessary condition on denominators. In particular neither argument gives the explicit rational function for $F_9$.
+
 \begin{thebibliography}{99}
+\bibitem{BH} F.~Beukers and G.~Heckman, \href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function}, Invent.\ Math.\ 95 (1989), \S3.
+\bibitem{Fed} R.~Fedorov, \href{https://arxiv.org/pdf/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}, v2, Propositions 2.1--2.6 and Theorem 1.
 \bibitem{Del} P.~Deligne, \href{https://publications.ias.edu/sites/default/files/56_Untheoremede.pdf}{Un th\'eor\`eme de finitude pour la monodromie}, Proposition 1.13.
 \bibitem{Hodge} P.~Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II}, \S4.
 \bibitem{HK} A.~Harder and J.~Kramer-Miller, \href{https://arxiv.org/pdf/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, v1, Theorem 2.5 and Lemma 3.2.
@@ -301,6 +513,6 @@ The accompanying standard-library program \texttt{abelian\_widths.py} compares t
 \bibitem{M64} \emph{A rank bound for the conjugate filtration on abelian varieties}, M0064, Theorem 1.3.
 \bibitem{M69} \emph{Integral horizontal germs at a semistable limit of abelian type}, M0069, revision 1.
 \bibitem{M71} \emph{Odd toric rank and the standard conjectures on abelian families}, M0071. These archive inputs are at \href{https://github.com/muaddiberrant/math/blob/b1c8ea1fe417a5efd976767ad986b8c953b5dfbf/CONTENTS.md}{the M0071 release}.
-\bibitem{Surface} \emph{Surface realizations of a rank-four hypergeometric series}, companion paper in this collection. The short argument is also given above.
+\bibitem{Surface} \emph{Surface realizations of a rank-four hypergeometric series}, companion paper in this collection. The adjoint argument is also given above. The \href{https://github.com/muaddiberrant/math/blob/cdff77318f79f02a93180c0c69693016a48a6f98/CONTENTS.md}{release containing M0076} includes the projected-polytope argument.
 \end{thebibliography}
 \end{document}
