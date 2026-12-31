@@ -2,12 +2,13 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 60 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
+This archive collects 61 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
 
 ## Reading paths
 
 | Subject | Starting points |
 |---|---|
+| K3 surfaces | [Symmetry of zero-cycles](CONTENTS.md#m0063) · [Cyclotomic periods](CONTENTS.md#m0056) |
 | Standard conjectures | [Lefschetz inverses](CONTENTS.md#m0060) · [Permutation projectors](CONTENTS.md#m0061) · [Detection of zero objects](CONTENTS.md#m0062) |
 | Hodge classes | [Dense variation](CONTENTS.md#m0057) · [Cubic threefold supports](CONTENTS.md#m0058) · [Residue and geometric support](CONTENTS.md#m0052) · [Complements of smooth surfaces](CONTENTS.md#m0053) |
 | Motives and parity | [Schur functors](CONTENTS.md#m0054) · [Even tensor degrees](CONTENTS.md#m0055) · [Cyclotomic K3 periods](CONTENTS.md#m0056) |

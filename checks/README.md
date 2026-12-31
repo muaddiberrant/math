@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Cyclotomic K3 zero-cycles
+
+Run `python3 -B voisin_checks.py` for [M0063](../CONTENTS.md#m0063). The standard-library script checks the age inequalities for 32 slopes in orders 17 and 19, the cyclic group sums for 812 ordered pairs of distinct nontrivial characters and the 6,488 triple cases in orders 3, 5, 7 and 11. Exactly 22 triples survive. It also verifies the two surviving Gaussian triples. The calculations test character bookkeeping, not rational connectedness, motivic transfer or the Chow equalities.
+
 ## Lefschetz and permutation criteria
 
 Run `python3 -B square_checks.py` for [M0060](../CONTENTS.md#m0060). The program calculates kernel and cokernel weights by exact elimination on 64 pairs of strings of lengths 1 through 8. It checks 23,750 signed supports using up to four strings of lengths at most five and integral shifts from −2 through 2. For dimensions through eight it checks the scalar inequality and its equality case in 19,792 signed partition comparisons.
@@ -169,4 +173,5 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0054 · When a Schur functor detects Kimura finiteness](../preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/README.md) — schur_checks.py
 - [M0060 · A generalized inverse on the square and the Lefschetz standard conjecture](../preprints/a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) — square_checks.py
 - [M0061 · Permutation projectors and numerical vanishing for Chow motives](../preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/README.md) — permutation_checks.py
+- [M0063 · Symmetry of zero-cycles on K3 surfaces with cyclotomic action](../preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md) — voisin_checks.py
 - [M0058 · The least degree of a support on a very general cubic threefold complement](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) — cubic_support.py

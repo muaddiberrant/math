@@ -1,0 +1,282 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Symmetry of zero-cycles on K3 surfaces with cyclotomic action}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ptr}{\operatorname{ptr}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\num}{\mathrm{num}}
+\title[Symmetry of zero-cycles on K3 surfaces]{Symmetry of zero-cycles on K3 surfaces with cyclotomic action}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim. The case of arbitrary K3 surfaces remains open in this work.}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\bo}{\boxtimes}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\begin{document}
+\begin{abstract}
+We prove the symmetry of exterior products of degree-zero zero-cycles for complex projective K3 surfaces admitting a finite-order automorphism whose multiplier on the holomorphic form has order divisible by an odd prime. We also treat Gaussian multiplication in transcendental rank at most ten and a specified determinant class in rank twelve. We use rationally connected quotients of products of two surfaces to eliminate distinct characters. For equal characters we use a quotient of three curves whose models include a double sextic solid and fibrations in rational double planes. The argument gives a mixed identity for two surfaces and a factorization of the alternating transcendental motive through twisted surfaces.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Results}
+
+For a smooth complex projective variety $X$ write $A_0(X)$ for the kernel of degree on $\CH_0(X)$, with integral coefficients unless specified. Write $\bo$ for the exterior product. We study the K3 case of Voisin's conjecture on self-products \cite{V,BL}.
+
+\begin{thm}\label{main}
+Let $S$ be a smooth complex projective K3 surface. Suppose a finite-order automorphism acts on $H^{2,0}(S)$ with order divisible by an odd prime. Then
+\[
+              z\bo z'=z'\bo z\quad\text{in }\CH_0(S\times S)
+              \qquad(z,z'\in A_0(S)).
+\]
+\end{thm}
+
+\begin{thm}\label{mixed}
+Let $S_1,S_2$ be two such K3 surfaces with automorphisms $\sigma_i$ of the same odd prime order $p$, both acting by the same primitive root $\zeta$ on holomorphic two-forms by pullback. Then
+\[
+       (\sigma_1)_*z_1\bo z_2=z_1\bo(\sigma_2)_*z_2
+                \quad\text{in }\CH_0(S_1\times S_2)
+\]
+for all $z_i\in A_0(S_i)$.
+\end{thm}
+
+We first work over $K=\Q(\zeta)$. For a surface with generator $\sigma$ use characters of the pushforward action on cycles. The two assertions require different arguments. Products of distinct characters vanish even between different surfaces. On a single surface it remains to prove symmetry within a character. The quotient used for the first part does not supply the second part.
+
+We use the isogeny transfer and abelian type results of the AI-generated preprint \cite{M}, with the precise input recalled below. For order three see Bolognesi--Laterveer \cite{BL} and the Eisenstein transfer in \cite[\S\S9--10]{RS}. Our three-curve quotient generalizes the quotient with interchange in the latter argument. The product surface models are related to those of Garbagnati--Penegini \cite{GP}. The point of the argument is to obtain the needed relations on cycles on the quotient models, including orders five, seven and eleven.
+
+\section{Models and transfer}\label{transfer}
+
+Here is the input from \cite[Theorems 1--2 and their proofs]{M}. For $p=3,5,7,11$ use the smooth minimal models of
+\begin{equation}\label{models}
+        y^2=f(x)+g(x)t^p,\qquad
+\begin{array}{c|cc}
+p& f(x)&g(x)\\\hline
+3& f_{12}(x)&1\\
+5& f_6(x)&1\\
+7& x^3+bx-1& ax+1\\
+11& x^3+ax-1&1
+\end{array}
+\end{equation}
+where the roots of $f$ are simple and finite, and $f,g$ are coprime. We use nonempty open parameter sets, with $a\ne0$ for $p=7$. The generator scales $t$ by $\zeta$, and the residue form is scaled by $\zeta$. The curve $t=0$ gives a fixed curve. For $p=13,17,19$ use the isolated models of \cite[Examples 8.1--8.3 and Theorem 8.4]{AST}, normalizing the generator by its action on the form. The models have Kimura finite rational Chow motive. In \eqref{models} this also follows from the product of curves below.
+
+Write $T_S=\NS(S)_\Q^\perp\subset H^2(S,\Q)$. With $E=\Q(\zeta)$ and an order-$p$ rational Hodge isometry of $T_S$, normalize the generator by the holomorphic embedding. The transfer applies for
+\[
+\begin{array}{c|rrrrrrr}
+ p &3&5&7&11&13&17&19\\\hline
+ m_p&10&5&3&2&1&1&1
+\end{array}
+\]
+when $\dim_E T_S<m_p$, or at equality if the Hermitian determinant class matches the model as in \cite[Theorem 2]{M}. At equality this comparison is automatic for geometric actions of order $p$, and for $p=3$. The proof there embeds $T_S$ isometrically into the model moving space over $E$. A rational unitary transformation moves the period into an analytic open realized by models. The image is precisely the transcendental part of the chosen member. The map intertwines the specified generators since it is $E$-linear. In particular the model open may be shrunk by the above root and coprimality conditions. For a general finite-order automorphism in Theorem~\ref{main}, the reduction to these cases is \cite[Section 4]{M}.
+
+We spell out why this input transports the assertions. The isometry of transcendental parts extends to a rational Hodge isometry in degree two by Witt extension. By Huybrechts \cite[Theorem 0.2]{Huy} it is realized by a Chow-motive isomorphism, so both motives are Kimura finite. For the mixed assertion, average a realizing correspondence $\Phi$ over the cyclic group, using
+\[
+               \frac1p\sum_{j=0}^{p-1}\sigma_{\rm target}^{-j}
+                           \circ\Phi\circ\sigma_{\rm source}^{j}
+\]
+with graph actions. This is equivariant and still an isomorphism on $T$ in realization, since pushforward on cohomology is inverse pullback. Project on both sides to the transcendental Chow summands $t_2$ using invariant degree-one points or averaged degree-one zero-cycles and the inverse intersection matrix of divisors \cite{KMP}. Project an inverse correspondence in the other direction as well. The composites are identities modulo homological equivalence, hence invertible in Chow by Kimura nilpotence. We obtain equivariant isomorphisms on $A_0$ with rational coefficients, since $t_2$ acts identically there. For the self-product the same argument needs no averaging. Exterior products of the correspondences transport the equalities. Thus the self-product conclusion also holds throughout the stated rational isometry range.
+
+Finally rational equalities follow from equalities over $K$ by scalar extension injectivity. Roitman's torsion theorem \cite{R} then gives the integral equalities because products of K3 surfaces have trivial Albanese. This last step applies only after the claimed differences have descended to integral cycles.
+
+\section{Distinct characters}
+
+We use the following elementary consequence of a generically free action of a finite group $G$ on a smooth connected projective $Z$. If a smooth projective model of $Z/G$ has $A_0=0$ rationally, then
+\begin{equation}\label{norm}
+               \left(\sum_{\gamma\in G}\gamma_*\right) A_0(Z)_\Q=0.
+\end{equation}
+Indeed the graph of the rational quotient map followed by its transpose acts on zero-cycles as the group sum. Check this on a dense open where the map is finite \'etale over the quotient and the resolution is an isomorphism. Moving zero-cycles extends the formula. We will use that rationally connected smooth projective varieties have $A_0=0$.
+
+\begin{prop}\label{cross}
+On two models for the same prime $p$, possibly equal, let $z_j,z'_k$ be degree-zero classes over $K$ of respective characters $\zeta^j,\zeta^k$. If $j\ne k$ then $z_j\bo z'_k=0$. The invariant degree-zero part on either surface is zero.
+\end{prop}
+\begin{proof}
+Let $1\le a\le p-2$. We show that the quotient of $S_1\times S_2$ by the group generated by $(\sigma_1,\sigma_2^a)$ has a rationally connected resolution. For $p\le13$ use fixed curves on the two surfaces (for $13$ see \cite[Table 5]{AST}). At a pair of smooth fixed curve points the nontrivial tangent eigenvalues are $\zeta,\zeta^a$. Here take $\zeta=\exp(2\pi i/p)$ by changing both generators together. The age is $(1+a)/p<1$.
+
+For $17,19$, the fixed point tables \cite[Tables 6--7]{AST} supply on both surfaces the types $i=5,6,7$ with tangent weights $(i+1,-i)$ modulo $p$. For $t$ in the set
+\[
+                B_p=\{3\}\cup\{5,6,\ldots,p-1\}
+\]
+one of those types has age $t/p$ under $\sigma^t$. Indeed for each $i$ the numerator is
+$[(i+1)t]_p+[-it]_p$, with residues in $\{1,\ldots,p-1\}$. Taking the union of the equality cases gives $B_p$ for each prime, by direct substitution. Of the $p-1$ nonzero $t$, exactly $(p-1)/2$ satisfy $t+[at]_p<p$, by pairing $t$ and $p-t$. Equality is excluded since $a\ne-1$. Requiring $t,[at]_p\in B_p$ discards at most six, so a pair of types gives age less than one on the product.
+
+The quotient is uniruled by Koll\'ar--Larsen \cite[Theorem 2]{KL}. The same argument for each individual surface (use a fixed curve or the power $t=3$) shows $S_i/\langle\sigma_i\rangle$ is uniruled, hence rationally connected by \cite[Corollary 4]{KL}. To see rational connectedness for the product quotient, suppose a smooth resolution has a positive-dimensional maximal rationally connected base. It is non-uniruled and has dimension less than four. By \cite[Theorem 3]{KL} the composite rational map from the simply connected product factors through projection to a proper direct factor, followed by a generically finite map.
+
+Such a projection is one of the two original ones up to isomorphism. Indeed each direct factor has trivial canonical bundle and is simply connected, so a nontrivial splitting must be into two surfaces. The pullback of a holomorphic volume form from one is $c_1\omega_1+c_2\omega_2$, with $\omega_i$ the forms from the two original surfaces. Its square is zero, so just one coefficient is nonzero. The kernel of that form is precisely the tangent distribution of the other original fibers, which identifies the projection by connectedness of the fibers. The map to the base must therefore descend through one of the individual cyclic quotients, by invariance and $a\ne0$. This contradicts non-uniruledness of the base.
+
+Apply \eqref{norm} first on each surface to exclude invariant degree-zero cycles. For nonzero $j\ne k$ take $a=-j/k$ in $\mathbb F_p$. The product class is fixed by the product action, so its group sum is $p$ times the class and is zero by \eqref{norm}.
+\end{proof}
+
+This proves Theorem~\ref{mixed} on models by expanding both factors into eigenclasses. For Theorem~\ref{main} it leaves only the equality of products within a fixed nonzero character.
+
+\section{A quotient of three curves}
+
+For each row of \eqref{models}, take smooth projective models of the curves
+\[
+        C:\ v^2=f(x),\quad w^p=f(x)/g(x),\qquad
+        D:\ V^2=1+T^p .
+\]
+The two extensions defining $C$ have coprime degrees $2,p$ by the simple zeros of $f$, hence the deck group is $H=\mu_2\times\mu_p$. Let $h=(\epsilon,\xi)$ act on $C$ by $(v,w)\mapsto(\epsilon v,\xi w)$ and on $D$ by $(V,T)\mapsto(\epsilon V,\xi^{-1}T)$. The map
+\[
+       C\times D\dashrightarrow S,\qquad y=vV,\quad t=wT
+\]
+identifies the function field of $S$ with the diagonal invariant field by degree. Scaling $T$ by $\zeta$ induces $\sigma$.
+
+On $C^2\times D$ act by $H^2$ on the two $C$ factors and by the product of the two elements on $D$, using the actions just specified. Include the interchange of the two $C$ factors, acting trivially on $D$. The quotient by this semidirect product has invariant functions the unordered pair $\{x_1,x_2\}$ and
+\[
+         y=v_1v_2 V,\qquad t=w_1w_2T .
+\]
+They generate the invariant field: the two orderings and the independent deck choices give exactly $2(2p)^2$ generic preimages, since $T,V$ are then determined. The equation is
+\begin{equation}\label{three}
+              y^2=f(x_1)f(x_2)+g(x_1)g(x_2)t^p .
+\end{equation}
+On $\Sym^2\PP^1=\PP^2$ let $\ell_r$ be a linear equation of the line of pairs containing $r$, and put $L=\ell_\infty$. No three distinct such lines concur. In affine coordinates $f(x_1)f(x_2)$ is the dehomogenization of a product $F_{\deg f}$ of the root lines up to scalar. The same holds for $g$.
+
+
+\begin{prop}\label{rc}
+A smooth projective model of \eqref{three} is rationally connected.
+\end{prop}
+\begin{proof}
+For $p=5$ take the double solid
+\[
+                  y^2=F_6+L t^5
+               \quad\text{in }\PP(1,1,1,1,3)
+\]
+with $t$ of weight one and the first three coordinates from the plane. If $t\ne0$, a singular branch point would require $L=F_6=0$. Away from the vertex the two differentials are independent there, and at the vertex $t^5dL$ is nonzero. At $t=0$ the only singular points are the fifteen pair intersections of root lines. The cover avoids the singular point of the ambient weighted space. At each crossing the local equation is analytically $y^2=uv+t^5$, since $L$ is a unit.
+
+For $p=3$ the model is
+\[
+                  y^2=F_{12}+t^3
+               \quad\text{in }\PP(1,1,1,4,6).
+\]
+On the charts with a plane coordinate nonzero the only singularities are $y^2=uv+t^3$ at the crossings. On the remaining axis the equation $y^2=t^3$ gives one point, with both coordinates nonzero and stabilizer of order two. The cone is smooth there and the three transverse coordinates have weight one, giving type $\tfrac12(1,1,1)$.
+
+The isolated hypersurface germs just listed are canonical. Blowing up the origin of $y^2=uv+t^j$ reduces $j$ by two on the $t$-chart, and the other charts are smooth. Each singular point blowup has discrepancy $3-2=1$ by adjunction. At $j=1$ the variety is smooth. The order-two quotient is terminal by the age criterion. Both projective models are normal, with ample $\Q$-Cartier anticanonical class $\mathcal O(1)$ by weighted adjunction, since the respective degrees are six and twelve. Hence rational connectedness follows from the log Fano theorem \cite[Theorem 1]{Zhang}. A rational curve joining two general smooth points lifts to the resolution after normalization.
+
+For $p=7,11$ project to the $t$-line. A general fiber is birational to the double plane
+\[
+                  y^2=L(F_3+t^pG_1L^2),
+\]
+where $G_1$ is the root line of $g$ up to scalar or a multiple of $L$ when $g$ is constant. The cubic is smooth by Bertini off the base of the pencil. At each base point $F_3$ has just one vanishing factor with nonzero differential; at a point on $G_1\ne L$ away from $L$ its differential is independent of $dG_1$. The restriction to $L$ gives three simple intersections. Thus the double plane has just three ordinary nodes. Its resolution is rational: projection by the pencil of lines through a node of the branch quartic gives a genus-zero generic fiber, with a rational point over $\C(\PP^1)$ by Tsen's theorem. A general fiber of a smooth projective model over $t$ is consequently rational. A fixed point of $L$ away from the three crossings with $y=0$ gives a section on the double-plane family, in its smooth locus over a dense open. Resolve and compactify away from that locus. Two general points are connected by a chain of rational curves using their fibers and the section. On a smooth projective variety in characteristic zero this implies rational connectedness.
+\end{proof}
+
+\section{Equal characters and the two signs}
+
+We give details on the passage from the threefold to zero-cycles. If $Q$ denotes the rational map $C\times D\dashrightarrow S$, its graph pushes forward zero-cycles and is surjective with rational coefficients by the generic degree and moving. In particular the images of point products span and one may use the $H$-average before pushing forward. The invariant projector on each individual curve acts on zero-cycles by the degree part because the quotient curve is rational. For $D$ this follows also by taking the involution quotient first. Thus, subtracting degree parts, $A_0(S)_K$ is spanned by
+\[
+                    Q_*(a_\chi\bo b_{\chi^{-1}}),
+\]
+where $\chi\ne1$ is a character of $H$, and $a_\chi,b_{\chi^{-1}}$ are degree-zero eigenclasses on $C,D$ in the indicated actions. Indeed over $\C$ points on a product are products of points. Averaging their degree-one parts on the two curves gives the same fixed class independently of the point, which cancels in a degree-zero sum.
+
+The involution on $D$ acts by $-1$ on its degree-zero cycles. The nontrivial characters that can occur on $D$ are therefore uniquely determined by their restriction to $\mu_p$, and the trivial restriction contributes nothing since $D/\mu_p$ is rational. Thus a fixed nonzero $\sigma_*$-character on $S$ selects just one pair $(\chi,\chi^{-1})$ above: the scaling of $T$ is the inverse of the chosen $\mu_p$ action on $D$.
+
+For that character, apply \eqref{norm} and Proposition~\ref{rc} to $C^2\times D$. The $H^2$-average already fixes $a_\chi\bo a'_\chi\bo b_{\chi^{-1}}$, so
+\begin{equation}\label{first}
+          (a_\chi\bo a'_\chi+a'_\chi\bo a_\chi)
+                       \bo b_{\chi^{-1}}=0 .
+\end{equation}
+The second sign comes from $D$. Its differentials
+\[
+                  T^j\,dT/V,\qquad 0\le j<(p-1)/2,
+\]
+and their conjugates show that every nontrivial $\mu_p$ character occurs exactly once on $H^1(D)$. The projector $q$ for the chosen character on $h^1(D)$ thus has one-dimensional odd realization. Use an invariant degree-one cycle for the curve projectors. The geometric exchange $\iota$ of the two copies of $D$ acts as minus one in realization on $q\otimes q$. The idempotent $(1+\iota)(q\otimes q)/2$ is homologically trivial, hence zero in Chow by Kimura nilpotence \cite{KMP}. This argument permits the finite coefficient extension $K$: the kernel of the rational realization on endomorphisms extends by scalars and is contained in the nilpotent numerical ideal. We obtain
+\begin{equation}\label{second}
+              b_{\chi^{-1}}\bo b'_{\chi^{-1}}
+                  =-b'_{\chi^{-1}}\bo b_{\chi^{-1}} .
+\end{equation}
+
+Multiply \eqref{first} externally by $b'_{\chi^{-1}}$ and use \eqref{second}. Swapping both pairs now has sign $+1$. Reorder the factors to $(C\times D)^2$ and push by the product of the two graph correspondences. This proves symmetry on a fixed character of $S$.
+
+For $p=13,17,19$ every nontrivial character of the transcendental part on the isolated model has dimension one in even degree. The character idempotent on $t_2(S)$ can be formed using an invariant projector. The same nilpotence argument, now with $(1-\iota)/2$, gives symmetry on each of these characters. All models have now been treated. Proposition~\ref{cross} and the transfer in Section~\ref{transfer} prove both theorems.
+
+
+\section{A surface factorization}
+
+\begin{thm}\label{fact}
+For a Kimura finite complex projective K3 surface $S$, the zero-cycle identity in Theorem~\ref{main} is equivalent to $\bigwedge^2 t_2(S)$ being a rational Chow summand of a finite direct sum of $h(F)\otimes\LL$ for smooth projective surfaces $F$, where $\LL$ is the Lefschetz motive in degree two. In particular the factorization holds throughout the range of Section~\ref{transfer}.
+\end{thm}
+\begin{proof}
+Write $X=S^2$ and take the self-transpose projector $P=\Alt_2(\tau\otimes\tau)$ where $\tau$ is the standard self-transpose transcendental projector on $S$. We use the convention that the realization of $h(F)\otimes\LL$ in degree four is $H^2(F)(-1)$. In rational Chow groups the identity is equivalent to $P_*\CH_0(X)=0$, by generation by point products and the action of $\tau$ subtracting degree. A factorization as stated implies this immediately because $\CH^3(F)=0$. The integral statement follows as before.
+
+Assume this vanishing. Over a countable algebraically closed field of definition $k$ embed $k(X)$ into $\C$ over $k$. The restriction of $P$ to the generic point of the first factor is zero after this extension, hence already zero there with rational coefficients by spreading, specialization and norm \cite[Lemma 1.2]{Vial}. Localization gives support on a divisor in the source. By transposition $P$ also has a representative supported on a divisor in the target. Resolve the target components, enlarging the support to pure codimension one if necessary. Lifting cycles under the resulting proper surjection with rational coefficients yields
+\[
+           P=\sum_i(\id\times j_i)_*\Gamma_i,\qquad
+          j_i:Z_i\to X,\quad \Gamma_i\in\CH^3(X\times Z_i)_\Q ,
+\]
+with $Z_i$ smooth projective threefolds. The map given by the $\Gamma_i$ injects $\im H(P)$ into $\bigoplus_i H^2(Z_i)(-1)$ since the sum of the Gysin maps is a left inverse there. Restrict further to smooth ample surfaces $F_i\subset Z_i$; injectivity persists by weak Lefschetz. Denote the resulting correspondence, precomposed with $P$, by $u$.
+
+To split the injection, observe that $T_S\otimes T_S$ lies in primitive $H^4(X)$ for the product polarization, because an ample divisor kills $T_S$ by cup product. Its alternating part therefore has a polarization given up to sign by the cup pairing. On each $H^2(F_i)$ a polarization is given up to sign by this pairing after reversing the sign on the ample line. The reflection is algebraic, using the divisor square divided by its intersection number in the correspondence formula. Thus the polarized adjoint of $H(u)$ on the indicated spaces is induced by the transpose, the surface reflections, the corresponding signs for the twists, and $P$. Call this correspondence $v$. The positive Hodge metrics give invertibility of $H(vu)$ on $\im H(P)$. A rational polynomial in $vu$ corrects $v$ to a left inverse in realization. The remaining error is a homologically trivial endomorphism of the Kimura finite summand $(X,P)$, hence nilpotent. A finite geometric series supplies the left inverse in Chow. No algebraic inverse Lefschetz operator on a threefold is used.
+\end{proof}
+
+The same proof applies on $S_1\times S_2$ in Theorem~\ref{mixed} to the sum of the nonmatching character projectors on $t_2(S_1)\otimes t_2(S_2)$. Indeed this sum is rational by Galois invariance and self-transpose by simultaneous character inversion. On the two transcendental summands the invariant parts vanish by simplicity and Kimura nilpotence. Theorem~\ref{mixed} kills the indicated projector on zero-cycles. The image is again primitive for a product polarization.
+
+\section{A Gaussian extension}\label{gauss}
+
+The same three-curve construction has a fourth-root version. We give the range explicitly because a larger class of Gaussian K3 surfaces is treated in the abelian-type construction of \cite{RS}, and that fact alone does not supply the zero-cycle relation.
+
+\begin{thm}\label{four}
+Let $S$ be a complex projective K3 surface with a rational Hodge isometry $J$ on $T_S$ satisfying $J^2=-1$. If $\dim_\Q T_S\le10$, then the integral symmetry of Theorem~\ref{main} holds. It also holds in rank twelve when the Hermitian determinant has class $[-1]$ in $\Q^\times/N_{\Q(i)/\Q}\Q(i)^\times$. In this range $S$ has finite-dimensional motive and the factorization of Theorem~\ref{fact} holds.
+\end{thm}
+
+\begin{proof}
+Consider the minimal elliptic model
+\[
+                y^2=x^3+f_8(s)x,\qquad
+                \sigma(x,y,s)=(-x,iy,s)
+\]
+with eight simple finite roots \cite[Example 8.2]{AS}. The order-four action fixes the zero section and acts by $i$ on the two-form. The eight type III fibers supply eight independent algebraic classes from the components disjoint from the zero section. These, the zero section and a fiber span a nondegenerate rank-ten space fixed by $\sigma^2$. Hence the $(-1)$-space $W$ of $\sigma^2$ in second cohomology has Gaussian dimension at most six. It contains the period. The unordered eight points modulo projectivities give five parameters. With the pencil and section fixed the singular values recover that configuration, and each fixed surface admits at most countably many choices of the pencil and section. In a local marking the period map therefore has countable fibers by local Torelli. Its target is the positive-line ball for $W$, and maximal differential rank gives Gaussian dimension six and a nonempty analytic open in that ball. The Hermitian determinant of $W$ has class $[-1]$ using the trace convention of \cite[Section 3]{M}. Indeed its sign is negative by signature $(1,5)$. At every odd prime the anti-invariant lattice is self-dual for the cup form, since $(1-\sigma^2)/2$ is an integral orthogonal projector there. Trace duality over the unramified Gaussian algebra makes it Hermitian self-dual as well. A local integral basis gives a unit determinant, so in a rational basis the valuation at every prime $3\bmod4$ is even. The two-squares theorem applied to the negative of the determinant gives the claim.
+
+For a given $S$ choose the Gaussian embedding at the holomorphic line. As in \cite[Proposition 4]{M}, a lower Gaussian rank permits adjoining a negative definite Hermitian complement with the required determinant, by Landherr's theorem. In equal rank the determinant comparison suffices. Rational unitary density, Witt extension and \cite{Huy} now transfer the problem to this family just as in Section~\ref{transfer}.
+
+Use $C:w^4=f_8(s)$ and the elliptic curve $D:V^2=T^3+T$. Take
+\[
+           x=w^2T,\qquad y=w^3V .
+\]
+The deck generator takes $w$ to $iw$ and acts on $D$ by $(T,V)\mapsto(-T,iV)$. This gives the quotient model and finite-dimensionality by product domination. Acting on $D$ alone induces $\sigma$. The two characters of $H^1(D)$ have eigenvalues $i,-i$, each once. The square of the action on $D$ is elliptic inversion, so only the two primitive fourth-root characters contribute on degree-zero cycles. Both quotient curves are rational. The distinct-character product is zero by the same argument as Proposition~\ref{cross}: the diagonal action $(\sigma,\sigma)$ has age $1/2$ at two fixed curve points and either individual quotient is uniruled. The product of opposite characters is invariant under this diagonal action.
+
+Take two copies of $C$ and one of $D$ and use the product of the two deck actions on $D$, again including interchange. The degree count $2\cdot4^2$ gives the equation
+\[
+             y^2=x^3+F_8 x
+                 \quad\text{in }\PP(1,1,1,4,6),
+\]
+where $F_8$ is the product of the eight root lines on the plane of unordered pairs. We verify the singularities to justify the use of rational connectedness. The axis gives the same quotient point as for order three. Elsewhere the singular locus has $x=y=F_8=0$. Near the lines the equation is $y^2=x^3+f x$ with $f=u$ or $uv$ in local plane coordinates. Blow up the ambient smooth center $x=y=0$ here. The discrepancy on the strict transform is zero since the multiplicity along the center is one. In the chart $x=yr$ the equation is $y=y^2r^3+rf$, smooth along $y=0$. In the chart $y=xr$ it is $xr^2=x^2+f$. At a crossing complete the square to obtain
+\[
+                   (x-r^2/2)^2+uv=r^4/4 .
+\]
+The successive point blowups described in Proposition~\ref{rc} apply also to exponent four, ending with the blowup of an ordinary double point. Thus the singularities are canonical, and the anticanonical class is the ample $\Q$-Cartier class $\mathcal O(1)$. By \cite{Zhang} the quotient is rationally connected. Equations \eqref{first} and \eqref{second} now follow for the two primitive fourth-root characters with the same proofs. Their combination gives symmetry on the model, and transfer followed by Roitman's theorem gives the assertion.
+\end{proof}
+
+\section{Finite checks and scope}
+The accompanying program verifies the Gaussian character selection and, for odd primes, the age inequalities from actual fixed point types for $17$ and $19$, the character selection in the two group averages, and the character counts on the hyperelliptic factor. These tests are finite algebra. They do not prove rational connectedness, an isogeny statement or a Chow identity. No result here asserts symmetry for a very general polarized K3 surface with transcendental endomorphism field $\Q$.
+
+\begin{thebibliography}{99}
+\bibitem{AS} M. Artebani and A. Sarti, \href{https://arxiv.org/pdf/1102.4436}{Symmetries of order four on K3 surfaces}, Example 8.2.
+\bibitem{AST} M. Artebani, A. Sarti and S. Taki,
+\href{https://arxiv.org/pdf/0903.3481}{K3 surfaces with non-symplectic automorphisms of prime order}, especially Section 8 and Tables 5--7.
+\bibitem{BL} M. Bolognesi and R. Laterveer, \href{https://arxiv.org/pdf/2310.11981}{A 9-dimensional family of K3 surfaces with finite dimensional motive}, Section 5.
+\bibitem{GP} A. Garbagnati and M. Penegini, \href{https://ems.press/content/serial-article-files/38571}{K3 surfaces with a non-symplectic automorphism and product-quotient surfaces with cyclic groups}, Section 7.
+\bibitem{Huy} D. Huybrechts, \href{https://arxiv.org/pdf/1705.04063}{Motives of isogenous K3 surfaces}, Theorem 0.2.
+\bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}, Theorem 14.6.2.
+\bibitem{KL} J. Koll\'ar and M. Larsen, \href{https://arxiv.org/pdf/math/0701466}{Quotients of Calabi--Yau varieties}, Theorems 2 and 3, Corollary 4.
+\bibitem{M} \href{https://github.com/muaddiberrant/math/blob/f47f7aceceea9dc957233ee2244f7569cfbfeb53/preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/paper.pdf}{M0056, Cyclotomic periods and Chow motives of K3 surfaces}, December 30, 2026.
+\bibitem{R} A. Roitman, \href{https://doi.org/10.2307/1971109}{The torsion of the group of 0-cycles modulo rational equivalence}, Ann. of Math. 111 (1980), 553--569.
+\bibitem{RS} \href{https://rstation.ai/problems/hodge_conjecture/papers/164}{Algebraic half twists and mixed Hodge classes for Gaussian and Eisenstein K3 surfaces}, rStation 164, Sections 9--10.
+\bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}.
+\bibitem{V} C. Voisin, Remarks on zero-cycles of self-products of varieties, in \emph{Moduli of vector bundles}, 1994.
+\bibitem{Zhang} Q. Zhang, \href{https://arxiv.org/pdf/math/0408301}{Rational connectedness of log $\Q$-Fano varieties}, Theorem 1.
+\end{thebibliography}
+\end{document}

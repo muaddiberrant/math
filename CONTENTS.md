@@ -22,7 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
-- [Chow motives](#chow-motives) (9)
+- [Chow motives](#chow-motives) (10)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 
 ## Logarithmic connections
@@ -904,6 +904,21 @@ The paper adapts Wang’s hypersurface argument. It does not prove the zero-obje
 [M0062 record and build](preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) · [LaTeX](preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/build/main.tex) · Related [M0060](#m0060) · [M0061](#m0061)
 
 - No associated Lean proof.
+
+### M0063
+
+**[Symmetry of zero-cycles on K3 surfaces with cyclotomic action](preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+The paper addresses Voisin’s conjecture that degree-zero zero-cycles on a complex projective K3 surface commute under exterior product. It gives an integral proof when a finite-order automorphism acts on the holomorphic two-form with order divisible by an odd prime. The argument also treats Gaussian multiplication in transcendental rank at most ten and rank twelve with determinant class −1. It gives a mixed-surface identity and a Chow factorization through twisted surfaces.
+
+The transfer uses the internal preprint M0056 and Huybrechts’s motivic isogeny theorem. The case of arbitrary K3 surfaces remains open here. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.
+
+[M0063 record and build](preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md) · [LaTeX](preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/build/main.tex) · Related [M0056](#m0056) · [M0050](#m0050)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [voisin_checks.py](checks/voisin_checks.py)
 
 ## Hodge classes and algebraic support
 

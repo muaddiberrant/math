@@ -1,11 +1,11 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-60ead9633f6e12578c66ee66c5c533d80260d6aa7535e0ce726f47a37c0d46c1  CONTENTS.md
+3cf52fdaf69649a3808a67efb87ca899b767b663bf3fcd8c5a1246d95d69550c  CONTENTS.md
 a446061c57ed65df36aab1db2d49262529d8fcad55e20f7e418a73610356689f  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-f94b52f282f82bdafd178eee5d587c713e9f24191cb0c6dcbe282a81c4f43dac  README.md
-5b0eaba95696a791dbef36431913a19fe02ba710b5ed8b9017a8f8ebf4160678  catalogue.json
-26c78013f82f9a80f049fd498d4c1831feac8ff9f8a9e07ca9d27fecd1ccaaea  checks/README.md
+d324b0f975a116a8246c87df1b22e2c71d1f5638a75649cdbf2562f20ba5c139  README.md
+5dd8a63d2a73d066bd6d15f3211b6ee148c821c91c6d0f3902de166a9dbaedbf  catalogue.json
+42e8cd18a98ab8fc2d897e740b976a125a0933500abd8bbbb4d6225eb7194d3d  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 1af7616683786192f231c4002fbb0f402fc0004076687f711420425c7ecd11f0  checks/chow_parity.py
 e6ce3988538bcd1ad75acc455072516440e42fe50555b32839f930ce5e106888  checks/chow_spectral.py
@@ -43,6 +43,7 @@ cbea5418ab608af06262bb73e1a34ab14e56f2dfaf58d2099982bc4792f7d16d  checks/shift_c
 4a7d10399c4c91308139a7b5c238933135803f115e9a9d006d3e92ffce361658  checks/tight/check.py
 c278fdffb0128c01a454ba8ea49173122b8d2b8afe0bf4bb2f70f468784e212d  checks/tight/combined.py
 5e0f2c25defa18d8b0c4db887999ef3d1d4720948e454090a829ff9e4ddb8b69  checks/unequal_jets.py
+3dcf8cb65a22395fbedb5f6a618ca6e6e4a4c6c84bcc5c8fd2e6d651d7793b62  checks/voisin_checks.py
 2edef681d61be45a3677b159e75ff1d509ddd7726d6175d9b1dc1e4d61784143  lean/Cauchy.lean
 42362d26025d676e4c0c0c01edfa03144021756494e2cf2085b39abcf0538b1e  lean/Charge.lean
 b307c1eb90d826a0db852bb7993501ec0b34b780b70c45d517661fc6c285e314  lean/ChargeTransfer.lean
@@ -95,7 +96,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-6ffb73a1fa4ca763503601777eb4ae0fece5ad83fe744b2d86ad0d0d372de8fe  preprints/README.md
+d5fd0c3c73dc7fc982e449d1dc88d1ebddc1c9835a7dcd7987e586a9b50e1a88  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -286,6 +287,9 @@ f61eb82992f0e2b708feeeeca36a3438670baeb4d2a2eb1f22e6159519da3d78  preprints/spec
 ebbfa799e1b7a73af35818c126abe1b6df812492304dda6274c683384a147e86  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/README.md
 6d9dfcad944a73bf6d75a37abbe2fed1abf34bcbe367f5c5080c0d283dc7776a  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/build/main.tex
 472c5598457f4d983d85ae8ff58abe1432a1de25cfe258b50b174d6d342c580f  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/paper.pdf
+95f55b9416dd50b10f0583f913f59c9beeca78d29207d4b7fee1329e79fb5d86  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md
+0aae0307b67aa18cab1abec3373ebdeab4d932db46a7751d9757a7d4a01e3c57  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/build/main.tex
+f08332dd9047647c8b2798489c260662ac57b922a4603a3e97dc2933f5491527  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/paper.pdf
 bac3083a2890b1852a4fb467f9a7957de3d691f9e2ea621820b7ff7cdca2422b  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md
 43b1350ed6fdc42b9088b48a5b554e6244ec0f757796d28c4b7e61949d74742f  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/build/main.tex
 a37d2dc4dad210707f7e6821bca8c5bfb9f17c3306d255958a0ad6b0a4577587  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/paper.pdf

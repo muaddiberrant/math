@@ -160,6 +160,8 @@
 
 [M0062](../preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) · [Detection of zero objects and the Lefschetz standard conjecture](../preprints/detection-of-zero-objects-and-the-lefschetz-standard-conjecture-2026-12-30/paper.pdf)
 
+[M0063](../preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md) · [Symmetry of zero-cycles on K3 surfaces with cyclotomic action](../preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/paper.pdf)
+
 ## Hodge classes and algebraic support
 
 [M0052](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md) · [Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf)
