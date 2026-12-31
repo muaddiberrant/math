@@ -21,16 +21,16 @@
 \newcommand{\alg}{\mathrm{alg}}
 \newcommand{\num}{\mathrm{num}}
 \title[A Chow-action test]{A Chow-action test without a given parity projector}
-\date{December 30, 2026}
-\thanks{ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim. The general existence assertion remains open.}
+\date{December 30, 2026 (revision 1)}
+\thanks{ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim. The general existence assertion remains open.}
 \begin{document}
 \begin{abstract}
-For a smooth complex projective variety we give an equivalent condition for Kimura finiteness involving the action of one correspondence on algebraically trivial cycles below the middle dimension. No cohomological requirement on the unknown correspondence is imposed in the mixed case. A diagram example explains why the remaining geometric existence assertion does not follow from tensor identities and individual smash-nilpotence alone.
+For a smooth complex projective variety we give an equivalent condition for Kimura finiteness involving the action of one correspondence on algebraically trivial cycles below the middle dimension. No cohomological requirement on the unknown correspondence is imposed in the mixed case. We bound the nilpotence exponent by the larger parity dimension and give an explicit parity projector. For finiteness one can restrict the test to cycles with zero Abel--Jacobi invariant. We give conditions for this weaker test to recover parity and an elliptic example where it fails to do so. In odd tensor degree, numerical cycle classes detect the obstruction and give a correction on the original variety. For K3 surfaces we give a generic-point criterion for the mixed zero-cycle relation.
 \end{abstract}
 \maketitle
 \raggedbottom
 \section{A criterion}
-Let $X$ be nonempty smooth projective of pure dimension $d$ over $\C$. Work with rational coefficients and graded Betti realization $H$. Write $a,b$ for the total even and odd Betti dimensions. Choose the least even $n>\max(a,b)$, put $Y=X^n$ and $D=nd$. For $u\in\CH^d(X\times X)$ put
+Let $X$ be nonempty smooth projective of pure dimension $d$ over $\C$. Work with rational coefficients and graded Betti realization $H$. Write $a,b$ for the total even and odd Betti dimensions. Choose any $n>\max(a,b)$, put $Y=X^n$ and $D=nd$. For $u\in\CH^d(X\times X)$ put
 \[
  B(u)=\Alt_n\,u^{\otimes n}+\Sym_n\,(1-u)^{\otimes n}\in\CH^D(Y\times Y).
 \]
@@ -42,20 +42,25 @@ The motive of $X$ is Kimura finite if and only if there exists a self-transpose 
  \forall\,0\le i<D/2,\quad \forall z\in\CH_i(Y)_\alg,\quad
  \exists k=k(z)\ge1:\quad (B(u)^k)_*z=0.
 \end{equation}
-For $b>0$ every witness satisfies $H(u)|_{H^{\rm odd}}$ nilpotent and $H(1-u)|_{H^{\rm ev}}$ nilpotent. A Chow projector inducing the even projector can be recovered as a polynomial in $u$.
+For $b>0$ every witness satisfies $H(u)|_{H^{\rm odd}}$ nilpotent and $H(1-u)|_{H^{\rm ev}}$ nilpotent. For every witness, with $m=\max(a,b)$ and $N=a+b-1$, one has in Chow
+\[
+ u^b(1-u)^a=0,\qquad B(u)^m=0,\qquad
+ p=\sum_{j=b}^N\binom Nj u^j(1-u)^{N-j}
+\]
+where $p$ is a self-transpose even parity projector satisfying $B(p)=0$.
 \end{thm}
 
 \begin{proof}
 If $h(X)$ is finite, a Kimura splitting induces the parity splitting of its realization, because exterior powers never vanish on a nonzero odd subspace and symmetric powers never vanish on a nonzero even subspace. Average the even projector with its transpose to obtain $u$. Poincar\'e duality pairs equal parities, so this averaging does not change its realization. Use $u=1$ for $b=0$. Then $H(B(u))=0$ by the two dimension bounds. Kimura nilpotence on $h(Y)$ gives \eqref{point} \cite[Theorem 14.6.2]{KMP}.
 
-Conversely write $B=B(u)$. It is self-transpose since tensor powers commute with the two permutation projectors. We first use only the support argument of the companion paper \cite[proof of Theorem 3]{S}. In even dimension that step needs no numerical hypothesis. It gives
+Conversely write $B=B(u)$. It is self-transpose since tensor powers commute with the two permutation projectors. We first use only the support argument of the companion paper \cite[proof of Theorem 3]{S}. Using every integer $i<D/2$ also for odd $D$, we obtain
 \[
  B^L\in I,\qquad I=\operatorname{span}_{\Q}
  \{\alpha\times\beta:\dim\alpha+\dim\beta=D\}
 \]
-for some $L\ge1$. For clarity, modulo the exterior-product ideal $I$, raise the codimension of the source support of a power one step at a time. On a component of codimension $i<D/2$, subtract a fixed fiber from the generic fiber of the representing cycle. Over $\C$ the difference is algebraically trivial, using an embedding of its function field from a countable field of definition. Apply \eqref{point}, descend the equality by injectivity of rational Chow groups under field extension and use localization. The fixed fiber contributes only an exterior product. At each stage there are finitely many components, so a common power suffices \cite{Vial}. Reach codimension $D/2$ and transpose for the other side. Composing the two powers leaves a cycle of dimension $D$ on a product of supports of dimension at most $D$ in total. These cycles lie in $I$.
+for some $L\ge1$. For clarity, modulo the exterior-product ideal $I$, raise the codimension of the source support of a power one step at a time. On a component of codimension $i<D/2$, subtract a fixed fiber from the generic fiber of the representing cycle. Over $\C$ the difference is algebraically trivial, using an embedding of its function field from a countable field of definition. Apply \eqref{point}, descend the equality by injectivity of rational Chow groups under field extension and use localization. The fixed fiber contributes only an exterior product. At each stage there are finitely many components, so a common power suffices \cite{Vial}. Reach codimension $\lceil D/2\rceil$ and transpose for the other side. Modulo $I$, composing the two powers leaves a cycle of dimension $D$ on a product of supports of dimension at most $2\lfloor D/2\rfloor$. This supported remainder lies in $I$ and vanishes for odd $D$.
 
-The image of $H(B^L)$ consists of algebraic classes and has only Hodge types $(p,p)$. Each summand of $B^L$ has the same restriction on its image, as is seen by applying $\Alt_n$ or $\Sym_n$ on the left. Suppose $b>0$. If $H(u)$ has a nonzero eigenvalue on odd cohomology, choose an eigenvector $v$ of pure Hodge type $(p,q)$ there. This is possible since correspondences preserve Hodge type. Graded alternation fixes $v^{\otimes n}$. This tensor is in the image of the alternating summand and has type $(np,nq)$ with $p\ne q$, a contradiction. Thus $H(u)$ is nilpotent on the odd part.
+The image of $H(B^L)$ consists of algebraic classes and has only Hodge types $(p,p)$. The same holds for each summand separately by applying $\Alt_n$ or $\Sym_n$ on the left. Suppose $b>0$. If $H(u)$ has a nonzero eigenvalue on odd cohomology, choose an eigenvector $v$ of pure Hodge type $(p,q)$ there. This is possible since correspondences preserve Hodge type. Graded alternation fixes $v^{\otimes n}$. This tensor is in the image of the alternating summand and has type $(np,nq)$ with $p\ne q$, a contradiction. Thus $H(u)$ is nilpotent on the odd part.
 
 Consequently $H(1-u)$ is invertible on that part. If it had a nonzero eigenvalue on the even part, take a corresponding even eigenvector $w$ and an odd eigenvector $v$ of $H(1-u)$ with nonzero eigenvalue. Then
 $\Sym_n(w^{\otimes(n-1)}\otimes v)$
@@ -67,15 +72,351 @@ Choose $s$ sufficiently large. The image of $H(u^s)$ is even and that of $H((1-u
  \Sym_n((1-u)^k)^{\otimes n}=0.
 \end{equation}
 
-Put $v=u^k$ in the correspondence algebra. Then $\tr(v^j)=a$ for every $j>0$ since its realization is unipotent on the even part and nilpotent on the odd part. Closing all but the first leg of the first identity in \eqref{split} gives
-\[
- 0=\frac{1}{n}\sum_{j=0}^{n-1}(-1)^j\binom{a}{n-1-j}v^{j+1}
- =\frac{(-1)^{n-1-a}}{n}v^{n-a}(1-v)^a .
-\]
-Indeed a retained cycle of length $j+1$ contributes $(-1)^j v^{j+1}$, and the closed part gives the alternating trace on $n-1-j$ letters of an ordinary $a$-space. Take a polynomial equal to zero modulo $t^{n-a}$ and one modulo $(1-t)^a$. Its value $p$ at $v$ is an idempotent inducing even projection. Since $p$ is divisible by $v$, the first identity in \eqref{split} kills the $n$th exterior power of its image. On $1-p$ the map $u$ is nilpotent, so $1-u$ is invertible. The second identity kills the $n$th symmetric power there.
+For every $r\ge k$ the same identities hold with $r$ in place of $k$.
+Put $v=u^r$, $w=(1-u)^r$. For $j>0$ the traces of $v^j,w^j$
+are $a,-b$ respectively by Betti supertrace, including on Jordan blocks.
+Closing all but the first leg gives
+\begin{align*}
+ 0&=\frac1n\sum_{j=0}^{n-1}(-1)^j\binom a{n-1-j}v^{j+1}
+ =\frac{(-1)^{n-1-a}}n v^{n-a}(1-v)^a,\\
+ 0&=\frac1n\sum_{j=0}^{n-1}(-1)^{n-1-j}\binom b{n-1-j}w^{j+1}
+ =\frac{(-1)^b}n w^{n-b}(1-w)^b .
+\end{align*}
+Indeed the retained cycle of length $j+1$ gives the indicated power
+and, for alternation, sign $(-1)^j$. Its ordered companions can be
+chosen in $(n-1)!/h!$ ways for $h=n-1-j$, leaving a normalized
+closed trace on $h$ letters and the factor $1/n$. Each closed cycle
+contributes its scalar trace by duality. Thus these normalized traces
+are those on an even $a$-space and an odd $b$-space respectively.
+On the latter graded symmetrization is ordinary alternation with
+supertrace sign $(-1)^h$.
+
+Enlarge $k$ to at least $m$. Take monic gcds in $\Q[t]$, which preserve annihilation by B\'ezout.
+For $r=k,k+1$ the first pair gives, up to sign,
+$t^{k(n-a)}(1-t)^a$, since the two root-of-unity sets meet only
+at $1$ and their roots are simple before raising to power $a$.
+Intersecting with the second polynomial at $r=k$ gives
+$t^b(1-t)^a$: $1-(1-t)^k$ has a simple zero at zero and $k(n-b)\ge a$, $k(n-a)\ge b$.
+Alternatively one odd $r\ge\max(k,m)$ suffices for both traces:
+a common root away from $0,1$ would have $|t|=|1-t|=1$,
+hence be a primitive sixth root, impossible for odd $r$.
+For $6\mid r$ and $b>0$ both primitive sixth roots really are common
+zeros of the two polynomials at that exponent.
+
+By the binomial theorem $p$ is divisible by $u^b$ and $q=1-p$
+by $(1-u)^a$ in $\Q[u]$. Thus $pq=0$, $u^bq=(1-u)^ap=0$,
+and these complementary idempotents are self-transpose.
+The Betti nilpotence indices on the respective wrong parities
+are bounded by their dimensions, so $H(p)$ projects onto even cohomology.
+For $b=0$ the formula gives $p=1$.
+On $p$ the map $u$ is invertible by a finite geometric series,
+and likewise $1-u$ on $q$. Restricting \eqref{split} and cancelling
+these units gives $B(p)=0$, proving finiteness. Finally $u^m=u^mp$
+and $(1-u)^m=(1-u)^mq$, giving $B(u)^m=0$ by orthogonality.
 \end{proof}
 
+Once finiteness and the two parity spectra are known, the annihilator
+also follows from \cite[Theorem 1]{S} applied to $A=u$: up to sign it
+is the ordinary Betti characteristic polynomial. The two traces above
+give it directly before a splitting is chosen.
+
+In particular one may require a single application in \eqref{point}
+by changing the witness to $p$. Moreover $p$ is the unique parity
+projector commuting with this $u$: any other such even projector $e$
+commutes with $p$, so $eq$ and $(1-e)p$ are idempotents with zero
+realization and vanish by \cite[Theorem 14.6.2]{KMP}. This uniqueness
+is relative to $u$. Compare the bounds for numerically trivial
+endomorphisms in \cite[Remark 2.9]{DM}. Here $u$ need not be numerically
+trivial and the bound on the tensor power uses the two separate traces.
+
+\smallskip\noindent\emph{Separate tensor degrees.}
+When $b>0$ one may instead impose \eqref{point} separately for
+\[
+ A=\Alt_{a+1}u^{\otimes(a+1)}\text{ on }X^{a+1},\qquad
+ C=\Sym_{b+1}(1-u)^{\otimes(b+1)}\text{ on }X^{b+1},
+\]
+using the same self-transpose $u$ and the cutoffs $i<d(a+1)/2$ and $i<d(b+1)/2$, respectively. The same criterion and projector hold, with
+$A^b=0$ and $C^a=0$. Indeed necessity uses the same averaged projector.
+For sufficiency the support argument applies to each power separately.
+First use $A$ to force odd nilpotence of $H(u)$, then $C$ to force
+even nilpotence of $H(1-u)$. Both operators are now nilpotent in
+Chow by the respective exterior-product ideals. In the two traces
+use $n=a+1$ and $n=b+1$ respectively, with a common sufficiently large
+odd $r$. The two trace polynomials still have gcd $t^b(1-t)^a$
+up to sign. Cancellation on $p,q$ gives $\Alt_{a+1}p^{\otimes(a+1)}=
+\Sym_{b+1}q^{\otimes(b+1)}=0$, so $u^b=u^bp$ and $(1-u)^a=(1-u)^aq$
+give the stated bounds. Vanishing persists in larger degrees by
+applying the smaller projector on the first slots.
+
+\smallskip
+The bound $m$ is sharp for the tensor calculation alone. In super
+vector spaces with $a,b>0$ take $u=(1-J_a)\oplus J_b$ on the even
+and odd parts, with $J_i$ a nilpotent Jordan block of size $i$.
+Then $B^m=0$ by dimension. For $1\le r<m$, if $r<a$ the symmetric
+term of $B^r$ survives on a pure tensor power of an even vector
+outside $\ker J_a^r$. If $r<b$ the alternating term survives similarly
+on an odd vector. Orthogonality prevents cancellation. This example
+makes no sharpness assertion for self-transpose Chow correspondences.
+
 The theorem removes the need to supply a cohomologically correct lift in advance. It does not construct a witness of \eqref{point} for arbitrary $X$. In particular, a universal proof of the condition would itself imply algebraicity of the parity projector.
+
+\section{Testing the Abel--Jacobi kernel}
+
+For a smooth projective $Y$ of pure dimension $D$, write $K_i(Y)$ for
+the kernel of the Abel--Jacobi map on homologically trivial $i$-cycles,
+with the target tensored with $\Q$. We use compatibility with
+correspondences and the identification in dimension zero with the
+kernel of the Albanese map on cycles of degree zero on each component.
+On curves $K_i=0$ in every dimension. Thus maps through curves are
+invisible to this test, and their motives are already Kimura finite.
+For a self-transpose idempotent the splitting into curve and Tate
+summands under the vanishing hypothesis follows from
+\cite[Theorem 3.11]{Vial} with zero source and the intersection of
+algebraic and Abel--Jacobi equivalence. Here we treat pointwise powers
+of a correspondence before any projector is available.
+
+\begin{prop}\label{curves}
+For a self-transpose $T\in\CH_D(Y\times Y)$ the following are equivalent.
+\begin{enumerate}
+\item[(i)] For $0\le i<\lfloor D/2\rfloor$, every
+$z\in\CH_i(Y)_\alg\cap K_i(Y)$ is killed by some $(T^{k(z)})_*$, $k(z)>0$.
+\item[(ii)] Some positive power of $T$ factors through a finite sum of Tate motives
+and twists of motives of smooth projective curves.
+\item[(iii)] A single positive power kills $K_i(Y)$ for every $i$.
+\end{enumerate}
+In (i) it suffices to test $z=\Gamma_*\xi$ for all smooth connected
+projective surfaces $F$, $\xi\in K_0(F)$ and
+$\Gamma\in\CH_{2+i}(F\times Y)$.
+If positive uniform exponents $e_i$ are given for these tests in each
+dimension, $\max(1,2\sum_i e_i)$ suffices in (ii) and (iii).
+\end{prop}
+\begin{proof}
+By functoriality (ii) gives (iii), which gives (i). The indicated surface
+classes are algebraically trivial and Abel--Jacobi trivial. Their test
+also covers images of Albanese kernels from any smooth connected
+projective $W$. In dimension at most one the kernel is zero. For dimension greater than two
+take a smooth complete intersection surface through the finite
+support of a representative, using Bertini with prescribed points in
+sufficiently high degree. By weak Lefschetz its Albanese maps by an
+isogeny to that of $W$, so the lifted cycle still has Albanese class zero
+over $\Q$. Compose the given correspondence with the graph of the inclusion.
+
+We adapt the curve correction in \cite[proof of Theorem 3.11]{Vial}
+to pointwise powers. Work modulo the two-sided ideal of maps factoring
+as in (ii), stable under transposition by duality. For smooth connected
+projective $W$ of positive dimension choose a smooth curve
+$j:C\hookrightarrow W$ inducing a surjection on Albanese varieties
+by weak Lefschetz (use $W$ itself for a curve). There is
+$R\in\CH^1(W\times C)$ taking points to degree-one zero-cycles such
+that $j_*R_*$ induces the identity on $\operatorname{Alb}(W)$ up to
+isogeny. Indeed choose a rational section of the surjection by
+Poincar\'e complete reducibility. Pull back the Poincar\'e bundle on
+$\operatorname{Jac}(C)\times C$ along the Albanese map based at
+$j(c)$ followed by this section, clearing and then dividing out
+denominators. Here $c$ is a chosen point of $C$. Add $W\times\{c\}$
+so that $[x]-j_*R_*[x]$ has degree and Albanese class zero for every
+$x\in W(\C)$, including the base point.
+
+Starting with the diagonal, suppose a power is supported modulo the
+ideal in source codimension at least $i<\lfloor D/2\rfloor$.
+Resolve each codimension-$i$ component and lift its contribution to
+$Z\in\CH_D(W\times Y)$ on the resolution $W$ by proper surjectivity
+on rational cycles. Choose a countable algebraically closed field of
+definition for all these data including $j,R,T$, and embed the function
+field of $W$ over it into $\C$. For the complex point $x$ over the generic point,
+\[
+        Z_*\big([x]-j_*R_*[x]\big)
+\]
+is a tested class of dimension $i$, since the argument of $Z_*$ has degree and
+Albanese class zero. Hence for some $e>0$ the generic
+restriction of $T^e Z(1-j_*R)$ vanishes, by injectivity under extension
+of fields with rational coefficients \cite[Lemma 1.2]{Vial}. Here $j_*$
+denotes the graph. The subtracted term factors through a twist of
+$h(C)$. Localization and pushforward therefore raise the codimension
+by one. Further left composition preserves both the ideal and the
+source support, so the maximum of the finitely many exponents works.
+
+At codimension $\lfloor D/2\rfloor$ compose with the transpose.
+If the power reached is $T^s$, we obtain $T^{2s}$ by self-transposition,
+with $s=\sum_i e_i$ in the uniform case. Modulo the ideal the result comes from dimension-$D$ cycles on products
+of resolved supports, each factor of dimension at most $\lceil D/2\rceil$.
+Indeed lift the two representatives before composing along the smooth
+middle factor $Y$. Only codimensions zero and one can occur.
+The former give exterior products. For a divisor $A$ on $W\times V$
+with smooth connected factors, use the same $j,R$ on $W$.
+Modulo pullbacks from the factors, divisors identify with
+$\operatorname{Hom}(\operatorname{Alb}(W),\operatorname{Pic}^0(V))_\Q$
+by subtracting the base fiber and using the see-saw principle.
+For $A(1-j_*R)$ the homomorphism of $A$ is precomposed with zero,
+since $1-j_*R$ kills the Albanese. Thus only pullbacks remain, while
+$Aj_*R$ factors through a curve. If $W$ is a point the assertion is
+immediate. This proves (ii), including the odd-dimensional case.
+When $s=0$ the identity already factors, hence so does $T$.
+\end{proof}
+
+\begin{cor}\label{weaker}
+For any $n>\max(a,b)$, $h(X)$ is Kimura finite if and only if
+$T=B(u)$ satisfies Proposition~\ref{curves}(i) for some self-transpose
+$u$, with no prescription even when $b=0$.
+If $b\ge4$, or some odd Hodge type has $|p-q|>1$, every such $u$
+satisfies all the conclusions of Theorem~\ref{test}.
+\end{cor}
+\begin{proof}
+Necessity follows from Theorem~\ref{test}. Conversely the intervening
+motive in (ii) is Kimura finite, so \cite[Corollary 6]{H} applies to $B(u)$.
+This use of the hook criterion needs no spectral assumption.
+
+For the last assertion write $B=B(u)$. The image of $H(B^L)$ for
+the power in (ii) has only types with $|p-q|\le1$ since Tate twists
+preserve $p-q$. As in Theorem~\ref{test}, a nonzero
+eigenvalue of $H(u)$ on the odd part would give a pure tensor with
+$|np-nq|\ge n\ge2$. Thus $H(1-u)$ is invertible on odd cohomology.
+If it has a nonzero eigenvalue on the even part, a corresponding Hodge eigenvector
+$w$ must have diagonal type by considering $w^{\otimes n}$. Choose one
+odd vector of type with $p-q>1$ if available, using conjugation.
+Otherwise $b\ge4$ and there are two independent odd vectors of types
+with $p-q=1$ by Hodge symmetry. Symmetrize these one or two vectors
+together with enough copies of $w$ to fill $n$ slots. The result
+is nonzero since the odd letters alternate, and belongs to the image
+of $H(B^L)$ by invertibility on the odd part and on the line of $w$.
+Its Hodge difference exceeds one, a contradiction. Now some $B^s$
+realizes to zero by the dimension bounds. Kimura nilpotence on $h(Y)$
+gives \eqref{point} for this very $u$.
+\end{proof}
+
+For an elliptic curve $X=E$ we have $b=2$. Taking $u=0$ gives $B=\Sym_n$.
+Its image motive is $h(E^{(n)})$ by pull-push for the symmetric
+quotient, and $E^{(n)}$ is a projective bundle over $E$ by Abel's map.
+Thus (ii) holds, yet $B$ fixes the tensor power of the unit and the
+formula for $p$ gives zero. This witness passes the weaker test without recovering parity.
+
+\smallskip\noindent\emph{Recovering parity with one elliptic factor.} Suppose $b>0$.
+Fix an elliptic curve $E$ with origin $o$ and put
+$\pi_1=\Delta_E-o\times E-E\times o$.
+For each self-transpose $u$, condition \eqref{point} is equivalent to
+Proposition~\ref{curves}(i) for $B(u)\otimes\pi_1$ on $Y\times E$.
+Indeed one direction follows from $B(u)^m=0$. Conversely the image of
+$H(B^L)\otimes H(\pi_1)$ has Hodge differences at most one in absolute
+value. Since $H^1(E)$ contributes both signs, the image of $H(B^L)$
+has only diagonal types. The eigenvector argument of Theorem~\ref{test}
+gives $H(B^s)=0$ for some $s$. To see nilpotence in Chow, write
+$T=B(u)\otimes\pi_1$, $T^L=fg$ as in (ii). Then $gT^sf$ is homologically
+trivial on a finite motive, hence nilpotent. Thus
+$(T^{L+s})^{j+1}=f(gT^sf)^jgT^s$ vanishes for large $j$. Closing the elliptic leg of a vanishing power
+gives $-2$ times the same power of $B(u)$, proving \eqref{point}.
+
+\section{Removing the Tate summands in odd tensor degree}
+
+The elliptic example leaves a concrete question. Can one detect and
+correct the failure of parity on $X$ itself? For odd $n$, the pairing
+of $n-1$ tensor factors reduces this question to intersection numbers.
+Write $N^*(X)$ for rational cycles modulo numerical equivalence,
+in all codimensions.
+
+\begin{prop}\label{tate}
+Let $e$ be a self-transpose Chow projector on $X$ (possibly $1$),
+$M=(X,e)$, and $\alpha,\beta$ its even and odd Betti dimensions.
+Take an odd $n\ge3$ larger than both dimensions. For $u=eue=u^t$
+put $U=e-u$ and
+\[
+ T=\Alt_n u^{\otimes n}+\Sym_n U^{\otimes n}
+ \quad\text{on }Y=X^n .
+\]
+Assume Proposition~\ref{curves}(i) for $T$. Then
+\[
+ T\text{ is nilpotent in Chow}
+ \quad\Longleftrightarrow\quad
+ U^\alpha_*\,e_*N^*(X)=0 .
+\]
+More precisely the stable image $W$ of $H(U)$ on $H^{\rm ev}(M)$
+consists of algebraic classes, and passage to numerical equivalence
+identifies it with $U^\alpha_*\,e_*N^*(X)$.
+\end{prop}
+\begin{proof}
+Write $T^L=fg$ through the sum in Proposition~\ref{curves}(ii).
+As in Corollary~\ref{weaker}, $H(u)$ is nilpotent on $H^{\rm odd}(M)$
+by the Hodge types of the alternating summand. The even image of
+$H(T^L)$ consists of algebraic classes because the even cohomology
+of curves and Tate motives, including twists, is algebraic.
+
+The Poincar\'e pairing is nondegenerate and symmetric on $H^{\rm ev}(M)$
+by self-transposition of $e$. The stable image
+$W=H(U)^\alpha H^{\rm ev}(M)$ is nondegenerate. Indeed $U=U^t$,
+so $W^\perp=\ker H(U)^\alpha$ inside the even part, complementary
+to $W$ by stabilization in dimension $\alpha$.
+Given $x\in W$, choose $y\in W$ with $H(U)^L y=x$. Then
+$H(T^L)y^{\otimes n}=x^{\otimes n}$ since $y$ is even and $n>1$.
+Thus $x^{\otimes n}$ is algebraic. Pulling back along pairwise diagonals
+in the last $n-1$ factors and pushing forward to the first gives the
+algebraic class
+\[
+                  \langle x,x\rangle^{(n-1)/2}x .
+\]
+Here $x$ may have several even degrees. Rational vectors of nonzero
+square span $W$ by diagonalization, so $W$ is algebraic.
+Sending a class to the numerical class of a representative is well
+defined since homological equivalence implies numerical equivalence.
+Testing against $W$ itself proves injectivity by nondegeneracy. Its image is precisely the stated space, since
+$H(U)^\alpha$ maps algebraic classes of $M$ into $W$ and maps $W$
+onto itself. We need no identification of numerical and homological
+equivalence on the rest of $X$.
+
+If $W\ne0$, the symmetric summand survives every positive power on
+$W^{\otimes n}$. Otherwise the two dimension bounds give $H(T^s)=0$
+for large $s$. Then $gT^sf$ is nilpotent by \cite[Theorem 14.6.2]{KMP},
+so $T$ is nilpotent as in the elliptic factor argument.
+\end{proof}
+
+\smallskip\noindent\emph{Correcting a given witness.}
+Apply Proposition~\ref{tate} with $e=1$ and $b>0$.
+Choose homogeneous cycles $z_i$ lifting a basis
+of $U^a_*N^*(X)$ inside $U^a_*\CH^*(X)$.
+Their Betti classes form a basis of $W$. With $G_{ij}=\int_X z_i z_j$
+(zero outside complementary degrees), set
+\[
+       F=\sum_{i,j}(G^{-1})_{ij}z_i\times z_j,\qquad
+       \widetilde u=F+(1-F)u(1-F).
+\]
+Take $F=0$ for the empty basis. The composition formula makes $F$
+a self-transpose Chow idempotent projecting in Betti realization
+onto $W$ along its orthogonal complement. Thus $\widetilde u$ differs
+from $u$ by exterior products and acts in realization as the identity
+on $W$ and as $H(u)$ on its orthogonal complement in total cohomology,
+which $H(u)$ preserves by self-adjointness. Consequently $H(B(\widetilde u)^s)=0$
+for large $s$. Finiteness from Corollary~\ref{weaker} gives \eqref{point}
+by nilpotence, so Theorem~\ref{test} gives the explicit projector for
+$\widetilde u$. For $u=0$ on an elliptic curve the point and fundamental
+class give $F=o\times E+E\times o$.
+
+\smallskip\noindent\emph{Reducing the test in advance.}
+Instead form $F$ by the same formula with lifts of a homogeneous basis
+of \emph{all} $N^*(X)$, of size $\rho$. The pairing is perfect by definition
+of numerical equivalence and finite-dimensionality follows from Betti
+realization. The cycles and their intersection-dual cycles give
+inclusions and retractions of $\rho$ Tate summands with projector $F$.
+Set $e=1-F$,
+so $\alpha=a-\rho$, $\beta=b$ and $e_*N^*(X)=0$.
+For every odd $n\ge3$ exceeding $\max(a-\rho,b)$, finiteness of $h(X)$
+is equivalent to the existence of $u=eue=u^t$ passing
+Proposition~\ref{curves}(i) for $T$. Indeed, for necessity average
+an even Kimura projector on $M$ with its transpose as in
+Theorem~\ref{test}. Conversely Proposition~\ref{tate} gives nilpotence
+of $T$. On $M$, $H(u)$ is nilpotent on the odd part and $H(U)$
+on the even part by the proof above. For $m'=\max(\alpha,\beta)>0$ the two traces and polynomial
+argument of Theorem~\ref{test} in $\End(M)$ now give
+$u^\beta U^\alpha=0$, $T^{m'}=0$ and the same parity projector formula
+with unit $e$ and dimensions $\alpha,\beta$. Add $F$ for the full
+even projector. The sum is empty on $M$ if $\alpha=0$.
+If both dimensions vanish the two traces give nilpotence of both
+$u$ and $U$, forcing $e=0$. This direction uses no hook criterion.
+
+For example, blowing up $\mathbb P^3$ along a smooth plane cubic
+adds the motive of the cubic with one Tate twist by the blow-up
+formula \cite[Theorem 5.3]{Fib}. All even classes come from the four
+Tate summands of $\mathbb P^3$ and the two of the twisted curve.
+Thus $(a,b,\rho)=(6,2,6)$ and the least allowed odd tensor degree
+drops from seven to three. Finiteness here is already known from the
+same decomposition.
 
 \section{A geometric obstruction already on zero-cycles}
 
@@ -87,6 +428,47 @@ Already at $i=0$ this asks exactly for
  \quad\text{for every }x_1,\ldots,x_l\in S(\C).
 \end{equation}
 Indeed $\tau_*[x]=[x]-o$ and differences from the base tuple span the algebraically trivial zero-cycles. The Beauville--Voisin identity gives $([x]-o)^{\times2}=0$ for each individual point \cite{BV}. Such a pure power does not control \eqref{mixed}. In particular the sum of two point differences need not be a point difference.
+
+\begin{prop}\label{generic}
+Fix a countable algebraically closed $k\subset\C$ defining $S,o,\tau$
+and a countable list of smooth projective pure-dimensional $T_j$ with Kimura
+finite complex motives and maps
+$\Gamma_j\in\CH_{\dim T_j}(T_j\times S^l)$, also defined over $k$.
+If the left hand side of \eqref{mixed} for \emph{one} tuple generic
+over $k$ lies in
+$\sum_j(\Gamma_j)_*\CH_0(T_{j,\C})$, then \eqref{mixed} holds for
+\emph{all} tuples.
+\end{prop}
+\begin{proof}
+Write $Y=S^l$ and embed $k(Y)$ into $\C$ using the tuple. The
+hypothesis concerns $P_*[\eta]$ for the generic point $\eta$.
+Only finitely many terms occur. As in \cite[proof of Theorem 7]{H},
+membership descends to $k(Y)$: spread the preimages and the rational
+equivalence over an integral scheme of finite type over $k(Y)$,
+specialize on a suitable open to a closed point, then take the norm
+divided by the residue degree. The maps are already defined over
+$k(Y)$. Closing the resulting zero-cycles in $Y\times T_j$ and using
+localization gives over $\C$
+\[
+       P=AB+R,\qquad B:h(Y)\longrightarrow\bigoplus_j h(T_j),
+       \qquad A=(\Gamma_j)_j ,
+\]
+using just those finitely many terms and writing $T_j$ also for their
+complex base changes. Here $R$ is supported on a proper subset of the source times $Y$. By moving zero-cycles, $R_*=0$ on
+$\CH_0(Y)$. Thus $P_*=(PAB)_*$ there by idempotence. Since $H(P)=0$,
+$BPA$ is nilpotent on the finite sum by \cite[Theorem 14.6.2]{KMP},
+so $PAB$ is nilpotent. The idempotent $P_*$ is therefore zero.
+This is the nilpotence argument of \cite[Lemma 3.10]{Vial}.
+\end{proof}
+
+For example, it suffices that the generic value be represented on a
+fixed countable union of curves defined over $k$, by normalizing the
+curves. Allowing the list to depend on the tuple would defeat the
+argument. The conclusion concerns only zero-cycles. In fact $S^l$ has
+zero Albanese, so the Abel--Jacobi restriction alone does not simplify
+this part. If one also verifies Proposition~\ref{curves}(i) for $T=P$
+in dimensions $1\le i<l$, $P$ itself factors through a finite motive, hence vanishes
+by the same nilpotence argument. Neither test is established in general.
 
 \begin{prop}
 There is a rigid rational symmetric tensor model with a symmetric realization to graded vector spaces, the formal K3 multiplication rules, and marked classes whose ideal is tensor-nilpotent, in which the analogue of \eqref{mixed} is nonzero.
@@ -109,8 +491,11 @@ This diagram category is not a category of Chow motives. It has no geometric gen
 
 \begin{thebibliography}{9}
 \bibitem{BV} A. Beauville and C. Voisin, \href{https://arxiv.org/pdf/math/0111146}{On the Chow ring of a K3 surface}, Proposition 2.2 and the small diagonal formula.
+\bibitem{DM} A. Del Padrone and C. Mazza, \href{https://arxiv.org/abs/1010.3929}{Schur-finiteness and endomorphisms universally of trace zero via certain trace relations}.
+\bibitem{H} M0051, \href{https://github.com/muaddiberrant/math/blob/12d2418930b8a0ef43488170679a4c14e69276f6/preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/paper.pdf}{Detecting Kimura finiteness with a single hook Schur functor}, December 30, 2026.
 \bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}.
 \bibitem{S} M0049, \href{https://github.com/muaddiberrant/math/blob/fcfb2ee510457d516ceb52ab423bc9cf36799b9e/preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf}{Spectral multiplicities and Chow identities for K3 surfaces}, December 30, 2026.
-\bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}, Lemma 1.2 and \S3.
+\bibitem{Fib} C. Vial, \href{https://arxiv.org/pdf/1203.2650}{Algebraic cycles and fibrations}, \S5.
+\bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}, Lemma 1.2 and \S3, especially Theorem 3.11.
 \end{thebibliography}
 \end{document}

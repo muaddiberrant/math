@@ -2,6 +2,8 @@
 
 ## 30 December 2026
 
+- [M0050](CONTENTS.md#m0050), revision 1 from [pull request #1](https://github.com/muaddiberrant/math/pull/1). Theorem 1 now gives the witness annihilator, a uniform power bound and an explicit self-transpose projector unique among parity lifts commuting with the witness. The test now permits odd tensor degrees and separate alternating and symmetric degrees. Proposition 2 and Corollary 3 give a weaker test on the Abel–Jacobi kernel, with an elliptic exception to parity recovery. Proposition 4 identifies the obstruction in odd tensor degree using numerical classes and gives a correction by Tate projectors. Proposition 5 treats the K3 zero-cycle condition at a generic tuple. Added finite trace, polynomial and graded permutation checks. The geometric existence question remains open.
+
 - Added [M0052](CONTENTS.md#m0052) on coniveau, higher Chow lifts and quintic supports for cubic complements.
 - Added [M0053](CONTENTS.md#m0053) on prescribing the dimensions of the regulator image and the two successive quotients for surface complements.
 
