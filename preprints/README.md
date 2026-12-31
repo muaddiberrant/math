@@ -166,6 +166,8 @@
 
 [M0067](../preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/README.md) · [Moving products of curves and the alternating square of a K3 surface](../preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/paper.pdf)
 
+[M0068](../preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/README.md) · [The Lefschetz standard conjecture for fibre powers of pencils](../preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/paper.pdf)
+
 ## Hodge classes and algebraic support
 
 [M0052](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md) · [Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf)

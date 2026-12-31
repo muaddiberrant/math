@@ -1,10 +1,10 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-117e9ebd5a211b2f7cffc1865c89f4f90b33c65be28b579ac3e33d4e84c8c13c  CONTENTS.md
-3e7e43ff278a3ace7514bcea87ed8c1238aaf8702b4932d078be49045d4bf73d  HISTORY.md
+ccc7fd52d634290a0762e6540c6ef87ec0a89c123f2958aaa2f7acdceab86f47  CONTENTS.md
+95b5f12191b7490126f992ccc28ea364f51bc0cb49e6fba4a2d470bceeb6f0f3  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-3c745adf190737434289057100ae311ca308c44e5150986e2f1e4220aa895283  README.md
-b9391d52e5a18e070d0452c55c4fb8827d7e4161166be9fb32cee22c15c5fdd3  catalogue.json
+f0226c9fd75ec7c226b8212590878720760d16a0c3171c7439440cb1fe073d7d  README.md
+952c9bba02de7d69c90fa738dae072e391c305a0e6dd0e501641971edadfbf27  catalogue.json
 3ed396745378f5b38eeb69281fae926dd1ba596f6b17a0b3447b061b2b57784c  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 1af7616683786192f231c4002fbb0f402fc0004076687f711420425c7ecd11f0  checks/chow_parity.py
@@ -102,7 +102,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-2f3668c806aa03b0c1954487e1ec2ed29a3a13cdbccdf041195e3cba6b2e5464  preprints/README.md
+bf8e8ec1e93a64ef82db237f79c46e0c97fd78b0e7c387558649b437a6587d3c  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -316,6 +316,9 @@ bde8d25f611b67dd477ccb976e8d22b40e7404e90e30eaad65ca51dcd9fd2980  preprints/tayl
 bac3083a2890b1852a4fb467f9a7957de3d691f9e2ea621820b7ff7cdca2422b  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md
 43b1350ed6fdc42b9088b48a5b554e6244ec0f757796d28c4b7e61949d74742f  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/build/main.tex
 a37d2dc4dad210707f7e6821bca8c5bfb9f17c3306d255958a0ad6b0a4577587  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/paper.pdf
+50a3c3d5d1e2e2acf51d26b8676a2fafa1917c84278e3e51c99ef59c6f57eeaf  preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/README.md
+1b6e144e3aee37ce9b600e71b2f1c8cac961d8375f77a5397b308a64cd0a6037  preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/build/main.tex
+358e771940c47045a0720a8a6ad617540f08ee96656fd1edbd1264ad29757b87  preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/paper.pdf
 33672913d11eef5161a87ec7f79148ad1b5d2c16b9db6954ccf38d91d46e47b5  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/README.md
 4e2e03387227413f96ee8be8cb5594e4084cd8d08635ba551867342018001b3b  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/archive/source.typ
 090c50ab3b3013c135308482cb50b0e7b005533d95b7be472e8dc66a2d55515a  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/build/main.tex

@@ -1,0 +1,456 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={The Lefschetz standard conjecture for fibre powers of pencils}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hg}{\operatorname{Hg}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CH}{\mathrm{CH}}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Bl}{\mathrm{Bl}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\title[Lefschetz inverses on fibre powers]{The Lefschetz standard conjecture for fibre powers of pencils}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.}
+\begin{document}
+\begin{abstract}
+We construct smooth projective models of all fibre powers of a general sufficiently high Lefschetz pencil on a smooth complex projective variety satisfying the Lefschetz standard conjecture. The models satisfy the conjecture, and the construction can be iterated. We give a criterion over a curve which separates algebraic lifts of invariant classes from the varying cohomology and the contributions of singular fibres. An ordered resolution of simultaneous quadratic cones treats the boundary without changing the monodromy group.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Results}
+
+Use rational Betti cohomology over $\C$ and rational algebraic cycles.
+Write $B(X)$ for the Lefschetz standard conjecture on a smooth projective $d$-fold $X$. For cup product $L$ with an ample class, the inverse of
+\[
+                 L^{d-i}:H^i(X)\longrightarrow H^{2d-i}(X)
+\]
+must be induced by a class of $\CH^i(X\times X)$ for every $i<d$.
+We suppress twists when the degrees specify them. Correspondences act from the first factor to the second.
+
+\begin{thm}\label{main}
+Let $A$ be smooth connected projective of dimension $n+1\ge2$ with $B(A)$, and $H$ ample. For all sufficiently large $k$, take a general pencil in $|kH|$ and blow up its base to obtain $M\to\PP^1$. For every $r\ge1$ the following smooth projective model of the $r$-fold fibre product satisfies $B$.
+
+Over each singular value, blow up the loci where a prescribed nonempty set of coordinates equals the node, using strict transforms and decreasing size of the set. Include the singletons. The threshold on $k$ is independent of $r$.
+\end{thm}
+
+One can start with projective space, curves, surfaces or abelian varieties of suitable dimension and repeat this procedure any finite number of times, choosing a sufficiently high pencil at each stage. The conclusion concerns the displayed models. Arbitrary further birational modifications are outside the argument. Over $\C$, product stability and the classical implications of $B$ give algebraic K\"unneth projectors, hard Lefschetz on algebraic classes, the standard conjecture of Hodge type and equality of numerical and homological equivalence on all ordinary products of the resulting varieties \cite{Kl}.
+
+Theorem~\ref{allk} constructs one family through any finite list of polarized K3 surfaces of a common primitive degree. Theorem~\ref{orientation} examines its determinant cover. In the pencil and K3 applications a reflection, including its determinant, is important. Replacing the orthogonal group by the special orthogonal group in the invariant calculation would leave a volume tensor unaccounted for.
+
+\smallskip\noindent\textbf{Context.}
+Ram\'on-Mar\'i \cite[\S\S4--7]{RM} uses correspondences over a Lefschetz pencil to construct a partial lowering from a hypothesis on the general fibre. His Proposition 7.10 explains a limitation of correspondences supported over the base diagonal. Tankeev \cite{T1,T2} proves results for fibrations of threefolds and for certain fibre products over curves, including K3 applications. We use a relative inverse on a Leray subgroup and construct a second correspondence on the absolute square. The latter uses algebraic maps lifting the fixed part. We prove the needed lifting property for all the fibre powers in Theorem~\ref{main}. The proof requires $B$ on the starting variety and does not establish $B$ for arbitrary smooth projective varieties.
+
+\subsection*{Polarizations and stability}
+We recall the standard facts used below \cite{Kl}. Assuming $B$, the cohomological grading and primitive decomposition are cut out by algebraic operators. The primitive cup forms, signed by the Hodge--Riemann relations and transported along the strings, give algebraic polarizations on the graded pieces. The inverse pairings are algebraic too, by the same decomposition. Conversely an algebraic nondegenerate form on $H^{2d-i}$ gives, by duality, an algebraic isomorphism $a:H^{2d-i}\to H^i$. Invert $aL^{d-i}$ on $H^i$ by a rational polynomial and compose with $a$. This proves the required assertion in degree $i$, for any ample class.
+
+Consequently $B$ is preserved by products and by blow-up along smooth centres satisfying $B$. Use the K\"unneth and blow-up decompositions with algebraic inclusions and projections to transport direct sums of tensor polarizations with the appropriate Tate twists. Under a dominant generically finite morphism of smooth projective varieties, $B$ descends by restricting polarizations along pullback, injective by the degree formula. These arguments use that a polarization is nondegenerate on each sub-Hodge structure. For a smooth ample divisor $j:S\to A$ of dimension $n$, write $h=[S]$. In degrees $i<n$, weak Lefschetz and the projection formula give the inverse for $j^*h$ as
+\[
+               j^*\circ (h^{n+1-i})^{-1}\circ j_* .
+\]
+Indeed test the composite on restrictions of degree-$i$ classes. Thus $B(A)$ implies $B(S)$.
+
+\section{A criterion over a curve}
+
+Let $f:X\to C$ be projective and surjective, with $X,C$ smooth connected projective of dimensions $d,1$. Use a nonempty affine open $j:U\hookrightarrow C$ over which the fibres are smooth and connected. Put $X_U=f^{-1}U$, $\mathcal H^a=R^a(f|_{X_U})_*\Q$, and take a fibre $F$ over $U$. Call a source in weight $i$ a finite sum of spaces $H^m(Z)(t)$ with $m-2t=i$ and $Z$ smooth projective satisfying $B$, or a summand cut out by an algebraic projector on such a sum.
+
+\begin{thm}\label{base}
+Suppose that $F$ satisfies $B$ and that the inverse Lefschetz maps of the smooth fibres for the restriction of some ample class on $X$ are induced on the local systems by relative algebraic correspondences. Suppose each component of the reduced boundary $X\setminus X_U$ admits a dominant generically finite morphism from a smooth projective variety satisfying $B$.
+
+Then $B(X)$ is equivalent to the following condition for each $0\le i<d$. There is a map $u$ from a source in weight $i$ to $H^i(X)$ induced by algebraic correspondences, such that restriction to $F$ maps its image onto
+\[
+                       H^0(U,\mathcal H^i)\subset H^i(F).
+\]
+In particular it suffices for these spaces to be spanned by restrictions of cycle classes on $X$.
+\end{thm}
+
+The smooth-fibre hypotheses hold if $B$ holds on a geometric generic fibre. For example, work over a countable field of definition and realize the geometric generic fibre inside $\C$. A cycle giving the required inverse spreads out, and the equality in cohomology persists in the resulting smooth family by flatness. Specializing the additional parameters to a closed point over the function field gives a finite extension. Over an \'etale open take normalized trace. The conjugate actions are all the prescribed inverse by uniqueness. Close the relative cycle over $U$; its cohomological fibre action remains flat throughout the smooth family. This works for all degrees, giving $B$ on $F$ as well.
+
+\begin{proof}
+Necessity follows from global invariant cycles \cite[Theorem 4.1.1]{D2} by taking the identity of $H^i(X)$. For sufficiency fix $i$, put $q=2d-i$, and let $v$ be $u$ followed by restriction to $F$. The polarized adjoint of $v$ is algebraic using $B$ only on the source varieties and $F$. Indeed a projected source inherits an algebraic polarization with algebraic inverse: replace a defining idempotent by the orthogonal projection onto its image, obtained by polynomial calculus on its product with its adjoint. The adjoints for polarizations induce adjoints for the positive Hodge metrics, since the maps commute with the Weil operators. Thus $v^\dagger v$ is semisimple with kernel $\ker v$. A rational polynomial projects onto the complement of this kernel. Replace the input by this summand so that $\im u$ restricts injectively.
+
+Let $S_i\subset H^i(X)$ be the sum of $\im u$ and the images of the Gysin maps from $H^{i-2}$ of the boundary models and of $F$, using zero in negative degrees. Set $K=S_i^\perp\subset H^q(X)$ for the cup pairing. A Gysin class from $F$ restricts to zero on $X_U$ in any degree. Indeed it pairs to zero with every compactly supported class there, since restrictions of such a class to the fibres are locally constant and vanish outside the compact projection of its support. By duality the claim follows. Thus
+\begin{equation}\label{low}
+           y\in S_i,\quad y|_F=0\quad\Longrightarrow\quad y|_{X_U}=0 .
+\end{equation}
+
+\subsection*{The kernel on the open part}
+A class in $K$ restricts trivially to $F$ and all boundary models by adjunction. Its restriction to the entire reduced boundary is zero. Indeed the kernel of pullback to the disjoint union of the models has weights below $q$ in degree $q$ by proper descent \cite[Proposition 8.2.5]{D3}, and the image from $X$ is pure by strictness.
+
+We show that restriction to $X_U$ is injective on $K$. Let $N_q$ be the common kernel in $H^q(X)$ of restriction to $X_U$ and to all omitted fibres. By the decomposition theorem on the curve \cite[Theorem 1.6.1 and p.~31]{DCM}, $Rf_*\Q_X$ is a direct sum of $(j_*\mathcal H^a)[-a]$ and shifted punctual sheaves, with ordinary $j_*$ by the formula for intersection extension on a curve. Fix one such splitting for the calculation. No algebraic splitting is assumed.
+
+The punctual contributions are detected on the omitted fibres by proper base change. For each full-support term, restriction to $U$ is injective in base degree zero and also in degree one by the Leray edge injection for $j$. Only base degree two remains. Thus
+\[
+ \dim N_q\le \dim H^2(C,j_*\mathcal H^{q-2})
+       =\dim H_c^2(U,\mathcal H^{q-2})
+       =\dim H^0(U,\mathcal H^i).
+\]
+The first equality uses the punctual cokernel of $j_!\to j_*$, the second uses base and fibre duality since $q-2+i=2(d-1)$. Conversely the Gysin image of $H^{q-2}(F)$ lies in $N_q$ by the compact-support argument and disjointness. Its pairing with $\im u$ has rank $\dim H^0(U,\mathcal H^i)$ by fibre duality. This attains the bound and proves $N_q\cap K=0$, as required.
+
+\subsection*{Combining the two correspondences}
+Ordinary Leray over the affine curve identifies the kernel of restriction from $H^q(X_U)$ to $F$ with $H^1(U,\mathcal H^{q-1})$; the analogous statement holds in degree $i$. If $i>0$, take a relative inverse of
+\[
+             L^{d-i}:\mathcal H^{i-1}\longrightarrow\mathcal H^{q-1}.
+\]
+Its relative codimension is $i-1$. Closing it in $X\times X$ gives a codimension-$i$ correspondence $A$ supported over the base diagonal. On the two Leray subgroups over $U$ its action is the reverse isomorphism. Indeed over $U$ pullback, cup product with the relative cycle class and proper pushforward along the second projection induce a morphism on derived direct images with the fibre shift. On the Leray terms of base degree one this acts by the induced local system map. Terms added over omitted fibres do not affect restriction to $U$.
+
+It follows that
+\[
+                     K\xrightarrow{A} H^i(X)/S_i
+\]
+is injective. If $Ax\in S_i$ for $x\in K$, then $Ax$ restricts trivially to $F$, hence vanishes over $U$ by \eqref{low}. The reverse isomorphism and the injectivity on $K$ give $x=0$. The dimensions agree by duality. For $i=0$ use $A=0$ and $K=0$.
+
+Let $w$ be the combined source map defining $S_i$, with the Gysin inputs twisted by $(-1)$. Use its transpose under duality, the inverse of a direct sum polarization on the source, and $w$ in that order to obtain an algebraic map $R:H^q(X)\to H^i(X)$. The kernel of $R$ is exactly $K$ and the image is $S_i$. Indeed the transpose has image the annihilator of $\ker w$, and the source polarization is nondegenerate on the sub-Hodge structure $\ker w$. This uses no algebraic polarization on $X$.
+
+In bases adapted to $K$ and $S_i$, the coefficient of $t^{\dim S_i}$ in $\det(A+tR)$ is up to sign the product of the determinants of the two isomorphisms $K\to H^i(X)/S_i$ and $H^q(X)/K\to S_i$. It is nonzero. Choose a rational $t$ giving an invertible map and apply the polynomial inversion argument of Section~1. This proves $B(X)$.
+\end{proof}
+
+\section{Resolving the fibre powers}
+
+Let $M\to C$ be a surjective morphism of smooth connected projective
+varieties, with $C$ a curve and with connected smooth general fibre of
+dimension $n\ge1$. Suppose each singular fibre $F$ is integral with just
+one ordinary double point $p$ and is smooth elsewhere. Write $M_r$ for
+the $r$-fold fibre product over $C$. For each singular value and each
+nonempty $I\subseteq\{1,\ldots,r\}$ put
+\[
+ Z_I=\{(x_1,\ldots,x_r)\in M_r : x_i=p\text{ for }i\in I\}
+           \simeq F^{r-|I|}.
+\]
+The singular value is understood in the notation. Blow up the strict
+transforms of these loci in decreasing order of cardinality, including
+the singletons. Denote the result by $\widetilde M_r$.
+
+\begin{prop}\label{boundary}
+For every $r\ge1$, this construction gives a smooth projective model
+unchanged over the smooth open of the family. Centres of the same
+cardinality are disjoint at their turn. The reduced inverse image of
+the singular values is a simple normal crossings divisor. If
+$B(\Bl_p F)$ holds for each singular fibre, then $B$ holds for every
+irreducible component of this divisor.
+\end{prop}
+
+\begin{proof}
+The fibres over different points can be treated separately.
+We first describe the blow-ups locally, then identify the global
+components and construct smooth projective varieties dominating them.
+The map $M\to C$ is flat since $M$ is integral and the base is a
+smooth curve. Thus $M_r$ is flat, and is integral since its generic
+fibre is geometrically integral.
+
+\subsection*{Local charts}
+At a tuple having exactly $k\ge1$ nodal entries, take a local
+coordinate $t$ on $C$ vanishing at the singular value. By the
+holomorphic Morse lemma and smoothness at the other entries the
+analytic local model is a smooth factor of dimension $n(r-k)$ times
+the simultaneous quadratic cone
+\[
+ V_k=\{(v_1,\ldots,v_k)\in(\C^{n+1})^k:
+                      Q(v_1)=\cdots=Q(v_k)=t\},
+\]
+where $Q$ is nondegenerate and $t$ is eliminated. The relevant ideals
+are generated by the coordinates in the specified blocks, since one
+zero block already forces $t=0$. Let $P_k\subset\PP^{k(n+1)-1}$ be the
+projectivization of $V_k$. The open $t\ne0$ in $V_k$ is smooth and
+irreducible, dominated by $\{Q=1\}^k\times\C^*$ using a common
+scaling. Here $\{Q=1\}$ is irreducible even when $n=1$. This open
+has dimension $kn+1$, while the locus $t=0$ has dimension $kn$.
+The $k-1$ quadratic equations therefore define a complete intersection
+with no component confined to $t=0$ and no embedded components. It
+is generically reduced, hence integral. For $k=1$ one has $P_1=\PP^n$.
+
+Blowing up the vertex of $V_k$ gives the total space of the
+tautological line on $P_k$. On a chart put $v_i=u z_i$, with one
+coordinate of one block $z_j$ equal to one. Then
+\[
+                Q(z_i)=c\quad(1\le i\le k),\qquad t=u^2c .
+\]
+Where $c\ne0$ the chart is smooth and there are no further centres.
+Over $c=0$ let $J$ be the indices of the zero blocks of $z$. In every
+other block one can take $Q$ as a smooth coordinate, including the
+normalized block. Indeed at a nonzero isotropic vector the differential
+of $Q$ remains nonzero on the normalized chart by Euler's identity.
+If $J$ is nonempty this leaves a smooth factor, including $u$, times
+$V_{|J|}$ with parameter $c$. Otherwise $c$ is a smooth parameter.
+The remaining centres are precisely the loci of vanishing blocks in
+the smaller cone. The exceptional coordinate $u$ is independent of
+all subsequent operations.
+
+Induction now proves that each centre at its turn is smooth and
+that the final space is smooth. Two incomparable index sets give
+disjoint transforms after the blow-up indexed by their union. An
+exceptional direction there cannot vanish on every block in that
+union, and away from the centre the two loci already have empty
+intersection. At the end $t$ is, up to a unit, a product of squares
+of distinct exceptional coordinates and possibly one further
+coordinate to the first power. Thus the main transform is smooth
+and the reduced boundary has simple normal crossings. In the actual
+fibre each exceptional component has multiplicity two.
+
+For the scheme structures, the ideal of a proper nonempty subset
+$I$ of the blocks being blown up pulls back on this chart to
+\[
+             (v_i:i\in I)=(u)(z_i:i\in I),
+\]
+where each block denotes all its coordinates. The second factor is
+the strict-transform ideal, possibly the unit ideal, since its
+equations are independent of $u$ and saturation by $u$ changes
+nothing. Thus before blowing up any index set its original ideal
+pulls back to its current ideal times invertible factors from the
+earlier strict supersets. These identities can be checked in analytic
+coordinates by faithful flatness. The same calculation holds on $P_k$
+for proper nonempty subsets, and on the main fibre by imposing
+$c=0$ at each step. In particular it works for the locally reducible
+nodal curve when $n=1$. By the universal property, a dominant
+morphism making all original centre ideals invertible lifts through
+the successive blow-ups, applying the ideal identity at each step.
+
+\subsection*{The global components}
+Let $D_s(F)$ be $F^s$ blown up along the transforms of all nonempty
+node subsets in the same order, and put $D_0(F)=\mathrm{pt}$.
+The main transform is $D_r(F)$, and just before the blow-up indexed
+by $I$ its centre is $D_{r-|I|}(F)$. Indeed the earlier centres
+affecting it are the strict supersets. Their ideals restrict to
+the corresponding node ideals on the remaining factors by the
+charts above. Here we use that the strict transform of an integral
+subvariety not contained in the centre is the blow-up in the
+restricted ideal, by the surjection onto the Rees algebra of that
+ideal.
+
+Let $R_k$ denote $P_k$ blown up along the transforms of its proper
+nonempty zero-block loci in decreasing order of size. For $k=|I|$
+the final transform of the exceptional divisor indexed by $I$ is
+\[
+                         D_{r-k}(F)\times R_k .
+\]
+To verify this globally, choose regular parameters on $M$ at the
+fixed point $p$ with quadratic tangent form $Q$ for $t$. Near the
+current centre, pull back those parameters from all $I$ factors
+and divide them by local equations of the earlier exceptional
+factors in the ideal identity. The resulting functions generate
+the current ideal. Their projective ratios on its blow-up are
+independent of trivializations because the dividing factor is
+common to all coordinates. On the exceptional divisor this gives
+an algebraic map to the fixed projective space of block directions.
+In Morse coordinates the charts identify the divisor over the
+centre with the product with $P_k$. Replacing the Morse parameters
+by the chosen regular ones acts on these directions by the fixed
+linear derivatives at $p$, since terms of order at least two vanish
+in the leading directions after common division. Thus the map to
+$D_{r-k}(F)\times P_k$ is locally analytically an isomorphism and
+hence is an algebraic isomorphism. Subsequent centres meeting this
+divisor have indices strictly contained in $I$. Their restrictions
+are products with exactly the corresponding zero-block loci and
+their successive transforms, independently of the exceptional
+coordinate. This proves the formula.
+
+\subsection*{Domination}
+For a smooth projective variety $A$ with a smooth possibly
+disconnected divisor $H$, form $T_s(A,H)$ from $A^s$ by blowing
+up the transforms of all intersections of at least two coordinate
+copies of $H$, deepest first. Put $T_0=\mathrm{pt}$. Locally,
+blowing up the common intersection of vanishing coordinate equations
+$h_i$ writes $h_i=u h_i'$ with one $h_j'=1$. Iteration orders all
+the original local equations by divisibility on every terminal chart.
+The centres are smooth. The centre indexed by $I$ is
+$H^{|I|}\times T_{s-|I|}(A,H)$, since earlier supersets cut out
+precisely the same intersections in the remaining factors, with
+singleton restrictions Cartier. Therefore $B(A)$ and $B(H)$ imply
+$B(T_s(A,H))$ by induction, products and smooth blow-ups.
+
+Take first $A=\Bl_p F$ with $H$ its exceptional quadric. For a
+curve this is the normalization with two reduced points above $p$.
+The node ideal on each factor pulls back to the ideal of $H$, so
+the node-subset ideals pull back on $T_s$ to sums of principal ideals
+ordered by divisibility. They are invertible, giving a birational
+morphism to $D_s(F)$.
+
+Next take the smooth quadric $A=\{Q(v)=w^2\}\subset\PP^{n+1}$ with
+$H=\{w=0\}$. On the open where all $w_i\ne0$, the morphism
+\[
+              ([v_i:w_i])_i\longmapsto
+              [v_1/w_1:\cdots:v_k/w_k]\in P_k
+\]
+is dominant of degree two by the two possible common scalings to
+quadratic value one. On $T_k(A,H)$ locally trivialize the coordinates
+and choose $w_j$ divisible by all $w_i$. The map extends with blocks
+$(w_j/w_i)v_i$, since $v_j$ never vanishes. Each zero-block ideal
+pulls back to a sum of principal ideals generated by the indicated
+ratios, again ordered by divisibility. Hence the morphism lifts to
+$R_k$. Smooth projective quadrics satisfy $B$, including the
+zero-dimensional case componentwise. Both constructions thus give
+smooth projective dominating models satisfying $B$. Taking their
+products and applying descent under generically finite domination
+proves the assertion for every boundary component.
+\end{proof}
+\section{From one vanishing space to every power}
+
+Let $M\to C$ be as in Proposition~\ref{boundary}, and write $S$ for a smooth fibre over $U$. Suppose that the geometric generic fibre and the resolved nodal fibres satisfy $B$. Consider an orthogonal decomposition for the total cup pairing
+\[
+                     H^*(S)=P\oplus V
+\]
+of graded local systems, with $P$ constant, $V$ in degree $n$, and both pairings nondegenerate. Suppose that $P$ is spanned by restrictions from $M$ of images of algebraic maps from sources as in Theorem~\ref{base}, degree by degree. Suppose further that the Zariski closure of monodromy on $V$ is the full symplectic or orthogonal group according to parity.
+
+\begin{prop}\label{pairs}
+Under these hypotheses $B(\widetilde M_r)$ holds for all $r\ge1$.
+\end{prop}
+\begin{proof}
+The geometric generic fibre of the power satisfies $B$ by products. If an extra smooth fibre is omitted to make $U$ affine, it satisfies $B$ as well. The other boundary components are handled by Proposition~\ref{boundary}.
+
+By the first fundamental theorem for the symplectic and orthogonal groups \cite{Weyl}, the monodromy invariants in $H^*(S)^{\otimes r}$ are spanned by tensors on disjoint slots of two kinds: arbitrary classes from $P$, and the inverse form on $V$ taken in pairs of slots. One can check this over $\C$ and descend the span by linear algebra. Permuting slots may contribute Koszul signs, which do not affect the span. The diagonal of $S$ gives the sum of the inverse pairings of $P$ and $V$ with the cohomological signs. Thus in the spanning assertion we can replace the $V$ pair by the full diagonal, using $P$ inputs to subtract the other terms.
+
+For each resulting pattern, pull the input maps to the specified coordinates by the morphisms $\widetilde M_r\to M$ and multiply by the closures of the relative pair diagonals on the remaining slots. This is an algebraic map from a tensor product of the sources, with the Tate twist accounting for the pair diagonals. A tensor product of sources is again a source by products and the algebraicity of the degree projectors there. These finitely many maps lift the whole invariant space. No assertion of algebraicity of the individual vectors of $P$ is needed. Theorem~\ref{base} applies.
+\end{proof}
+
+\subsection*{The pencil}
+We prove Theorem~\ref{main}. Take $k$ large enough for very ampleness, separation of two first jets at distinct points and generation of second jets at a point. These conditions hold uniformly, for example using homogeneous polynomials of a fixed very ample embedding and tensoring with a generated remainder. The discriminant is irreducible and its general point is a section with just one ordinary double point. Indeed the singular-point incidence is a projective bundle over $A$. A singular Hessian imposes an extra condition, and the incidence of two distinct singular points has smaller dimension by first-jet separation. At a unique node the critical value is a local equation for the discriminant with nonzero differential by variation of the constant term. A general line avoids the bad strata and is transverse to this divisor. The pencil has smooth base locus by Bertini and smooth total space after blowing up the base.
+
+For $p\in A$ and an integer $m$ with $mH$ very ample, the class $kH-2E$ on $\Bl_p A$ is very ample for $k$ large, uniformly in $p$. Write it as $(k-2m)H+2(mH-E)$ and use the graph embedding of projection from $p$, where $E$ is exceptional. The transformed nodal section is smooth and ample, hence connected by weak Lefschetz, so the original section is integral, also when $n=1$. Since $B(\Bl_p A)$ holds, so does $B$ for this transform. Smooth sections have $B$ by Section~1, also at a complex realization of the geometric generic member.
+
+Take $P$ to be the image from $H^*(A)$ on $S$. It contains all nonmiddle degrees by weak Lefschetz, duality and hard Lefschetz, and its middle pairing is nondegenerate by hard Lefschetz on $A$. Its orthogonal complement $V$ is primitive. The maps from $A$ lift via the blow-down $M\to A$. On the full smooth parameter open the monodromy invariants are exactly $P$, by global invariant cycles applied using the whole incidence, a projective bundle over $A$ whose relative hyperplane class from the parameter space restricts trivially on $S$.
+
+The complement on a general line surjects on the fundamental group of the parameter open. To recall the argument, choose the hyperplane at infinity through a point of that line outside the discriminant and project along the affine line direction. The discriminant polynomial is monic after scaling in the last coordinate. Away from the discriminant of its roots this gives a locally trivial punctured-line bundle, by following the distinct roots. There is a continuous section extending over the entire affine base: take a real coordinate larger than the usual bound $1+\max|a_i|$ for roots in terms of the nonleading coefficients. Thus base loops lift to loops contractible in the full complement. The bundle open already surjects on fundamental groups by avoidance of proper complex subvarieties, proving the assertion.
+
+The Picard--Lefschetz transformations generate monodromy and their vanishing vectors form one orbit up to signs, since meridians of the irreducible discriminant are conjugate. Their span is $V$ by the invariant calculation and the Picard--Lefschetz formula. We use the algebraic generation lemmas of Deligne \cite[\S4.4, pp.~227--228]{Weil}: in odd dimension these transvections give the full symplectic group as Zariski closure. In even dimension the reflections give either finite monodromy or the full orthogonal group. Here one may rescale the form so that the vanishing vectors have square two. Equivalently take the orbit under the algebraic closure, which still spans and generates by the corresponding conjugates.
+
+For even $n$ the finite alternative is impossible for large $k$. The action on nonzero $V$ is absolutely irreducible: a nonzero stable subspace pairs nontrivially with some vanishing vector, hence contains that vector by reflection difference and then contains the orbit. For finite monodromy, pass to a connected finite \'etale cover trivializing the local system. Global invariant cycles on a smooth compactification of the pulled-back family then imply that its Hodge structure is constant. Indeed restriction from the fixed compactification surjects onto the fibre, with kernel constant by flatness. Thus the original monodromy preserves the Hodge decomposition. But $V^{n,0}\ne0$ for large $k$ by adjunction: $h^0(K_A+kH)$ grows without bound whereas the ambient contribution and $h^0(K_A)$ are fixed. Since $n>0$, conjugation gives a second type, contradicting absolute irreducibility. Proposition~\ref{pairs} proves the theorem.
+
+\begin{cor}\label{ordinary}
+For hypersurfaces in $\PP^{n+1}$, $n\ge1$, a general pencil of any degree $e\ge3$ gives $B(\widetilde M_r)$ for all $r\ge1$.
+\end{cor}
+\begin{proof}
+For $e\ge3$ the required jet conditions hold and $eH-2E$ is very ample on the blow-up at a point. The monodromy assertion here is \cite[Theorem 11.4.9]{Katz} except for cubic surfaces. Use comparison over $\C$ and the general line surjection above. For cubic surfaces the full cohomology has an algebraic basis over a finite extension of the parameter field, using the plane blow-up model. The same holds for every power. After spreading this basis, any invariant vector can be lifted by taking a linear combination over the cover and the normalized trace back, then closing the cycle. The trace recovers exactly the invariant vector. Apply Theorem~\ref{base} directly in this case.
+\end{proof}
+
+\section{Double planes}
+\begin{cor}\label{double}
+Let $F_0,F_1$ be general ternary sextics. Pull the pencil of branch curves back by a double cover $C\to\PP^1$ branched at two distinct smooth parameters, one of them infinity. The double cover of $\PP^2\times C$ branched over this pulled-back family is a smooth projective family space $M$ with at most one node in each singular fibre. The models $\widetilde M_r$ satisfy $B$ for every $r\ge1$.
+\end{cor}
+\begin{proof}
+The branch bundle has a square root since $C\simeq\PP^1$ and the degree-one bundle on the pencil pulls back to degree two. The original pencil has smooth total branch divisor and only transverse one-node degenerations by the jet argument above. The base change is unramified at the singular values. This gives smooth total space and the indicated nodes, with integral fibres. Smooth and resolved fibres have $B$ since they are surfaces.
+
+Over the affine space of sextic coefficients consider $w^2=F(x)$ on the total space of $\mathcal O_{\PP^2}(3)$. The full incidence is an affine bundle over that line bundle by evaluation at $x$. Hence its degree-two cohomology comes from the plane. Take a smooth compactification preserving this smooth incidence. Global invariant cycles on the open family of smooth surfaces give exactly the ambient line in degree two, since restriction from the compactification factors through the incidence. The orthogonal complement has signature $(2,19)$. As above a general affine line retains the monodromy. The meridians generate by simple connectivity of the ambient affine space and transversality. We again have a spanning orbit of vanishing vectors up to sign, and the finite case is impossible by the same Hodge argument. Thus the orthogonal group is full.
+
+On removing the second smooth branch parameter as well, a meridian there acts trivially on the original cohomology and exchanges sheets of the parameter cover. Multiplying by this loop if necessary realizes every original monodromy element by a closed lift. Over the affine chart we use the square root trivialization pulled from the trivialization of the pencil bundle there, via its chosen square-root line on $C$. To see the possible twisting explicitly, the section vanishing at infinity pulls back with divisor twice one point, hence is the square of a section up to a constant. Thus the family on this chart really is the pullback of the affine equation. The plane class and its powers supply the constant part. Apply Proposition~\ref{pairs}.
+\end{proof}
+
+\section{A family through prescribed K3 surfaces}
+
+\begin{thm}\label{allk}
+Fix $d\ge1$ and any finite list of smooth primitively polarized complex K3 surfaces of degree $2d$. There is a projective family $M\to C$ over a smooth connected projective curve, with smooth total space, containing the given polarized surfaces among its fibres. The smooth fibres are primitively polarized K3 surfaces of that degree. Each singular fibre has just one ordinary double point. Monodromy on the rank-$21$ primitive system is Zariski dense in the full orthogonal group. For every $r\ge1$ the model $\widetilde M_r$ of Proposition~\ref{boundary} satisfies $B$.
+\end{thm}
+
+The polarization is relative. The assertion concerns existence of one family for the list, not arbitrary families through it. In particular the assertion on $\widetilde M_r$ concerns varieties of dimension $2r+1$. It is separate from the classical assertion on the individual fibres.
+
+\subsection*{Retaining monodromy on a curve}
+We give details on the choice of curves. Let $V$ be a smooth connected open in a normal projective parameter space, with an integral local system. Pass to a smooth projective modification $P$ isomorphic over $V$. Take a very general complete-intersection curve of sufficiently ample hyperplanes on $P$. Its intersection with $V$ has the same rational Zariski closure of monodromy as $V$.
+
+Indeed for each $m\ge2$ use the connected finite \'etale Galois cover of $V$ given by reduction of monodromy modulo $m$, algebraic by Riemann existence. Normalize $P$ in that cover and resolve without altering the cover over $V$. The pulled-back hyperplane system is basepoint free, nef and big. Successive general members down to a curve are smooth and connected. At each step the restricted divisor stays nef and big by its positive top intersection, and connectedness follows from $H^1(\mathcal O(-H))=0$ by Kawamata--Viehweg vanishing and duality in dimension at least two. The resulting curve meets the open cover, so its intersection with it is connected. Thus the image on the original punctured curve surjects onto the reduction of the original monodromy for every $m$, by avoiding countably many exceptional sets. Any integral polynomial zero on the curve image therefore vanishes on the original image modulo every $m$ and hence in characteristic zero. This proves the claim, also after complexification by linear algebra on polynomial coefficients.
+
+To pass through a finite set of prescribed points remove them from $V$ and first blow up their ideals before resolving the parameter space. Choose the final hyperplane system on this smooth projective modification. Each point has a divisor above it, met by the curve by ampleness. Removing points from the original smooth open does not diminish its monodromy since the smaller open surjects on fundamental groups. The modification can be taken isomorphic away from the prescribed points and the singular locus of the original parameter space.
+
+\subsection*{Degree two}
+An ample primitive class of square two is basepoint free by \cite[Chapter 2, Corollary 3.15]{Huy}: the alternative $mE+D$ with $m\ge2$, $E$ elliptic and $D$ a smooth rational curve forces $m(E.D)=2$, hence $(mE+D).D=0$. Its complete system gives a finite map of degree two to the plane by Riemann--Roch and ampleness. This flat double cover has smooth sextic branch by smoothness and the canonical bundle formula.
+
+Use the affine space of all sextic coefficients compactified by one projective hyperplane. On its smooth-sextic open the primitive monodromy is full by the calculation in Corollary~\ref{double}. Keeping actual equations avoids ambiguity from loops changing the scale of a form. Choose actual equations for the prescribed surfaces. The affine discriminant is a cone, and at infinity avoid its projective intersection, of codimension two in the compactification. A general curve as above meets both divisors transversely away from their singularities and mutual intersection. It gives a family of sextics on the curve by homogenizing the coefficients, with smooth sextics at infinity.
+
+Take a double cover of this curve branched at all points at infinity and at one or two additional smooth values to give an even number. Such a cover exists since an even-degree divisor has a square root line bundle by divisibility of the Jacobian. The pulled-back pole divisor of the coefficient trivialization is twice a divisor, so the pulled-back coefficient line bundle has a square root with the given trivialization on the affine part, as in Corollary~\ref{double}. Use this to form the double planes. The extra branch loop preserves the full monodromy by the same sheet argument. The prescribed surfaces remain fibres and the singular fibres are transverse nodal degenerations.
+
+\subsection*{Higher degrees}
+Assume $d>1$. Use the separated moduli stack of primitively polarized K3 surfaces with at most rational double points, with a relative Picard class, and its coarse space. We use the following standard period description \cite[\S\S1.3--1.13, Proposition 2.4 and Lemma 3.6]{DFV}, \cite[Chapters 5--6]{Huy}. The coarse space is the orthogonal quotient of a component of the period domain of the primitive lattice
+\[
+       L=\mathbb U^2\oplus E_8(-1)^2\oplus\langle-2d\rangle
+\]
+with $\mathbb U$ the hyperbolic plane. The group $\Gamma$ preserves the component and acts trivially on $L^\vee/L$. The Baily--Borel boundary has codimension at least two. The root mirrors give the discriminant, generically one node on each component. The period stack agrees with the polarized stack on the smooth ample locus. On a general mirror the stabilizer maps onto the stabilizer of the contracted surface with kernel generated by the root reflection.
+
+For clarity the coarse smooth-surface locus is generically free. A very general period is stabilized only by scalars, by countability and the irreducible spanning period quadric. On a root mirror for $\delta$, the same argument on $\delta^\perp$ leaves only $1,s_\delta,-1,-s_\delta$, with $s_\delta$ the reflection. This reflection acts trivially on the discriminant group, while $-1$ does not since the group is cyclic of order $2d>2$. Consequently the contracted surface is also generically free along each discriminant component. Nontrivial inertia is closed here by separatedness and the finite unramified inertia morphism, whose identity section is open and closed. Remove its image, the discriminant and the prescribed smooth points to obtain $V$. On $V$ we have the universal family. The discriminant meets the nonfree locus only in codimension at least two in the parameter space.
+
+The primitive monodromy on $V$ surjects onto $\Gamma$: the marking cover is the corresponding open of the domain, connected since the removed complex analytic loci do not disconnect it. The group is Zariski dense in $\mathrm O(L_\Q)$. Indeed for a hyperbolic pair $e,f$ and an integral $a$ perpendicular to both, the isometries
+\[
+ x\mapsto x+(x,e)a-(x,a)e-\tfrac12(a,a)(x,e)e
+\]
+belong to $\Gamma$ by evenness, the formula on the dual lattice and the real path obtained by scaling $a$. Integral multiples of $a$ supply the full one-parameter group in the closure. Interchanging $e,f$ as well, the Lie algebra contains $e\wedge a$ and $f\wedge a$, whose brackets supply $e\wedge f$ and all bivectors on the perpendicular. A root reflection gives the other component.
+
+Apply the complete-curve construction to the Baily--Borel compactification. One can work with a modification isomorphic over the smooth locus away from the prescribed points. To avoid exceptional divisors mapping into the boundary or the coarse singular locus, choose the modification in two stages: first blow up only the prescribed points, then cut on this projective space with a sufficiently ample system. Resolve this space for the connectedness argument, using the pulled-back system. The chosen curve avoids the unmodified singular locus and the Baily--Borel boundary by codimension. It also avoids all bad subsets of codimension at least two in the discriminant calculation away from the prescribed points. If necessary normalize the curve at points above the prescribed points. More explicitly, on the resolution the pulled-back system is basepoint free, nef and big, and Bertini and the connectedness proof work there and on all the covering resolutions. Its smooth curve maps to the blow-up, meeting the exceptional locus above each prescribed point by positivity of the degree of that divisor downstairs. Elsewhere the image meets each discriminant component transversely at free one-node points, since a general curve meets a divisor of positive degree. The prescribed images are smooth K3 surfaces. Thus only finitely many parameters on the curve may require extension of the universal family at smooth surfaces with stabilizers.
+
+At the free nodal points the family has smooth total space. Here one needs the smoothing parameter itself. The morphism of deformation spaces to the local node deformation is smooth \cite[discussion following Lemma 1.12]{DFV}. To recall the differential check, on the nodal surface $Z$ one has $H^2(T_Z)=0$ by duality since reflexive one-forms extend to the K3 resolution. Locally at $\C^2/\{\pm1\}$ an invariant form is generated over invariant functions by $u\,du,v\,dv,u\,dv,v\,du$; the skew combination is $u^2d(v/u)$ or $-v^2d(u/v)$ in the two resolution charts. Thus the local-to-global sequence surjects onto the smoothing tangent. The obstruction to lifting the polarization $H$ on locally trivial deformations is contraction against $d\log H$ in $H^2(\mathcal O_Z)$, by differentiating the transition functions. This functional is nonzero: use the vector-field cocycle corresponding under the symplectic form to $d\log H$. Its pairing pulls back on the crepant resolution to the polarization square up to sign. One can therefore adjust a smoothing tangent by a locally trivial tangent to preserve the polarization. The discriminant is locally the zero of a smooth parameter, giving the ordinary Morse model on a transverse curve.
+
+At the remaining missing points take a finite cover ramified to sufficiently divisible order, unramified at the nodal values. Indeed a neighbourhood of a smooth polarized object in the analytic coarse space is a finite quotient of a marked polydisc. A punctured parameter disc lifts there after a cyclic cover killing the permutation of the sheets. The lift extends by finiteness, giving a smooth family. To make these covers simultaneously, take an $N$th root of a rational function with prescribed simple zeros at the missing points and value one at the nodal points, allowing additional zeros and poles elsewhere by Riemann--Roch. Here $N$ is a common multiple of the local orders. Normalize the cover; a simple zero ensures connectedness. Use the identity if there are no missing points. The new local families glue since on the punctured overlaps the moduli problem is free. This realizes also the prescribed isomorphism classes.
+
+Local representatives of the relative Picard class differ by pullbacks from the base by cohomology and base change. The scalar gluing obstruction vanishes in $H^2(C,\mathcal O_C^*)$ by the exponential sequence on the resulting compact Riemann surface. A sufficiently high power embeds the family in a projective bundle on the curve, and GAGA algebraizes the bundle, the embedded family and the line bundle. Compare the period and descent discussion of \cite[\S5]{OA}. The curve cover preserves the connected monodromy group since its image on the punctured base has finite index. The nodal meridians still give reflections, so the full orthogonal group persists.
+
+Finally, in all degrees, the polarization, the unit and the square of the polarization give the required constant part. Smooth fibres and resolutions of nodal fibres are K3 surfaces. Proposition~\ref{pairs} proves Theorem~\ref{allk}.
+
+\subsection*{Scope}
+The K3 result concerns resolved fibre products over one chosen curve. It gives no lift of an invariant volume after passing to a cover killing the determinant character. More generally the fixed-part hypothesis of Theorem~\ref{base} cannot be replaced in this proof by the mere existence of a Hodge splitting. For a pencil on an arbitrary ambient variety, the ambient classes on the section are fixed, but the ambient variety need not be known to satisfy $B$. That is the obstruction to using Theorem~\ref{main} as an induction proving the conjecture in general.
+\section{What changes on the determinant cover}
+
+For a family in Theorem~\ref{allk}, let $U$ be the smooth base open, $V$ the rank-$21$ primitive local system, and $C'\to C$ the connected double cover obtained by compactifying the cover of $U$ given by $\det V$. It is simply branched at each nodal parameter and nowhere else. Define $Y_r$ by normalizing $\widetilde M_r\times_C C'$.
+
+\begin{thm}\label{orientation}
+The $Y_r$ are smooth projective and satisfy $B$ for $1\le r\le20$. Suppose that the prescribed list includes a fibre $S_0$ of Picard number $20$. Choose a nonzero generator of $\bigwedge^{21}V_{S_0}$ and push it from one copy of $S_0^{21}$ into $Y_{21}$ by fibre inclusion. The resulting class $\gamma$ is algebraic and nonzero in $H^{44}(Y_{21})$. The following are equivalent.
+\begin{enumerate}
+\item $B(Y_{21})$ holds.
+\item $B(Y_r)$ holds for every $r\ge1$.
+\item On every smooth fibre $S$ the line $\bigwedge^{21}V_S\subset H^{42}(S^{21})$ is algebraic.
+\item $\gamma$ is numerically nonzero.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+In the charts of Proposition~\ref{boundary}, the base coordinate is a unit times a square, possibly times one more coordinate to the first power. Adjoining its square root and normalizing gives smooth charts: remove the square factor, take a local analytic square root of the unit and either separate two sheets or take the square root of the last coordinate. The component over the main component maps birationally to it by ramification and is isomorphic to it by finiteness and normality.
+
+Consider an exceptional component with $k$ specified nodes. Its preimage with reduced structure is dominated by
+\[
+              T_{r-k}(\Bl_p F,H_F)\times T_k(A,H)
+\]
+with $H_F$ the exceptional divisor of the resolved fibre and $(A,H)$ the auxiliary quadric pair of Proposition~\ref{boundary}. Indeed over the dense locus of exactly these $k$ nodes and common direction value $c\ne0$, normalization adjoins the square root of $c$ in $t=u^2c$. The leading quadratic forms here are defined by the same fixed choice of base parameter at the nodal value. In a projective direction chart this is precisely the choice of scaling the blocks to common quadratic value one. The resulting degree-two field is the one given by the product of affine quadrics $\{Q=1\}^k$ in that proposition. It is a field since this product is integral. The dominating morphism lifts from the smooth source to the finite cover of the component by normality: the lift exists on function fields, and elements integral over the target coordinate ring pull back to regular functions on the normal source. The finite map cannot add divisors over smaller strata. This gives the boundary models needed in Theorem~\ref{base}.
+
+The connected Zariski monodromy is unchanged after this index-two restriction and the determinant is now one, so the closure is $\SO(V)$. Its tensor invariants are generated by the inverse pairing and a volume tensor \cite{Weyl}. In fewer than $21$ primitive slots only the pairings occur. Thus the proof of Proposition~\ref{pairs} gives $B(Y_r)$ for $r<21$.
+
+If (3) holds, pick a nonzero flat volume on the cover. It is represented over the smooth base open by a relative algebraic cycle. Indeed use relative Hilbert schemes of the projective fibre power. Take finite rational combinations of effective cycles, allowing all Hilbert polynomials. There are only countably many choices of polynomials, coefficients and connected smooth strata of parameter spaces. On each such stratum the cycle class is flat and agreement with the chosen flat section persists. Since the successful images cover the smooth base curve, some successful stratum dominates. Trace along a generically finite multisection and divide by its degree. Closure gives the prescribed class on all smooth fibres by flatness of cohomological restriction. Pull this construction to the indicated slots of any open fibre power, and close in $Y_r$. The argument with pairings now works with the volume as an additional generator. This proves (2), which implies (1).
+
+For $S_0$ the primitive space splits into nineteen divisor directions and the transcendental positive plane. The latter has an algebraic volume. Indeed choose a nonscalar rational rotation of the plane, for example a product of reflections in two rational lines neither equal nor orthogonal. This preserves the Hodge line and extends by the identity on divisor classes. It is algebraic by Huybrechts \cite[Theorem 0.2]{Iso}. Its difference with its inverse gives a nonzero alternating tensor in the plane via the intersection form. Alternating with the nineteen divisors gives the required algebraic generator $v$.
+
+The tensor $v$ is monodromy invariant over the cover. By global invariant cycles it lifts to a rational cohomology class on $Y_{21}$. Since the cup pairing of $v$ with itself is nonzero by nondegeneracy of the determinant form, this lift pairs nontrivially with $\gamma$. In particular $\gamma$ is nonzero in cohomology. Now (1) implies (4) by the standard conjecture of numerical and homological equivalence under $B$ over $\C$ \cite{Kl}.
+
+Finally, (4) supplies an algebraic class of codimension $21$ on $Y_{21}$ restricting at $S_0$ to a class pairing nontrivially with $v$. Project to the primitive second cohomology in each slot and alternate. These operations are algebraic and flat on the smooth family, since the degree zero and four projections use the normalized polarization square and the remaining line projection uses the polarization. The result is nonzero at $S_0$ and thus gives a nonzero volume on every smooth fibre. This proves (3).
+\end{proof}
+
+The extra fibre $S_0$ can be prescribed in every degree. Rational positive two-planes are dense in the period domain, and the ample locus off the locally finite root mirrors is open and nonempty. A rational positive plane there gives Picard number $20$ by the period theorem and the divisor theorem. In particular one may include any given polarized surface and such a reference fibre in the same family. On a fibre of Picard number one with full special orthogonal Hodge group, (3) gives the rational Hodge conjecture on all its powers by the same invariant theorem. This last implication concerns a hypothesis. The unconditional result for $Y_r$ through $r=20$ does not provide the missing numerical pairing in dimension $43$.
+
+\begin{thebibliography}{99}
+\bibitem{DCM} M. A. A. de Cataldo and L. Migliorini, \href{https://arxiv.org/pdf/0712.0349v2}{The decomposition theorem, perverse sheaves and the topology of algebraic maps}.
+\bibitem{D2} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0/}{Th\'eorie de Hodge II}, Publ. Math. IH\'ES 40 (1971), 5--57.
+\bibitem{D3} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1974__44__5_0/}{Th\'eorie de Hodge III}, Publ. Math. IH\'ES 44 (1974), 5--77.
+\bibitem{Weil} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1980__52__137_0/}{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{DFV} A. Di Lorenzo, R. Fringuelli and A. Vistoli, \href{https://arxiv.org/pdf/2305.07574v2}{Integral Picard group of moduli of polarized K3 surfaces}.
+\bibitem{Huy} D. Huybrechts, \href{https://www.math.uni-bonn.de/people/huybrech/K3Global.pdf}{Lectures on K3 surfaces}, Cambridge University Press, 2016.
+\bibitem{Iso} D. Huybrechts, \href{https://arxiv.org/pdf/1705.04063}{Motives of isogenous K3 surfaces}.
+\bibitem{Katz} N. Katz and P. Sarnak, \href{https://web.math.princeton.edu/~nmk/RMFEM.pdf}{Random Matrices, Frobenius Eigenvalues, and Monodromy}, AMS, 1999.
+\bibitem{Kl} S. Kleiman, The standard conjectures, in \emph{Motives}, Proc. Sympos. Pure Math. 55, Part 1, 1994, 3--20.
+\bibitem{OA} OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026/build/paper.tex}{Algebraic Kuga--Satake correspondences and Hodge conjectures on a K3 quadratic locus}, preprint.
+\bibitem{RM} J. Ram\'on-Mar\'i, \href{https://arxiv.org/pdf/math/0703005}{On the Lefschetz standard conjecture}.
+\bibitem{T1} S. Tankeev, \href{https://doi.org/10.1070/IM2010v074n01ABEH002484}{On the standard conjecture of Lefschetz type for complex projective threefolds}.
+\bibitem{T2} S. Tankeev, \href{https://doi.org/10.1070/IM2014v078n01ABEH002684}{On the standard conjecture for complex 4-dimensional elliptic varieties and compactifications of N\'eron minimal models}.
+\bibitem{Weyl} H. Weyl, \emph{The Classical Groups}, Princeton University Press, 1946, Chapter II.
+\end{thebibliography}
+\end{document}

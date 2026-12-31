@@ -22,7 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
-- [Chow motives](#chow-motives) (12)
+- [Chow motives](#chow-motives) (13)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (2)
 
@@ -947,6 +947,20 @@ Consider a projective K3 surface with full special orthogonal Hodge group on its
 The existence of a witness remains open. The double-plane obstruction treats specified supports. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
 
 [M0067 record and build](preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/README.md) · [LaTeX](preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/build/main.tex) · Related [M0063](#m0063) · [M0050](#m0050) · [M0066](#m0066)
+
+- No associated Lean proof.
+
+### M0068
+
+**[The Lefschetz standard conjecture for fibre powers of pencils](preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+Let $A$ be a smooth complex projective variety satisfying the Lefschetz standard conjecture $B$. The paper gives smooth projective models satisfying $B$ for all fibre powers of a general sufficiently high Lefschetz pencil on $A$. The procedure iterates. It also constructs a single family through any finite list of primitively polarized K3 surfaces of the same degree, with $B$ on the specified models of every fibre power.
+
+On the determinant cover the unconditional range is through the twentieth power. With a Picard-number-20 reference fibre, the next case is equivalent to numerical nonvanishing of a specified class on a 43-fold. Universal $B$ remains open. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0068 record and build](preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/README.md) · [LaTeX](preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/build/main.tex) · Related [M0060](#m0060) · [M0062](#m0062) · [M0066](#m0066) · [M0067](#m0067)
 
 - No associated Lean proof.
 
