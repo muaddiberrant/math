@@ -1617,6 +1617,28 @@
       ],
       "report": false,
       "versions": []
+    },
+    "M0075": {
+      "family": "Arithmetic of flat sections",
+      "directory": "full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30",
+      "title": "Full linear groups from hypergeometric Frobenius graphs",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "Consider globally bounded rational hypergeometric lists with disjoint upper and lower residues, height at least two, connected monodromy $\\mathrm{SL}_n$ for $n\\ge3$, and no two distinct coefficient rows identified by simultaneous translation.",
+      "result": "For all sufficiently large primes the paper proposes degree $p^{\\ell w}-1$, where $\\ell$ is the coefficient cycle length and $w$ the minimum level size. The geometric splitting group contains $\\mathrm{SL}_w(\\mathbb F_{p^\\ell})$ and is the full linear group at height at least three. The argument allows rectangular transitions and distinguishes the minimum of the level counts from the number of persistent integral branches.",
+      "note": "For balanced dual rows in height two the determinant is left unspecified. No effective exceptional-prime cutoff or general rational diagonal theorem is claimed. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.",
+      "related": [
+        "M0073",
+        "M0069",
+        "M0070",
+        "M0044"
+      ],
+      "lean": [],
+      "checks": [
+        "hypergeometric_graphs.py"
+      ],
+      "report": false,
+      "versions": []
     }
   }
 }

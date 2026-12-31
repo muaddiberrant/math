@@ -24,7 +24,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
-- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (7)
+- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
 
 ## Logarithmic connections
 
@@ -1147,3 +1147,18 @@ The full Lam–Litt conjecture remains open in this work. Proposition 9.1 assume
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [horizontal_tensors.py](checks/horizontal_tensors.py), [horizontal_lifts.py](checks/horizontal_lifts.py), [horizontal_legendre.py](checks/horizontal_legendre.py)
+
+### M0075
+
+**[Full linear groups from hypergeometric Frobenius graphs](preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+Consider globally bounded rational hypergeometric lists with disjoint upper and lower residues, height at least two, connected monodromy $\mathrm{SL}_n$ for $n\ge3$, and no two distinct coefficient rows identified by simultaneous translation. For all sufficiently large primes the paper proposes degree $p^{\ell w}-1$, where $\ell$ is the coefficient cycle length and $w$ the minimum level size. The geometric splitting group contains $\mathrm{SL}_w(\mathbb F_{p^\ell})$ and is the full linear group at height at least three. The argument allows rectangular transitions and distinguishes the minimum of the level counts from the number of persistent integral branches.
+
+For balanced dual rows in height two the determinant is left unspecified. No effective exceptional-prime cutoff or general rational diagonal theorem is claimed. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.
+
+[M0075 record and build](preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/README.md) · [LaTeX](preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/build/main.tex) · Related [M0073](#m0073) · [M0069](#m0069) · [M0070](#m0070) · [M0044](#m0044)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [hypergeometric_graphs.py](checks/hypergeometric_graphs.py)

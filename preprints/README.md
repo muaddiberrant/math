@@ -196,6 +196,8 @@
 
 [M0074](../preprints/one-horizontal-solution-and-the-lam-litt-integrality-conjecture-2026-12-30/README.md) · [One horizontal solution and the Lam–Litt integrality conjecture](../preprints/one-horizontal-solution-and-the-lam-litt-integrality-conjecture-2026-12-30/paper.pdf)
 
+[M0075](../preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/README.md) · [Full linear groups from hypergeometric Frobenius graphs](../preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

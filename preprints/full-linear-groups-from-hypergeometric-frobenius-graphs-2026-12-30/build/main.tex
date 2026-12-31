@@ -1,0 +1,513 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1in,vmargin=1.04in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Full linear groups from hypergeometric Frobenius graphs}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lct}{\operatorname{lct}}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PSL}{\mathrm {PSL}}
+\newcommand{\PGL}{\mathrm {PGL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\bF}{\overline{\mathbb F}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\wk}{\mathop{\bigwedge}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\GLm}{\operatorname{GL}}
+\newcommand{\SLm}{\operatorname{SL}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Endo}{\operatorname{End}}
+\title[Linear groups from hypergeometric Frobenius graphs]{Full linear groups from hypergeometric\\ Frobenius graphs}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+The hypergeometric relation graph gives upper bounds for the algebraic degree and splitting group of a power series reduced modulo a prime. We propose sharp bounds for globally bounded nonresonant lists whose connected monodromy is the full special linear group, subject to a condition on simultaneous translations. If the smallest level has size $w$ and the cycle has length $\ell$, the proposed degree is $p^{\ell w}-1$ for all sufficiently large primes. At height at least three the geometric group is $\GL_w(\F_{p^\ell})$. The argument treats changes of level size by recovering jets from projective coordinates. It separates the minimum number of surviving states in a Frobenius cycle from the number of fixed local branches with bounded denominators.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statements and examples}\label{intro}
+Take disjoint rational multisets $A,B$ in $(0,1]$ of size $n\ge3$, with $h\ge2$ copies of 1 in $B$ including the factorial. Write
+\[
+ F(z)=\sum_{j\ge0}\frac{\prod_{\alpha\in A}(\alpha)_j}
+                           {\prod_{\beta\in B}(\beta)_j}z^j,
+ \qquad
+ L=\prod_{\beta\in B}(\theta+\beta-1)
+          -z\prod_{\alpha\in A}(\theta+\alpha),
+ \qquad \theta=z\,\frac{\dd}{\dd z}.
+\]
+Use the least common denominator $d$ and write $\la x\ra\in(0,1]$ for a residue representative. For a unit $u\bmod d$ write $R(u)=(\la uA\ra,\la uB\ra)$, retaining multiplicities. A row means one such pair, with permutations within a list immaterial. In each row read a unit rise at each upper and a unit fall at each lower, in increasing order. Assume the following.
+\begin{enumerate}
+\item Every walk is nonnegative. This is Christol's global boundedness condition \cite[Proposition 1 bis]{Chr}. In particular by reflection every maximum is $h$.
+\item The connected Zariski monodromy on the solutions is $\SL_n$ in its standard representation.
+\item No two distinct rows differ by simultaneous translation of their lists modulo one.
+\end{enumerate}
+We count translated lists with all multiplicities. The third condition is automatic when 1 is the unique lower label of largest multiplicity. The second condition is testable by the hypergeometric monodromy results of \cite{BH}.
+
+For a prime $p\nmid d$, use the cycle $R_i=R(p^{-i})$, starting at $R_0$, of least period $\ell$. Subscripts on the cycle are read modulo $\ell$. Let $m_i$ be the number of returns to zero in the $i$th walk, including the terminal return at 1. Take
+\begin{equation}\label{width}
+             w=\min_i m_i,\qquad q=p^\ell .
+\end{equation}
+Here $w$ is the graph width and $q$ is the residue cardinality in Caruso--F\"urnsinn--Vargas-Montoya \cite[\S3.2]{CFV}. We give the digit calculation explicitly. The minimum compares level counts. The labels of the returns can change at every step of the cycle.
+
+\begin{thm}\label{large}
+For all sufficiently large $p$, the degree of the reduction $\bar F$ over $\F_p(z)$ is exactly
+\[
+                              q^w-1.
+\]
+Its geometric splitting group over $\bF_p(z)$ is a subgroup of $\GL_w(\F_q)$ containing $\SL_w(\F_q)$. It is the whole $\GL_w(\F_q)$ unless \emph{both} of the following occur:
+\begin{enumerate}
+\item $2w=n$,
+\item the cycle contains two distinct rows related by simultaneous negation followed by simultaneous translation.
+\end{enumerate}
+In particular the full group conclusion holds for $h\ge3$. In the full group cases the arithmetic splitting group is
+$\GL_w(\F_q)\rtimes\Gal(\F_q/\F_p)$ with field action.
+\end{thm}
+
+In the exceptional case the special linear group suffices for the degree. We leave the determinant there unspecified. The second condition in that case will be called a dual pair of rows.
+
+For $h\ge3$ the theorem gives a case of the uniformization in \cite[Conjecture 2.2.6]{CFV}. In fact take the number field fixed in $\Q(\zeta_d)$ by the stabilizer of the lists under multiplication. Its residue field at each good prime is $\F_q$ by the cyclotomic Frobenius formula. Take the finitely many groups $\GL_w$ of that number field, embedded in $\GL_n$ by adjoining an identity block. Integral reduction gives all the indicated linear groups, since an invertible residue matrix can be lifted with determinant a local unit. The same conclusion applies when the exceptional case never occurs. We use this as a partial result on the arithmetic conjecture. It gives no construction of a rational diagonal.
+
+\subsection{Example with arbitrarily large changes in level size}
+Let $r\ge4$ be an integer prime to 3 and $h\ge2$. Consider the generating series of
+\begin{equation}\label{rot}
+          u_j=\frac{1}{4^{rj}}\binom{2rj}{rj}
+                       \left(\frac{(1/3)_j}{j!}\right)^{h-1}.
+\end{equation}
+It is a diagonal, by taking the $r$th section of the algebraic series $(1-z)^{-1/2}$ and multiplying coefficientwise by $h-1$ copies of $(1-z)^{-1/3}$. The product of these algebraic inputs in separate variables has the required diagonal, and one may apply the rational lift of Denef--Lipshitz \cite{DL}. Its full lower list consists of $1/r,\ldots,r/r$ together with $h-1$ extra copies of 1. Its uppers are $(2i+1)/(2r)$, $0\le i<r$, and $h-1$ copies of $1/3$. The lists are disjoint. The midpoint and grid lists are separately preserved by every unit. The extra upper becomes either $1/3$ or $2/3$. Thus the walks are nonnegative with widths
+\[
+             m_+=1+\lfloor r/3\rfloor,\qquad
+             m_-=1+\lfloor2r/3\rfloor
+\]
+in the two respective rows.
+
+Here the lower label 1 is uniquely repeated. No nonzero simultaneous translation can stabilize the two lists. Thus the reflection subgroup is irreducible by \cite[Theorem 5.3]{BH}. Imprimitivity in this case would make the group monomial by \cite[Theorem 5.8 and proof]{BH}, impossible since a local power at zero has a nontrivial unipotent block. The reciprocal alternative in \cite[Theorem 6.5]{BH} is excluded because the repeated lower label would require negation without translation, and the extra upper $2/3$ is missing. The connected group is therefore $\SL_{r+h-1}$. At $p\equiv2\bmod3$ the cycle has length two. As $m_+<m_-$ and $m_++m_-\le n$, Theorem~\ref{large} gives the full $\GL_{m_+}(\F_{p^2})$. At $p\equiv1\bmod3$ it gives $\GL_{m_+}(\F_p)$. These conclusions are for sufficiently large primes.
+
+
+\subsection{A fixed local branch and a changing state}\label{fixed}
+For a distinct lower label $\beta$, let $d_\beta(u)$ denote the level just after the last fall at $\la u\beta\ra$ in row $R_u$. This is the deficit for the normalized local eigenline of exponent $1-\beta$ in \cite[\S\S9--10]{M69}. Indeed rotate the closed walk to put those falls last. The minimum drops by exactly the old level after them. Integer shifts preserve the order between different residue sites for sufficiently large primes.
+
+The number of distinct labelled Puiseux eigenlines integral at $p$ is
+\begin{equation}\label{intersection}
+   \left|\bigcap_i\{\beta:d_\beta(p^{-i})=0\}\right|,
+\end{equation}
+whereas \eqref{width} is the minimum of the cardinalities of the same sets. For the first assertion, after removing the power $z^{1-\beta}$ the coefficients have the labels shifted by $1-\beta$. At level $p^j$ the minimum count for their valuation is $-d_\beta(p^{-j})$. For a prefix of length $p^s$ these minima for $1\le j\le s$ can be realized simultaneously. At each step fix the previous remainder modulo $p^{j-1}$. In units of $p^j$, the $p$ possible new remainders have spacing $1/p$. Choose one in the middle half of a minimizing interval of length at least $1/d$. The bounded shifts displace the endpoints by $O(p^{-j})$ and preserve this middle half for large $p$. Later levels than $s$ do not contribute. Thus the logarithm to base $p$ of the largest coefficient norm in the prefix is exactly
+\[
+                       \sum_{j=1}^s d_\beta(p^{-j}).
+\]
+This is the jump calculation of \cite{M69}. In particular even allowing bounded denominators separately at $p$ gives the same intersection. In a log-free linear combination the supports of distinct normalized eigenlines with their powers put back are disjoint.
+
+For \eqref{rot} at $p\equiv2\bmod3$ a label $j/r$, $0<j<r$, would have to be before $1/3$ in the first row and before $2/3$ in the second, tracking the actual multiplication of the label. In particular when $p\equiv-1\bmod 6r$ this requires both $j/r<1/3$ and $1-j/r<2/3$, which is impossible. In these classes only the branch at 1 persists, while $w$ grows without bound.
+
+There is a small example avoiding repeated lower labels altogether if one asks only for integrality at the chosen primes. Use upper and lower numerators
+\[
+             (1,2,7),\quad (4,5,8)\qquad\text{over }8
+\]
+and $p\equiv3\bmod8$. The two rows have nonnegative walks and the following post-fall levels at the original labels:
+\[
+ \begin{array}{c|ccc|c}
+ u&4&5&8&\text{number of zeros}\\ \hline
+ 1&1&0&0&2\\
+ 3&0&1&0&2 .
+ \end{array}
+\]
+Thus the graph width is two but exactly one characteristic-zero local Puiseux solution up to scalar has bounded coefficients at $p$. Here the three eigenvalues are distinct, and the standard series is integral at all sufficiently large primes in this progression. The example concerns the comparison at the end of \cite[Proposition 3.2.5(4), proof using (3.0.3)]{CFV} if the solutions being counted are the characteristic-zero branches reducible modulo $p$. It shows that the minimum cannot bound that count from below in the stated direction $w\le\#\text{branches}$. One has the reverse inequality from \eqref{intersection}. The dimension of the solution space of the \emph{reduced} differential equation over the field of differential constants is a different count. The graph upper bounds of \cite[Theorems 3.2.8 and 3.2.12]{CFV} are unaffected by this distinction.
+
+\subsection{Plan}
+We work uniformly over any fixed cycle, since only finitely many cycles are possible. Each level contributes a rectangular matrix. Using the differential equation we show that the return to a smallest level has full rank. In the nonabelian case we first obtain a large derived group through bounded-degree polynomial tests. For the determinant we use the common-zero argument of \cite{Jumps}, extended to projected exterior powers and dual pairs. The one-digit multiplicity method in \cite{M44} is a useful starting point. Successive positive orders in a long cycle can be multiples of $p$, so multiplicity estimates must also follow the intermediate levels.
+
+\section{The differential systems and the digit matrices}\label{systems}
+For a row $R_i$ write $A_i,B_i$ for its lists. Order the marked positions as $0=b_0<b_1<\cdots<b_{m_i-1}<1$, representing the final return by 0. For each $b$ in this list form $F_{i,b}$ from the unshifted hypergeometric series by adding 1 to every label at most $b$ on both lists. Write $\mathbf F_i$ for the column of these series.
+
+\begin{lem}\label{proj}
+There is a fixed rational matrix $U_i(z)$ of size $m_i\times n$ and rank $m_i$ which takes Euler jets of the original equation on row $i$ to all these observations. Its first row selects the function itself.
+\end{lem}
+\begin{proof}
+Put $b_*=b_{m_i-1}$ and form $C$ by shifting only the lower entries at most $b_*$. Then
+\[
+  F_{i,b}=\frac{Q_b(\theta)}{Q_b(0)} C,\qquad
+  Q_b(X)=\prod_{\substack{a\in A_i\\a\le b}}(X+a)
+           \prod_{\substack{\beta\in B_i\\b<\beta\le b_*}}(X+\beta).
+\]
+This follows coefficientwise. The degrees are equal by the return condition and are at most $n-h$. These polynomials are independent. In a relation evaluate successively at $-b_j$ in descending order, $j>0$. All earlier polynomials vanish there, and the one indexed by $b_j$ does not. The polynomial indexed by 0 remains nonzero.
+
+The map from $C$ to $F_{i,0}$ gives an isomorphism of differential systems in characteristic zero. The original equation and the equation for $C$ are irreducible by disjointness. The transformation takes one nonzero solution to one, and continuation spans their solution spaces. Taking derivatives gives a rational gauge over $\Q(z)$ by reducing higher derivatives with the equation for $C$. It is invertible by this isomorphism. Composing with its inverse gives $U_i$.
+\end{proof}
+
+Each individual row has connected monodromy $\SL_n$. Indeed the Betti companion matrices for different rows are coefficient conjugates, and the algebraic closure of monodromy commutes with conjugation. We need the following observation on the extreme multiplicities.
+
+\begin{lem}\label{ends}
+The integer $m_i$ is one extreme multiplicity of the polarizable hypergeometric variation, taking the same orientation throughout. Its width is $h-1$. In particular $1\le m_i<n$. For a dual pair of rows $m_i+m_j\le n$, with strict inequality for $h\ge3$.
+\end{lem}
+\begin{proof}
+Apply \cite[Theorem 1]{Fed} with zero labels $1-\beta$ for $\beta\in B_i$ and infinity labels $1-a$ for $a\in A_i$. The indicated degrees are the levels after the falls in the reversed word with both types of steps exchanged. Equivalently these are the levels immediately before rises of the original word. The multiplicity at the minimum is the number of returns to zero, and every level from 0 to $h-1$ occurs. These are intrinsic up to shift \cite[Proposition 1.13]{Del}. Finite twists leave the multiplicities unchanged and duality reverses them.
+\end{proof}
+
+
+\subsection{From crossings to matrices}
+Use $[p]$ for entrywise Frobenius on functions, including the variable. For all sufficiently large $p$ the reduced series satisfy
+\begin{equation}\label{matrixeq}
+               \mathbf F_i=M_i\,\mathbf F_{i+1}^{[p]},
+            \qquad M_i\in\Mat_{m_i\times m_{i+1}}(\F_p[z]),
+            \qquad \deg (M_i)_{ab}<p.
+\end{equation}
+Here is the precise digit rule. For an input label $\gamma$ with any of the indicated shifts let $\gamma^*=\la p^{-1}\gamma\ra$, using multiplication of residues, and put
+\[
+               j_\gamma=p\gamma^*-\gamma\in[0,p-1].
+\]
+If the coefficient index is $pN+r$, $0\le r<p$, count the factors divisible by $p$ in each rising factorial. They supply $p^{N+\epsilon}(\gamma^*)_{N+\epsilon}$ with $\epsilon=[r>j_\gamma]$. In the ratio with the coefficient of index $r$ the units from the complete blocks cancel modulo $p$. Hence the coefficient at $pN+r$ is the coefficient at $r$ times the one at $N$ with labels $\gamma^*+\epsilon$, times a unit congruent to 1. This equality before reduction is valid in $\Q_p$.
+
+The valuation at each power $p^a$ contributes the walk count at the corresponding remainder, with thresholds $p^a\la p^{-a}\gamma\ra-\gamma$. Distinct sites keep their order for large $p$. Equal sites carry only one sign. Thus all the level contributions are nonnegative and a positive first count forces zero modulo $p$. For the first count to vanish, $r$ must lie in the initial interval through the first upper threshold, or in an interval from just after the last threshold of a marked lower site through the next upper threshold. Each interval has length $\gg p$ and all its coefficients at indices $r$ are units. In these cases $\epsilon$ shifts exactly the labels in a prefix ending at a return of the successor row. This proves \eqref{matrixeq} with the polynomial of each block keeping the original powers of $z$. Compare \cite[Proposition 3.2.6]{CFV}.
+
+Write $P_{ij}$ for the entries along the first row of $M_i$. Let $J_i$ be the $n\times m_{i+1}$ matrix whose columns consist of the first $n$ Euler jets of the $P_{ij}$, including derivative order zero. Then
+\begin{equation}\label{factor}
+                  L_i P_{ij}=0,\qquad M_i=U_i J_i ,
+\end{equation}
+where $L_i$ is the unshifted row equation. Indeed apply the characteristic-zero identities $L_i F_{i,0}=0$ and $\mathbf F_i=U_i\operatorname{jet}F_{i,0}$ after reduction. Frobenius powers are killed by differentiation. After clearing fixed denominators one has polynomial relations of degree $O(p)$ on $\mathbf F_{i+1}^{[p]}$. Separating indices modulo $p$ would give bounded-degree linear relations on $\mathbf F_{i+1}$. These are impossible for all large $p$. In characteristic zero these observations are linearly independent over $\C(z)$ by the full rank of $U_{i+1}$ and the dense orbit of a nonzero solution under $\SL_n$. For a fixed degree bound take a nonzero coefficient minor of the finitely many series times powers of $z$ in question. It remains nonzero for large primes. This argument requires the separate rank test on the observations, even when the number of states changes.
+
+The columns of $J_i$ are independent at every finite ordinary argument $z\ne0,1$. Indeed the block polynomials $P_{ij}$ are independent by disjoint supports. A nonzero linear combination with all these jets zero at such a point would vanish to order at least $n$, impossible for a solution of degree below $p$ by the leading derivative. Left inverses over $\F_p(z)$ can therefore be chosen with heights $O(p)$ by minors.
+
+\section{Two transfer principles}\label{transfer}
+We use a first-order rational system over $\Q(z)$, its tensor, dual and exterior systems, and their reductions. One can work away from the poles of the fixed matrices and then omit finitely many primes. A solution in a finite separable extension of $k=\bF_p(z)$ is called horizontal. On a cover use the unique extension of the derivation. For a matrix of columns this condition applies to each column.
+
+\begin{lem}[Ordinary-point transfer]\label{lift}
+Suppose a fixed list of algebraic identities in a solution tuple and its derivatives is impossible identically in characteristic zero under prescribed generic algebraic open conditions. Allow finitely many auxiliary constant parameters, polynomial equations on the initial values and nonvanishing conditions at an ordinary point. Then the same impossibility holds for horizontal solutions as above in all sufficiently large characteristics, provided the open conditions may be imposed simultaneously at an ordinary unramified point. In particular one may test identities with rational-function coefficients of bounded height, and the identity of vanishing of every minor of a fixed size in a differential matrix.
+\end{lem}
+\begin{proof}
+If not, take an ordinary unramified point of the extension in each of infinitely many characteristics, avoiding all poles and the closed sets excluded by the open conditions. Use the point, tuple values, and constant parameters as unknowns. Use a variable for the inverse of every required nonzero quantity. Rational functions of bounded height are specified by polynomial numerators and denominators of bounded degree. To express an identity on a germ, impose vanishing at the point of all its iterated derivatives computed with the rational system, clearing denominators. This gives polynomial equations over a fixed localization of $\Z$ in finitely many variables. In positive characteristic only necessity of the derivative equations is used. If there were no complex solution a finite combination of equations would yield 1 over $\Q$ by the Nullstellensatz and linear algebra. This contradicts solvability in infinitely many characteristics. The complex initial problem gives an analytic germ satisfying the identities by Taylor expansion, a contradiction.
+\end{proof}
+
+For a fixed row all the following solution types have Zariski dense orbits on the indicated spaces in characteristic zero:
+\begin{itemize}
+\item independent $w$-frames of solutions in their jet system, on the space of $n$ by $w$ matrices,
+\item their nonzero wedges, on the cone of decomposable $w$-vectors in $\wk^w \C^n$.
+\end{itemize}
+Indeed $w<n$, so one can adjust the determinant on a complement. At an ordinary point continue the solution tuple around loops. A rational-coefficient equation holding on the germ must hold on the entire orbit in that fibre. In particular bounded-degree polynomial relations in the entries of the projected frame $U_i X$ are excluded by Lemma~\ref{lift}, except identities valid on all $m_i\times w$ matrices. For wedges the same applies modulo equations of the cone. One may work in a fixed rational basis of its bounded-degree coordinate space, and clear denominators. The same conclusions on projective orbits suffice for homogeneous tests.
+
+It follows that every product in \eqref{matrixeq} going from a level of size $w$ backwards to another level, with the successive Frobenius powers on the matrices, has column rank $w$. More precisely, start with $Y_b=I_w$ at such a level and for earlier $i$ put
+\begin{equation}\label{jets}
+       X_i=J_i Y_{i+1}^{[p]},\qquad
+       Y_i=U_i X_i=M_iY_{i+1}^{[p]}.
+\end{equation}
+The rank of $Y_{i+1}$ gives an independent horizontal frame $X_i$ by \eqref{factor}. Projection has rank $w$ by the bounded-minor test. This reasoning is needed only for bounded lengths, at most $\ell$, in the proof.
+
+\begin{lem}[Hits in codimension two]\label{hit}
+Consider rational horizontal solution tuples with projective heights $O(N_p)$ where $N_p\to\infty$. Suppose their characteristic-zero counterparts have dense projective orbits on a fixed irreducible projective variety $X$ and that the differential system preserves its affine cone. A specified closed subvariety $Z$ of codimension at least two in $X$ is hit at $o(N_p)$ ordinary geometric points. Here $X,Z$ are fixed over $\Q$ with fixed defining equations. For multiplicative projective tuples one can use the Segre embedding. The assertion is unchanged by fixed rational gauges and exclusion of a bounded set of further points.
+\end{lem}
+\begin{proof}
+Use homogeneous coordinates $Y$ for the horizontal system $Y'=B Y$. Take the homogeneous coordinate ring of $X$ and the ideal of $Z$ in it. For some small $\epsilon>0$, for fixed sufficiently large $D$ set $T=\lfloor\epsilon D^2\rfloor$. Find a nonzero form $R(z,Y)$ on the cone, homogeneous of degree $D$ and of $z$-degree at most $T$, for which
+\[
+              \cD^j R|_{\A^1\times Z}=0
+                     \qquad (0\le j<T).
+\]
+Here $\cD=Q(z)(\partial_z+\sum_i(BY)_i\partial_{Y_i})$ with a common polynomial denominator $Q$. If $m=\dim X\ge2$ the number of variables is $\gg TD^m$ by the Hilbert polynomial. The number of conditions is $O(T^2D^{m-2})$ as the $z$-degree grows by a bounded amount per iterate. The comparison proves existence. The claim is immediate for empty $Z$.
+
+Choose the form over $\Q$, working with ideal memberships so the conditions reduce at large primes. Lemma~\ref{lift} excludes identical vanishing of its evaluation. Write the horizontal vector as a rational scalar times a primitive polynomial tuple of maximum degree $O(N_p)$. At a point where the scalar has neither a zero nor a pole, every indicated hit gives a zero of order at least $T$ of the evaluation on the polynomial tuple for $p>T$. At other ordinary points one may use a local horizontal representative of the same projective solution with at least one unit entry. Indeed, if the common lowest order is $j$, the horizontal equation with regular coefficients forces $p\mid j$. Divide out the $j$th power of the local parameter without affecting horizontality. Homogeneity and the unit comparison with the polynomial tuple give the same vanishing. The total polynomial degree is at most $T+O(DN_p)$ with the constant independent of $D$. Divide by $T N_p$, take the upper limit as $p$ grows and let $D$ tend to infinity.
+\end{proof}
+
+
+\section{Recovering jets from ratios}\label{ratios}
+In the rational field $k=\bF_p(z)$ write $\htp$ for projective height of a tuple of rational entries, the maximum polynomial degree after clearing common factors. For one rational function take the height of the pair with 1. A rational ratio of entries has height bounded by the height of the tuple, and any fixed number of derivatives increases the bound by at most a constant factor. These statements follow from the quotient rule. We use $O(B+1)$ to include fixed rational coefficients.
+
+For a rational row $\lambda$ on a system $Y'=A Y$, the row of the derivative of $\lambda Y$ is $\lambda'+\lambda A$. The span over the function field of successive such rows stabilizes as soon as its rank stops increasing. In characteristic zero its common kernel has a horizontal basis locally at an ordinary point of constant rank, since this kernel is a differential submodule. These facts apply also when the row has coefficients meromorphic on a smaller disc.
+
+\begin{lem}\label{ratioframes}
+Suppose $w\ge2$, $X$ is a rational horizontal independent $w$-frame on row $i$ and $Y=U_iX$. Then
+\[
+                           \htp X=O(\htp Y+1)
+\]
+for all sufficiently large primes, with height on the whole matrix.
+\end{lem}
+\begin{proof}
+Take the first two scalar solutions $f,g$ in the first row and put $r=f/g$. Neither function is identically zero. In characteristic zero the equations on an unknown $y$
+\[
+                              L_i y=L_i(ry)=0
+\]
+have common solution space exactly the span of $g$. Indeed the functions of a fundamental basis of $L_i$ are algebraically independent over $\C(z)$, since continuation gives the dense standard group action on a nonzero row. If $ry=h$ is a solution then $fy=gh$ in these independent linear forms. The two forms $f,g$ are independent, so unique factorization gives the assertion.
+
+Using the first equation to express the second on the jet space, take its row and the next $n-1$ derivative rows. Their generic rank is $n-1$ by the stabilization argument. The same is true on every horizontal independent pair in the reductions for large $p$ by Lemma~\ref{lift}. Indeed the minors are fixed rational expressions in the two jets, including when $r$ and its derivatives are computed from them. The pair itself supplies a vector in the kernel. Thus the ratios of all jet entries of $g$ to $g$ are obtained by minors using a fixed number of derivatives of $r$. They have heights $O(\htp Y+1)$. For each other column divide its scalar solution by $g$. These ratios are already available from $Y$. Differentiate the product with $g$ to recover all entries of $X$ divided by $g$ with the same height bound.
+\end{proof}
+
+Let $Z=\bigwedge^w X$ denote the wedge of the $w$ columns, viewed as one vector of minors. Put $R=\binom nw$. The exterior system is irreducible in characteristic zero, so for any nonzero fixed observation row $\lambda(z)$ in that system, the first $R$ successive observation rows have rank $R$. Indeed a generic kernel would be a differential submodule. A nonzero minor persists on reduction, outside a bounded set of points. In particular for the scalar $f=\lambda Z$,
+\begin{equation}\label{logheight}
+              \htp Z=O\big(\htp(f'/f)+1\big)
+\end{equation}
+for rational solutions with $f\ne0$. Recover all the derivatives divided by $f$ from the logarithmic derivative, then solve the linear system.
+
+\begin{lem}\label{ratiowedge}
+If $m_i>w$ and $X$ is as above, now allowing $w=1$, then
+\[
+     \htp\big(\textstyle\bigwedge^w X\big)
+                  =O\left(\htp\big(\textstyle\bigwedge^w(U_i X)\big)+1\right).
+\]
+\end{lem}
+\begin{proof}
+Choose $w+1$ independent rows of $U_i$. Let $\lambda,\mu$ be the wedge rows using the first $w-1$ of these and respectively the $w$th and $(w+1)$st. For $Z=\bigwedge^w X$, the ratio $r=(\lambda Z)/(\mu Z)$ is available. Neither observation vanishes identically in large characteristic by transfer. We claim that the observation $\lambda-r\mu$ and its successive derivative rows on the exterior system have rank $R-1$.
+
+First work in characteristic zero. A second horizontal solution $Z'$ in their common kernel would give
+\[
+                  (\lambda Z)(\mu Z')=(\mu Z)(\lambda Z').
+\]
+Continue at a general point. Write $v,v'$ for the wedge vectors at that point, with $v$ nonzero decomposable and $v'$ arbitrary. By density of $\SL_n$ the two contractions of $v,v'$ against \emph{any} common $w-1$ covectors must be proportional whenever the first contraction is nonzero. In fact one may first vary the ordered $w+1$ independent covectors in the identity by the group. If $w+1=n$ one rescales one covector to correct the determinant. The identity is homogeneous in each of these covectors, so extends to all tuples. Vary the last two covectors freely to obtain the assertion.
+
+For $w=1$ this already proves proportionality of $v,v'$. Otherwise fix $w-2$ general covectors, leaving a pair of bivectors. The first induces a linear map of rank at least two. Two linear maps with pointwise proportional outputs, one of rank at least two, are scalar multiples. Indeed test on two vectors giving independent outputs and on their sum, then pair each further vector with one of the two, including vectors of the kernel. The proportionality ratio for the original contractions is thus independent of the remaining covector. This applies to each of the $w-1$ slots. A rational function independent of each argument separately is constant, so $v'$ is a scalar multiple of $v$. This proves the claim by stabilization.
+
+Again the first $R$ rows suffice, and their rank assertion transfers by Lemma~\ref{lift}, since the derivatives of $r$ are fixed rational expressions on the original jets. Solving by minors recovers the projective coordinates of $Z$ with heights $O(\htp(r)+1)$.
+\end{proof}
+
+A consequence used twice below is that in the recurrence \eqref{jets}
+\begin{align}
+ p\,\htp Y_{i+1}
+       &\le O(\htp Y_i+p) && (w\ge2),\label{back}\\
+ p\,\htp\big(\textstyle\bigwedge^w Y_{i+1}\big)
+       &\le O\left(\htp\big(\textstyle\bigwedge^w Y_i\big)+p\right)
+                       &&(m_i>w).\label{backw}
+\end{align}
+Use the rational left inverse to $J_i$ of height $O(p)$ and the two lemmas. For \eqref{back} we may use any projective rational representatives satisfying the displayed matrix recursion up to scalar, provided the frames have full rank. Indeed for the result of one step choose the actual product $M_iY_{i+1}^{[p]}$. It lifts to the rational horizontal frame $J_iY_{i+1}^{[p]}$. No choice of a rational horizontal frame on the whole cycle is assumed.
+
+
+\section{The semisimple part of the group}\label{semisimple}
+Choose the origin of the cycle at a minimum $m_0=w$, renumbering temporarily. The cycle matrix
+\[
+              B=M_0 M_1^{[p]}\cdots M_{\ell-1}^{[p^{\ell-1}]}
+\]
+is invertible by \eqref{jets}, and has degree $O(q)$. Let $Y_0$ be a square basis matrix of solutions of $Y=B Y^{[q]}$ in a separable closure of $k$. Such a basis exists. The equations $y_j^q=(B^{-1}y)_j$ have relatively prime leading monomials in degree order, so their algebra has dimension $q^w$. Their Jacobian is invertible. The solutions form a vector space over $\F_q$, and a dependence of minimal length normalized to have first coefficient 1 has all coefficients fixed by $q$th power, by comparison after Frobenius. This gives a basis also independent over the separable closure.
+
+Work with absolute projective heights for entries in finite extensions of $k$, using the degree-normalized sum of negative minimum valuations. It agrees with the rational height, is invariant under field extension, and satisfies the usual multiplication upper bound by the valuation inequality. Then
+\[
+   (q-1)\htp Y_0\le\htp(B^{-1})\le(w-1)\htp B=O(q).
+\]
+In particular $\htp Y_0$ is bounded independently of $p$. Put $Y_\ell=Y_0$ and take \eqref{jets} around the cycle. The $Y_i$ all have rank $w$ since $Y_0$ does. Each $X_i$ is a horizontal frame. Write $\Gamma$ for the absolute Galois group of $k$, and $G\subset\GL_w(\F_q)$ for the image defined by $\sigma Y_0=Y_0 g(\sigma)$. Then
+\begin{equation}\label{twists}
+                  \sigma Y_i=Y_i g(\sigma)^{[p^{\ell-i}]} .
+\end{equation}
+In this section assume $w\ge2$.
+
+\begin{lem}\label{density}
+For any fixed $D$ and all sufficiently large $p$, no nonzero homogeneous polynomial of degree at most $D$ in $w^2$ matrix entries over $\bF_p$ vanishes on $G$.
+\end{lem}
+\begin{proof}
+Otherwise the orbit $Y_0G$ lies on a hypersurface of the same degree by invertible left translation. Form the evaluation matrix of all monomials of that degree at the points of the orbit. Its kernel is nonzero. A nonzero kernel vector defined over $k$ is obtained by setting one free variable to 1 and the others to 0 after selecting independent columns. Indeed the normalized solution is unique and Galois permutes the rows. Taking a nonsingular minor, its entries are ratios of minors with the same rows and have bounded height. Each row has bounded projective height by the bound for $Y_0$ and the number of selected rows is bounded in terms of $D,w$. This gives a nonzero relation on $Y_0=U_0X_0$ over $k$ with bounded heights of coefficients, contrary to Lemma~\ref{lift} and the dense orbit of the horizontal frame.
+\end{proof}
+
+\begin{lem}\label{link}
+For $0<s<\ell$, the projective representation given by $g^{[p^{\ell-s}]}$ is conjugate to neither that of $g$ nor that of its contragredient over $\bF_p$, for large $p$.
+\end{lem}
+\begin{proof}
+An intertwiner would give an invertible constant matrix $C$ such that one of
+\[
+                       R_s=Y_s C Y_0^{-1},\qquad
+                       R_s=Y_s C Y_0^{\,t}
+\]
+has its projective class over $k$, by \eqref{twists}. Superscript $t$ here denotes transpose. Define the projective matrices $R_j$ successively backwards from $s$ by $R_j=M_j R_{j+1}^{[p]}$. They are rational projectively and have full column rank. At $0$ one has
+\[
+                R_0=Y_0 C^{[p^s]} D^{[p^s]}
+               \quad\text{with } D=Y_0^{-1}\ \text{or }Y_0^t,
+\]
+up to scalar. Thus $\htp R_0=O(p^s)$. Applying \eqref{back} successively gives $\htp R_s=O(1)$. Direct use of a square inverse at a rectangular intermediate matrix would be unjustified.
+
+If $m_s>w$, all columns of $Y_s$ lie in a proper subspace of bounded height, since this is the column space of $R_s$ and its defining equations are obtained by minors. This contradicts Lemma~\ref{lift} for $U_s X_s$. If $m_s=w$, the displayed projective identities now involve a rational invertible matrix of bounded height and an invertible constant matrix. We rule them out in characteristic zero, which suffices by Lemma~\ref{lift}. In applying that lemma use two horizontal frames and the projective identities expressed by cross products of entries, with the inverse replaced by its adjugate. All conditions on ranks and invertibility are open.
+
+The connected joint monodromy of the two systems is either a product or a graph on the two $\sll_n$ factors at the Lie algebra level. Indeed both individual groups are $\SL_n$, and a subdirect product has the asserted possibilities by simplicity. In the product case the two projected frames can be varied independently over a dense set, which excludes the identities. In the graph case the representations on a normal finite-index subgroup are isomorphic or contragredient. This uses the classification of the $n$-dimensional nontrivial simple representations of $\sll_n$, immediate from the Weyl dimension formula. By the one-dimensional intertwiner space, the identification holds up to a scalar character on the original group. At 1 both local matrices are reflections, with repeated eigenvalue one, so the scalar character there is 1, also when the reflection is unipotent. It is trivial at any extra punctures. At 0 and infinity it amounts to a simultaneous translation of the two hypergeometric lists, by the local spectra. Our hypotheses exclude the isomorphic case. The remaining case is a dual pair.
+
+At an ordinary point in this last case choose coordinates identifying the spaces with $E$ and $E^\vee$, of dimension $n$. The projections are two surjections $U:E\to\C^w$, $W:E^\vee\to\C^w$. For the first proposed relation vary the two frames by $g,g^{-t}$ for every $g\in\SL(E)$, using continuation and density. Taking one column would force $Wg^{-t}\alpha$ proportional to a fixed invertible transform of $Ugv$ for a fixed nonzero $v\in E,\alpha\in E^\vee$. Choose $v'=gv$ general and keep it fixed. The covector can range over all nonzero covectors with value $\alpha(v)$ on $v'$, by the stabilizer of $v'$ in $\SL(E)$ and $n\ge3$. The projection of the annihilator of $v'$ by $W$ is onto for general $v'$, since $w<n$. This is impossible for $w\ge2$.
+
+For the transposed relation one would have $Wg^{-t}D_0g^t U^t$ projectively constant, for $D_0$ a fixed matrix of rank $w$. The span of its conjugates contains $\sll_n$ by irreducibility of the adjoint and $0<w<n$. The projection $D\mapsto WDU^t$ maps that subspace onto all $w$ by $w$ matrices. Indeed it is surjective on all matrices, and the trace may be corrected by a rank-one element in its kernel since $\ker W\ne0$. This also contradicts projective constancy.
+\end{proof}
+
+
+\begin{prop}\label{largeSL}
+For all sufficiently large primes, $G$ contains $\SL_w(\F_q)$.
+\end{prop}
+\begin{proof}
+We include the group argument, in the spirit of Nori's use of exponentials \cite{Nori}. The varying residue field is relevant here.
+
+\smallskip\noindent
+\emph{Existence of a nonidentity unipotent.}
+A finite subgroup of $\GL_w(\F_q)$ of order prime to $p$ has an abelian normal subgroup of index at most $J(w)$. Here are details of the Jordan bound needed for this application. Lift the representation to the unramified integer ring with residue field $\F_q$. At a step from modulus $p^a$ to $p^{a+1}$ choose arbitrary lifts $T_g$ of the representation matrices. The errors
+\[
+ E(g,h)=p^{-a}(T_g T_h T_{gh}^{-1}-I)\bmod p
+\]
+satisfy $E(g,h)+E(gh,k)=g\cdot E(h,k)+E(g,hk)$ with the conjugation action, by associativity. Average in $k$, writing $B(g)$ for the average of $E(g,k)$. Replacing $T_g$ by $(I-p^a B(g))T_g$ removes the error. Iteration gives a faithful lift. Embed the field generated by its finitely many entries in $\C$ and average a Hermitian form, putting the group in the compact unitary group.
+
+For unitary matrices the distance of their commutator to 1 in operator norm is at most twice the product of their distances to 1. Take all group elements of distance below $\epsilon$ from 1, where $2\epsilon<1$ and $\epsilon$ is less than the distance from 1 of every nonidentity root of unity of order at most $w$. They commute. Indeed iterated left-nested commutators become trivial by contraction and finiteness. A last nontrivial one of length at least two would commute with every generator of this small-element subgroup. It acts by scalars on the irreducible subspaces for that subgroup, and its determinant is one on each such subspace because it is a commutator there. The choice of $\epsilon$ gives a contradiction. The subgroup generated is normal, and its index is bounded by the packing number for $\epsilon$-separated points in the compact unitary group. This proves the bound.
+
+Thus in the prime-to-$p$ case $g^{J!}h^{J!}=h^{J!}g^{J!}$ on $G\times G$ for an integer $J$ depending only on $w$. Lemma~\ref{density} rules this out, by applying the homogeneous test in the two variables successively. The identity fails on the full linear group, for example on a general diagonal matrix and an elementary unipotent for $p>J$. Cauchy's theorem now supplies an element of order $p$.
+
+\smallskip\noindent
+\emph{Logarithms in the conjugate copies.}
+For each element $u$ of order $p$ in $G$, take the finite nilpotent logarithm $L_u=\log u$ in $\sll_w$. We take $p>2w$. The $\bF_p$-span of these logarithms is nonzero and stable under conjugation by $G$. A proper such subspace $W$ is impossible. The condition $g W\operatorname{adj}(g)\subset W$, with the adjugate matrix, gives homogeneous equations of bounded degree. Lemma~\ref{density} would imply stability under the full linear group. Differentiating gives an ideal of the simple Lie algebra $\sll_w$.
+
+Now span the tuples
+\begin{equation}\label{spantuple}
+       \big(L_u,L_u^{[p]},\ldots,L_u^{[p^{\ell-1}]}\big)
+                \quad\text{over }\bF_p .
+\end{equation}
+The resulting subspace of $\ell$ copies of $\sll_w$ is a Lie algebra. For every generating tuple, conjugation by the tuple of exponentials with parameter $a\in\F_p$ acts on the span, since $\exp(aL_u)=u^a$. This is a polynomial of degree at most $2(w-1)$ in $a$. Interpolation gives the coefficient of $a$, which is the bracket. Each projection is surjective by the preceding argument.
+
+A proper subdirect Lie algebra of these simple factors would identify two by a graph of a Lie isomorphism. For two factors this follows by taking the kernels of the projections, and induction uses that a simple quotient of a direct sum comes from one factor. Here we use the facts for fixed $w$ in large characteristic that $\sll_w$ is simple and every Lie automorphism is inner or inner composed with $X\mapsto-X^t$. For clarity, the corresponding characteristic-zero assertions follow from simplicity and the standard and dual possibilities for the $w$-dimensional irreducible. By the Weyl dimension formula the fundamental dimensions are $\binom wj$ and increasing a nonzero dominant weight by a fundamental weight strictly increases dimension. The assertions transfer to sufficiently large characteristic. Indeed failure of simplicity is the existence of an invariant subspace of some dimension between 1 and $w^2-2$. For the automorphism assertion write an invertible bracket-preserving matrix and ask that both spaces of linear intertwiners with the defining representation and its dual have rank zero as solution spaces. These are finite polynomial conditions with nonvanishing minors. Nonzero intertwiners are invertible by irreducibility. The same Nullstellensatz argument as before proves the assertions.
+
+The graph would be invariant under simultaneous conjugation by the corresponding two field powers of each $g\in G$. The adjoint action on $\sll_w$ has scalar kernel. The automorphism description therefore makes these projective actions conjugate or contragredient up to conjugation. Applying an inverse field power gives exactly the forbidden relation in Lemma~\ref{link}. Thus the span \eqref{spantuple} is full.
+
+\smallskip\noindent
+\emph{Counting.}
+Choose $D=\ell(w^2-1)$ logarithms whose tuples are linearly independent. They are also independent over $\F_p$ as matrices in $\sll_w(\F_q)$. Consider
+\[
+       (a_1,\ldots,a_D)\longmapsto
+                          \prod_{j=1}^D\exp(a_j L_{u_j}) .
+\]
+Using an $\F_p$-basis of $\F_q$, choose $D$ scalar output coordinates with nonsingular Jacobian at zero. The degrees are bounded in terms of $w,\ell$. At all but $O(p^{D-1})$ inputs in $\F_p^D$ the Jacobian is nonzero, by the elementary polynomial zero bound. In each fibre the number of those inputs is bounded by B\'ezout, since they are isolated simple points of $D$ equations of bounded degree. The generated subgroup of $\SL_w(\F_q)$ therefore has at least a constant times $p^D$ elements, hence bounded index. For larger $p$ the coset action kills every elementary unipotent of order $p$, since the degree of the action is smaller than $p$. Those elements generate $\SL_w(\F_q)$, proving the proposition.
+\end{proof}
+
+
+\section{Determinants between consecutive minima}\label{determinants}
+We return to arbitrary $w\ge1$. Cut the cycle at every position where $m_i=w$. A block consists of the steps from such a minimum $a$ up to, but excluding, the next minimum $b$, allowing cyclic notation. Write $l=b-a$ and put
+\[
+             D_{ab}=\det\big(M_a M_{a+1}^{[p]}\cdots
+                                     M_{b-1}^{[p^{l-1}]}\big).
+\]
+For this block use the polynomial frames \eqref{jets} with $Y_b=I_w$ and set $Z_j=\bigwedge^w X_j$ for $a\le j<b$. Thus $D_{ab}=\lambda_a Z_a$ where $\lambda_a=\bigwedge^w U_a$ is a nonzero observation row.
+
+In this section estimates ignore a fixed finite collection of points and their reductions, enlarged as needed for the rational gauges, the singular set and the cyclic observation minors. Call all other finite points good. Constants are uniform over the finite possible blocks. Multiplicities at the omitted points may grow arbitrarily fast.
+
+\begin{lem}\label{lower}
+The total zero multiplicity of $D_{ab}$ at good points is $\gg p^l$.
+\end{lem}
+\begin{proof}
+We first prove $\htp Z_{b-1}\gg p$. Take the coordinate $W$ on this wedge which uses the Euler orders $0,\ldots,w-1$. This is the Euler Wronskian of the $w$ first-row block polynomials of $M_{b-1}$. Their disjoint digit ranges have distinct starting indices and distinct ending indices, all less than $p$. The Vandermonde on the starting indices shows that the order at zero is the sum of those indices. The degree is the sum of the ending indices. Both are in fixed finite lists of affine functions of $p$, by the crossing positions.
+
+At 1 take a basis of the same polynomial space with distinct increasing vanishing orders $e_1,\ldots,e_w<p$. Each must be a root modulo $p$ of the fixed indicial polynomial. Its roots in characteristic zero are the rationals $0,\ldots,n-2$ and $\sum_{\beta\in B_{b-1}}\beta-1-\sum_{\alpha\in A_{b-1}}\alpha$. Thus these orders too are among fixed affine lists. The order of the Wronskian is $\sum e_i-\binom w2$ by the Vandermonde on the falling factorials. At every ordinary point the same argument bounds its vanishing order by a constant, since every nonzero member of the space has order below $n$.
+
+The total ordinary multiplicity is therefore either bounded or at least a constant times $p$ along any fixed subsequence of affine choices. The bounded alternative would make $W'/W$ have bounded height, since it has just simple poles even at zeros of high multiplicity. This contradicts Lemma~\ref{lift}. Indeed the row selecting $W$ and its derivative row are independent over $\Q(z)$ by cyclicity of the exterior observation, and the decomposable cone spans the exterior space. Hence their ratio on that cone cannot be a rational function of $z$ alone. This proves that the good zero multiplicity of $W$ is $\gg p$. There is no common zero of the coordinates of $Z_{b-1}$ at an ordinary point by the full rank of $J_{b-1}$. The good zeros of $W$ give the claimed projective height bound.
+
+Now if the conclusion failed, on a subsequence the logarithmic derivative of $D_{ab}$ would have height $o(p^l)$, again since each omitted point can supply only a simple pole. Equation~\eqref{logheight} would give $\htp Z_a=o(p^l)$. For $a\le j<b-1$ use
+\[
+       p\,\htp\big(\textstyle\bigwedge^w Y_{j+1}\big)
+             \le \htp Z_j+O(p)
+\]
+by the left inverse of $J_j$, then apply Lemma~\ref{ratiowedge} at $j+1$, which is strictly between the two minima. Iteration gives $\htp Z_{b-1}=o(p)$, contradicting the last-step bound. This argument also covers $l=1$ without iteration.
+\end{proof}
+
+\subsection{Weights of the repeated zeros}
+For each good point $x$ put
+\[
+               v_j(x)=\min\ord_x\big(\text{entries of }
+                                       \textstyle\bigwedge^w Y_j\big),
+                  \qquad v_b(x)=0 .
+\]
+By injectivity of the specialized $J_j$,
+\[
+                 \min\ord_x(Z_j)=p\,v_{j+1}(x).
+\]
+Divide by this common factor locally. The resulting wedge is horizontal, since the factor has order divisible by $p$ and we may take it to be that power of the local parameter. Its reduction at $x$ is a nonzero decomposable wedge. Any fixed nonzero observation used among the minors of $U_j$ has order at most $R-1$ on this normalized solution, where $R=\binom nw$. Indeed the cyclic observation matrix is invertible at good points. Consequently
+\begin{equation}\label{ord}
+                   v_j(x)=p\,v_{j+1}(x)+e_j(x),\qquad
+                               0\le e_j(x)\le R-1.
+\end{equation}
+
+For $a<j<b$ a positive $e_j$ forces the projected $w$-plane to have rank less than $w$. In the Grassmannian this closed condition has codimension $m_j-w+1\ge2$. Indeed a plane meeting the $(n-m_j)$-dimensional kernel contains a line in that kernel. Choosing the line and then the remaining $(w-1)$-plane in the quotient gives this bound, with equality for a generic one-dimensional intersection. By a rational basis change $U_j$ has constant coordinate projection form. Lemma~\ref{hit} now bounds the number of these points by $o(p^{b-j})$, since the whole polynomial tuple $Z_j$ has degree $O(p^{b-j})$.
+
+At $j=a$, $e_a\ge2$ requires vanishing of the observation $\lambda_a$ and its derivative row on the normalized wedge. The hyperplane defined by $\lambda_a$ cuts the irreducible Schubert divisor of planes meeting $\ker U_a$. Its span in the Pl\"ucker space is that hyperplane, as is seen using coordinate wedges other than the observed one in adapted coordinates. The derivative row is independent of $\lambda_a$, so the simultaneous locus has codimension at least two.
+
+Here is a way to make both conditions constant for Lemma~\ref{hit}. Work over $\Q(z)$ and choose the $w$ observation rows as the first part of a basis of the dual space. The derivative row modulo the original wedge is obtained by replacing one row at a time by its covariant derivative modulo the row space. Its coefficients are the matrix of a linear map from that row space to the quotient of the dual by it. By rational changes of bases inside the space and on the quotient this matrix has constant rank normal form. Changing lifts or differentiating a change of the first basis only adds a multiple of the original wedge in this calculation. Thus the two linear conditions together are constant after a fixed rational gauge. The lemma gives $o(p^l)$ such points. If the simultaneous locus is empty the conclusion is immediate.
+
+By \eqref{ord}, the total of all terms $p^{j-a}e_j(x)$ for $j>a$ over good points is $o(p^l)$, and the total contribution of $e_a(x)\ge2$ is also $o(p^l)$. Combining with Lemma~\ref{lower} proves
+\begin{equation}\label{many}
+       D_{ab}\ \text{has at least a constant times }p^l
+                           \text{ simple good zeros}.
+\end{equation}
+The factor $p$ in \eqref{ord} matters. A bound for distinct multiple roots on the first level alone would not prove \eqref{many}.
+
+
+\section{Common roots and the scalar part}\label{common}
+Choose a block of maximal length $l$. A shorter block has polynomial degree $O(p^{l-1})$, so its zeros can consume only $o(p^l)$ of the chosen simple zeros. Consider two different blocks of length $l$. Their initial rows are distinct. If the joint connected monodromy is the product, apply Lemma~\ref{hit} to the two projected determinant conditions on the product of the Grassmannians, in the Segre embedding. The height is $O(p^l)$, and the two conditions are constant after separate gauges. This gives $o(p^l)$ common good zeros.
+
+Otherwise the two rows are a dual pair by the argument of Lemma~\ref{link}, and $2w\le n$ by Lemma~\ref{ends}. Assume $2w<n$. Identify the two systems up to scalar twist with a space $E$ and its dual. The identification uses rational gauges. Indeed a twist at 0 and infinity is the Kummer connection of a rational exponent. The remaining isomorphism of regular singular systems is algebraic by regular singular Riemann--Hilbert. It can be taken over $\Q(z)$ since the horizontal Hom equations are rational and commute with extending the constants. For example, work on an affine open and take the kernel of the connection on the rationally defined Hom bundle, then use the open condition on the determinant. Thus after a gauge the horizontal systems are dual up to a rational scalar connection. All the following calculations ignore finitely many primes and fixed poles.
+
+In projective coordinates the pair of wedges gives subspaces $(P,Q)$ of $E$ of dimensions $w,n-w$, using the annihilator of the dual plane for $Q$. Stratify by $j=\dim(P\cap Q)$. At each prime use the generic value of $j$. There are finitely many possible values, and the horizontal equation preserves the incidence conditions. The two characteristic-zero systems have diagonal connected group, and $\SL(E)$ is transitive on each such stratum by bases adapted to the intersection. The orbit closure is
+\[
+ \mathcal X_j=\{(P,Q):\dim(P\cap Q)\ge j\}.
+\]
+For example, one obtains it by first choosing a $j$-plane and then the two spaces containing it. This also proves irreducibility and density of the given stratum. The incidence conditions are horizontal since the connection on the dual system differs from the dual connection only by a scalar term. For the transfer lemma include the equations and nonzero minors specifying the generic intersection dimension at the chosen ordinary point.
+
+A determinant zero in each factor is a Schubert divisor condition on that factor. Both linear conditions can be made constant at once, since a pair of subspaces defining the two divisors can be put into constant relative position over the function field by taking a basis adapted to their intersection. Apply the dual gauge on the dual system. The preimage of each divisor in $\mathcal X_j$ is an irreducible divisor. Indeed the projection to either Grassmannian is locally trivial by adapted bases and has irreducible Schubert fibres, also seen by choosing the $j$-plane in the fixed subspace. The two divisors are different. For every $Q$, its intersection with the first projection kernel of dimension $n-w$ is nonzero since $2w<n$. Choose $P\subset Q$ of dimension $w$ meeting that kernel. Such a pair is in the first divisor and the second factor $Q$ was arbitrary. Thus simultaneous vanishing has codimension at least two on $\mathcal X_j$. The projective estimate of Lemma~\ref{hit} applies with $N_p=p^l$ for each $j$.
+
+We have proved that, except in the exceptional case stated in Theorem~\ref{large}, one longest block has a simple zero outside all the other blocks. Up to the temporary choice of the first minimum, the cycle determinant is
+\[
+                            \det B=\prod_{a,b}D_{ab}^{\,p^a},
+\]
+where $a$ denotes the position measured from that first minimum. In the solution basis matrix we have $(\det Y_0)^{q-1}=(\det B)^{-1}$. The valuation at the indicated zero is a signed power of $p$, coprime to $q-1$. It follows that the determinant character of $G$ is surjective, since this radical has degree $q-1$ already by that local denominator. With Proposition~\ref{largeSL} this gives the full linear group. For $w=1$ the determinant is the whole argument, since $n\ge3$ rules out the exception.
+
+\begin{proof}[Conclusion of Theorem~\ref{large}]
+Return to the original starting row of $F$, possibly larger than a minimum. The cyclic solution space evaluated at this row is obtained from the minimum by the indicated matrices and field powers. The evaluation into the first coordinate is injective. Indeed on the basis matrix $Y_i$ the first row is the row of scalar functions of $w$ independent jet columns $X_i$. A nonzero constant linear combination cannot vanish identically, by taking derivatives. Evaluation on the cyclic solution space differs from this linear identification only by a field power on the coefficients. The actual series in \eqref{matrixeq} is nonzero and gives one such solution. Thus its geometric orbit has size $q^w-1$, by transitivity on nonzero vectors of the special linear group for $w\ge2$, or the full multiplicative group for $w=1$. The geometric action on this orbit is faithful.
+
+Since the series belongs to $\F_p((z))$, extending the constant field does not change its algebraic degree. For instance expand any relation over a finite constant extension in a constant-field basis and compare Laurent coefficients. The splitting field contains all ratios of nonzero scalar multiples of an orbit vector, hence $\F_q$. Its arithmetic Galois group embeds into the semilinear group by the same solution-space description, projecting onto $\Gal(\F_q/\F_p)$. When $G$ is full, this forces the full semidirect product. In the remaining case the asserted degree and special linear inclusion have already been proved.
+\end{proof}
+
+
+\section{Checks and boundaries of the argument}
+\subsection{Finite controls}
+The standard-library program \texttt{hypergeometric\_graphs.py} checks ten two-level examples. It derives each row from the digit labels and counts and finds an invertible specialization of its return matrix. The smallest level sizes are 2, 3 or 4, and the largest range from 2 to 8. In all ten cases just one label lies in the intersection of the two sets of returns. In five cases it also compares the predicted two jumps on each labelled eigenline with the valuations of its coefficients up to degree $p^2-1$. For the seven cases of \eqref{rot} it verifies the binomial expression separately through degree 11. These finite tests do not check an asymptotic cutoff or the general group conclusion.
+
+\subsection{Limitations}
+Both the rank and the field of definition matter. The minimum in \eqref{width} determines a space of reductions in a Frobenius module. The intersection in \eqref{intersection} concerns actual characteristic-zero solutions which are integral without changing their labels. The two members of a conjugate pair can give different jump patterns even when their Hodge widths agree, as in \cite{M69,M70}. For example the rank-four list in \cite{Jumps} has one extra state in the positive rows. Its companion with exponent $2/3$ at zero has increments $2,0,2,0,\ldots$ for large $p\equiv2\bmod3$. It is different from the contiguous series defining the second state in the positive rows.
+
+When $2w=n$ and a dual pair occurs, the two Schubert conditions in Section~\ref{common} can no longer be separated by a positive-dimensional intersection of two $(n-w)$-planes. The determinant proof has deliberately been restricted. The argument does not handle arbitrary twists identifying two full rows, groups of symplectic or orthogonal type, or arbitrary $D$-finite series. Global boundedness and the digital recursions alone do not supply a common rational diagonal in characteristic zero.
+
+\begin{thebibliography}{99}
+\bibitem{BH} F.~Beukers and G.~Heckman, \href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function $\,{}_nF_{n-1}$}, Invent.\ Math.\ 95 (1989), 325--354.
+\bibitem{CFV} X.~Caruso, F.~F\"urnsinn and D.~Vargas-Montoya, \href{https://arxiv.org/pdf/2504.09429v2}{Galois groups of reductions modulo $p$ of $D$-finite series}, version 2.
+\bibitem{Chr} G.~Christol, \href{https://www.numdam.org/item/GAU_1986-1987__14__A4_0.pdf}{Fonctions hyperg\'eom\'etriques born\'ees}, Groupe de travail d'analyse ultram\'etrique 14 (1986--87), Expos\'e 8.
+\bibitem{Del} P.~Deligne, \href{https://publications.ias.edu/sites/default/files/56_Untheoremede.pdf}{Un th\'eor\`eme de finitude pour la monodromie}, Proposition 1.13.
+\bibitem{DL} J.~Denef and L.~Lipshitz, \emph{Algebraic power series and diagonals}, J.\ Number Theory 26 (1987), 46--67.
+\bibitem{Fed} R.~Fedorov, \href{https://arxiv.org/pdf/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}, Theorem 1.
+\bibitem{Nori} M.~V.~Nori, \emph{On subgroups of $\GL_n(\F_p)$}, Invent.\ Math.\ 88 (1987), 257--275.
+\bibitem{M44} \emph{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, M0044, revision 2, section on sharp degree growth for sums modulo primes.
+\bibitem{M69} \emph{Integral horizontal germs at a semistable limit of abelian type}, M0069, revision 1, comparison and jump formulas.
+\bibitem{M70} \emph{Exact Taylor denominators at a Hodge--Tate limit}, M0070. The three archive texts are pinned at \href{https://github.com/muaddiberrant/math/blob/ed66d79ad7a89dc8d45f1f032c374803d66ebeb4/CONTENTS.md}{the M0070 release}.
+\bibitem{Jumps} \href{https://github.com/muaddiberrant/math/blob/430610883cf54d57ee55bf55b2e4949f48e1339b/preprints/frobenius-jumps-and-galois-groups-of-two-hypergeometric-series-2026-12-30/build/main.tex}{Frobenius jumps and Galois groups of two hypergeometric series}, M0073.
+\end{thebibliography}
+\end{document}

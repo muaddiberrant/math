@@ -2,12 +2,13 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 72 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
+This archive collects 73 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
 
 ## Reading paths
 
 | Subject | Starting points |
 |---|---|
+| Hypergeometric Frobenius graphs | [Changing ranks and full linear groups](CONTENTS.md#m0075) |
 | Hypergeometric reductions | [Frobenius jumps and Galois groups](CONTENTS.md#m0073) |
 | Frobenius and Taylor denominators | [Conjugate filtration](CONTENTS.md#m0064) · [Smooth fibres](CONTENTS.md#m0065) · [Semistable limits](CONTENTS.md#m0069) · [Exact Taylor denominators](CONTENTS.md#m0070) · [One horizontal solution](CONTENTS.md#m0074) |
 | K3 surfaces | [Moving products of curves](CONTENTS.md#m0067) · [Algebraic tensors](CONTENTS.md#m0066) · [Symmetry of zero-cycles](CONTENTS.md#m0063) · [Cyclotomic periods](CONTENTS.md#m0056) |
