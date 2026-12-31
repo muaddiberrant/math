@@ -2,6 +2,9 @@
 
 ## 30 December 2026
 
+- [M0069](CONTENTS.md#m0069), revision 1. [Section 9](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=12) proves the comparison with Christol’s integrality criterion. [Section 10](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=14) gives denominator jumps, the rank-four example at every prime and restrictions on possible surface realizations. The [first edition](https://github.com/muaddiberrant/math/blob/dbf898d1aec6d33477706c4b8205f67d7dae62ad/preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf) remains available.
+- Added [M0070](CONTENTS.md#m0070), a standalone treatment of the split Tate case using the Hodge types on the graded limit, with a formula for every truncation at a power of a sufficiently large prime.
+
 - Added [M0069](CONTENTS.md#m0069) on integral horizontal germs at a semistable limit. It extends the smooth-point argument of M0065 under the weight-graded abelian-type hypothesis and M0064’s tensor estimate. The [split Tate criterion](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=10) is independent of that estimate. The [elliptic product check](checks/README.md#semistable-limits) tests the first appearance of denominators.
 
 - Added [M0068](CONTENTS.md#m0068) on Lefschetz inverses for resolved fibre powers, families through prescribed K3 surfaces and the determinant cover.

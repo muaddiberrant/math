@@ -6,6 +6,21 @@ Run the Python scripts from this directory with assertions enabled, using Python
 
 Run `python3 -B volume_orbits.py` for [M0066](../CONTENTS.md#m0066). The script enumerates the nonzero orbits on binary vectors modulo complementation for the cyclic group on three letters and the symmetric group on six letters. It checks that the least odd orbit size in the six-letter example is 15. Realization by a K3 surface remains open.
 
+## Hypergeometric comparisons and Frobenius jumps
+
+Run these two standard-library programs with assertions enabled.
+
+~~~sh
+python3 -B christol_jumps.py
+python3 -B tate_jets.py
+~~~
+
+For [M0069, Sections 9 and 10](../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=12), the first program enumerates ordered pairs of disjoint residue multisets in ranks 1–4 and moduli 2–8. It compares 531,876 unit tests across 123,223 lower classes in 51,544 pairs with the Hodge levels. Five coefficient tests include shifted and repeated parameters and a denominator first visible at the fourth digit. Small-prime and nonsplit examples check the limits of the test.
+
+For the rank-four companion it compares every prefix through index 4,096 for all 26 primes at most 101 and through 65,536 for 2 and 11. A separate sieve factors the consecutive ratios through index 100,000 and checks 113,041 increases of prime exponents against Proposition 10.2.
+
+For [M0070](../CONTENTS.md#m0070), the second program checks the Legendre product for dilations 2, 4 and −1 at primes 3, 5, 7, 11, 13 and 17, using powers at most 343. It tests 46 maxima in the noncancelling cases with a separate cancellation control at 3. It also checks 30,618 triangular norm identities, a shear that violates the filtration and a model with alternating increments. The finite checks do not certify the geometric hypotheses, the Hodge comparison or the all-prime statements.
+
 ## Semistable limits
 
 Run `python3 -B semistable_jets.py` for [M0069, Section 8.3](../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=11). The standard-library program generates the Legendre period and its logarithmic companion from the differential equations and compares the coefficients with the binomial and harmonic formulas through degree 257.
@@ -213,4 +228,5 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0058 · The least degree of a support on a very general cubic threefold complement](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) — cubic_support.py
 - [M0064 · A rank bound for the conjugate filtration on abelian varieties](../preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md) — conjugate_rank.py
 - [M0065 · Taylor denominators for Gauss–Manin connections with a fibre of abelian type](../preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) — legendre_jets.py
-- [M0069 · Integral horizontal germs at a semistable limit of abelian type](../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md) — semistable_jets.py
+- [M0069 · Integral horizontal germs at a semistable limit of abelian type](../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md) — semistable_jets.py, christol_jumps.py
+- [M0070 · Exact Taylor denominators at a Hodge–Tate limit](../preprints/exact-taylor-denominators-at-a-hodge-tate-limit-2026-12-30/README.md) — tate_jets.py

@@ -24,7 +24,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
 - [Chow motives](#chow-motives) (13)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
-- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (3)
+- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (4)
 
 ## Logarithmic connections
 
@@ -765,7 +765,7 @@ For a reduced nonresonant rational hypergeometric series of height at least two,
 
 The obstruction concerns a single convolution with the stated twists. Diagonality of the example and the general case of Christol’s conjecture remain open. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
 
-[M0059 record and build](preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md) · [LaTeX](preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/build/main.tex) · Related [M0047](#m0047) · [M0048](#m0048)
+[M0059 record and build](preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md) · [LaTeX](preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/build/main.tex) · Related [M0047](#m0047) · [M0048](#m0048) · [M0069](#m0069) · [M0070](#m0070)
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [convolution_walks.py](checks/convolution_walks.py)
@@ -1063,13 +1063,28 @@ The density proof uses M0064. The explicit prime-distribution error uses the ext
 
 **[Integral horizontal germs at a semistable limit of abelian type](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf)**
 
-Preprint · 30 December 2026
+Preprint · 30 December 2026 (revision 1)
 
-Consider a tensor subquotient of smooth projective Gauss–Manin cohomology over a number field. At a strictly semistable boundary, assume the weight-graded limit motives are of abelian type. The proposed algebraicity criterion uses the tensor estimate of M0064 and finite local monodromy on the entire solution system. It needs no diagonal presentation. For a nonalgebraic horizontal germ in this setting, a denominator appears by order $Cp$ at places of positive lower weighted density. For irreducible systems with connected monodromy the paper also gives a criterion in the presence of logarithms. In the split Tate case, bounded initial vectors are exactly the image of the highest nonzero power of the monodromy logarithm, without using M0064.
+Consider a tensor subquotient of smooth projective Gauss–Manin cohomology over a number field. At a strictly semistable boundary, assume the weight-graded limit motives are of abelian type. The proposed algebraicity criterion uses the tensor estimate of M0064 and finite local monodromy on the entire solution system. It needs no diagonal presentation. For irreducible systems with connected monodromy the paper gives a criterion for bounded denominators in the presence of logarithms. Section 9 proves agreement with Christol’s integrality test for nonresonant rational hypergeometric equations, including other local eigenlines. Section 10 computes successive denominator jumps along Frobenius orbits and gives all prime exponents of the running denominator for a rank-four companion.
 
-The paper includes applications to curves and polarized K3 families and an exact denominator calculation for a product of two elliptic systems. The diagonal conclusion requires a projective realization in the specified middle degree. The general conjectures of André and Christol remain open here. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+The hypergeometric calculation is independent of M0064. The full geometric criterion retains its hypotheses. A surface realization of the rank-four example in M0059 would require geometric genus at least six. Existence of such a realization and the general conjectures of André and Christol remain open here. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
 
-[M0069 record and build](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md) · [LaTeX](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/build/main.tex) · Related [M0065](#m0065) · [M0064](#m0064) · [M0044](#m0044) · [M0059](#m0059)
+[M0069 record and build](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md) · [LaTeX](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/build/main.tex) · Related [M0070](#m0070) · [M0065](#m0065) · [M0064](#m0064) · [M0044](#m0044) · [M0059](#m0059)
 
 - No associated Lean proof.
-- [Finite checks and commands](checks/README.md) · [semistable_jets.py](checks/semistable_jets.py)
+- [Finite checks and commands](checks/README.md) · [semistable_jets.py](checks/semistable_jets.py), [christol_jumps.py](checks/christol_jumps.py)
+
+### M0070
+
+**[Exact Taylor denominators at a Hodge–Tate limit](preprints/exact-taylor-denominators-at-a-hodge-tate-limit-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+This standalone note strengthens the split Tate criterion of M0069. It assumes diagonal Hodge types on the graded limit of the ambient geometric tensor. It needs neither the tensor estimate of M0064 nor a motivated splitting of the limit. For a fixed algebraic initial vector of depth $k$ in a simple system with largest logarithm exponent $n$, the proposed maximum vector coefficient norm below degree $p^s$ is $p^{(s-1)(n-k)/2}$ for every $s$ at all sufficiently large places. The proof gives a Frobenius recursion, eventual periodicity of norm increments and a test for scalar growth after finite cover.
+
+The rank-four companion in M0059 has different growth exponents in two prime classes, excluding a realization of its full system under the stated Hodge–Tate hypothesis at zero. Other surface realizations remain possible. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0070 record and build](preprints/exact-taylor-denominators-at-a-hodge-tate-limit-2026-12-30/README.md) · [LaTeX](preprints/exact-taylor-denominators-at-a-hodge-tate-limit-2026-12-30/build/main.tex) · Related [M0069](#m0069) · [M0059](#m0059) · [M0065](#m0065)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [tate_jets.py](checks/tate_jets.py)

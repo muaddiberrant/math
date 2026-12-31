@@ -1,0 +1,445 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Exact Taylor denominators at a Hodge-Tate limit}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{2em}
+\title[Taylor denominators at a Hodge--Tate limit]{Exact Taylor denominators at a Hodge--Tate limit}
+\date{30 December 2026}
+\thanks{ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We give a direct proof and a quantitative strengthening of the
+split Tate criterion for horizontal germs at a semistable boundary.
+Only diagonal Hodge types on the graded limit of the ambient tensor
+are needed. For a fixed algebraic initial vector in a simple system,
+the maximum coefficient norm below degree $p^s$ is
+$p^{(s-1)(n-k)/2}$ at every sufficiently large place. Here $n$
+is the largest logarithm exponent and $k$ is the depth of the
+vector in the images of powers of the monodromy logarithm.
+The proof recovers a whole Taylor block from normalized Frobenius
+at the limiting fibre. It uses neither a density estimate over
+primes nor a motivated splitting of the limit.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The statement}
+Let a smooth projective family over a smooth connected curve over
+a number field $K\subset\C$ have a projective strictly semistable
+model at a marked point $a$. Allow a finite extension and work
+in a fixed unipotent parameter after any needed base change.
+Let $U$ be a homogeneous tensor construction of weight $w$ using
+finite sums, tensor products, duals and Tate twists of the pure
+cohomology systems. Use a regular algebraic frame of its
+nilpotent canonical extension at $a$, with \'etale parameter $t$.
+Use horizontal vectors. Write $N$ for the residue, or the local
+monodromy logarithm up to nonzero scalar, and $M$ for its
+monodromy filtration centered at zero. Thus $\Gr^M_m U_a$ has
+limit weight $w+m$.
+
+We impose the following Hodge--Tate condition on the ambient tensor.
+Every nonzero $\Gr^M_m U_a$ has just the Hodge type $(j,j)$
+where $2j=w+m$. This includes the case of split Tate motives
+in \cite[Corollary 8.1]{old}. There is no condition on the
+extension classes of the limiting mixed Hodge structure. The proof
+below is independent of the conjugate-filtration estimate used for
+more general limits in that paper.
+
+Let $V$ be an absolutely irreducible flat subquotient, defined
+after finite extension. Set
+\[
+ n=\max\{j:N^jV_a\ne0\},\qquad
+ k(x)=\max\{j:x\in\im(N^j|V_a)\}\quad(0\ne x\in\ker N|V_a).
+\]
+The nilpotent residue gives a unique horizontal Taylor vector
+$u_x=\sum_{r\ge0} u_r t^r$ starting at $x$. Write
+\[
+       J_s(x)=\max_{0\le r<p^s}\|u_r\|_v,\qquad |p|_v=p^{-1},
+\]
+using the coordinate maximum norm at a finite place $v$ above $p$.
+
+\begin{theorem}\label{main}
+For fixed nonzero algebraic $x$ as above, at every sufficiently
+large place simultaneously for all $s\ge1$,
+\begin{equation}\label{exact}
+                J_s(x)=p^{(s-1)(n-k(x))/2}.
+\end{equation}
+In particular the bounded Taylor vectors correspond exactly to
+$\im N^n$. If $k(x)<n$, the first index attaining the maximum
+lies between $p^{s-1}$ and $2Cp^{s-1}$ for $s\ge2$, for a
+constant $C$ independent of $v,s$.
+For a direct sum, take the maximum of the formulas on the nonzero
+simple projections with their own $n$ and $k$.
+\end{theorem}
+
+Here bounded means integral away from a fixed finite set of places,
+or equivalently bounded denominators at each of almost all places.
+A regular algebraic change of frame and its inverse have integral
+Taylor coefficients almost everywhere. Applying both shows that
+the finite norms are unchanged. The same applies to an invertible
+change of parameter fixing zero. The formula concerns vector jets
+in this parameter. Arbitrary scalar observations and ramified
+changes of parameter require a separate comparison.
+
+\section{Grouping the summands}
+Use the standard identification of the log de Rham bundle with
+the canonical extension and its limiting filtration
+\cite{St,PS}. On the open curve the representation is semisimple
+\cite[\S4.2]{Del}. After extension of $K$, the horizontal
+endomorphism algebra $I$ splits as a product of matrix algebras.
+Indeed the comparison with complex local systems is fully faithful
+by regular singular Riemann--Hilbert. Horizontal Hom spaces commute
+with extension of constants by taking kernels on affine opens and
+imposing gluing. The canonical extension is tensor compatible and
+flat splittings extend over $a$.
+
+Every complex flat idempotent preserves the Hodge filtration.
+In fact the full invariant space in $\End U$ forms a constant
+subvariation of weight zero by the theorem of the fixed part
+\cite[\S4.1]{Del}. Strictness at the limit injects it into
+\[
+       \Gr^M_0\End U_a=\bigoplus_m\End(\Gr^M_m U_a),
+\]
+which has only type $(0,0)$. Here the centered tensor rule follows
+by tensoring nilpotent strings. Thus the whole endomorphism space
+of flat maps has type $(0,0)$, even for multiplicities.
+
+Group together all isotypic summands on which the largest
+logarithm exponent equals $n$, and call the result $U_n$.
+Every nonzero flat subsystem of $U_n$ has bottom Hodge index
+$b=(w-n)/2$. Indeed it splits by such an idempotent, its extreme
+centered grades are $\pm n$ and the limit Hodge numbers equal the
+smooth ones. The bottom degree $b$ occurs on every simple copy.
+In particular no nonzero flat subsystem lies in $F^{b+1}U_n$.
+All the occurring grades $m$ have the same parity as $n$.
+
+\subsection{One Frobenius on the whole group of summands}
+We include the construction since a chosen single copy can move
+under Frobenius. Work on one affine chart containing $a$ and a
+smooth rational point $q$, taking $t(a)=0,t(q)=1$ by interpolation
+of first jets and shrinking so that $t$ is \'etale and its only
+zero is $a$. Spread the model and filtered bundles, including
+the fixed splittings, outside finitely many places, with geometrically
+integral base reductions. The needed cohomologies and filtrations
+are locally free with base change by spreading their characteristic-zero
+rank conditions. At an unramified place let $W=\OO_{K_v}$.
+On the $p$-adic completion of the chart lift absolute Frobenius
+by Witt Frobenius on $W$ and $t\mapsto t^p$ via formal \'etaleness.
+Denote the lift by $\sigma$. It preserves both sections semilinearly.
+
+On each cohomology bundle the relative log crystalline map
+$\Phi:\sigma^*H\to H$ is integral. Modulo $p^j$ the immersion
+of the special reduction into the given log smooth lift is exact,
+with the canonical divided powers on $(p)$. The log crystalline
+de Rham comparison \cite[\S5.9, Theorem 6.4]{Kato} and base change
+for the lift give the map by relative Frobenius pullback.
+The projection of the twist to the original family composed
+with relative Frobenius is absolute Frobenius. Horizontality
+and the polarization similitude with multiplier $p^{\mathrm{wt}(H)}$
+extend from the smooth open, since restriction away from $t=0$
+is injective modulo every $p^j$ by induction from the integral
+special fibre. In particular $N\Phi_a=p\Phi_a\sigma^*N$.
+
+In an adapted basis divide each column by $p^i$ for its Hodge
+index $i$. Smooth-locus strong divisibility
+\cite[Theorem 3.2.1 and Remark 3.2.2]{LL} gives integrality there
+for all sufficiently large $p$, hence everywhere by the same
+injectivity. The polarization extends perfectly in the canonical
+extension by duality. By Hodge symmetry the sum of indices is half
+the weight times the rank. Thus the squared determinant of the
+divided columns is a unit by the similitude identity. They form an
+integral basis. This factorization passes to tensors by addition
+of indices, to duals by inverse transpose and to twists by scaling.
+It is unchanged as a basis property under an adapted integral
+frame change, by triangularity.
+
+By conjugation $\Phi$ preserves the \emph{space} of flat endomorphisms
+after inverting $p$. To see this at $q$, express the tensor terms
+of $\End U$ by duality as K\"unneth summands of fibre powers, with
+Tate twists. On each, the image of restriction from a smooth
+projective compactification of the total fibre power followed by
+K\"unneth projection is exactly the invariant space
+\cite[Theorem 4.1.1]{Del}. Both operations commute with crystalline
+Frobenius at $q$ by good reduction and functoriality.
+Project the horizontal images of a basis of $I$ to the quotient
+by the constant subbundle they generate. These images vanish on
+the formal disc at $q$ by ordinary differential uniqueness, hence
+on the whole completed chart. Indeed restriction to the disc is
+injective modulo $p$ by localization and completion on the integral
+special fibre, and then by successive division by $p$.
+Coefficients in the horizontal basis are constant by the same
+argument. This gives a semilinear algebra automorphism of
+$I\otimes K_v$.
+
+The automorphism permutes primitive central idempotents.
+The residue relation preserves $n$, so $\Phi$ preserves $U_n$
+semilinearly. We do not have to fix any individual Hodge tensor.
+In an adapted basis respecting these groupings the divided columns
+therefore form a basis on each $U_n$. Hence on that summand
+\[
+       T=p^{-b}\Phi:\sigma^*U_n\longrightarrow U_n
+\]
+is integral over $W[[t]]$, and modulo $p$ induces a split injection
+of $\sigma^*(U_n/F^{b+1})$, with kernel on the whole source
+exactly $\sigma^* F^{b+1}$. Write $T_0$ for its semilinear
+specialization at zero. It preserves $\ker N$ bijectively over
+the fraction field.
+
+\section{An exact recursion for jumps}
+\begin{lemma}\label{jump}
+On $U_n$, for all large good places, all $z\in\ker N(K_v)$ and all
+$s\ge1$,
+\[
+    J_1(z)=\|z\|_v,\qquad J_{s+1}(T_0z)=J_s(z).
+\]
+If $z\ne0$, let $r_s(z)$ be the first index attaining $J_s(z)$.
+For some fixed $C\ge1$ we have
+$r_{s+1}(T_0z)\le p(r_s(z)+C)$.
+\end{lemma}
+\begin{proof}
+Write the equation as $(t\,d/dt+N+\sum_{i>0}A_it^i)u=0$
+in an integral frame. For $1\le j<p$, $j+N$ is invertible
+integrally, proving the first assertion and $r_1=0$.
+
+Projection of the horizontal Taylor solution to $U_n/F^{b+1}$
+through some fixed order $C$ is injective on initial vectors.
+Otherwise finite dimension yields a nonzero germ entirely in
+the higher filtration. Analytic continuation then gives a nonzero
+flat subsystem in that filtration. A fixed minor proves the same
+injection on reduction, excluding finitely many primes. Include
+in the exclusions any rank drop of $N$ and take $p>C$.
+
+For $z\ne0$, scale by a power of $p$ to make the jet below $p^s$
+integral and primitive. At its first unit coefficient, of index
+$r=r_s(z)$, the reduced recurrence gives $(r+N)\bar u_r=0$.
+Hence $p\mid r$ and $\bar u_r\in\ker\bar N$. There is room for
+the next $C$ coefficients because $r\le p^s-p$.
+Their recurrence modulo $p$ is exactly the recurrence at the
+origin with initial vector $\bar u_r$, since earlier coefficients
+vanish and $r+j\equiv j$. The projected jet is therefore nonzero
+by degree $r+C$, including when the projection matrix varies with
+$t$. This shift to the first unit is essential at higher powers.
+
+By horizontality and uniqueness,
+$u_{T_0z}(t)=T(t)(\sigma u_z)(t^p)$, where $\sigma$ on coefficients
+is Witt Frobenius. The scaled right side stays integral below
+$p^{s+1}$ and retains a unit by degree $p(r+C)$ by the split
+injection. Higher coefficients of the source cannot enter this
+range. Undoing the scaling proves the assertions.
+\end{proof}
+
+\subsection{What a jump measures}
+The proof of Lemma~\ref{jump} needs only the normalized integral
+Frobenius, its bottom-quotient property and the finite projection
+test. It also works for a cycle of summands with different bottom
+indices, by taking their direct sum and normalizing each arrow
+at its source. This applies in particular to the Frobenius orbits
+of adjoint isotypes in \cite[\S\S4--5]{old}.
+
+Put $z_s=T_0^{-(s-1)}x$. Then $J_s(x)=\|z_s\|_v$.
+Scale $z_s$ to a primitive $z_s^*$ and write it in the basis
+of divided output columns at the origin, with coordinates $u_j$.
+If $i_j$ is the corresponding source Hodge index and $b_j$
+the bottom index on that source, the jump is
+\begin{equation}\label{one}
+ \log_p J_{s+1}(x)-\log_p J_s(x)
+             =\max_j\big(i_j-b_j-v_p(u_j)\big).
+\end{equation}
+Indeed the inverse divides these coordinates by $p^{i_j-b_j}$
+and applies inverse Witt Frobenius. This measures the position
+of a primitive vector relative to a lattice, not a change of
+Newton polygon.
+
+For a fixed place these jumps are eventually periodic. Choose $f$
+killing the Witt automorphism and let $\lambda$ be the largest
+slope present in $x$, using valuation of eigenvalues of $T_0^f$
+divided by $f$. Take a multiple $m$ of $f$ clearing the slope
+denominators. On the rational slope subspace of slopes at most
+$\lambda$, $B=p^{m\lambda}T_0^{-m}$ has integral characteristic
+polynomial and preserves a lattice by Cayley--Hamilton.
+On the slope-$\lambda$ part it is a lattice automorphism, and
+on the other parts its powers tend to zero. Use a split invariant lattice
+for these two parts large enough to contain $x$. Thus $B^r x$ stays bounded and bounded away
+from zero. For each $0\le j<m$ the norms of $T_0^{-j}B^r x$
+are determined by $B^r x$ modulo a sufficiently small fixed
+sublattice by norm equivalence and the ultrametric inequality.
+Iteration on a finite quotient is eventually periodic. Consequently
+$\log_p J_{1+rm+j}(x)-rm\lambda$ is eventually periodic in $r$,
+and the jumps have mean $\lambda$.
+
+\section{Hodge--Tate limits give the exact answer}
+\begin{proof}[Proof of Theorem~\ref{main}]
+On $U_n$ take a basis simultaneously splitting the increasing
+filtration $M$ and the decreasing filtration $F$ at zero. This
+is fixed linear algebra over a number field and remains integral
+and split almost everywhere. Denote the components of a vector
+by $y_m$ in centered grade $m$ in this splitting. The Hodge index
+there is $(w+m)/2$, so the divided-column factorization reads
+\[
+      T_0=A\,\operatorname{diag}(p^{a_m})\sigma,\qquad
+                    a_m=(n+m)/2 .
+\]
+The integral invertible matrix $A$ preserves $M$ because the
+other factors and $T_0$ do. Its inverse also preserves $M$.
+For $h\ge0$ put $D_h(y)=\max_m p^{h a_m}\|y_m\|_v$.
+In order of increasing grade both matrices are block upper
+triangular, hence contractions for $D_h$ since $a_m$ increases.
+Both are therefore isometries. This also proves independence
+from the integral splitting of $M$. We obtain
+\[
+       D_h(T_0^{-1}y)=D_{h+1}(y),\qquad
+       J_s(x)=\max_m p^{(s-1)(n+m)/2}\|x_m\|_v
+\]
+by Lemma~\ref{jump}. This more precise formula holds also for
+place-dependent vectors on the grouped system.
+
+In $\ker N$, a Jordan string of length $j+1$ contributes a bottom
+vector of centered grade $-j$. The highest nonzero grade of $x$
+is thus $-k(x)$. For fixed algebraic $x$ all coordinates are
+integral and the highest occupied grade is primitive outside
+finitely many places. This proves \eqref{exact}.
+The first attainment bound follows by iterating Lemma~\ref{jump}
+to get $C(p+\cdots+p^{s-1})\le 2Cp^{s-1}$. The preceding block
+has strictly smaller norm if $k<n$.
+
+For a subquotient choose a horizontal embedding and retraction
+over a number field by semisimplicity and base change on Hom
+spaces. They extend and are both integral almost everywhere.
+Thus the norms agree in both directions. The iterations take
+place inside $U_n$ even if the chosen copy moves. The same split
+maps give the direct-sum assertion.
+\end{proof}
+
+\begin{corollary}\label{obst}
+For a fixed algebraic vector the placewise exponent
+$\lim_{s\to\infty}s^{-1}\log_p J_s$ is the same nonnegative integer
+at all sufficiently large places. In particular integrality at
+infinitely many places forces integrality almost everywhere.
+\end{corollary}
+This follows by taking the maximum over the finitely many
+nonzero projections. Taking the single largest block of the
+entire reducible system would be incorrect. For instance the
+alternating line in the square of a nodal elliptic system has
+$n=0$, while the symmetric square has $n=2$.
+
+For a normalized scalar branch $t^\alpha f(t)$, $\alpha\in\Q$,
+with algebraic Taylor data, the same exponent assertion holds
+when the regular singular companion system has the stated tensor
+realization on a finite cover, with all data defined over a number
+field after finite extension. After extracting a root of a unit,
+write $t=s^e$ clearing the power. A fixed meromorphic algebraic
+gauge carries the derivative column to the canonical frame.
+A horizontal Laurent column in this frame cannot start in nonzero
+degree $l$, since $l+N$ is then invertible. Its initial vector is
+therefore algebraic. Conversely, extracting the first coordinate and removing the
+power recovers the scalar series. The two transformations are
+integral with fixed pole bounds almost everywhere, by Eisenstein,
+and differentiation does not increase the coefficient norm for
+$p$ away from the denominator of $\alpha$.
+Thus for $s$-jets or $t$-jets of length $L$, each norm is bounded
+by the other at length $aL+b$ for fixed positive integers $a,b$.
+For $L=p^j$ this changes the required exponent $j$ by at most
+a fixed additive constant. This proves the scalar assertion about
+the limiting exponent, without asserting \eqref{exact} in a
+meromorphic scalar frame.
+
+
+\section{Two arithmetic tests}
+
+\subsection{A jump at every power}
+For an integer $c\ne0,1$ put
+\[
+ a_i=16^{-i}\binom{2i}i^2,\quad A(t)=\sum_{i\ge0}a_it^i,\quad
+ B(t)=4\sum_{i\ge1}a_i(H_{2i}-H_i)t^i,\quad
+ Q=A(t)B(ct)-B(t)A(ct),
+\]
+where $H_j$ is the $j$th harmonic number. This is the short-block
+Taylor solution of the product of the two Legendre systems.
+The nilpotent on the tensor is the sum on the two factors, giving
+block sizes 3 and 1. The long bottom is $A(t)A(ct)$. The expression
+for $Q$ comes from cancelling the two logarithms in the products
+with the logarithmic companions. The first-power computation of
+\cite[\S8.3]{old} extends to all powers.
+
+For every odd prime $p$ and $m=p^h$, $h\ge1$,
+\[
+          p^h[t^m]Q\equiv(c-1)/2\bmod p,\qquad
+          v_p([t^i]Q)\ge1-h\quad(0\le i<m).
+\]
+Indeed if $i<m$ a multiple of $m$ in $(i,2i]$ requires $2i\ge m$.
+Then the $m$-term of Legendre's factorial valuation shows that
+$p$ divides the central binomial coefficient. Its square compensates
+the loss. At $i=m$ the only multiple of $m$ in the harmonic
+difference is $2m$, and $a_m\equiv1/4\bmod p$ by Lucas.
+In the two products only the endpoint terms contribute after
+multiplication by $p^h$, and $c^m\equiv c\bmod p$.
+Thus if $p\nmid c-1$, the scalar maximum below $p^s$ is
+$p^{s-1}$ and the first new maximum occurs at $p^{s-1}$ for
+each $s\ge2$.
+
+\subsection{An obstruction from a different branch}
+Consider the equation of the rank-four example of \cite{MC}
+\[
+ {}_4F_3\left(\tfrac{2}{15},\tfrac6{15},\tfrac8{15},\tfrac9{15}
+                   \,;\tfrac13,1,1\,;t\right).
+\]
+Its regular branch is globally bounded. Nevertheless its solution
+system cannot be realized in the Hodge--Tate setting of this
+note at zero, even on a finite cover. This obstruction applies to
+the whole system. It does not exclude a surface with a different
+limiting Hodge structure.
+
+Indeed substitution gives another branch $t^{2/3}C(t)$ with
+\[
+       [t^m]C(t)=\frac{(12/15)_m(16/15)_m(18/15)_m(19/15)_m}
+                            {m!\,(5/3)_m^3}.
+\]
+For large primes $p\equiv1\bmod15$ all these coefficients are
+$p$-integral. For large $p\equiv-1\bmod15$ the maximum of their
+absolute values below $p^s$ is $p^{2\lceil s/2\rceil}$.
+Here is a direct check. At level $q=p^j$ an upper numerator $a$
+contributes one if $m\bmod q>(q u_a-a)/15$, where
+$u_a\in\{1,\ldots,15\}$ represents $a/q$ modulo 15. The same
+rule with $a=25$ contributes minus three. The integer lower
+parameter adds no step and the whole-period counts cancel.
+All congruences here are modulo 15. For $q\equiv1$ the upper sites $1,3,4,12$ surround the triple
+site 10 with three steps before it. For $q\equiv-1$ the upper
+sites $3,11,12,14$ surround the triple site 5 with one step before
+it. The respective minima are 0 and $-2$. For $p\ge29$,
+$q>p^s$ implies $(q-19)/15>p^s-1$, so such levels are inactive
+throughout the truncation.
+For $p\equiv-1$ take the largest odd $j\le s$ and $m=(p^j-2)/3$.
+Its remainders at smaller powers $q$ are $(q-2)/3$ for odd
+exponents and $(2q-2)/3$ for even ones, attaining all minima.
+Larger powers have not reached their first step for this index.
+This proves the two claims. The regular and companion series therefore
+need not have the same prime behavior. By Dirichlet's theorem both
+classes occur infinitely often, contradicting Corollary~\ref{obst}
+for the companion column. The two limiting scalar growth exponents are 0 and 1.
+
+The companion check \texttt{tate\_jets.py} tests the Legendre
+product and the triangular norm calculation over finite ranges.
+The arguments above establish the assertions at arbitrary depth.
+
+\begin{thebibliography}{9}
+\bibitem{Del} P. Deligne, \href{https://www.numdam.org/article/PMIHES_1971__40__5_0.pdf#page=39}{Th\'eorie de Hodge II}, Publ. Math. IH\'ES 40 (1971), \S4.
+\bibitem{Kato} K. Kato, \href{https://math.uchicago.edu/~drinfeld/p-adic_periods/Kato_log-structures.pdf#page=28}{Logarithmic structures of Fontaine--Illusie}, \S\S5.9 and 6.
+\bibitem{LL} Y. H. J. Lam and D. Litt, \href{https://arxiv.org/pdf/2501.13175v1#page=17}{Algebraicity and integrality of solutions to differential equations}, \S3.2.
+\bibitem{St} J. Steenbrink, \emph{Limits of Hodge structures}, Invent. Math. 31 (1976), 229--257.
+\bibitem{PS} C. Peters and J. Steenbrink, \emph{Mixed Hodge Structures}, Springer, 2008, Chapter 11.
+\bibitem{old} M0069, \href{https://github.com/muaddiberrant/math/blob/dbf898d1aec6d33477706c4b8205f67d7dae62ad/preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf}{Integral horizontal germs at a semistable limit of abelian type}, first edition.
+\bibitem{MC} M0059, \href{https://github.com/muaddiberrant/math/blob/df74da1bc186374467dd70cd825841348f6c3976/preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/paper.pdf}{One middle convolution and a binomial factor of a hypergeometric series}, rank-four example.
+\end{thebibliography}
+\end{document}

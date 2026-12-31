@@ -37,7 +37,7 @@
 \newcommand{\Hom}{\operatorname{Hom}}
 \newcommand{\cris}{\mathrm{cris}}
 \title[Integral germs at a semistable limit]{Integral horizontal germs at a semistable limit of abelian type}
-\date{30 December 2026}
+\date{30 December 2026 (revision 1)}
 \thanks{ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No independent human peer review or priority claim. The arithmetic tensor estimate of M0064 is an explicit input.}
 \begin{document}
 \begin{abstract}
@@ -56,6 +56,12 @@ for bounded denominators in the presence of logarithms. At a split
 Tate limit it selects precisely the bottom vectors of the longest
 Jordan blocks without using M0064. A projective realization in the
 corresponding middle degree gives a diagonal.
+
+For nonresonant rational hypergeometric equations, the gap between
+Hodge width and the depth of a local eigenline is the sum of two
+opposite deficits in Christol's criterion. We give a separate
+coefficient proof and determine the exact denominator jumps for a
+rank-four companion.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -922,6 +928,367 @@ the boundary. Lemma~\ref{projector} permits the smooth fibre at $q$
 to be arbitrary. The existence of a suitable realization for a
 general globally bounded $D$-finite series remains open.
 
+\section{Comparison with Christol's hypergeometric criterion}\label{comparison}
+
+We compare Theorem~\ref{positivecriterion} with Christol's
+\emph{integrality test} \cite[Proposition 1]{Christol}. The existence
+of a diagonal is a separate question.
+We can check the test without assuming \eqref{rank}, a geometric
+realization or the limit hypothesis. We also explain why it gives
+exactly the condition in Theorem~\ref{positivecriterion} when
+that theorem applies. The reflection argument at height two is
+in \cite[Proposition 3.1]{Jordan}, and the general walk and width
+calculation for the standard branch occurs in \cite[\S2]{MC}.
+
+Let $A,B$ be nonempty rational multisets of equal size, including
+the implicit factorial parameter 1 in $B$ for a standard series.
+For such a series we exclude nonpositive integral lower parameters. Put
+\[
+  L=\prod_{\beta\in B}(\theta+\beta-1)
+       -t\prod_{\alpha\in A}(\theta+\alpha),\qquad
+       \theta=t\,d/dt.
+\]
+Assume $\alpha-\beta\notin\Z$ for every cross-pair. Repetitions
+within either list are allowed. Select a lower residue class of
+multiplicity $h$ and let $b$ be its least member in $B$. Shift
+both lists by $1-b$, giving $A',B'$. The normalized local branch is
+\[
+      t^{1-b}F_b(t),\qquad F_b(t)=\sum_{m\ge0}c_mt^m,\qquad
+      c_m=\frac{\prod_{\alpha\in A'}(\alpha)_m}
+                 {\prod_{\beta\in B'}(\beta)_m}.
+\]
+Indeed $B'$ has $h$ positive integers including 1, and substitution
+gives this recurrence. Levelt's theorem \cite[\S3]{BH} gives one
+block of size $h$ for this eigenvalue at zero. The eigenline
+therefore has depth $k(x)=h-1$, even after ramification. The largest
+logarithm degree $n$ of the full equation is the greatest lower
+multiplicity minus one.
+
+Take a common denominator $D$ of the original parameters and
+$u\in(\Z/D)^\times$. Use residues $\langle x\rangle\in(0,1]$.
+Start a walk at zero, rising by one at each $\langle u\alpha\rangle$
+for $\alpha\in A'$ and falling by one at each
+$\langle u\beta\rangle$ for $\beta\in B'$. Write $d_b(u)$ for
+the negative of its minimum, including the initial zero. Write
+$w_u$ for the Hodge width of the coefficient conjugate of $L$
+with eigenvalues raised to $u$. The conjugates are taken on Betti
+matrices in Levelt's cyclotomic model. A finite character twist,
+duality or a shift of the Hodge grading does not affect width.
+
+\begin{thm}\label{walk}
+For every such class and unit,
+\begin{equation}\label{defect}
+             w_u-(h-1)=d_b(u)+d_b(-u).
+\end{equation}
+Thus $F_b$ is globally bounded precisely when its eigenline lies
+in $\im N^n$ and every conjugate has width $n$. Equivalently, if
+all the widths equal $n$, every longest block contributes its
+bottom line and no shorter block does. If any width exceeds $n$,
+no class contributes.
+\end{thm}
+\begin{proof}
+Before the $h$ terminal falls the walk ends at $h$. Negating $u$
+reverses the nonintegral steps without changing their signs.
+The reflected levels are $h$ minus the old levels in reverse order.
+The last $h$ falls do not change either extremum. Thus the range
+is $[-d_b(u),h+d_b(-u)]$. Ties within a list are monotone.
+
+Fedorov's formula \cite[Propositions 2.1--2.6 and Theorem 1]{Fed}
+uses the sorted lists $1-\langle uB'\rangle,1-\langle uA'\rangle$.
+Its walk reverses the complete word and changes every sign, preserving
+the extrema. The Hodge levels, up to shift and dual convention, are
+the heights immediately after falls. On a closed unit walk these
+run from the minimum to one below the maximum. This proves
+\eqref{defect}. In particular $w_u\ge n$ by taking a largest class.
+Christol's test is $d_b(u)=0$ for every $u$
+\cite[Theorem 2.3]{FY}. There are no cross-ties requiring a
+secondary ordering. Equation~\eqref{defect} and $h-1\le n$ give
+both implications. Section~\ref{jumps} proves the arithmetic test
+again directly.
+\end{proof}
+
+\subsection{Why the Cartan test is the same}
+Here are the details when a finite cover is used in the geometric
+realization. Pass to a finite normal refinement of the open cover, after
+removing branch points. This does not change the connected
+monodromy decomposition or any depths. The following argument
+is on local systems and needs no new model at a ramified point.
+
+On each conjugate of the full irreducible system, every simple
+constituent on the cover has width $w_u$. To see this, let $C$
+be the algebra of flat endomorphisms on the cover. Polarizable
+isotypic decomposition \cite[Proposition 2.4.2]{DS} makes $C$
+a product of matrix algebras with constant Hodge grading.
+Its grading derivation commutes with the deck action, since the
+variation is pulled back. Every derivation of this algebra is inner.
+Average an implementing element over the deck group. The average
+still implements the derivation and belongs to $C^{\rm deck}$,
+which consists of scalars by irreducibility downstairs. The
+grading derivation is therefore zero. Every summand is a subvariation,
+and the deck group acts transitively on the isotypic classes. Thus
+all summands have the full width.
+
+For a simple constituent with Cartan exponent $e$, the corresponding
+target has width $e w_u$. Indeed the Cartan summand has multiplicity
+one in the symmetric power, so its central projector preserves the
+Hodge grading by the same isotypic decomposition. Extremal pure
+powers project nontrivially by Section~6. The irreducible grading
+is unique up to shift, so its width is the width on one copy in
+the adjoint target, hence on that whole isotype. This argument
+applies after every coefficient conjugation. The Cartan construction
+commutes with it by the highest weight description, with a conjugate
+choice of positive roots. Every unit lifts to a coefficient
+automorphism. Enlarge the normal coefficient field to contain the $D$th
+roots of unity. Uniform averaging over its Galois group induces
+uniform averages on both the units and the target orbit, even
+if several automorphisms give the same isotype.
+
+In a direct sum the depth of a vector is the minimum depth of its
+nonzero projections. Take a projection attaining $h-1$. Its
+quantity $\epsilon$ from Theorem~\ref{positivecriterion} satisfies
+\[
+       \frac{\epsilon}{e}
+       =\frac{1}{\varphi(D)}\sum_u\big(w_u-(h-1)\big)
+       =\frac{2}{\varphi(D)}\sum_u d_b(u).
+\]
+If it passes the test all defects vanish. Conversely, when the
+defects vanish, every nonzero projection has depth at least
+$h-1=n$ and hence attains its own maximum $n$. All pass. A trivial
+constituent on the normal cover forces finite monodromy of the
+whole irreducible system, which is the algebraic width-zero case.
+This comparison of criteria does not use the arithmetic proof of
+Theorem~\ref{positivecriterion}. The geometric applications of
+that theorem retain their hypotheses. In particular the comparison
+does not prove \eqref{rank}.
+
+\subsection{The semisimple boundary}
+For any log-free Puiseux solution over a number field, different
+lower classes occupy different progressions after ramification.
+Test its nonzero terms class by class. At infinity the same argument
+applies after inversion and exchanging the parameter lists with
+$A_{\rm new}=1-B$, $B_{\rm new}=1-A$.
+
+If cross-ties occur but the solution system being tested is
+semisimple, first take its simple projections. There is at most one
+factor of rank greater than one and it comes from deleting matched
+classes. Indeed raising a single upper parameter $\alpha$ by one
+intertwines the old and new equations by $\theta+\alpha$.
+The kernel on solutions is at most the line $t^{-\alpha}$, and
+a one-dimensional cokernel has finite character by determinants
+and the rational exponents at the three punctures. Thus the
+non-rank-one composition factors persist in either direction.
+Shift a matched upper to equal its lower $\beta$ and factor off
+$\theta+\beta-1$ on the left. Repeat. With no parameters left
+the operator is multiplication by $1-t$. All rank-one factors
+are algebraic. In the semisimple case projection and reconstruction
+are algebraic differential maps after a finite extension of constants,
+by regular singular comparison and linear descent on horizontal
+maps. These preserve integrality away from finitely many places
+after clearing fixed Laurent shifts. Thus the preceding test on
+the surviving simple part agrees with the full coefficient test
+on a given standard series in this scope.
+
+One cannot simply cancel residues in a nonsplit extension. The
+series $\sum_{m\ge0}t^m/(m+1)=-\log(1-t)/t$ has parameters
+$(1,1;2)$ in standard notation. Its two simple factors are algebraic,
+but the coefficient of degree $p-1$ is $1/p$ for every prime.
+
+\section{Denominator jumps along Frobenius orbits}\label{jumps}
+
+For the nonresonant branch of Section~\ref{comparison} put
+\[
+ B_p(s)=\max_{0\le m<p^s}(-v_p(c_m)),\qquad s\ge0 .
+\]
+The constant term is 1, so $B_p(0)=0$. Here a jump is a change
+in this maximum when one more base-$p$ digit becomes available.
+The Frobenius action is on the parameter residues. The Newton polygon plays no role
+in this definition.
+
+\begin{prop}\label{digit}
+Let $M=\max(1,\max_{\gamma\in A'\cup B'}|\gamma|)$. For every
+prime $p>4D(M+1)$ and every $s\ge1$,
+\begin{equation}\label{increment}
+             B_p(s)-B_p(s-1)=d_b(p^{-s}\bmod D).
+\end{equation}
+In particular, for sufficiently large primes $p,p'$ with
+$p'\equiv-p\bmod D$, the sum of their increments at $s=1$ is
+$w_{p^{-1}}-(h-1)$.
+\end{prop}
+
+\begin{proof}
+For $q=p^\ell$ the unique $0\le j_\gamma<q$ with
+$q\mid j_\gamma+\gamma$ in $\Z_{(p)}$ is
+\[
+            j_\gamma=q\langle p^{-\ell}\gamma\rangle-\gamma .
+\]
+The inverse in the brackets is modulo $D$. The expression is
+integral, and the bounds follow from the mesh $1/D$ and positivity
+of every integral parameter. The contribution of this level in
+$(\gamma)_m$ is
+$\lfloor m/q\rfloor+\mathbf 1_{\{m\bmod q>j_\gamma\}}$.
+The floors cancel between lists. This is the elementary level
+valuation formula of \cite{Christol,CF}. Thresholds divided by $q$
+move by at most $M/q$ from their residue sites. Distinct sites stay
+ordered and ties of one sign can only split monotonically. Thus
+this level contributes at least $-d_b(p^{-\ell})$. Levels
+$\ell>s$ vanish for $m<p^s$ since $q/D-M>p^s$.
+
+To attain all minima at once, start with $m_0=0$. At level $\ell$
+choose a minimizing interval between consecutive residue sites,
+including 0 and 1 as endpoints. Such an interval exists before
+the terminal falls, even if the minimum is zero. Its length is
+at least $1/D$. Its open middle half is still minimizing after the
+threshold displacement. The mesh
+\[
+          (m_{\ell-1}+j p^{\ell-1})/p^\ell,\qquad 0\le j<p ,
+\]
+meets that half. Choose $m_\ell$ to be the numerator there. It
+preserves the previous residues. This produces a single index
+$m_s<p^s$ giving the sum of the minima. Subtraction proves
+\eqref{increment}. The final assertion follows from \eqref{defect}.
+\end{proof}
+
+For $p>4D(M+1)$ the increments are periodic from $s=1$, with period dividing
+$\operatorname{ord}_D(p)$. The local denominators are bounded
+exactly when the cyclic subgroup generated by $p$ avoids positive
+defects. The bound on $p$ matters. For $A=(1/2,1/2)$,
+$B=(3,1)$ and $b=1$, the first two increments at $p=3$ are
+$1,0$ although $\operatorname{ord}_2(3)=1$. Compare \cite[Theorem 3.6 and Corollary 3.8]{FHN} on
+bounded primes and \cite[\S2]{CF} on valuation algorithms.
+Taking primes in each unit class gives an independent proof of
+Christol's criterion here. At the finitely many excluded primes
+the valuations grow at worst linearly in magnitude by counting
+multiples in arithmetic progressions, so a fixed dilation suffices.
+
+\subsection{The rank-four example}
+Take $A=(2,6,8,9)/15$, $B=(1/3,1,1,1)$ as in \cite{MC}.
+For $b=1$ every walk stays in $[0,3]$. For $b=1/3$, remove the
+factor $t^{2/3}$ to obtain the companion
+\[
+ C(t)=\sum_{m\ge0}c_mt^m,\qquad
+ c_m=\frac{(12/15)_m(16/15)_m(18/15)_m(19/15)_m}
+               {m!\,(5/3)_m^3}.
+\]
+Its lower block has length one. The next table lists residues in
+fifteenths. The last column gives the four upper sites in
+increasing order. The nonintegral lower site has multiplicity three.
+\[
+\begin{array}{c|c|c|c}
+ u &d_{1/3}(u)&\text{lower site}&\text{upper sites}\\ \hline
+ 1,4   &0&10&1,3,4,12\\
+ 7,13  &0&10&6,7,9,13\\
+ 2,8   &2& 5&2,6,8,9\\
+ 11,14 &2& 5&3,11,12,14
+\end{array}
+\]
+Thus all widths are 2 and the companion's mean defect is 1.
+
+\begin{prop}\label{records}
+Let $D_N$ be the least positive denominator clearing $c_0,\ldots,c_N$.
+For every prime $p\ne 3,5$,
+\[
+ v_p(D_N)=
+ \begin{cases}
+ 2\,\#\{j\ge0: 2<p^{2j+1}\le3N+2\},&p\equiv2\bmod3,\\
+ 0,&p\equiv1\bmod3 .
+ \end{cases}
+\]
+Also $v_3(D_N)=0$ and $v_5(D_N)=4N+v_5(N!)+3v_5((5/3)_N)$.
+Thus for $p>5$ with $p\equiv 2\bmod 3$, the jumps in
+\eqref{increment} are $2,0,2,0,\ldots$ and the successive record
+indices are $(p^{2j+1}-2)/3$ for $j\ge0$. In particular $\log D_N=(3+5\log5)N+o(N)$.
+\end{prop}
+
+\begin{proof}
+For $q=p^\ell\ge 7$ coprime to 15, write $u=q^{-1}\bmod15$.
+For an upper numerator $a$ the threshold is
+$(q\langle ua\rangle_{15}-a)/15$ where the bracket now denotes
+the representative in $\{1,\ldots,15\}$. The three identical
+lower thresholds use $a=25$. The last lower threshold is $q-1$.
+For $q\ge20$ distinct sites remain ordered. At $q=7,8,11,13,16,17,19$
+direct substitution gives the same weak order, with the following
+interpretation. For $q\equiv1\bmod3$ at least three upper thresholds
+are at or before the triple threshold, so the level is nonnegative.
+For $q\equiv2\bmod3$ exactly one upper threshold precedes it,
+and all others follow it strictly. The level can reach $-2$
+only from the index $r_q=(q-2)/3$ onwards, and equals $-2$
+there.
+
+For an odd prime $p\equiv2\bmod3$, $p>5$, take $q$ to be the
+largest odd power at most $3N+2$ if one exists. Use the index
+$m=r_q$. At all smaller odd powers $q'$ the remainder is $r_{q'}$.
+At even powers below $q$ it is $(2q'-2)/3$, just past the triple
+threshold and before the last upper step, giving zero.
+All higher powers contribute zero, since the first upper threshold
+is at least $(pq-19)/15\ge r_q$. Thus the lower bounds for all
+levels are sharp together. In the absence of any such power, or
+for $p\equiv1\bmod3$, the constant term attains the minimum.
+
+For $p=2$ the first two level contributions as functions of the
+remainder starting at zero are $(0,3)$ and $(0,2,-1,0)$.
+For $N<2$ the result is immediate. Otherwise let $q$ be the largest
+odd power of 2 at most $3N+2$, so $q\ge8$. The only possible
+extra loss from the first two levels is one, at $m\equiv2\bmod4$.
+If $m\ge r_q$ then level $2q$ contributes at least one,
+since its first upper threshold is below $r_q$ and its triple
+step begins at $(4q-2)/3>N$. If $m<r_q$ the loss of two at $q$
+is unavailable. Thus the extra loss cannot improve the claimed
+maximum. At $m=r_q$ the first two levels sum to $-1$, odd powers
+from 8 to $q$ give $-2$ each, and intermediate even powers give
+zero. Level $2q$ gives exactly one, since its second upper threshold
+is at least $r_q$ (check $q=8$ separately). Level $4q$ and all
+higher levels give zero by the table. This proves the dyadic count.
+
+At 3 the valuation is at least $m-v_3(m!)$, by counting the two
+upper parameters and three lower parameters with a factor of 3
+in the reduced denominator. At 5 all four upper parameters have
+valuation $-1$, giving the stated increasing denominator exponent.
+Legendre's formula and counting the one progression for $5/3$
+give $v_5(D_N)=5N+O(\log(N+2))$. The prime number theorem in
+the progression $2\bmod3$ gives $3N+o(N)$ for the simple prime
+powers with the factor two. Higher odd powers contribute
+$O(N^{1/3}\log(N+2))$.
+\end{proof}
+
+\subsection{A restriction on surface realizations}
+If the rank-four system above occurs in $H^2$ of a smooth
+projective surface family even after a finite cover, then a smooth
+fibre has geometric genus at least six. In a strictly semistable
+model over zero, the sum of geometric genera of the central
+components is at least two.
+
+Indeed the four distinct coefficient conjugates are indexed by the
+cosets of $\{1,4\}$ in $(\Z/15)^\times$, by the spectra at zero
+and infinity and Levelt rigidity. Each stays irreducible on every
+finite cover. Restrict to a normal core. Its simple summands have
+equal dimension by transitivity, while a power of local monodromy
+retains a block of size three. Hence a summand has dimension at least
+three and divides four. Two distinct conjugates cannot become
+isomorphic on a cover. Otherwise their one-dimensional space of
+intertwiners on the core would give a character twist downstairs.
+The unique triple eigenvalue 1 at zero and again at 1 forces this
+character trivial on both generators. Here the eigenvalue at 1
+other than the triple is nontrivial, by the determinant relation.
+Removing more points does not affect the argument, since both
+systems are trivial on their additional peripheral loops.
+
+The rational cohomology contains all four restrictions.
+Fedorov's formula gives level multiplicities $(1,1,2)$ twice and
+$(2,1,1)$ twice, up to simultaneous reversal. Width two forces
+each copy to occupy the full range $[0,2]$. By polarizable isotypic
+decomposition \cite[Proposition 2.4.2]{DS} the multiplicities
+therefore contribute at least six to $h^{2,0}$. At the limit each
+copy has block lengths $3,1$. Its length-three string occupies types
+$(2,2),(1,1),(0,0)$, leaving two first-index-two dimensions across
+the four remaining length-one strings. These dimensions are of
+type $(2,0)$ in the middle graded piece. In \eqref{E1} only $H^2$
+of the components can supply them. This proves both bounds.
+They do not exclude all surface realizations.
+
+The program \texttt{christol\_jumps.py} checks finite parameter
+lists and the record formula. The all-rank and all-prime assertions
+use the proofs above.
+
 \begin{thebibliography}{99}
 \bibitem{Andre} Y. Andr\'e, \emph{Pour une th\'eorie inconditionnelle des motifs},
 Publ. Math. IH\'ES 83 (1996), 5--49.
@@ -929,6 +1296,14 @@ Publ. Math. IH\'ES 83 (1996), 5--49.
 \href{https://doi.org/10.1007/BF01444219}{On the Shafarevich and Tate conjectures for hyperk\"ahler varieties}, Math. Ann. 305 (1996).
 \bibitem{BSS} A. Bostan, B. Salvy and M. F. Singer,
 \href{https://arxiv.org/pdf/2504.16697v2#page=15}{On deciding transcendence of power series}, v2.
+\bibitem{BH} F. Beukers and G. Heckman, \href{https://doi.org/10.1007/BF01393900}{Monodromy for the hypergeometric function $\,{}_nF_{n-1}$}, Invent. Math. 95 (1989), 325--354.
+\bibitem{CF} X. Caruso and F. F\"urnsinn, \href{https://arxiv.org/pdf/2601.16105v2#page=2}{Algorithms for algebraic and arithmetic attributes of hypergeometric functions}, \S2.
+\bibitem{Christol} G. Christol, \href{https://www.numdam.org/article/GAU_1986-1987__14__A4_0.pdf}{Fonctions hyperg\'eom\'etriques born\'ees}, Groupe de travail d'analyse ultram\'etrique 14 (1986--1987), exp.~8, Proposition 1.
+\bibitem{DS} M. Dettweiler and C. Sabbah, \href{https://doi.org/10.4171/PRIMS/119}{Hodge theory of the middle convolution}, Publ. RIMS 49 (2013), Proposition 2.4.2.
+\bibitem{Fed} R. Fedorov, \href{https://arxiv.org/abs/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}, Theorem 1.
+\bibitem{FHN} C. Franc, N. Heisz and H. Nardone, \href{https://arxiv.org/pdf/2412.02523v1#page=7}{Density formulas for $p$-adically bounded primes for hypergeometric series with rational and quadratic irrational parameters}.
+\bibitem{FY} F. F\"urnsinn and S. Yurkevich, \href{https://arxiv.org/pdf/2308.12855v3#page=5}{Algebraicity of hypergeometric functions with arbitrary parameters}, Theorem 2.3.
+\bibitem{Jordan} D. Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, Proposition 3.1.
 \bibitem{Charles} F. Charles,
 \href{https://www.math.ens.psl.eu/~charles/Tate_K3.pdf#page=9}{The Tate conjecture for K3 surfaces over finite fields}, \S\S3.3--3.4, especially Proposition 10 and its references.
 \bibitem{Del} P. Deligne,

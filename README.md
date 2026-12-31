@@ -2,19 +2,19 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 67 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
+This archive collects 68 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
 
 ## Reading paths
 
 | Subject | Starting points |
 |---|---|
-| Frobenius and Taylor denominators | [Conjugate filtration](CONTENTS.md#m0064) · [Smooth fibres](CONTENTS.md#m0065) · [Semistable limits](CONTENTS.md#m0069) |
+| Frobenius and Taylor denominators | [Conjugate filtration](CONTENTS.md#m0064) · [Smooth fibres](CONTENTS.md#m0065) · [Semistable limits](CONTENTS.md#m0069) · [Exact Taylor denominators](CONTENTS.md#m0070) |
 | K3 surfaces | [Moving products of curves](CONTENTS.md#m0067) · [Algebraic tensors](CONTENTS.md#m0066) · [Symmetry of zero-cycles](CONTENTS.md#m0063) · [Cyclotomic periods](CONTENTS.md#m0056) |
 | Standard conjectures | [Fibre powers of pencils](CONTENTS.md#m0068) · [Lefschetz inverses](CONTENTS.md#m0060) · [Permutation projectors](CONTENTS.md#m0061) · [Detection of zero objects](CONTENTS.md#m0062) |
 | Hodge classes | [Dense variation](CONTENTS.md#m0057) · [Cubic threefold supports](CONTENTS.md#m0058) · [Residue and geometric support](CONTENTS.md#m0052) · [Complements of smooth surfaces](CONTENTS.md#m0053) |
 | Motives and parity | [Schur functors](CONTENTS.md#m0054) · [Even tensor degrees](CONTENTS.md#m0055) · [Cyclotomic K3 periods](CONTENTS.md#m0056) |
 | Chow motives | [Spectral multiplicities and K3 surfaces](CONTENTS.md#m0049) · [A Chow-action test](CONTENTS.md#m0050) · [Hook Schur functors](CONTENTS.md#m0051) |
-| Christol’s conjecture | [Middle convolution](CONTENTS.md#m0059) · [Divisor support and primitives](CONTENTS.md#m0047) · [Morris diagonals in every height](CONTENTS.md#m0048) |
+| Christol’s conjecture | [Hypergeometric comparison](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=12) · [Middle convolution](CONTENTS.md#m0059) · [Divisor support and primitives](CONTENTS.md#m0047) · [Morris diagonals in every height](CONTENTS.md#m0048) |
 | Diagonals and monodromy | [Rational diagonals and lattice Green functions](CONTENTS.md#m0044) · [Values and derivatives](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf#page=23) · [Symmetric powers and four punctures](CONTENTS.md#m0045) |
 | Collatz dynamics | [Edit distance](CONTENTS.md#m0028) · [Leading digits and the median test](CONTENTS.md#m0029) · [Confined trajectories](CONTENTS.md#m0030) · [Block erasure](CONTENTS.md#m0031) |
 | Fractal geometry | [Information loss under smooth maps](CONTENTS.md#m0035) · [Exact projection entropy](CONTENTS.md#m0038) |
