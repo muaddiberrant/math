@@ -1,0 +1,173 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=1\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={When a Schur functor detects Kimura finiteness}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ptr}{\operatorname{ptr}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\num}{\mathrm{num}}
+\title[Schur functors and Kimura finiteness]{When a Schur functor detects Kimura finiteness}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim. General Kimura finiteness remains open.}
+\begin{document}
+\begin{abstract}
+For a rational complex Chow motive, Kimura finiteness of any Schur image with nonzero Betti realization implies Kimura finiteness of the motive. The argument extracts parity by partial trace and tests the same permutation operator after adjoining one even and one odd dimension. We give a sharp boundary in the presence of the sign property, a polynomial relation for arbitrary lifts of parity, and a tensor product criterion. Examples in categories of complexes explain the limitations of purely formal arguments.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Two ranges of partitions}
+
+Let $H$ denote Betti realization of rational Chow motives over $\C$, retaining the parity grading and its signed symmetry. Write $V=H(M)$ and $(p,q)=(\dim V_{\rm ev},\dim V_{\rm odd})$. The sign property means that the parity involution $\theta$ on $V$, acting by $1$ on even and $-1$ on odd vectors, lifts to an endomorphism of $M$. We impose no polynomial relation on this lift.
+
+A motive is Kimura finite if it is a direct sum of an even object killed by some exterior power and an odd object killed by some symmetric power. We use closure under sums, summands and tensor products and the nilpotence of numerically trivial endomorphisms of Kimura finite motives \cite{KMP}. Consequently a Kimura finite object with zero realization is zero, by applying nilpotence to its identity.
+
+For $\lambda\vdash n$, $n\ge1$, let $P_\lambda$ be the central projector
+\[
+   \frac{f_\lambda}{n!}\sum_{\pi\in\mathfrak S_n}
+                  \chi_\lambda(\pi)\pi,\qquad f_\lambda=\chi_\lambda(1).
+\]
+Write $F_\lambda(M)$ for its image on $M^{\otimes n}$. It consists of $f_\lambda$ copies of the usual Schur object. All finiteness and vanishing tests below work with either convention. Append zeros to the parts of a partition. Put
+\[
+ \mathcal H(p,q)=\{\lambda:\lambda_{p+1}\le q\},\qquad
+ R(p,q)=((q+1)^{p+1}).
+\]
+By the Berele--Regev hook rule \cite[Theorem 2.6]{LP}, $F_\lambda(V)\ne0$ exactly for $\lambda\in\mathcal H(p,q)$. Indeed the words of a given content in a homogeneous basis afford induction from trivial representations for the even letters and sign representations for the odd letters. By Pieri one adds $p$ horizontal strips and $q$ vertical strips, allowing empty strips. This gives exactly the indicated shapes, filling the first $p$ rows and then the remaining columns for the converse.
+
+\begin{thm}\label{main}
+Fix a nonempty partition $\lambda$.
+\begin{enumerate}
+\item If $\lambda\in\mathcal H(p,q)$, then $M$ is Kimura finite if and only if $F_\lambda(M)$ is Kimura finite. No sign hypothesis is needed.
+\item For $\lambda\in\mathcal H(p+1,q+1)$ the same equivalence holds assuming the sign property of $M$.
+\end{enumerate}
+\end{thm}
+
+The first part lets one use any nonzero realized Schur image. For instance the square diagram $(2,2)$ works without a sign hypothesis whenever $p\ge2$ or $q\ge2$. In general it does not work by the full-cycle coefficient used for ordinary hooks in \cite{H}, since its character on a four-cycle is zero.
+
+The second part outside $\mathcal H(p,q)$ is a vanishing criterion. Del Padrone and Mazza \cite[Theorem 2.2]{DM}, \cite[Theorem 2.4]{DM2} established the rectangular criterion under a sign hypothesis for varieties and the corresponding nilpotence theorem in the larger range. We give a direct proof, including an explicit partial-trace computation. The passage from a nonzero realized Schur image to a vanishing in this range is the main step here. The boundaries are sharp for the formal setting specified in Section~\ref{bound}.
+
+\section{From a vanishing to a splitting}
+
+\begin{prop}\label{rect}
+Suppose $F_\gamma(M)=0$ for some nonempty $\gamma\in\mathcal H(p+1,q+1)$. Then $F_{R(p,q)}(M)=0$. If the sign property holds, $M$ is Kimura finite.
+\end{prop}
+\begin{proof}
+Write $d=p-q$ and $R=R(p,q)$. By realization $\gamma$ contains $R$. For a partition $\nu$ of size $s>1$, trace out the last tensor factor of $P_\nu$. The formula is
+\begin{equation}\label{corner}
+ \ptr_s(P_\nu)=\sum_{\rho\nearrow\nu}
+          \frac{f_\nu}{s f_\rho}(d+j-i)P_\rho ,
+       \qquad (i,j)=\nu\setminus\rho .
+\end{equation}
+To verify it, closing one leg of a permutation removes that letter from its cycle, multiplying by $d$ if it was fixed. This gives a central element of $\Q[\mathfrak S_{s-1}]$ polynomial in $d$. Evaluate on an ordinary vector space of dimension $t\ge s$. After multiplying by $P_\rho$, the trace of $P_\nu$ on the full tensor space is $f_\rho\dim S_\nu(\Q^t)$ for $\rho\nearrow\nu$ by branching and zero otherwise, using ordinary Schur functors $S_\nu$. Divide by $f_\rho\dim S_\rho(\Q^t)$ and use the hook-content formula to obtain \eqref{corner} for $t$, hence as a polynomial identity. Every box with $d+j-i=0$ outside $R$ would have $i\ge p+2$ and $j\ge q+2$, impossible in $\gamma$. Remove corners down to $R$, multiplying by the required projector at each step.
+
+For the parity insertion compare Deligne's observation reported in \cite[Remark 2.8]{DM2}. We now assume a lift of $\theta$. More generally take a lift $h$ acting by nonzero rational scalars $\alpha,\beta$ on the two parities. Set $s=|R|$. Trace $P_R h^{\otimes s}=0$ over all slots except the first. A cycle of length $j$ through the first slot contributes $h^j$ and all other cycles of lengths $l$ give scalar factors $p\alpha^l-q\beta^l$. Thus the relation reads $A_{\alpha,\beta}(h)=0$ for a polynomial with no constant term depending only on $p,q,\alpha,\beta$.
+
+Its degree is at most $p+q+1$: by the Murnaghan--Nakayama rule the character of $R$ vanishes on permutations having a cycle longer than its largest rim hook. Its linear coefficient is
+\begin{equation}\label{linear}
+    \frac{f_R}{s}\,\operatorname{str}\big(S_\rho(H(h))\big),
+       \qquad \rho=R\setminus\{(p+1,q+1)\}.
+\end{equation}
+Indeed only permutations fixing slot one contribute, and the restriction of $\chi_R$ is $\chi_\rho$. For the empty partition take the unit. At $(\alpha,\beta)=(1,-1)$ this supertrace is the ordinary dimension of $S_\rho(V)$, strictly positive by the hook rule. The polynomial on a lift of $\theta$ is therefore nonzero. Chinese remainders separate the two eigenvalues in realization and give a Chow splitting $M=E\oplus O$ of pure realizations. If either parity is absent take a trivial splitting. If both are absent then $R=(1)$ already kills $M$.
+
+The Littlewood--Richardson decomposition of $S_R(E\oplus O)$ contains the summands
+\[
+ \bigwedge^{p+1}E\otimes S_{(q^{p+1})}(O),
+ \qquad S_{((q+1)^p)}(E)\otimes\Sym^{q+1}O .
+\]
+The strips added are the last column and the last row, respectively. The decomposition applies in the Chow category by splitting the symmetric group matrix units on the direct sum expansion of a tensor power. Each auxiliary factor has nonzero pure realization by the hook rule, so has nonzero categorical dimension. Tracing out this factor from its zero tensor product kills the identity of the other factor. Thus $\bigwedge^{p+1}E=\Sym^{q+1}O=0$.
+\end{proof}
+
+\begin{cor}\label{poly}
+If $F_R(M)=0$ and $H(h)=\theta$, then
+\[
+                       (h-1)^p(h+1)^q=0.
+\]
+\end{cor}
+\begin{proof}
+The polynomial $A_{\alpha,\beta}$ above also annihilates the direct sum of one even Jordan block of size $p$ at $\alpha$ and one odd block of size $q$ at $\beta$, omitting empty blocks. Indeed the closed traces are unchanged, and $P_R$ is zero on this super vector space. For distinct nonzero scalars, the degree bound and the zero constant term therefore give
+\[
+ A_{\alpha,\beta}(t)=c_{\alpha,\beta}\,t(t-\alpha)^p(t-\beta)^q .
+\]
+Apply this to $h+z$ with $(\alpha,\beta)=(1+z,-1+z)$. The coefficient \eqref{linear} is polynomial in $z$ and nonzero at zero. Use two distinct admissible rational values with nonzero coefficient and subtract the two relations after removing the scalars $c_{\alpha,\beta}$. This proves the claim even for a non-idempotent lift of the even projector after the affine change $h=2u-1$.
+\end{proof}
+
+For comparison, the contributor's revision of \cite[Theorem 1]{C} gives the corresponding annihilator for its Chow-action witnesses by a pair of tensor traces. The calculation here starts from the single rectangular vanishing.
+
+\section{Adjoining one even and one odd dimension}
+
+\begin{prop}\label{increase}
+Suppose $F_\lambda(M)$ is Kimura finite and put $V'=V\oplus\Q^{1|1}$. If $F_\lambda(V')\ne0$ then some nonempty $\gamma\in\mathcal H(p+1,q+1)$ satisfies $F_\gamma(M)=0$.
+\end{prop}
+\begin{proof}
+Put $W=F_\lambda(V)$ and $W'=F_\lambda(V')$. Let $a,b$ be the even and odd dimensions of $W$. If $W=0$, the identity of $F_\lambda(M)$ is numerically trivial and thus zero. Take $\gamma=\lambda$.
+
+Otherwise $W'$ has strictly larger dimensions in both parities. Take a content subspace on which $P_\lambda$ is nonzero and select a letter occurring there. Replace one occurrence by a fresh letter. As an ordinary symmetric group representation the resulting content module surjects onto the old one. Indeed the stabilizer of a base word shrinks by fixing one position, and its one-dimensional character is the restriction of the previous character, since the fresh letter occurs just once. The surjection follows by induction of representations. Using the two new letters separately gives two contributions outside $W$, in opposite parities.
+
+Put $\nu=R(a,b)$ and $r=|\nu|$. Since $F_\lambda(M)$ is Kimura finite, $F_\nu(F_\lambda(M))$ is Kimura finite and realizes to zero. It is therefore zero. But $F_\nu(W')\ne0$ by strict growth and the hook rule. Consider the single element
+\[
+       e=P_\nu^{\rm blocks}\,\prod_{i=1}^r P_\lambda^{(i)}
+                    \quad\text{in }\Q[\mathfrak S_{nr}],
+\]
+where the outer operator permutes whole blocks and commutes with the product of internal projectors. This element acts by zero on $M^{\otimes nr}$ and nontrivially on $(V')^{\otimes nr}$. Choose a simple block on which $e$ has nonzero component and which acts nontrivially on the latter space. Its partition $\gamma$ belongs to $\mathcal H(p+1,q+1)$. The kernel of the action on $M^{\otimes nr}$ is a two-sided ideal. Containing $e$, it contains this entire simple block and hence $P_\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Finiteness passes to every Schur image. In the other direction Propositions~\ref{increase} and \ref{rect} suffice whenever the sign property holds. In the first range we must obtain that property from the hypothesis. Only $p,q>0$ needs attention.
+
+Write $P$ for $P_\lambda$ acting on $V^{\otimes n}$. It is nonzero by the first range assumption. A Kimura splitting of $F_\lambda(M)$ lifts parity on its realization, since odd vectors prevent exterior vanishing and even vectors prevent symmetric vanishing. Extend that involution by zero on the complement and take categorical partial trace over all but the first slot. The resulting endomorphism $c$ of $M$ satisfies
+\[
+  H(c)=\operatorname{str}_{2,\ldots,n}
+       (P\theta^{\otimes n})=D\theta,\qquad
+  D=\operatorname{Tr}_{2,\ldots,n} P ,
+\]
+where the last partial trace is ordinary. Parity signs on closed slots cancel. As in \cite[Proposition 3]{H}, the signed permutation matrices in a homogeneous orthonormal basis are orthogonal, so $P$ is an orthogonal projection. Thus $D$ is positive semidefinite with positive trace. It commutes with $\mathrm{GL}(V_{\rm ev})\times\mathrm{GL}(V_{\rm odd})$, hence acts on these summands by nonnegative rational scalars $d_+,d_-$ whose sum is positive. The operator
+\[
+           \frac{2c+(d_--d_+)1}{d_++d_-}
+\]
+lifts $\theta$. This proves the sign property without assuming a nonzero full-cycle character for $\lambda$.
+\end{proof}
+
+\begin{cor}\label{tensor}
+For motives $M,N$ with $H(M),H(N)\ne0$, their tensor product is Kimura finite if and only if both are Kimura finite.
+\end{cor}
+\begin{proof}
+Assume the product finite. Tracing its lifted parity involution over $N$ yields a lift of $\dim H(N)$ times parity on $M$, where dimension is ordinary. Interchange the two factors for the other lift. Let $\nu$ be the first forbidden rectangle for $H(M)\otimes H(N)$, with $r=|\nu|$. Then $P_\nu$ kills $(M\otimes N)^{\otimes r}$ by finiteness and zero realization of its image. But it acts nontrivially on $(V'\otimes H(N))^{\otimes r}$, where $V'=V\oplus\Q^{1|1}$, since both parity dimensions increase by $\dim H(N)$.
+
+Under regrouping the same projector acts by the diagonal embedding in $\Q[\mathfrak S_r\times\mathfrak S_r]$. Choose a simple block $(\alpha,\beta)$ detected on the enlarged space with nonzero projector component. As before $F_\alpha(M)\otimes F_\beta(N)=0$. The second factor has nonzero realization. To cancel it even when its categorical dimension is zero, use the lift of parity on $N$. Its $r$th tensor power restricted to $F_\beta(N)$ has trace $\dim H(F_\beta(N))>0$. Trace with this insertion to deduce $F_\alpha(M)=0$. Since $\alpha\in\mathcal H(p+1,q+1)$, Proposition~\ref{rect} finishes the argument for $M$. Interchange the factors for $N$. The converse is closure under tensor products.
+\end{proof}
+
+\section{Formal boundaries and the geometric gap}\label{bound}
+
+The proof works in an additive rational, rigid, idempotent-complete symmetric tensor category with $\End(\mathbf1)=\Q$, a rational symmetric realization in finite-dimensional super vector spaces, and the stated Kimura closure and nilpotence properties. The following examples use bounded complexes of finite-dimensional rational vector spaces with chain maps, signed symmetry and no passage to homotopy. In this category Kimura finite complexes are exactly those with zero differential. Indeed a pure summand has terms of just one parity, and the converse follows by splitting by degree. For zero-differential complexes the endomorphism trace pairing is nondegenerate by the matrix trace on each degree. Let $K$ be the complex $\Q\xrightarrow{1}\Q$ in degrees zero and one.
+
+\begin{enumerate}
+\item With realization forgetting the differential, for $p,q>0$ take $K$ plus $p-1$ copies of the degree-zero line and $q-1$ of the degree-one line. The object is not Kimura finite, but every projector outside $\mathcal H(p,q)$ kills it by faithfulness of the underlying graded functor. A parity lift is impossible.
+\item With realization taking cohomology, take $K$ plus $p$ degree-zero and $q$ degree-one lines. The K\"unneth isomorphism makes this a symmetric realization. Parity on cohomology lifts by acting on the latter lines. Every projector outside $\mathcal H(p+1,q+1)$ kills the underlying graded space, yet the complex is not Kimura finite.
+\end{enumerate}
+These are formal examples outside Chow motives. For $p=0$ or $q=0$ the sign property is automatic.
+
+For a complex projective K3 surface $S$ let $T$ be its transcendental Chow summand and put $p=22-\operatorname{rk}\NS(S)$. The theorem applies without a sign assumption to any partition with $\lambda_{p+2}\le1$. For example $(2^p)$ gives the square of the determinant in realization under the ordinary Schur convention. The partition $(2^{p+1})$ still lies in the allowed range, since its $(p+2)$nd row is empty. Its realization vanishes, so finiteness of this Schur image requires that the actual Chow projector vanish. The argument supplies no such general vanishing and does not settle Kimura finiteness for arbitrary K3 surfaces.
+
+\begin{thebibliography}{9}
+\bibitem{DM} A. Del Padrone and C. Mazza, \href{https://arxiv.org/pdf/1010.3922}{Schur finiteness and nilpotency}.
+\bibitem{DM2} A. Del Padrone and C. Mazza, \href{https://arxiv.org/pdf/1010.3929}{Schur-finiteness and endomorphisms universally of trace zero via certain trace relations}.
+\bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}, Theorem 14.6.2 and Examples 14.6.3.
+\bibitem{LP} J.-L. Loday and T. Popov, \href{https://arxiv.org/pdf/0810.0844}{Parastatistics algebra, Young tableaux and the super plactic monoid}.
+\bibitem{C} \href{https://github.com/muaddiberrant/math/blob/759f6ebc729ac9ce79627c4548c91250daa5a985/preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf}{M0050, A Chow-action test without a given parity projector}, revision 1, \href{https://github.com/muaddiberrant/math/pull/1}{pull request 1}.
+\bibitem{H} \href{https://github.com/muaddiberrant/math/blob/12d2418930b8a0ef43488170679a4c14e69276f6/preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/paper.pdf}{M0051, Detecting Kimura finiteness with a single hook Schur functor}, 2026.
+\end{thebibliography}
+\end{document}

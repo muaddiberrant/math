@@ -1,11 +1,11 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-1fedecb4411bd367bf462c14ea32eb69f682feb35f34c203a71a579e2a887fc4  CONTENTS.md
+edc18c6987b925b9d0189e2bb48422dfaeb84c1eb27ddf57bd7f0108f51668bc  CONTENTS.md
 cc20b4496f5420547da39de61e427cf5dadaa6c04345905a44d1cc0751016358  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-b2ec37345b92c0570ed1d3b5b55089f8883c7a62d5623c110c8ce8bc4d0821e2  README.md
-a7f51ac392a3fcb9b5c50ec137e72e3fadf35f4378cf205872bd4cf0a685b45c  catalogue.json
-50c0b5eb1281a4a86870d5e5f65feec983e6e9e9acd1b15b733354105b0f1bb4  checks/README.md
+a60a2fd169cc7ad2beb5bc7f972c8acc5480f25320c8e4813d5d296b02c8d605  README.md
+7fb85c8ec0e5b4913edce64360d079d9411c8ab5f201f3397432856772d724b0  catalogue.json
+b2b2c70f1b75963fa8caa5504233a7571a67371fbdd6e91056e4b2a65d658be4  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 1af7616683786192f231c4002fbb0f402fc0004076687f711420425c7ecd11f0  checks/chow_parity.py
 e6ce3988538bcd1ad75acc455072516440e42fe50555b32839f930ce5e106888  checks/chow_spectral.py
@@ -32,6 +32,7 @@ c2cf5b4b522cfa4b2ba9f657ce7e9e2e3b4f4a3657f87209b7991ad7c379f62f  checks/parity.
 338a96df0dbb5205e28dc285fc65fa11a8c77470981d44496d2ceff1353f601e  checks/primitive.py
 bc5a2b360c0a391641048d18515c4282660765eb65066af1921ae771e73a3031  checks/ramified_jets.py
 78e0a0437638d7b83862e3b0f91fca69fd562a0de0834c9a21ecadcf51865d47  checks/recurrence_roots.py
+09544a8b16abb6f27b7ef6bc80401a0311b6aa9c9a43a8e9bae3fdd79f4f5ff4  checks/schur_checks.py
 04728bc919a739569e48d6248726401385f362b9ff9ca224fd2ef0ebf7c3c409  checks/separated_translates.py
 cbea5418ab608af06262bb73e1a34ab14e56f2dfaf58d2099982bc4792f7d16d  checks/shift_checks.py
 7501303780082763cff7e6dae72981c95fdfc59ddae186c4e37015b7c2873c57  checks/support/high.cpp
@@ -90,7 +91,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-d1d9ccab737ff66566afd63eb78c0afd50bc61b045a32b6d21dce33a7e448af2  preprints/README.md
+44751f84990638ea7b6371190f2f54eacdcad1507bfdf37af40a9d108bebd071  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -133,6 +134,9 @@ f612270ecb1d9dd1d37a30350d3a0cf30d81d6570e5dab3148462c49c142fce0  preprints/cycl
 8043980c6cab15ff62b35ebbda9b1a44db956849682dfa2c432aa7153dd7b1ee  preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/archive/source.md
 0c44e097e7d091a664b17eeddecf050e5816dac2b3cea4c2edadaec802a9f093  preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/build/main.tex
 2e5110ba346fb22227e442174e563ccb74ffc6cb885811d8f209a19033cea78d  preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/paper.pdf
+816523fb4ba05817ba11a8f476fbec95f36cd9c3f89a150b6b4f110e9cec3b29  preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/README.md
+38c0fa620278e1ff1ca2e16a5ab0a9dedee0a854149acb9a1d66d0353293f7f9  preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/build/main.tex
+2633c1c050ce41dce2bb62c948fef08ded664423da2b975fe09a0e96b3e6e93c  preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/paper.pdf
 30c5f6be65e867c715fd2bfe5cbf1715f489871950a1c5c9073635b37b7685ea  preprints/denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28/README.md
 92845eee7e9f6a1c36a70a3b2890f95ec4ed36c8219564487cd51e16ede6fc0d  preprints/denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28/archive/source.md
 bab847bff45784333f2fe0290d313bbd7b504f4cf62000c0b2bed91597e2f7de  preprints/denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28/build/main.tex
@@ -153,6 +157,9 @@ d5362082e7960aa8d54f0ee7a0a1bb9b57453ff60e02babfdea91ea7a7091eb9  preprints/divi
 70aebde22101cce721ab4158e7266a08cb3b9072177eeb415f7a68eb90eeb85e  preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md
 29ee649468c0a51d6f3803eb0421595372498a80574e3406a0f55299fa862376  preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/build/main.tex
 f8a6cb394a1338e349b5259ebd7bf99177caa30583b5b7ab78163e0aba610ca6  preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/paper.pdf
+5e5345aa3b96e077aabe5cb7fccfee636cb8d0221b1ddb07df35cc07263d5493  preprints/even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30/README.md
+a3c8c3785d15be6aa269f5748c24ca762dca03e829fbe696f95b3b38808d5794  preprints/even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30/build/main.tex
+7036171e15dfb074076d10e284fd4196c166ff06a65d13aa08124cfa9b9e2b0f  preprints/even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30/paper.pdf
 22e5b94f9ad4371a97b9fcac717a4da79c4b33111de943ec7bd015d300c12e18  preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/README.md
 6349d42dfbdc159be4d28d04fe12da08aefcd39877015953223387d19459d506  preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/build/main.tex
 abdef8f434c0647485b4331025cedbefaf3776a086d787b3cedcf8cf3059e4bb  preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/paper.pdf
@@ -270,6 +277,9 @@ e007739d6c550b212cc27a93079ee8b87f5a01bb0f5a1d4294fdf28f562b31ea  preprints/uniq
 641f77cd45cf3c8344c8d39bc54ed9429f497a5aef5587c9d0385cfcf6d89f89  preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md
 42f4ed998113386e75b5849665692eb9605a3b6bbfc1774a2f608acdd8a836cd  preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/build/main.tex
 47d033dde7bbb4ba74157f83aff888a812bf6af8eaa37c2e58517ad1a9da49c2  preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf
+6e07ba8800e58f6bb3a7f81355b4c5507d95175c6ab327ba32373c87636659fc  preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/README.md
+b3d94ed3e8c035adb5907741cf965129bafae84ae08d51bb96b97585c6ac280a  preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/build/main.tex
+b050f3628ddf708f6a65971bf01c428cad53e749d347c1f90fd16057f7ed54dc  preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/paper.pdf
 12c929c7fbf98121194826182e7dcfe5a68cad24f47313ce46ade6232c2ddf2a  tools/catalogue.py
 2503e20edfd93f2a1fbede2ac386ecf4177b2e0a326234fddca78735e9e6d77d  tools/checksums.py
 511c66b740e89ca622afafeab1b4b92c5441bd88c6272a4840785c16c759c7e4  tools/links.py

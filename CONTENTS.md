@@ -22,7 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (4)
-- [Chow motives](#chow-motives) (3)
+- [Chow motives](#chow-motives) (6)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (2)
 
 ## Logarithmic connections
@@ -802,6 +802,49 @@ The nonhook counterexample concerns complexes outside Chow motives. The required
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [hook_checks.py](checks/hook_checks.py)
+
+### M0054
+
+**[When a Schur functor detects Kimura finiteness](preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+For a rational complex Chow motive, the paper detects Kimura finiteness from a single Schur image whose Betti realization is nonzero. It gives a larger range of partitions under a sign hypothesis, a polynomial relation for parity lifts and a tensor product criterion when both realizations are nonzero.
+
+The formal boundary examples use complexes outside Chow motives. The general finiteness conjecture remains open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.
+
+[M0054 record and build](preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/README.md) · [LaTeX](preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/build/main.tex) · Related [M0051](#m0051) · [M0050](#m0050)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [schur_checks.py](checks/schur_checks.py)
+
+### M0055
+
+**[Even tensor degrees and square-trivial Chow motives](preprints/even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+Following the contributor’s revision of M0050, this paper studies the even-degree parity test when a power factors through Tate and curve motives. Numerical correspondences on the square detect the obstruction. For all self-transpose summands, the analogous test using numerical classes on the original variety is equivalent to triviality of the two-torsion in the Picard group of rational complex Chow motives.
+
+The paper does not establish the two-torsion conjecture. The converse uses arbitrary self-transpose summands. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0055 record and build](preprints/even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30/README.md) · [LaTeX](preprints/even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30/build/main.tex) · Related [M0050](#m0050) · [M0051](#m0051)
+
+- No associated Lean proof.
+
+### M0056
+
+**[Cyclotomic periods and Chow motives of K3 surfaces](preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+The paper gives a transfer argument for complex projective K3 surfaces with a finite-order automorphism acting on the holomorphic two-form with order divisible by an odd prime. The conclusion is a rational Chow motive of abelian type. For rational Hodge isometries of odd prime order the argument uses a rank bound or a comparison of Hermitian determinants.
+
+The transfer uses explicit product models, Landherr’s classification and the motivic isogeny theorem of Huybrechts. It does not treat arbitrary K3 surfaces. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0056 record and build](preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/README.md) · [LaTeX](preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/build/main.tex) · Related [M0049](#m0049) · [M0054](#m0054)
+
+- No associated Lean proof.
 
 ## Hodge classes and algebraic support
 

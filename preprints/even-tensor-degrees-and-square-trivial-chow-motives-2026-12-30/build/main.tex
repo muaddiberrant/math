@@ -1,0 +1,126 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Even tensor degrees and square-trivial Chow motives}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ptr}{\operatorname{ptr}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\num}{\mathrm{num}}
+\title[Even tensor degrees]{Even tensor degrees and square-trivial Chow motives}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments and manuscript. This paper builds on the contributor's revision of M0050 in pull request 1. Internal AI review only. No priority claim.}
+\newcommand{\LL}{\mathbb L}
+\begin{document}
+\begin{abstract}
+In the even-degree version of a parity test for Chow motives, numerical correspondences on the square always detect the obstruction. Detection by numerical classes on the original variety for all such tests is equivalent to the absence of nontrivial rational complex Chow motives whose tensor square is the unit. For a given test the entire obstruction comes from twists of one such motive. We give a correction on the original variety without assuming its triviality.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Setting}
+Work with rational Chow motives over $\C$. Write $\LL$ for the Lefschetz motive in degree two, $H$ for graded Betti realization and $N^*(X)$ for rational cycles modulo numerical equivalence, in all codimensions. Let $X$ be smooth projective of pure dimension $d$, $e=e^t=e^2$ a Chow projector, $M=(X,e)$, and $\alpha,\beta$ the even and odd Betti dimensions of $M$. Put
+\[
+  u=eue=u^t,\qquad U=e-u,\qquad
+  T=\Alt_n u^{\otimes n}+\Sym_n U^{\otimes n},
+\]
+using normalized permutation projectors. Fix $n\ge2$ even with $n>\max(\alpha,\beta)$. Assume
+\begin{equation}\label{fact}
+ T^L\text{ factors through a finite sum of Tate motives and twists of curve motives}
+\end{equation}
+for some $L>0$. Powers of endomorphisms mean composition. Equivalently one may ask for pointwise nilpotence on algebraically trivial cycles with zero Abel--Jacobi invariant in dimensions $i<\lfloor nd/2\rfloor$ on $X^n$, by \cite[Proposition 2]{C}. We work with \eqref{fact} itself.
+
+The starting point is the odd-degree argument of \cite[Proposition 4]{C}. For odd $n$ contraction of a pure tensor leaves one vector. For even $n$ the same procedure leaves a pair. The universal obstruction concerns the two-torsion part over $\C$ of Kahn's Picard conjecture \cite[Conjecture 14.1]{K}. We do not assume that conjecture.
+
+\section{Detection on the square}
+Let $W=H(U)^\alpha H^{\rm ev}(M)$, the stable even image. Let $\bar U$ be the image of $U$ in the numerical endomorphism algebra of $M$ and $s(\bar U)$ its Fitting idempotent for the nonzero primary factors. This is a polynomial in $\bar U$, equal to zero on its zero primary part and one on the rest. Use any annihilating polynomial divisible by $t$ and Chinese remainders. The result is independent of that polynomial by taking a common multiple. The numerical algebra is finite dimensional \cite{J}.
+
+\begin{thm}\label{square}
+Under \eqref{fact} the motive $M$ is Kimura finite and
+\[
+    \dim W=\beta+\tr\big(s(\bar U)\big).
+\]
+The correspondence $T$ is nilpotent in Chow if and only if this right hand side is zero. The trace is categorical. Only the Betti dimension $\beta$ and operations on numerical correspondences on $X\times X$ are required.
+\end{thm}
+\begin{proof}
+The factorization restricts to $M^{\otimes n}$. Its intermediate motive is Kimura finite, so $M$ is Kimura finite by \cite[Corollary 6]{H}. The Hodge types in $\operatorname{im} H(T^L)$ have $|p-q|\le1$, and the even part is algebraic because even cohomology of a curve is algebraic. If $H(u)$ has a nonzero eigenvalue on odd cohomology, take a complex eigenvector of pure Hodge type $(p,q)$. Its $n$th tensor power is fixed by graded alternation, belongs to the image, and has Hodge difference at least $n$ in absolute value. This is impossible. Consequently $H(U)$ is invertible on odd cohomology.
+
+Compute the stable idempotent using an annihilator of $H(U)$ divisible by $t$. It also kills $\bar U$ because homological equivalence implies numerical equivalence. The trace of the polynomial correspondence agrees with its Betti supertrace, which is $\dim W-\beta$. This uses no realization functor on numerical motives.
+
+If $W\ne0$, $H(T)$ acts invertibly on the ordinary symmetric power of $W$, which is nonzero. If $W=0$, large powers of $u$ have purely even realized image, and large powers of $U$ purely odd realized image. The bounds on $n$ then give $H(T^s)=0$ for large $s$. Kimura nilpotence on $M^{\otimes n}$ proves the assertion \cite{KMP}.
+\end{proof}
+
+\section{The line behind the obstruction}
+
+\begin{thm}\label{line}
+If $W\ne0$, there is a self-transpose Chow projector $F=eFe$ with Betti image $W$. Its motive is a sum of twists of one motive $A$ with $A^{\otimes2}\simeq\mathbf1$. More precisely,
+\[
+  (X,F)\simeq\bigoplus_j (A\otimes\LL^j)^{\oplus w_j},
+     \qquad w_j=\dim(W\cap H^{2j}(X)).
+\]
+If $A\simeq\mathbf1$ then $\dim U^\alpha_* e_*N^*(X)=\dim W$. Otherwise $U^\alpha_* e_*N^*(X)=0$. For $W=0$ this numerical image is zero as well.
+\end{thm}
+\begin{proof}
+The Poincar\'e pairing on the even part of $H(M)$ is nondegenerate and symmetric by self-transposition. It restricts nondegenerately to $W$, since $W^\perp$ in this part is the complementary kernel of $H(U)^\alpha$. For $x\in W$ take $y\in W$ with $H(U)^L y=x$. Then $H(T^L)y^{\otimes n}=x^{\otimes n}$, so $x^{\otimes n}$ is algebraic. Here vectors may have components in different even degrees. Contracting $n-2$ legs in pairs by diagonals shows that
+\[
+             \langle x,x\rangle^{(n-2)/2}\,x\otimes x
+\]
+is algebraic. Nonisotropic rational vectors are Zariski dense, so $x\otimes x$ is algebraic for every $x$ by passing to the quotient vector space by algebraic classes. For $x,y\ne0$ choose $z$ pairing nontrivially with both. Contract adjacent pairs in $x^{\otimes2}\otimes z^{\otimes2}\otimes y^{\otimes2}$ to get $\langle x,z\rangle\langle z,y\rangle x\otimes y$. Thus every tensor in $W\otimes W$ is algebraic.
+
+Choose a homogeneous basis $x_i$ of $W$ with pairing-dual basis $x_i^*$. The tensors $x_i^*\otimes x_i$ represent individual projections along the other basis lines and the orthogonal complement. Their sum is the orthogonal projector. Lift the sum by cycles, cut by $e$ and average with its transpose. This gives a self-transpose correspondence $f$ on $M$ with $f^2-f$ homologically trivial. Some power $(f^2-f)^m$ vanishes. Applying a polynomial congruent to $0$ modulo $t^m$ and $1$ modulo $(t-1)^m$ gives $F$.
+
+Lift the individual line projectors successively inside $(X,F)$ by the same idempotent correction, cutting each new lift by the remaining complement. The last projector is that complement. Denote the summands by $L_i$ and put $A_i=L_i\otimes\LL^{-j_i}$ when $x_i$ has degree $2j_i$. The tensors $x_i^*\otimes x_k$ give morphisms $A_i\to A_k$ after projection and twisting. Each is an isomorphism since there is also an inverse in realization represented by such a tensor. Indeed both compositions are identities up to homologically trivial endomorphisms, which are nilpotent on Kimura finite summands. The same argument with $x_i\otimes x_i$ and $x_i^*\otimes x_i^*$ gives $A_i^{\otimes2}\simeq\mathbf1$. Take any $A=A_i$.
+
+Numerical image dimension is at most $\dim W$, since homologically trivial cycles are numerically trivial. If $A$ is trivial, $W$ is algebraic. It survives numerically by the nondegenerate pairing on $W$, and $H(U)^\alpha$ maps $W$ onto itself. Otherwise there is no nonzero realized morphism from a Tate motive to any $L_i$. Such a morphism would give a nonzero realized map $\mathbf1\to A$ after twisting. Pairing with a copy of the map using $A^{\otimes2}\simeq\mathbf1$ gives a left inverse after scaling. Its complementary idempotent is homologically zero and hence zero. This would trivialize $A$. The algebraic image of $U^\alpha e$ must therefore vanish in realization.
+\end{proof}
+
+\begin{cor}
+Take $F=0$ when $W=0$. For $\widetilde u=F+(e-F)u(e-F)$, the resulting $\widetilde T$ is nilpotent in Chow.
+\end{cor}
+\begin{proof}
+In realization $u$ preserves $W$ and its orthogonal complement. The corrected operator acts as the identity on $W$ and as $u$ on the complement in $M$. Hence it is nilpotent on odd cohomology and $e-\widetilde u$ is nilpotent on even cohomology. The tensor degree bounds and Kimura nilpotence finish the proof. The correction need not be given here by products of cycles on $X$.
+\end{proof}
+
+\section{The universal statement}
+\begin{thm}
+The following conditions are equivalent.
+\begin{enumerate}
+\item Every rational complex Chow motive $A$ with $A^{\otimes2}\simeq\mathbf1$ is isomorphic to $\mathbf1$.
+\item For every $X,e,u,n$ as above satisfying \eqref{fact}, $T$ is nilpotent in Chow if and only if $U^\alpha_*e_* N^*(X)=0$.
+\item Condition (2) holds for $n=4$ and $(\alpha,\beta)=(2,0)$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Theorems~\ref{square} and \ref{line} give (1) to (2), and (2) implies (3). Suppose $A^{\otimes2}\simeq\mathbf1$ with $A$ nontrivial. Its realization is one-dimensional in degree zero. Write $A\otimes\LL^j=(Z,p)$ for a Chow projector on a smooth projective variety of pure dimension $c$. This presentation is available by twisting and padding the finitely many summands with projective spaces to equalize dimensions, then taking disjoint union. On $X=Z\times\mathbb P^1$ set
+\[
+ e=p\otimes\pi_0+{}^tp\otimes\pi_2 ,
+\]
+where the point projectors on the projective line are complementary and transpose to one another. Then $e=e^t=e^2$. By duality its image is
+\[
+     A\otimes\LL^j\ \oplus\ A\otimes\LL^{c+1-j}.
+\]
+Here $A^\vee\simeq A$. Take $u=0$ and $n=4$. The fourth tensor power is a sum of Tate motives, so \eqref{fact} holds. There are no numerically nonzero Tate classes in the image of $e$, since such a map would split a Tate line off a twist of $A$, forcing $A$ trivial. But $T$ realizes as the nonzero symmetric projector on the fourth tensor power of a two-dimensional even space. This contradicts (3).
+\end{proof}
+
+This equivalence quantifies over all self-transpose summands, allowing disconnected varieties. We make no converse claim restricted to $e=1$. It identifies an open condition on the Picard group and does not prove it.
+
+\begin{thebibliography}{9}
+\bibitem{J} U. Jannsen, \href{https://epub.uni-regensburg.de/26642/1/jannsen10.pdf}{Motives, numerical equivalence, and semi-simplicity}, Theorem 1.
+\bibitem{K} B. Kahn, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/qjpam.pdf}{Zeta functions and motives}, Conjecture 14.1.
+\bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}, Theorem 14.6.2.
+\bibitem{C} \href{https://github.com/muaddiberrant/math/blob/759f6ebc729ac9ce79627c4548c91250daa5a985/preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf}{M0050, A Chow-action test without a given parity projector}, revision 1, \href{https://github.com/muaddiberrant/math/pull/1}{pull request 1}.
+\bibitem{H} \href{https://github.com/muaddiberrant/math/blob/12d2418930b8a0ef43488170679a4c14e69276f6/preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/paper.pdf}{M0051, Detecting Kimura finiteness with a single hook Schur functor}.
+\end{thebibliography}
+\end{document}

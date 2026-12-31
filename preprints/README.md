@@ -146,6 +146,12 @@
 
 [M0051](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) · [Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/paper.pdf)
 
+[M0054](../preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/README.md) · [When a Schur functor detects Kimura finiteness](../preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/paper.pdf)
+
+[M0055](../preprints/even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30/README.md) · [Even tensor degrees and square-trivial Chow motives](../preprints/even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30/paper.pdf)
+
+[M0056](../preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/README.md) · [Cyclotomic periods and Chow motives of K3 surfaces](../preprints/cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30/paper.pdf)
+
 ## Hodge classes and algebraic support
 
 [M0052](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md) · [Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf)

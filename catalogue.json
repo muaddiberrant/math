@@ -1179,6 +1179,62 @@
       "checks": [],
       "report": false,
       "versions": []
+    },
+    "M0054": {
+      "family": "Chow motives",
+      "directory": "when-a-schur-functor-detects-kimura-finiteness-2026-12-30",
+      "title": "When a Schur functor detects Kimura finiteness",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "For a rational complex Chow motive, the paper detects Kimura finiteness from a single Schur image whose Betti realization is nonzero.",
+      "result": "It gives a larger range of partitions under a sign hypothesis, a polynomial relation for parity lifts and a tensor product criterion when both realizations are nonzero.",
+      "note": "The formal boundary examples use complexes outside Chow motives. The general finiteness conjecture remains open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.",
+      "related": [
+        "M0051",
+        "M0050"
+      ],
+      "lean": [],
+      "checks": [
+        "schur_checks.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0055": {
+      "family": "Chow motives",
+      "directory": "even-tensor-degrees-and-square-trivial-chow-motives-2026-12-30",
+      "title": "Even tensor degrees and square-trivial Chow motives",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "Following the contributor’s revision of M0050, this paper studies the even-degree parity test when a power factors through Tate and curve motives.",
+      "result": "Numerical correspondences on the square detect the obstruction. For all self-transpose summands, the analogous test using numerical classes on the original variety is equivalent to triviality of the two-torsion in the Picard group of rational complex Chow motives.",
+      "note": "The paper does not establish the two-torsion conjecture. The converse uses arbitrary self-transpose summands. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.",
+      "related": [
+        "M0050",
+        "M0051"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
+    },
+    "M0056": {
+      "family": "Chow motives",
+      "directory": "cyclotomic-periods-and-chow-motives-of-k3-surfaces-2026-12-30",
+      "title": "Cyclotomic periods and Chow motives of K3 surfaces",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "The paper gives a transfer argument for complex projective K3 surfaces with a finite-order automorphism acting on the holomorphic two-form with order divisible by an odd prime.",
+      "result": "The conclusion is a rational Chow motive of abelian type. For rational Hodge isometries of odd prime order the argument uses a rank bound or a comparison of Hermitian determinants.",
+      "note": "The transfer uses explicit product models, Landherr’s classification and the motivic isogeny theorem of Huybrechts. It does not treat arbitrary K3 surfaces. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.",
+      "related": [
+        "M0049",
+        "M0054"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
     }
   }
 }

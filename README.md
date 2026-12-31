@@ -2,13 +2,14 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 51 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
+This archive collects 54 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
 
 ## Reading paths
 
 | Subject | Starting points |
 |---|---|
 | Hodge classes | [Residue and geometric support](CONTENTS.md#m0052) · [Complements of smooth surfaces](CONTENTS.md#m0053) |
+| Motives and parity | [Schur functors](CONTENTS.md#m0054) · [Even tensor degrees](CONTENTS.md#m0055) · [Cyclotomic K3 periods](CONTENTS.md#m0056) |
 | Chow motives | [Spectral multiplicities and K3 surfaces](CONTENTS.md#m0049) · [A Chow-action test](CONTENTS.md#m0050) · [Hook Schur functors](CONTENTS.md#m0051) |
 | Christol’s conjecture | [Divisor support and primitives](CONTENTS.md#m0047) · [Morris diagonals in every height](CONTENTS.md#m0048) |
 | Diagonals and monodromy | [Logarithms and the minimum number of variables](CONTENTS.md#m0044) · [Symmetric powers and four punctures](CONTENTS.md#m0045) |
