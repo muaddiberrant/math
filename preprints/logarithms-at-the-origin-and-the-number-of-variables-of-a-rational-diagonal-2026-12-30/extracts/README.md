@@ -2,7 +2,7 @@
 
 [Consolidated manuscript](../paper.pdf) · [Record and earlier edition](../README.md) · [Checks](../../../checks/README.md#lattice-green-functions-and-special-values)
 
-These are independently readable selections from revision 1. Each uses local section and theorem numbers.
+These independently readable selections were prepared for revision 1. The corresponding results are unchanged in revision 2. Each extract uses local section and theorem numbers.
 
 | Extract | In the full paper | Scope |
 | --- | --- | --- |

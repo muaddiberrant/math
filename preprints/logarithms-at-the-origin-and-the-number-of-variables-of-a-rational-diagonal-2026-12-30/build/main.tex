@@ -1,4 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
 \usepackage[margin=1.03in]{geometry}
@@ -22,16 +23,20 @@
 \newcommand{\Lie}{\operatorname{Lie}}
 \setlength{\emergencystretch}{2em}
 \title[Diagonals and lattice Green functions]{Logarithms, rational diagonals and algebraic\\independence of lattice Green functions}
-\date{30 December 2026 (revision 1)}
+\date{30 December 2026 (revision 2)}
 \thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Internal AI review only. No independent human peer review or claim of priority. Section~\ref{valuejoint} assumes the stated period bound and descent.}
 \begin{document}
 \begin{abstract}
-For a nonrational diagonal of a rational function we propose that
-the fewest variables required equal two plus the largest logarithm
-exponent of its minimal equation at zero. The action on the lowest
-limit weight also gives a separation theorem for fields of functions.
-We apply it to Andr\'e's algebraicity conjecture under a hypothesis
-on algebraic extensions and primitives over the differential field
+A diagonal of a rational function is algebraic if its minimal
+linear differential equation has finite local monodromy at the
+expansion point. In that case its global monodromy is finite as well.
+More generally, for a nonrational diagonal we propose that the least
+number of rational variables equals two plus the largest logarithm
+exponent of the minimal equation at zero. Explicit rational diagonals
+in three variables answer a question of Hassani, Maillard and Zenine
+for two hypergeometric series. We also derive a case of Andr\'e's
+algebraicity conjecture for globally bounded $D$-finite series obtained
+by algebraic extensions and integration over the differential field
 of Taylor diagonals.
 
 We propose joint algebraic independence of normalized simple cubic,
@@ -336,13 +341,30 @@ The largest logarithm exponent at \emph{any} singular point of the minimal equat
 \subsection{A shorter argument for finite local monodromy}
 When $n=0$ the lifting lemma alone places the period in $W_{-2k}H_k(U)$. This pure piece has type $(-k,-k)$ and finite monodromy, by the integral lattice and the positive definite polarization after twisting. Thus the connected monodromy fixes the replacement vector. The original period has finitely many branches, and regular singularity makes them meromorphic after finite ramification. This yields algebraicity without the torus spanning argument.
 
-\subsection{An explicit three-variable calculation}
+\subsection{Three variables suffice for both examples of Hassani, Maillard and Zenine}\label{hmzexamples}
+Hassani, Maillard and Zenine \cite[\S8, equations (90) and (91)]{HMZ}
+give two \({}_3F_2\) series as diagonals of algebraic functions in
+three variables. They express doubt that three variables can still
+suffice with a \emph{rational} function. The answer is yes in both
+cases, and three is minimal. Equations (90) and (91) correspond
+respectively to $a=2$ and $a=4$ in the identity
+\[
+ \DD R_a(t)={}_3F_2\!\left(\frac a9,\frac{a+3}9,\frac{a+6}9
+                      \,;1,\frac a3\,;27t\right).
+\]
+Only the first appears in the unabridged preprint, as equation (137).
+Both operators lie outside the adjoint hypothesis of formula (3) in
+\cite{HMZ}. Existence also follows from Jordan \cite[Proposition D(b)]{Jordan}
+with $s=a/3$, followed by the rational lift used in Section~4.
+Here we give the rational functions directly, allowing nonconstant
+numerators.
+
 For $a=2,4$, put
 \[
  G_a(x,y,z)=\frac{3(1+z)^{5-a}}{(1+z)^3(3+3z+z^2+y)+x},\qquad
  R_a(x,y,z^2)=\frac{G_a(x,y,z)+G_a(x,y,-z)}2 .
 \]
-The even part defines a rational function regular at zero. These examples concern the variable question in \cite[\S8]{HMZ}. Existence of presentations here also follows from \cite[Proposition D(b)]{Jordan}. Direct expansion and the residue substitution $u=(1+z)^3-1$ give
+The even part defines a rational function regular at zero. Direct expansion and the residue substitution $u=(1+z)^3-1$ give
 \[
 \begin{aligned}
  [t^m]\DD R_a
@@ -351,14 +373,45 @@ The even part defines a rational function regular at zero. These examples concer
    =\frac{(m+a/3)_{2m}}{m!^2},
 \end{aligned}
 \]
-where the subscript denotes rising factorial. Thus the diagonal is
-\({}_3F_2(a/9,(a+3)/9,(a+6)/9;1,a/3;27t)\).
+where the subscript denotes a rising factorial. Splitting
+$(a/3)_{3m}$ into its three residue classes proves the identity.
+
+For minimality, put $s=a/3$. Stirling's formula gives
+\[
+  27^{-m}[t^m]\DD R_a
+   =\frac{\Gamma(3m+s)}{27^m\Gamma(m+s)\Gamma(m+1)^2}
+   =\frac{3^{s-1/2}}{2\pi m}+O(m^{-2}).
+\]
+Thus as $t\uparrow1/27$ the diagonal equals
+$-\frac{3^{s-1/2}}{2\pi}\log(1-27t)+O(1)$, which excludes an
+algebraic Puiseux expansion. A bivariate rational diagonal is
+algebraic. Indeed for small $t$ it is the integral of
+$R(x,t/x)\,\mathrm dx/x$ over a fixed small circle divided by
+$2\pi i$, hence a sum of residues algebraic in $t$. This proves
+minimality without Theorem~\ref{main}.
 
 \subsection{What is required}
 The result is an existence statement and gives no bound on the degrees of the new presentation. It requires an ordinary rational diagonal to start with. A formal integral solution of a differential equation is not known in general to come with the limiting Tate class used in the proof. We obtain no such assertion from the arithmetic of its coefficients alone. The use of both filtrations in Proposition~\ref{mixed} is essential. In particular, a cycle invariant under local monodromy need not belong to the smallest possible limit weight.
 
 \section{Variable count and the symmetry type}\label{parity}
-There is a separate prediction in \cite[formula (4)]{HMZ} that the parity of the smallest variable count distinguishes orthogonal from symplectic type. The following example has a three-variable rational presentation with absolutely irreducible denominator. Its minimal operator has order four, is irreducible and has orthogonal type. We use the full differential Galois group. Its identity component on this solution space acts reducibly.
+Hassani, Maillard and Zenine \cite[formula (4)]{HMZ} predict
+that the parity of the minimum variable count distinguishes
+orthogonal from symplectic type. Newton \cite[Theorem 1.1 and
+Corollary 5.1]{Newton} already gave counterexamples for every
+minimum count $d\ge2$. His $k=1$ example has minimum three,
+an absolutely irreducible denominator and an irreducible
+order-four operator of orthogonal type. For every $d\ge3$ he
+exhibits both symmetry types with the same minimum count and
+largest logarithm exponent.
+
+We give another explicit realization of the quaternionic twist
+in three variables. The algebraic factor below has finite
+branch points $-3/4$ and $1/4$, whereas the factor in
+\cite[equation (2)]{Newton} has finite branch points $\pm i$.
+In both constructions the twist reverses the symmetry of the
+invariant form without increasing the largest logarithm exponent.
+Our examples use the full differential Galois group. Its identity
+component acts reducibly on the order-four solution space.
 
 \subsection{A finite factor}
 Take
@@ -420,7 +473,8 @@ The sum is locally finite since $x\mid B_*$. Equal $x,w$ degrees select $j=k$, g
 Here $k_+(3/4)=1$. A turn about zero acts by $\operatorname{diag}(i,-i)$ on the $k$ pair, and a turn about one by $-i$ times the swap. Changing the sign of the second basis vector identifies this representation with the preceding one. The irreducibility, orthogonal type and minimum of three therefore apply to this reciprocal too.
 
 \subsection{A sufficient multiplicity condition}
-A useful distinction is the multiplicity of the largest block. An invariant nondegenerate alternating form on a unipotent representation forces odd-sized blocks to occur with even multiplicity, and a symmetric one forces this of even-sized blocks. For a largest block size $d$ this follows immediately by taking the form $(x,y)\mapsto B(x,N^{d-1}y)$ on the quotient by $\ker N^{d-1}$, where $N$ is the logarithm of the unipotent and is skew-adjoint for $B$. The induced form is nondegenerate and its symmetry sign is the original sign times $(-1)^{d-1}$. Hence odd multiplicity of the largest block forces the predicted parity. The example has even multiplicity.
+We recall Newton's argument \cite[\S5, following Corollary 5.1]{Newton}
+for the role of the multiplicity of the largest block. An invariant nondegenerate alternating form on a unipotent representation forces odd-sized blocks to occur with even multiplicity, and a symmetric one forces this of even-sized blocks. For a largest block size $d$ this follows immediately by taking the form $(x,y)\mapsto B(x,N^{d-1}y)$ on the quotient by $\ker N^{d-1}$, where $N$ is the logarithm of the unipotent and is skew-adjoint for $B$. The induced form is nondegenerate and its symmetry sign is the original sign times $(-1)^{d-1}$. Hence odd multiplicity of the largest block forces the predicted parity. The example has even multiplicity.
 
 \section{The orbit of the lowest limit weight}\label{orbit}
 
@@ -1798,6 +1852,9 @@ J. Phys. A 43 (2010), 305205.
 \bibitem{Kas} M. Kashiwara, \href{https://doi.org/10.2977/prims/1195177264}{A study of variation of mixed Hodge structure}, \S\S4--5.
 \bibitem{KK} J. Koll\'ar, \href{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf#page=92}{Families of varieties of general type}, 20 July 2017 draft, Theorem 2.60 on semistable reduction with boundary.
 \bibitem{LL} Y. H. J. Lam and D. Litt, \href{https://arxiv.org/abs/2501.13175v1}{Algebraicity and integrality of solutions to differential equations}, Conjectures 1.3.6 and 5.1.2.
+\bibitem{Newton} T. Newton,
+\href{https://doi.org/10.5281/zenodo.24543947}{Quaternionic twists and the parity of rational diagonals},
+Zenodo, November 2026, Theorem 1.1 and \S5.
 \bibitem{PeriodOrbit} OpenAI,
 \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L2990-L3003}{Monodromy and algebraic relations among periods}, December 11, 2026 edition, Theorem 7.3, used as a hypothesis.
 \bibitem{PV} M. van der Put and M. F. Singer, \emph{Galois Theory of Linear Differential Equations}, Grundlehren 328, Springer, 2003, Chapters 1--2.

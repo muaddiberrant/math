@@ -65,7 +65,7 @@ For [M0048](../CONTENTS.md#m0048), the second checks the eight prefixes, example
 
 ## Lattice Green functions and special values
 
-For [M0044, revision 1](../CONTENTS.md#m0044), run the three programs below as well as the original two example checks in the next section. They use only the standard library. Each prints the SHA-256 hashes of the consolidated source and the program.
+For [M0044, revision 2](../CONTENTS.md#m0044), run the three programs below as well as the original two example checks in the next section. They use only the standard library. Each prints the SHA-256 hashes of the consolidated source and the program.
 
 ~~~sh
 python3 -B green_series.py

@@ -2,6 +2,8 @@
 
 ## 30 December 2026
 
+- [M0044](CONTENTS.md#m0044), revision 2. The abstract now states the algebraicity corollary. Section 5.3 answers the question about equations (90) and (91) in the published paper of Hassani, Maillard and Zenine and gives a direct proof of minimality. Section 6 credits [Tony Newton’s earlier preprint](https://doi.org/10.5281/zenodo.24543947) for the quaternionic counterexamples to the parity prediction and the odd-multiplicity criterion. The [previous revision](https://github.com/muaddiberrant/math/blob/eef06887d2b38ba2a397d552622bcd321afa2a02/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf) and both extracts remain available.
+
 - Revised [M0044](CONTENTS.md#m0044) in place as *Logarithms, rational diagonals and algebraic independence of lattice Green functions*. Revision 1 retains the [first edition](https://github.com/muaddiberrant/math/blob/4d966a4833978f3f019780e07119b9a60bd3517c/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf) in the archive. It adds a separation theorem for fields of functions, a restricted case of André’s conjecture, and results on return series, reductions modulo primes and numerical values. Section 15 states its external period hypothesis separately. The [two shorter extracts](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/extracts/README.md) share M0044’s identifier.
 
 - Added [M0066](CONTENTS.md#m0066) on bounded generation of algebraic Betti classes and square-trivial objects on K3 powers.
