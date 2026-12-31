@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Volume orbits on K3 powers
+
+Run `python3 -B volume_orbits.py` for [M0066](../CONTENTS.md#m0066). The script enumerates the nonzero orbits on binary vectors modulo complementation for the cyclic group on three letters and the symmetric group on six letters. It checks that the least odd orbit size in the six-letter example is 15. Realization by a K3 surface remains open.
+
 ## Frobenius and Taylor denominators
 
 ~~~sh
@@ -183,6 +187,7 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0060 · A generalized inverse on the square and the Lefschetz standard conjecture](../preprints/a-generalized-inverse-on-the-square-and-the-lefschetz-standard-conjecture-2026-12-30/README.md) — square_checks.py
 - [M0061 · Permutation projectors and numerical vanishing for Chow motives](../preprints/permutation-projectors-and-numerical-vanishing-for-chow-motives-2026-12-30/README.md) — permutation_checks.py
 - [M0063 · Symmetry of zero-cycles on K3 surfaces with cyclotomic action](../preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md) — voisin_checks.py
+- [M0066 · Algebraic tensors and finite image objects on powers of a K3 surface](../preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/README.md) — volume_orbits.py
 - [M0058 · The least degree of a support on a very general cubic threefold complement](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) — cubic_support.py
 - [M0064 · A rank bound for the conjugate filtration on abelian varieties](../preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md) — conjugate_rank.py
 - [M0065 · Taylor denominators for Gauss–Manin connections with a fibre of abelian type](../preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) — legendre_jets.py

@@ -22,7 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
-- [Chow motives](#chow-motives) (10)
+- [Chow motives](#chow-motives) (12)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (2)
 
@@ -920,6 +920,35 @@ The transfer uses the internal preprint M0056 and Huybrechts’s motivic isogeny
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [voisin_checks.py](checks/voisin_checks.py)
+
+### M0066
+
+**[Algebraic tensors and finite image objects on powers of a K3 surface](preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+Let $S$ be a complex projective K3 surface of transcendental rank $r$. Algebraic Betti classes on all powers are generated from the $r$th power by products, permutations, contractions and restriction to points. For disjoint products up to permutation, at most 63 factors suffice. The paper locates square-trivial objects on the $r$th power and describes a volume obstruction under algebraicity of totally real multiplication.
+
+The bounds do not determine the algebraic classes or settle Kahn’s conjecture. The finite check concerns abstract orbits only. ChatGPT generated the arguments, manuscript and check. Internal AI review only. No priority claim.
+
+[M0066 record and build](preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/README.md) · [LaTeX](preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/build/main.tex) · Related [M0055](#m0055) · [M0054](#m0054)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [volume_orbits.py](checks/volume_orbits.py)
+
+### M0067
+
+**[Moving products of curves and the alternating square of a K3 surface](preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+Consider a projective K3 surface with full special orthogonal Hodge group on its rank-21 transcendental part. The paper relates algebraicity of the Kuga–Satake map to nonzero projected Gysin from a family of products of curves and bounds the genera and local monodromy of witnesses. For very general polarized K3 surfaces of genera 2 through 10 and 12, a nonzero algebraic map from the alternating square to twisted surface cohomology is equivalent to symmetry of degree-zero cycles.
+
+The existence of a witness remains open. The double-plane obstruction treats specified supports. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0067 record and build](preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/README.md) · [LaTeX](preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/build/main.tex) · Related [M0063](#m0063) · [M0050](#m0050) · [M0066](#m0066)
+
+- No associated Lean proof.
 
 ## Hodge classes and algebraic support
 

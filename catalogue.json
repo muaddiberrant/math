@@ -1412,6 +1412,45 @@
       ],
       "report": false,
       "versions": []
+    },
+    "M0066": {
+      "family": "Chow motives",
+      "directory": "algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30",
+      "title": "Algebraic tensors and finite image objects on powers of a K3 surface",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "Let $S$ be a complex projective K3 surface of transcendental rank $r$.",
+      "result": "Algebraic Betti classes on all powers are generated from the $r$th power by products, permutations, contractions and restriction to points. For disjoint products up to permutation, at most 63 factors suffice. The paper locates square-trivial objects on the $r$th power and describes a volume obstruction under algebraicity of totally real multiplication.",
+      "note": "The bounds do not determine the algebraic classes or settle Kahn’s conjecture. The finite check concerns abstract orbits only. ChatGPT generated the arguments, manuscript and check. Internal AI review only. No priority claim.",
+      "related": [
+        "M0055",
+        "M0054"
+      ],
+      "lean": [],
+      "checks": [
+        "volume_orbits.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0067": {
+      "family": "Chow motives",
+      "directory": "moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30",
+      "title": "Moving products of curves and the alternating square of a K3 surface",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "Consider a projective K3 surface with full special orthogonal Hodge group on its rank-21 transcendental part.",
+      "result": "The paper relates algebraicity of the Kuga–Satake map to nonzero projected Gysin from a family of products of curves and bounds the genera and local monodromy of witnesses. For very general polarized K3 surfaces of genera 2 through 10 and 12, a nonzero algebraic map from the alternating square to twisted surface cohomology is equivalent to symmetry of degree-zero cycles.",
+      "note": "The existence of a witness remains open. The double-plane obstruction treats specified supports. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.",
+      "related": [
+        "M0063",
+        "M0050",
+        "M0066"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
     }
   }
 }

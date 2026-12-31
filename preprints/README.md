@@ -162,6 +162,10 @@
 
 [M0063](../preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md) · [Symmetry of zero-cycles on K3 surfaces with cyclotomic action](../preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/paper.pdf)
 
+[M0066](../preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/README.md) · [Algebraic tensors and finite image objects on powers of a K3 surface](../preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/paper.pdf)
+
+[M0067](../preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/README.md) · [Moving products of curves and the alternating square of a K3 surface](../preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/paper.pdf)
+
 ## Hodge classes and algebraic support
 
 [M0052](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md) · [Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf)

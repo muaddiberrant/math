@@ -2,6 +2,9 @@
 
 ## 30 December 2026
 
+- Added [M0066](CONTENTS.md#m0066) on bounded generation of algebraic Betti classes and square-trivial objects on K3 powers.
+- Added [M0067](CONTENTS.md#m0067) on moving products of curves, the projected fourth power and double-plane supports.
+
 - Added [M0064](CONTENTS.md#m0064) on intersections with the conjugate filtration and a tensor estimate.
 - Added [M0065](CONTENTS.md#m0065) on algebraicity and denominator growth for smooth Gauss–Manin germs.
 

@@ -1,0 +1,280 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Moving products of curves and the alternating square of a K3 surface}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hg}{\operatorname{Hg}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\CH}{\mathrm{CH}}
+\newtheorem{lem}[thm]{Lemma}
+\title[Moving products on a K3 square]{Moving products of curves and the alternating square of a K3 surface}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.}
+\begin{document}
+\begin{abstract}
+For a K3 surface with Hodge group $\SO_{21}$ on the transcendental part, we characterize algebraicity of the Kuga--Satake correspondence by a nonzero Gysin map from a family of products of curves over a curve. We bound the genera and the number of places of non-unipotent monodromy of any such family. For very general polarized K3 surfaces in a range of genera, one nonzero algebraic map from the alternating square to the twisted second cohomology of a surface is equivalent to symmetry of degree-zero cycles. The proof uses the projected fourth power and requires no nilpotence conjecture.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Two tests}
+Work over $\C$, with rational Betti cohomology and rational Chow groups except where integrality is specified. Let $S$ be a projective K3 surface,
+\[
+ T=\NS(S)_{\Q}^{\perp}\subset H^2(S),\qquad X=S^2,\qquad
+ W=(\textstyle\bigwedge^2 T)(1).
+\]
+Take $\tau$ on $S$ obtained from the diagonal by removing the two point projectors for a degree-one class and the divisor projector using the inverse intersection matrix. The Chow projector $P=(1-\mathrm{swap})(\tau\otimes\tau)/2$ on $X$ is self-transpose and $PH^4(X)(1)=W$. Correspondences act from the first factor to the second, with composition in function order.
+
+A family of products consists of morphisms
+\[
+ S\xleftarrow{f} A\xrightarrow{p} B\xleftarrow{q} D\xrightarrow{h} S
+\]
+of smooth connected projective varieties, $A,D$ surfaces, $B$ a curve, with $p,q$ surjective and geometrically connected generic fibres. Take a smooth projective resolution $Y$ of the fibre product and write $j=(f,h):Y\to X$ using its projections. Consider
+\begin{equation}\label{gys}
+       Pj_*: H^2(Y)\longrightarrow W .
+\end{equation}
+The twist accounts for the degree of Gysin. The fibres of $p,q$ have pure dimension one, so the Cartier fibre product has no vertical components of dimension three. It is generically smooth and irreducible. Nonvanishing is independent of the resolution by the degree formula on a common resolution.
+
+\begin{thm}\label{moving}
+Suppose $\dim T=21$ and $\Hg(T)=\SO(T)$. The following are equivalent.
+\begin{enumerate}
+\item The standard even-Clifford Kuga--Satake map $T\to H^1(K)\otimes H^1(K)$ is algebraic.
+\item For some smooth connected projective curves $C,B$, a codimension-two cycle on $C\times B\times S$ induces a nonzero map $H^1(C)\otimes H^1(B)\to T$ after projection.
+\item Some family of products has nonzero map \eqref{gys}.
+\end{enumerate}
+For any witness in (3) the rank on holomorphic two-forms is $19$. For either of its two fibrations let $c$ be the genus of its general fibre, $b=g(B)$ and $m$ the number of points of $B$ where its local monodromy on first cohomology is not unipotent. Then
+\[
+ c\ge512,\qquad b<512\ \Longrightarrow\
+               (2b-2+m)c\ge524288 .
+\]
+If that fibration is non-isotrivial, then $c\ge615$ and $c-\mathrm{Cliff}(C_{\rm gen})\ge512$, using the Clifford index of its general fibre.
+\end{thm}
+
+A semistable fibration over a rational or elliptic base cannot supply either side. For a very general sextic double plane, inverse images of lines in any one-parameter family give zero, even after finite base change, since normalized components have genus at most two. For normalizations of integral members of $|nH|$, with $H$ the pullback of a line, the arithmetic genus $1+n^2$ excludes $n\le22$, and $n\le24$ for non-isotrivial families.
+
+\begin{thm}\label{chow}
+Let $(S,H)$ be very general primitively polarized of genus $g\in\{2,\ldots,10,12\}$, so $H^2=2g-2$. Use the point class $H^2/(2g-2)$ in the projector. The following are equivalent.
+\begin{enumerate}
+\item For all integral degree-zero cycles $a,b$ on $S$, $a\boxtimes b=b\boxtimes a$ in $\CH_0(X)$ integrally.
+\item For some smooth projective surface $F$, a cycle in $\CH^3(X\times F)$ induces a nonzero map $W\to H^2(F)$.
+\item $(X,P)$ is a rational Chow summand of a finite direct sum of surface motives twisted by the Lefschetz motive.
+\end{enumerate}
+If (2) holds at a geometric generic member in the models below, (1) holds throughout the corresponding polarized moduli space. In particular a witness to Theorem~\ref{moving}(3) at such a member suffices.
+\end{thm}
+
+A general threefold support with surjective projected Gysin supplies a Hodge splitting. Its algebraicity is a further problem. Neither theorem constructs the missing witness for a very general K3.
+
+\smallskip\noindent\textbf{Antecedents.}
+Moonen \cite[Theorem 7.2]{Moon} obtains the spin genus bound for domination of a K3 by a product of curves. See also Charles \cite[\S4]{Charles}. Recovery of the prescribed tensor from a nonzero algebraic map to abelian cohomology is treated in \cite[Theorem 1.1]{OA}. We use composition of Clifford operators as in \cite[\S2]{KS}. The issue in (3) of Theorem~\ref{moving} is to recover a correspondence from a Hodge substructure in the invariant part of a varying tensor product. Compare the use of ratios and minimal supports in \cite[\S\S15--16]{PM}. For the Chow argument we use the incidence method of Fu--Laterveer--Vial \cite[\S5]{FLV}, the trace idea in \cite[\S16]{PM}, and the support argument of \cite[Theorem 5]{M}. The latter proves the twisted-surface equivalence assuming Kimura finiteness. We work instead with the projected endomorphisms defined over a parameter field.
+
+The Hodge hypotheses hold at a very general polarized period by the K3 period theorem and Zarhin's theorem \cite{Z}. Indeed every extra rational endomorphism imposes an eigenline condition on the period, proper for a nonscalar since the period quadric spans and is irreducible. The corresponding Hodge loci are algebraic by Cattani--Deligne--Kaplan \cite{CDK}.
+\section{Spin factors and moving products}
+
+We prove Theorem~\ref{moving}. We suppress Tate twists in pairing calculations. The Hodge group of $T$ acts on $W$ by its adjoint representation via the cup form, so $W$ is simple. Thus any nonzero map \eqref{gys} is onto, of rank $19$ on holomorphic two-forms.
+
+\subsection*{Weight one and the exact correspondence}
+We recall the spin argument of \cite[Theorem 7.2]{Moon}, \cite[Section 4]{Charles} and \cite[Section 4]{OA}, including its application to $W$. Take the joint Hodge group of $T$ and finitely many polarizable effective weight-one structures. It is reductive by polarizable semisimplicity and projects onto $\Hg(T)$. Exactly one rational simple Lie ideal maps isomorphically to $\mathfrak{so}(T)$, since the other ideals commute with it and the target is absolutely simple.
+
+Over $\C$ normalize the infinitesimal Hodge circle to act by $(p-q)/2$ on type $(p,q)$. Its component in this ideal has Cartan coordinates $(1,0,\ldots,0)$ in type $B_{10}$ by its action on $T$. On each isotypical summand the residual element acts on the multiplicity space and is semisimple, being the difference of commuting semisimple elements. For a highest weight $\lambda_1\ge\cdots\ge\lambda_{10}\ge0$ of the ideal, the Weyl group gives both eigenvalues $\pm\lambda_1$ of the Cartan element. Hence $2\lambda_1\le1$ in weight one. The coordinates are all integers or all half odd integers, so every nontrivial constituent is the spin module $\Sigma$ of dimension $1024$. On its multiplicity space the residual element acts by zero.
+
+The even Clifford algebra over $\C$ is $\End(\Sigma)$. Under conjugation it is the sum of even exterior powers of $T_\C$ by antisymmetrized multiplication. By duality these are the exterior powers of orders $0$ through $10$, irreducible and pairwise distinct. Thus in $\Sigma\otimes\Sigma$, using spin self-duality, $T_\C$ and $W_\C$ occur once each. The bivector map sends $s\wedge t$ to $(st-ts)/2$. For a Hodge injection from $T$ or $W$ into a product $V\otimes U$ of two such weight-one spaces, let $V_0,U_0$ be the images of contracting the opposite leg with its full dual. These rational Hodge substructures have only spin constituents, since neither source occurs in a trivial or spin module. In spin coordinates the injection is the indicated unique intertwiner up to scalar times an invertible multiplicity matrix, by minimality of the two images.
+
+In particular (2) gives, by transposition and the curve projectors, an algebraic injection of $T$ into $H^1(C)\otimes H^1(B)$. This implies (1) by the argument of \cite[Theorem 1.1]{OA}. Indeed include $H^1(K)$ in the joint group. It is spin-isotypical since on $T\oplus C^+(T)$ the circle lifts to the spin group acting by the covering representation and left multiplication, respectively. Every intertwiner of the distinguished ideal from either minimal support to $H^1(K)$ respects the Hodge circle. The complex intertwiner spaces are scalar extensions of rational ones by linear equations. Extend rational maps by zero on Hodge complements. They are algebraic by Lefschetz $(1,1)$ using the curve cup form. Arbitrary matrices on the two multiplicity spaces applied to one nonzero matrix span every target matrix by matrix units. Thus the algebraic maps span all intertwiners over $\C$ and rational descent gives the prescribed tensor. This is also the odd-dimensional version of the half-spin spanning argument in \cite{KS}.
+
+\subsection*{A fibre calculation}
+For (3) write $p:A\to B$, $q:D\to B$, $a:Y\to A$, $d:Y\to D$ and $j=(fa,hd)$. Work over a dense open of smooth fibres where the resolution agrees with the fibre product. Changing smooth projective models does not affect the holomorphic-form calculation by birational invariance and the projection formula.
+
+The map \eqref{gys} kills $a^*H^2(A)$ and $d^*H^2(D)$. Indeed $(a,hd)_*[Y]$ is a divisor class on $A\times S$, hence a sum from the factors since $H^1(S)=0$. Multiply by the class from $A$ and push by $(f,\id)$ to obtain zero after projection to $T\otimes T$. The second case is identical.
+
+A holomorphic two-form vanishing on one smooth fibre vanishes on all fibres over the open by flatness of cohomological restriction. Locally it is therefore $dt$ times a relative one-form, for a base coordinate $t$. The latter splits on each fibre into forms from the two curves. With sections of both families, restricting to the two slices gives two-forms on $A,D$ whose pullbacks sum to the original form. They extend over the missing fibres by resolving the rational slice maps and birational invariance. In general take a finite Galois base change giving sections, using closed points of the generic fibres. Average the resulting two summands over the deck group. The invariant top forms descend as rational forms on $A,D$ and have no poles. A pole of order $k\ge1$ along a prime divisor would give order $ek-e+1>0$ above it at ramification index $e$, using a resolution of the normalization. Pullback by a generically finite map is injective. This proves the same kernel assertion before base change.
+
+Split the surjection \eqref{gys} by polarizable semisimplicity. Its Hodge section restricts injectively to a smooth fibre by the kernel assertion on holomorphic forms and simplicity of $W$. The degree-two terms of the individual curves are Tate, so we obtain
+\[
+ W\hookrightarrow V\otimes U,\qquad V=H^1(A_t),\quad U=H^1(D_t).
+\]
+Both minimal supports have dimension at least $1024$, giving $c\ge512$.
+
+Monodromy fixes this image pointwise since it comes from $Y$, and preserves the supports. View its tensors as maps $U_0^\vee\to V_0$. In spin coordinates they are $L(w)\otimes M$ for the bivector action $L$ and one invertible matrix $M$, identifying the spin module with its dual. Hence monodromy on $V_0$ commutes with every ratio $L(w)L(w')^{-1}\otimes1$ with invertible denominator. For an orthonormal Clifford basis, the ratios $(e_i e_j)(e_k e_j)^{-1}$ with distinct indices span the bivectors. Thus monodromy commutes with the simple ideal and therefore with the Hodge circle at the reference fibre. The same holds on $U_0$. It preserves the integral lattices induced on the supports and their positive Hodge metrics, so both images are finite.
+
+\subsection*{Lifting the fixed parts}
+Compactify the common kernel cover of the two finite representations to a Galois cover $B'\to B$ with group $G$. Use primes for the new smooth projective models. Global invariant cycles \cite{Del} put $V_0,U_0$ in the restriction images from $H^1(A'),H^1(D')$. On these images the deck action identifies with monodromy by transporting restrictions along lifted paths. Choose Hodge lifts equivariantly by semisimplicity and averaging. One may use equivariant resolutions or the birational action on global one-forms. Cup products of the two lifts give a map from $W$ to $H^2(Y')$ agreeing on the reference fibre with the pulled-back section. Their difference contributes zero on holomorphic forms by the kernel assertion. Pullback of the section still gives nonzero projected pushforward by the degree formula on a common resolution.
+
+For $x\in H^1(A),y\in H^1(D)$, and equally after base change, we have
+\[
+ j_*(a^*x\cup d^*y)=(f\times h)_*\big((x\boxtimes y)\cup(p\times q)^*[\Delta_B]\big).
+\]
+Indeed the fibre product is a generically reduced Cartier divisor with no vertical threefold components. The outer two Künneth terms of the diagonal give zero after projection by degree. Thus on the new models we obtain a nonzero $G$-invariant map
+\[
+ V_0\otimes H^1(B')\longrightarrow T,\qquad
+ v\otimes z\longmapsto \operatorname{pr}_T f'_*(\widetilde v\cup p'^*z),
+\]
+where $\widetilde v$ is the chosen lift. Invariance follows by change of variables. To deduce (2), restrict $H^1(A')$ to a smooth ample curve and split the injection by a Hodge retraction. This retraction is induced by a divisor by Lefschetz $(1,1)$. Compose with pullback, cup product and pushforward in the formula, all algebraic operations.
+
+For a non-isotrivial family the relative irregularity after this cover is at least $512$, since restriction kills base classes. Xiao's inequality and the Clifford bound \cite[(3) and Theorem 1.2]{Xiao} give
+\[
+ 512\le \min\{(5c+1)/6,\ c-\operatorname{Cliff}(A_t)\}
+\]
+for a general fibre, in particular $c\ge615$.
+
+Suppose $b<512$. In the joint Hodge group including $H^1(B')$, the distinguished ideal still acts on $V_0$ by spin copies, by projection onto the previous joint group. Write $V_{0,\C}=\Sigma\otimes N$. The deck group acts on $N$ since it acts by Hodge maps. The displayed invariant map vanishes on the trivial part of $N$, as the second input then factors through $H^1(B)$, too small for spin. Choose a nontrivial irreducible constituent $R$ of $N$ contributing nontrivially. The space
+$\operatorname{Hom}_G(R^\vee,H^1(B',\C))$
+must contain spin, since tensoring $\Sigma$ with a trivial module cannot give $T_\C$. Triangulating $B$ with all branch values as vertices gives
+\[
+ 1024\le (2b-2)\dim R+\sum_x (\dim R-\dim R^{I_x})
+ \le (2b-2+m)\dim R .
+\]
+Indeed the middle expression is the multiplicity by equivariant Euler characteristic. Edges and faces lift freely, each vertex contributes the permutation module on $G/I_x$ for inertia $I_x$, and degrees zero and two contribute only trivial modules. Unipotent inertia acts trivially on the finite support. Since $1024\dim R\le2c$ this gives the claimed bound. Both arguments apply independently to $D$.
+
+\subsection*{Realizing the commutator}
+Assume (1). Restrict the algebraic tensor on the two abelian factors to a smooth ample complete-intersection curve $C\subset K$ in each, injectively on $H^1$ by weak Lefschetz. Use on $H^1(K)$ the polarization induced by the curve cup form. Changing the duality amounts to an algebraic operation in degree one by \cite[Lemma 3.2]{OA}, or by splitting on $C$ and applying Lefschetz $(1,1)$. Use the curve projectors. The resulting cycle on $C^2\times S$ gives the tensor for $J(s):u\mapsto suw$ with fixed nonisotropic $w\in T$. Contract its right leg with the left leg of a second copy over $C$. This is composition up to a common sign by the choice of duality. Alternation gives
+\[
+ (J(s)J(t)-J(t)J(s))(u)=w^2(st-ts)u,
+\]
+nonzero for orthogonal nonisotropic $s,t$.
+
+By transposition the map inserting the middle Künneth term of $[\Delta_C]$ between two curve inputs, applying the two transpose correspondences and projecting by $P$, is nonzero. To realize it geometrically, write the cycle as a rational sum of resolutions of integral surfaces, switching the curve slots in the second copy so the shared curve is the base for both. Components constant over that base contribute zero on its $H^1$. For each pair of the remaining terms, use the fibre product formula above with $x,y$ pulled back from the unshared curve slots, summing over resolutions of all dominating components. The formula holds for this sum by the same Cartier divisor argument. Thus some actual component has nonzero projected Gysin. After finite base extension splitting the geometric generic components of both families, a product of two such components dominates the chosen component generically finitely over the original base. Resolving the two total surfaces and their product over the new base preserves nonvanishing by the degree formula. This proves (3).
+\section{The projected fourth power}
+
+Take a countable algebraically closed subfield $k\subset\C$ and use independent affine equation parameters over $k$. Let $L$ be their rational function field. Take the following models of the general polarized surface \cite[\S5.2]{Ma}, \cite[\S5]{FLV}.
+\begin{itemize}
+\item In genus two take $w^2=F_6$ in the total space of $\mathcal O_{\mathbb P^2}(3)$.
+\item In genera three through five use a quartic, a $(2,3)$ or a $(2,2,2)$ complete intersection in $\mathbb P^g$.
+\item In genus six take a quadric section of the degree-five del Pezzo threefold in $\mathbb P^6$. In genus twelve use a hyperplane section of a general prime Fano threefold of degree $22$ in $\mathbb P^{13}$.
+\item In genera seven through ten take linear sections of the spinor variety, $\operatorname{Gr}(2,6)$, the Lagrangian Grassmannian $\operatorname{LGr}(3,6)$ and the adjoint $G_2$ variety respectively, in the Mukai embeddings.
+\end{itemize}
+Use all coefficients independently, even if changes of equations give redundant parameters. For genus twelve choose the ambient threefold itself at a geometric generic point of its parameter space first, including its field of definition in $k$. Only the hyperplane then varies over $k$. This order is essential for dominance in moduli. Compare the relative square argument of \cite[\S5]{FLV}. The projective models induce the complete polarized system on $S$.
+
+Each projective ambient variety has Tate Chow motive. For the homogeneous spaces use their cells. For the two Fano threefolds this follows from the full exceptional collections in \cite[Theorems 4.1--4.2]{Kuz} and \cite[Theorem 1.3]{MT}. One may enlarge the countable field to contain all data for these decompositions before adjoining equation parameters.
+
+\begin{lem}\label{scalar}
+For the generic $S/L$ in these models,
+\[
+                P\circ\CH^4(X\times_L X)\circ P=\Q P .
+\]
+\end{lem}
+\begin{proof}
+We first check independent conditions on the equations at up to four distinct points occurring on a very general member. For quadrics, four points impose independent conditions unless collinear. To separate one point use a hyperplane through two others missing the chosen point, and another through the remaining point missing it. The smaller sets and higher degrees follow directly. Four collinear points would force a line on the surface in the quadric cases, since the other equations have degree at most three (the degree-five threefold is a linear section of a Grassmannian cut out by quadrics). This contradicts Picard rank one. A quartic separates even four collinear points.
+
+For linear sections, a failure would give a nonempty minimal dependent set $Z_0$ of length $l\le4$ for $|H|$. There is a nonsplit extension
+\[
+ 0\longrightarrow\mathcal O_S\longrightarrow E
+    \longrightarrow I_{Z_0}(H)\longrightarrow0
+\]
+by duality with $H^1(I_{Z_0}(H))$. It is locally free. Indeed the extension class maps into the direct sum of local extension spaces as a nonzero relation on evaluations by dualizing the ideal sequence and using $H^1(-H)=0$. Every coordinate is nonzero by minimality, and a nonzero extension of the maximal ideal at a smooth surface point by the local ring is free by the Koszul resolution. The bundle is slope stable since a destabilizing rank-one subsheaf would extend after double dualizing to a map $\mathcal O_S(aH)\to E$, $a\ge1$, impossible by the sequence. Hence $E$ is simple, so Riemann--Roch and duality give
+\[
+ 8+H^2-4l=\chi(E,E)\le2,
+\]
+contradicting $H^2\ge12$. For double planes require distinct projected points and use sextic interpolation there.
+
+For $j\le4$ consider the $j$-fold relative power over the open coefficient space of smooth surfaces. Over the open configuration in the ambient power where evaluations are independent and points are distinct (distinct projections in genus two), the full incidence before imposing smoothness is an affine bundle by the independent linear equations. For genus two the right sides are the prescribed $w_i^2$. By homotopy invariance and localization its Chow groups, also after restricting to open subsets, are generated by restrictions of ambient classes. These are sums of products by the Tate property, using the vector bundle over the plane in genus two. Every cycle over $L$ spreads after shrinking. No dependent configurations with the required distinctness occur over the generic point by the preceding checks.
+
+The complementary loci on the generic power are the pair diagonals, with the deck graphs also allowed in genus two. Each is a copy of a lower power. Localization and induction therefore express cycles as sums of products on disjoint groups of slots, each group obtained by repeating one coordinate, possibly with deck changes, and pushing forward an ambient decoration on that coordinate. This avoids assuming interpolation on all ambient configurations, the issue in \cite[Remark 5.9]{FLV}.
+
+Project each slot by $\tau$. A singleton must carry codimension at least two to survive, since $\tau$ kills the fundamental class and divisors. A group of $u\ge2$ contributes codimension at least $2(u-1)$. With four slots and total codimension four only two undecorated pairs remain. In genus two the sum of diagonal and deck graph is the pullback of the plane diagonal and is killed on projection. Thus only ordinary pairings matter. The pairing within each side dies by alternation. The two cross pairings give $P$ and $-P$ by composition. The projector is nonzero in realization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{chow}]
+First work at a complex realization of the generic model. It suffices that the tuple of parameters be generic over the indicated countable field, with Picard rank one and full Hodge group on $T$. This applies to a very general polarized surface. Indeed the model spaces dominate moduli. Conditions of independence of coordinates over countable fields discard only countably many proper closed subsets in the parameter spaces. In genus twelve one can first use the geometric generic ambient family, taking its data over the algebraic closure of its parameter field. Equivalently, over a countable ground field, a generic moduli point admits a lift to a generic point of a dominant parameter space by extending an embedding of function fields into $\C$. The Hodge conditions can be imposed by also including fields of definition of the countably many exceptional loci.
+
+Assume (2) and precompose the given correspondence with $P$, obtaining $u$. The map on $W$ is injective by simplicity. Cup product polarizes its source up to sign, since $T\otimes T$ is primitive for the product polarization on $X$. For the target reverse the ample line in the cup form, using the algebraic reflection defined by an ample divisor and its square. Thus a polarized adjoint $v$ on these spaces is algebraic by transposition, the reflection, the signs for the polarizations and projection by $P$. In particular
+\[
+             \deg((vu)\cdot\Delta_X)>0 .
+\]
+Indeed this degree is the alternating trace, supported only in even degree four, where it is a sum of squared norms in the positive Hodge metrics.
+
+Descend the surface, cycles and ample divisor to a finitely generated extension of $L$. Spread over a smooth integral base of finite type over $L$, shrinking to keep the surface smooth projective. The degree above is constant by compatibility of intersection and proper pushforward with fibre restriction. At a closed point this yields data over a finite extension $L'/L$. Write $\pi$ for the finite projection on the correspondence spaces. Lemma~\ref{scalar} and the projection formula give
+\[
+        [L':L]^{-1}\pi_*(vu)=\lambda P,\qquad
+        210\lambda=\deg((vu)\cdot\Delta_X)>0
+\]
+using $\dim W=\binom{21}{2}$. After base change to $\C$ the left side is an average of actual composites through the conjugate surface motives with one Lefschetz twist, since $u$ has codimension three and so does $v$. Dividing by $\lambda$ splits the projector in Chow. Only the composite was traced. This proves (3).
+
+A surface with that twist has zero Chow group in codimension four. Thus $P_*\CH_0(X)=0$ under (3). On points $\tau_*[x]=[x]-o$, with $o=H^2/(2g-2)$, so this vanishing is precisely rational symmetry by bilinearity. Integral symmetry follows by Roitman's theorem \cite{R} since $\operatorname{Alb}(X)=0$.
+
+Conversely assume (1). Over a countable algebraically closed field of definition embed the function field of $X$ into $\C$. The generic value of $P$ is zero by the point identity and injectivity under field extension for rational Chow groups \cite[Lemma 1.2]{Vial}. Localization gives support over a divisor in the source, hence also in the target by self-transposition. As in \cite[Theorem 5]{M}, lift to resolutions $j_i:Z_i\to X$ of target divisors, using rational coefficients to lift cycles by multisections. Then
+\[
+ P=\sum_i(\id\times j_i)_*\Gamma_i,\qquad
+                   \Gamma_i\in\CH^3(X\times Z_i).
+\]
+Some $\Gamma_i$ is nonzero on $W$ with values in $H^2(Z_i)$. Restrict to a smooth ample surface by weak Lefschetz to obtain (2).
+
+For the final assertion of the theorem, the trace splitting already holds over an algebraic closure of the model field. In particular the generic point value of $P$ vanishes there, so it vanishes over the corresponding function field of the generic marked pair by the same field-extension injectivity. To spell out the specialization, use the smooth moduli stack of primitively polarized K3 surfaces with two ordered points, or an \'etale atlas carrying the family. The stack is irreducible by irreducibility of polarized moduli and smoothness with irreducible fibres. Pulling back to the dominant model with its generic pair detects the rational identity at the generic point, using a common extension for isomorphic geometric generic objects. On each smooth integral atlas chart the identity of zero-cycles on the relative square therefore holds generically. The two sections and the class $o$ defined by the polarization specialize to their counterparts everywhere. Specialize along successive discrete valuation rings from a regular system of parameters at a closed point, using compatibility with products in the smooth family \cite[\S20.3]{Fulton}. This proves the point identity on every such pair, including at Picard jumps, without specializing a transcendental projector defined using the jumping lattice. Apply bilinearity and Roitman again.
+
+Finally, the contraction in the proof of Theorem~\ref{moving} gives a nonzero algebraic map from $W$ to $H^1(C)^{\otimes2}$ by composing the two cycles and integrating their shared curve slot. Its codimension on $X\times C^2$ is $2+2-1=3$, as required in (2).
+\end{proof}
+
+\begin{prop}
+In the setting of Theorem~\ref{chow}, an equivalent test is the existence of an integral fourfold $Z\subset X\times X$ not dominating the first $X$ with $\deg([Z]\cdot P)\ne0$.
+\end{prop}
+\begin{proof}
+The supported representative above has nonzero pairing with $P$ by self-transposition and idempotence, so some component works. Conversely trace $P[Z]P$ as a composition over a finite extension as above. To preserve proper source support, spread a proper closed subset containing the source projection as well, shrinking to keep its fibre dimension at most three. The trace on cohomology is the given intersection by transposition and cyclicity. The resulting nonzero multiple of $P$ acts by zero on zero-cycles by moving away from each conjugate support before applying its middle correspondence. This gives (1).
+\end{proof}
+
+\section{An obstruction for double planes}
+
+Let $u:S\to\mathbb P^2$ be a smooth sextic double plane, $H$ the pullback of a line, $L=H_1+H_2$ on $X$. Let $Z$ be a reduced divisor in $|nL|$, $n>0$, and $m,m'$ its multiplicities along the diagonal and the deck graph. Exchange the centres if necessary by changing one lift, so $m\ge m'$. This acts by a scalar on $T\otimes T$ since the invariant cohomology of $S$ comes from the plane. Blow up first the diagonal, then the strict transform $G$ of the graph. Write $Y_1,Y_2$ for the successive spaces, $E,D$ for the respective exceptional divisors, using pullbacks for divisor notation, and $Z_i$ for strict transforms.
+
+\begin{prop}
+One has $3m-2n\le m'\le m\le n$. The class of $Z_2$ is nef and is big unless $m=m'=n$. If $Z_2$ is big and normal with rational singularities, the projected Gysin map on holomorphic two-forms from any resolution of $Z$ is zero. For $m=m'=n$ this last conclusion requires the Hodge hypotheses of Theorem~\ref{moving} but no singularity assumption.
+\end{prop}
+\begin{proof}
+For the ideal $J$ pulled back from the plane diagonal,
+$J\mathcal O_{Y_1}=\mathcal O(-E)I_G$.
+Indeed near ramification use coordinates $(a,w)\mapsto(a,w^2)$ and put $x=a_2-a_1$, $r=w_2-w_1$, $t=w_2+w_1$. Here $J=(x,rt)$ and the two ideals are $(x,r),(x,t)$. In the chart $x=rz$ the residual ideal is $(z,t)$ and in the other chart it is the unit ideal. Thus $G\simeq S$ and $E|_G$ is the ramification divisor $3H$. Reducing the ideal identity along $G$ gives a surjection $u^*\Omega^1_{\mathbb P^2}\to N^*_{G/Y_1}(-E)$, hence an isomorphism by rank. The first nonzero normal coefficient of $Z_1$ is therefore a section of
+\[
+ u^*\operatorname{Sym}^{m'}\Omega^1_{\mathbb P^2}\otimes
+                 \mathcal O_S((3m'+2n-3m)H).
+\]
+The generic order suffices since the successive normal quotients are locally free on $G$.
+
+Now $H^0(\mathbb P^2,\operatorname{Sym}^s\Omega^1(k))=0$ for $k<2s$. Indeed the Euler sequence puts such a section among polynomials of bidegree $(k-s,s)$ in $x,y$ killed by $A=\sum x_i\partial_{y_i}$. Make monomials orthogonal with squared norms their multi-index factorials. Then $[A,A^*]$ acts by $k-2s$ and is nonnegative on the kernel of $A$. The same vanishing holds after pullback since $u_*\mathcal O_S=\mathcal O\oplus\mathcal O(-3)$. Thus $3m-2n\le m'$, giving also $m\le n$.
+
+The three classes $L,3L-2E,L-E-D$ are basepoint free. For the last class use the plane minors divided by both exceptional factors by the ideal computation. For the middle class write $w^2=F(x)$ in weighted coordinates and take
+\[
+ w_1w_2-\tfrac1{20}[t^3]F(x_1+t x_2)
+\]
+and products of two plane minors times symmetric forms of bidegree $(1,1)$. The displayed section vanishes twice by symmetry and diagonal restriction. Locally it equals $-(w_1-w_2)^2/2$ modulo the square of the ideal of plane differences, by comparison with $(F(x_1)+F(x_2))/2$. It is nonzero after division on vertical tangent directions over ramification, and avoids the deck graph off the diagonal. Squared minors handle distinct projections and every tangent direction with nonzero plane image. This also proves generic smoothness of the transformed polar system by Bertini. Ratios using the same squared minor recover the unordered plane pair by factorization of the product of two linear forms. Thus this middle class is big. Write
+\[
+ Z_2\sim_{\Q}m'(L-E-D)+\tfrac{m-m'}2(3L-2E)
+                +\big(n-m'-\tfrac32(m-m')\big)L .
+\]
+All coefficients are nonnegative, giving the claims on positivity. In the big case Kawamata--Viehweg vanishing and duality kill $H^3(Y_2,\mathcal O(-Z_2))$. The divisor sequence gives surjectivity on $H^2(\mathcal O)$ from the ambient space. For rational singularities this persists on resolution. By conjugation and birational invariance all holomorphic two-forms there come from $X$. Gysin after restriction is multiplication by $nL$, killed on $H^2(X)$ by $\tau\otimes\tau$. Simultaneous surjectivity gives the conclusion on each component.
+
+In the remaining case $Z_2$ is linearly equivalent to the pullback of degree $n$ under the joining-line morphism $Y_2\to(\mathbb P^2)^\vee$. The general fibre is connected, with dense open in the square of the genus-two cover of the line. Neither exceptional divisor can contribute a surface component over a general line by dimension. Stein factorization shows the section itself comes from the plane of lines. Off equal projections its zero set is swept by products of line covers over curves of lines. Normalize geometric generic components after finite base extension and take smooth projective models. Each divisor component downstairs is dominated generically finitely by such a product family, since a pair determines its line and one line accounts for at most two dimensions. The genus bound in Theorem~\ref{moving} and the degree formula now give the conclusion.
+\end{proof}
+The last case uses the Hodge hypotheses throughout. In the big case the calculation leaves open strict transforms with worse singularities.
+
+\begin{thebibliography}{99}
+\bibitem{Xiao} M. A. Barja, V. Gonz\'alez-Alonso and J. C. Naranjo, \href{https://arxiv.org/pdf/1401.7502v4}{Xiao's conjecture for general fibred surfaces}.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, On the locus of Hodge classes, J. Amer. Math. Soc. 8 (1995), 483--506.
+\bibitem{Charles} F. Charles, \href{https://arxiv.org/pdf/2106.11069v1}{Two results on the Hodge structure of complex tori}.
+\bibitem{Del} P. Deligne, Th\'eorie de Hodge II, Publ. Math. IH\'ES 40 (1971), Th\'eor\`eme 4.1.1.
+\bibitem{FLV} L. Fu, R. Laterveer and C. Vial, \href{https://arxiv.org/pdf/1708.02919v3}{The generalized Franchetta conjecture for some hyper-K\"ahler varieties}.
+\bibitem{Fulton} W. Fulton, Intersection Theory, second edition, Springer, 1998.
+\bibitem{Kuz} A. Kuznetsov, \href{https://homepage.mi-ras.ru/~akuznet/publications/DerivedCategoriesOfFanoThreefolds.pdf}{Derived categories of Fano threefolds}, Proc. Steklov Inst. Math. 264 (2009), 110--122.
+\bibitem{Ma} S. Ma, \href{https://arxiv.org/pdf/1909.03946v6}{Mukai models and Borcherds products}.
+\bibitem{MT} M. Marcolli and G. Tabuada, \href{https://arxiv.org/pdf/1202.6297v3}{From exceptional collections to motivic decompositions via noncommutative motives}.
+\bibitem{Moon} B. Moonen, \href{https://arxiv.org/pdf/1607.04296v1}{The Deligne--Mostow list and special families of surfaces}.
+\bibitem{OA} OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/A-Conditional-Reduction-for-Algebraic-Kuga-Satake-Correspondences-September-10-2026/paper.pdf}{A conditional reduction for algebraic Kuga--Satake correspondences}, preprint.
+\bibitem{KS} OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026/paper.pdf}{Algebraic Kuga--Satake correspondences and Hodge conjectures on a K3 quadratic locus}, preprint.
+\bibitem{PM} S. Pineda Montoya and V. Men{\dj}u\v{s}i\'c, \href{https://hexagonmath.org/pdf/2612.10043v1}{Elliptic Chow projectors on reciprocal threefolds and cycles on their powers}, preprint.
+\bibitem{R} A. Roitman, \href{https://doi.org/10.2307/1971109}{The torsion of the group of 0-cycles modulo rational equivalence}.
+\bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}.
+\bibitem{Z} Yu. G. Zarhin, \href{https://doi.org/10.1515/crll.1983.341.193}{Hodge groups of K3 surfaces}.
+\bibitem{M} \href{https://github.com/muaddiberrant/math/blob/b862feb3469bccaa95837664f55e08f2f9ac8f9b/preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/paper.pdf}{M0063, Symmetry of zero-cycles on K3 surfaces with cyclotomic action}.
+\end{thebibliography}
+\end{document}

@@ -1,11 +1,11 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-0c6ec12ff8fbd8553013aba50f0cc87593d6eba5b33d9e2d39f2df67a37d164c  CONTENTS.md
-366a5c2ff611141c8e00f9ad84b6758369d0ba202703a72baf83d84b03fd63c8  HISTORY.md
+4580bb135edd544c7e70a580b36003fedce262ac915222c03de4c3e70f73a099  CONTENTS.md
+e00042a5557084718bf0d899721d5411d37947fb82dd360afa78698fe39c34f1  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-a57ed1603870ea23c4f2030b04bc5300fa3c1018cd8dc4ef01d7f6ba1a74b901  README.md
-fc148bf0001a12669beee828fda87ac245549d3e63a95282803c8d98c2d99890  catalogue.json
-8421da3ae37537a07e69046221ead08224974a3aa5e8c7544f3fba78ea105983  checks/README.md
+75f1d2ee7778f28d523f32adcf70058bb6c256daeaa2ed12ca4a6f95b7e6dba7  README.md
+160b657fe6db00d52a789c0b0df5c967f57eb011da8400f3e67bd3559d28bde6  catalogue.json
+a41deada2d9715d89640c1431c45bcfb3a2d52630a4be311eae52ca10b12d918  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 1af7616683786192f231c4002fbb0f402fc0004076687f711420425c7ecd11f0  checks/chow_parity.py
 e6ce3988538bcd1ad75acc455072516440e42fe50555b32839f930ce5e106888  checks/chow_spectral.py
@@ -46,6 +46,7 @@ cbea5418ab608af06262bb73e1a34ab14e56f2dfaf58d2099982bc4792f7d16d  checks/shift_c
 c278fdffb0128c01a454ba8ea49173122b8d2b8afe0bf4bb2f70f468784e212d  checks/tight/combined.py
 5e0f2c25defa18d8b0c4db887999ef3d1d4720948e454090a829ff9e4ddb8b69  checks/unequal_jets.py
 3dcf8cb65a22395fbedb5f6a618ca6e6e4a4c6c84bcc5c8fd2e6d651d7793b62  checks/voisin_checks.py
+003ed1752e29ab2b3333e2e11bf281ae8f7f73f0452d85e19101c829387c152d  checks/volume_orbits.py
 2edef681d61be45a3677b159e75ff1d509ddd7726d6175d9b1dc1e4d61784143  lean/Cauchy.lean
 42362d26025d676e4c0c0c01edfa03144021756494e2cf2085b39abcf0538b1e  lean/Charge.lean
 b307c1eb90d826a0db852bb7993501ec0b34b780b70c45d517661fc6c285e314  lean/ChargeTransfer.lean
@@ -98,7 +99,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-cde99f4801a4c8591456c06c726454fa3891c3dcb6411966cbbef6893317f791  preprints/README.md
+5c24b3c9b58dda298fc766dd409ac6d2d64795e746b653d1b61a9224b78fe4e7  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -125,6 +126,9 @@ d75c7f75b3cb454512afd8e3231af4df22b20305c7bb87971e7ec0af94e936c7  preprints/a-si
 f1aa27e035985640943b3f4903e47e4404d12f99e2843ff4443df1cb94db1406  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md
 d0e9c4b34ead80b9725c9a2da1b73d0960a593276e10d0a4d3ccc569c61044bc  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/build/main.tex
 17171b499f0dde92d211cdbc0132aea4c38c183778816895e2bf90b7a0ead0c1  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf
+488514848d6f23e107e24164dd00b9f4023327809a10bd9cc9a663f7a26f43a2  preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/README.md
+a5f563735fa45adace818e80c107a40959f0d3d162f54f794832d0017c3fede0  preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/build/main.tex
+c2017a59ff06d4772c0340e01f3a2259537d3059a4bb49dc3d2aad1efdb0c57a  preprints/algebraic-tensors-and-finite-image-objects-on-powers-of-a-k3-surface-2026-12-30/paper.pdf
 dd937125a235fa5879bcf64090864c80b2b7e7d6a0324b5980f27fc6456454fd  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/README.md
 4e6980d699012852285a36ffa97981285f740dee7fbe5236a666d5c644752754  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/archive/source.typ
 3efcbff0982df4261bc5b6732bbcb43b8dcbca97605c5cbe7cbd1fa938fe24d2  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/build/main.tex
@@ -215,6 +219,9 @@ fc67a0553b5e5afb83537d612b02d90d9039e3c9e4ad16d41b1b9b955cc8b805  preprints/mini
 bc92a024d811b7765eba665bddd98ca7cdb837325e6f977866882aae23e7522c  preprints/mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28/archive/source.md
 29d88eba44ca193ea7d1cc24b64ca513bda1a7ff8f16e35b3bf9a2285c0ee9b8  preprints/mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28/build/main.tex
 6e720e06c9b81cebe62e6e64d2fd063545b2f5e25c12753470d80e86b2b3ee9f  preprints/mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28/paper.pdf
+0a503f88f1b6cc4a432964a3f3896c0cdf0c461923c67c511316551a7d22afbe  preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/README.md
+9d7a5f3638a5725c76f63e2a481529f17c8a0bb0761986d31614d28fd6f1a142  preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/build/main.tex
+3eafaac33d819c027a4659bcec31d27144b404b60d798042871a0c5a329b6c5c  preprints/moving-products-of-curves-and-the-alternating-square-of-a-k3-surface-2026-12-30/paper.pdf
 2403b87894fc01595f2008a32bbc916370050edc80a90b1af8f56cae1bdf59c3  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/README.md
 aa4b5b7b50ce5ab06b92e37a7c7d9707608eca4eabe68ea7af538107e485cefe  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/build/main.tex
 2b0c7816245a5472068f049e371f1e72b4e2e544ba5b1d1c5f3623216ce94f01  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/paper.pdf
