@@ -1,11 +1,11 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-edc18c6987b925b9d0189e2bb48422dfaeb84c1eb27ddf57bd7f0108f51668bc  CONTENTS.md
-cc20b4496f5420547da39de61e427cf5dadaa6c04345905a44d1cc0751016358  HISTORY.md
+0b9fadfe0580ce9948cc914fbf9b2f8401a65d86780cdf58d2d2acb8b98b9946  CONTENTS.md
+a446061c57ed65df36aab1db2d49262529d8fcad55e20f7e418a73610356689f  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-a60a2fd169cc7ad2beb5bc7f972c8acc5480f25320c8e4813d5d296b02c8d605  README.md
-7fb85c8ec0e5b4913edce64360d079d9411c8ab5f201f3397432856772d724b0  catalogue.json
-b2b2c70f1b75963fa8caa5504233a7571a67371fbdd6e91056e4b2a65d658be4  checks/README.md
+3b9e4857b3be3e5d129737ae44ae1603ec9a103810f21b394c755615ec3e5b30  README.md
+95d2a4ca5e9e41cc19544fa9c9f63c5c812ca29f84055475aae772313102bf10  catalogue.json
+7022bdfa40bab42b8d85f48724636c3b7599bb6a8b30f531ccc57fbce394e9a0  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 1af7616683786192f231c4002fbb0f402fc0004076687f711420425c7ecd11f0  checks/chow_parity.py
 e6ce3988538bcd1ad75acc455072516440e42fe50555b32839f930ce5e106888  checks/chow_spectral.py
@@ -13,6 +13,8 @@ c3cdb4df51388926af7824ae15b571a8365dd6ad75db8419f83979e274d6169e  checks/collatz
 7d1def647dc68fa9fa2b49959217109066ebbef1680fa5eb5b6e539947f7da0b  checks/collatz_windows.py
 31116697caf1d45f74813564b68c4a418ab230c384e7c3dd7bd05b77eb6f53fe  checks/confined_collatz.csv
 1baed15cf85c1252b54a739d0c47762546e5e8dfbb64e6052898d882a9abb5b3  checks/confined_collatz.py
+2ae162f88cbc5e9da6f57a24c02418091e5c6a8cca9c624019892768ea765634  checks/convolution_walks.py
+0433eacb932b305ecbf4cdda6427bc0406ee943fd336995414c18526566cec26  checks/cubic_support.py
 26d720f9281d73b7ec7ebd89e33486a94eff7dfc4e8fa136d977fbac49cf9bba  checks/diagonal_examples.py
 911d2ad06a17f13a97d0d7a9726f0932e527eb6047fd45679b5e2ce1a0e38a1b  checks/dyadic_checks.py
 534da8218610c58de877193b0cd898e9cc44d0053a03ad2b467093b783019340  checks/exp_checks.py
@@ -91,7 +93,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-44751f84990638ea7b6371190f2f54eacdcad1507bfdf37af40a9d108bebd071  preprints/README.md
+33fd97ab0d77ccea9fdd1894a476129b62aa704a3548f0a06bf4395c486952a5  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -145,6 +147,9 @@ b976197f584f2e156c4088abe3359daa3bc18cb06f2dcc0073c06a7994de488e  preprints/deno
 5bf0df281060d45f1fca9a4f6626e3cc64052f4a09f0c22355e92437206c2c0c  preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/archive/source.md
 5d6a19c114c7a91fae840c7a98247bbec93559d68fee12da5913ce69d7e97b62  preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/build/main.tex
 8a187208dcecf3b3447b88c5fbf3033654884b16e02cd1ed4ebd184b8c3640bc  preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/paper.pdf
+6ffd8e040e3c36a325c23badae29fce04ddc3bd5bb668b79374d8deba587b605  preprints/dense-variation-of-higher-chow-images-on-a-fixed-fourfold-2026-12-30/README.md
+de82ec5d0cf42d4a025ea7936416decaf51b8aefcfc86667e20607730603ab14  preprints/dense-variation-of-higher-chow-images-on-a-fixed-fourfold-2026-12-30/build/main.tex
+f272c9f815eb0d8cb066598d2d7e4b16e8ad756acb0447ed659cab6b49edecde  preprints/dense-variation-of-higher-chow-images-on-a-fixed-fourfold-2026-12-30/paper.pdf
 5e747b2bc6db9354a4beaa60be38bf79118b769de5beabf09e9efd95217a3770  preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md
 a45c418f3395214aaf94ff71b27226e32e5627c0ad774dba376baf0a6b5c62c1  preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/build/main.tex
 6492bd3ef51601ed4ba0752f8d14b7b4a56b700c30dd60cdda8a8085de97fd49  preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/paper.pdf
@@ -199,6 +204,9 @@ bc92a024d811b7765eba665bddd98ca7cdb837325e6f977866882aae23e7522c  preprints/mixe
 2403b87894fc01595f2008a32bbc916370050edc80a90b1af8f56cae1bdf59c3  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/README.md
 aa4b5b7b50ce5ab06b92e37a7c7d9707608eca4eabe68ea7af538107e485cefe  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/build/main.tex
 2b0c7816245a5472068f049e371f1e72b4e2e544ba5b1d1c5f3623216ce94f01  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/paper.pdf
+d35c866b6400a95df40069097e186eb2e6af7fe8eb35f26b11255915b6dbb1c7  preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md
+a9c9a20d54cfc4cc2b4b4ad1043f96e42d2b2679d734ae829472e5d9f4b156e4  preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/build/main.tex
+9ba2226b61c78615a48da32250bdaaee418fede9fbc11152e6cbe187d11d15d0  preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/paper.pdf
 76c9f38447261acf6d583044b2a18d0957e10ad5da082c9c7e7c0c0013fc9222  preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/README.md
 1ed1f94d5c46a1d9d44a0bb1ca141ebaf27e36efc40f35236f8a88d8d9769921  preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/archive/source.md
 3626df603eb4840ba46b13c6b07ea8f190c58416a4d638e711b98d2b7a2a7788  preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/build/main.tex
@@ -267,6 +275,9 @@ f61eb82992f0e2b708feeeeca36a3438670baeb4d2a2eb1f22e6159519da3d78  preprints/spec
 ebbfa799e1b7a73af35818c126abe1b6df812492304dda6274c683384a147e86  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/README.md
 6d9dfcad944a73bf6d75a37abbe2fed1abf34bcbe367f5c5080c0d283dc7776a  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/build/main.tex
 472c5598457f4d983d85ae8ff58abe1432a1de25cfe258b50b174d6d342c580f  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/paper.pdf
+bac3083a2890b1852a4fb467f9a7957de3d691f9e2ea621820b7ff7cdca2422b  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md
+43b1350ed6fdc42b9088b48a5b554e6244ec0f757796d28c4b7e61949d74742f  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/build/main.tex
+a37d2dc4dad210707f7e6821bca8c5bfb9f17c3306d255958a0ad6b0a4577587  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/paper.pdf
 33672913d11eef5161a87ec7f79148ad1b5d2c16b9db6954ccf38d91d46e47b5  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/README.md
 4e2e03387227413f96ee8be8cb5594e4084cd8d08635ba551867342018001b3b  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/archive/source.typ
 090c50ab3b3013c135308482cb50b0e7b005533d95b7be472e8dc66a2d55515a  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/build/main.tex

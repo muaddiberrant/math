@@ -21,9 +21,9 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (4)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (5)
 - [Chow motives](#chow-motives) (6)
-- [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (2)
+- [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 
 ## Logarithmic connections
 
@@ -754,6 +754,21 @@ These two results do not use Okechukwu’s progression theorem. The further conc
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [morris.py](checks/morris.py)
 
+### M0059
+
+**[One middle convolution and a binomial factor of a hypergeometric series](preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For a reduced nonresonant rational hypergeometric series of height at least two, consider a single additive middle convolution after tensoring with a finite-monodromy system. The paper proposes an equivalence between reducing the full Hodge width at all conjugates and removing a binomial Hadamard factor with globally bounded remainder. An order-four example of height three fails the resulting finite test.
+
+The obstruction concerns a single convolution with the stated twists. Diagonality of the example and the general case of Christol’s conjecture remain open. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0059 record and build](preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md) · [LaTeX](preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/build/main.tex) · Related [M0047](#m0047) · [M0048](#m0048)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [convolution_walks.py](checks/convolution_walks.py)
+
 ## Chow motives
 
 Permutation projectors and the action of correspondences on cycles give criteria for Kimura finite-dimensionality.
@@ -877,3 +892,32 @@ The question arose from a contributor’s proposed support test. The examples di
 [M0053 record and build](preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/README.md) · [LaTeX](preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/build/main.tex) · Related [M0052](#m0052) · [M0047](#m0047)
 
 - No associated Lean proof.
+
+### M0057
+
+**[Dense variation of higher Chow images on a fixed fourfold](preprints/dense-variation-of-higher-chow-images-on-a-fixed-fourfold-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+In one simply connected projective fourfold with no odd rational cohomology, consider complements of smooth complete intersection surfaces. The paper proposes a connected family in which a marked space of Tate classes and its subspace supported in codimension two stay fixed. Every rational subspace of the supported part occurs as the exact higher Chow image on a dense set of parameters in the complex topology.
+
+The image vanishes at very general parameters. The construction uses Fakhruddin’s theorem on generic abelian fivefolds. It concerns open varieties and leaves the rational Hodge conjecture open. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0057 record and build](preprints/dense-variation-of-higher-chow-images-on-a-fixed-fourfold-2026-12-30/README.md) · [LaTeX](preprints/dense-variation-of-higher-chow-images-on-a-fixed-fourfold-2026-12-30/build/main.tex) · Related [M0053](#m0053) · [M0052](#m0052)
+
+- No associated Lean proof.
+
+### M0058
+
+**[The least degree of a support on a very general cubic threefold complement](preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+A cone over a discriminant quintic supports the fourth cohomology of the complement of a smooth cubic threefold. The paper proposes that for a very general complex cubic threefold every hypersurface of degree at most four supports only the zero class. This would make five the minimum for each nonzero rational class.
+
+The lower bound uses the geometry of the intermediate Jacobian and the Fano surface. It is stated for very general cubic threefolds. The finite checks concern the Hilbert function and ruling bounds. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0058 record and build](preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) · [LaTeX](preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/build/main.tex) · Related [M0052](#m0052) · [M0057](#m0057)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [cubic_support.py](checks/cubic_support.py)

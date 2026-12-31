@@ -1,0 +1,327 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[hmargin=1.00in,vmargin=0.94in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={One middle convolution and a binomial factor of a hypergeometric series}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\Par}{\operatorname{Par}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\res}[1]{\langle #1\rangle}
+\newcommand{\prm}{\mathrm{prim}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title[One middle convolution and a binomial factor]{One middle convolution and a binomial factor\\ of a hypergeometric series}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Internal review only. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+For a reduced nonresonant rational hypergeometric series of height $h\ge2$, we give an arithmetic criterion for achieving Hodge width at most $h-2$ at every conjugate by one additive middle convolution. Before convolution we allow a tensor factor of arbitrary positive rank with finite monodromy and arbitrary extra punctures. The criterion is that a single binomial factor can be removed from the Hadamard product while leaving a globally bounded series. Every successful finite factor is a sum of characters ramified only within $\{1,\infty\}$ in the original coordinate. We apply the obstruction in rank four and height three, where it excludes a construction from degree-one cohomology.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The criterion}
+
+Let $A,B$ be disjoint multisets of equal size $n$ in $(0,1]\cap\Q$. The height $h$ is the number of copies of 1 in $B$, counting the implicit factorial. Assume $h\ge2$. Write
+\[
+ u_j=\frac{\prod_{a\in A}(a)_j}{\prod_{b\in B}(b)_j},
+ \qquad f(x)=\sum_{j\ge0}u_j x^j,\qquad
+ f_q(x)=\sum_{j\ge0}u_j\frac{j!}{(q)_j}x^j
+\]
+for $0<q<1$ rational. Here $(v)_j=v(v+1)\cdots(v+j-1)$, with $(v)_0=1$. Thus $f=(1-x)^{-q}\star f_q$, where $\star$ means coefficientwise multiplication. To form $f_q$, replace one lower 1 by $q$ and cancel an upper $q$ if present. Call a series globally bounded if it has positive radius of convergence and a nonzero integer multiple of an integer dilation has integral coefficients.
+
+Set $\theta=x\,d/dx$. The variation we use has underlying local system
+\[
+ V=\Sol\left(\prod_{b\in B}(\theta+b-1)
+                -x\prod_{a\in A}(\theta+a)\right)^\vee
+\]
+on $\PP^1-\{0,1,\infty\}$. Local exponents $r$ in this paper correspond to monodromy $\exp(-2\pi i r)$. Write $\mathcal K_\lambda$ for the Kummer system of monodromy $\lambda$ about zero. We allow any nonidentity root of unity $\lambda$ and any nonzero finite-monodromy local system $F$ on a possibly smaller Zariski open set. For $z$ away from the fixed punctures, put
+\[
+ G_z=F\otimes\mathcal K_\lambda(x-z),\qquad
+ W_z=\Par(V\otimes G_z),\qquad
+ \Par(R)=H^1(\PP^1,j_*R),
+\]
+where $j$ denotes the open immersion of the nonsingular locus in the $x$-line. Thus $W$ is the additive middle convolution $\MC_\lambda(V\otimes F)$ on the parameter line. We use its natural parabolic cohomology variation, taking $F$ and the Kummer system of type $(0,0)$. The Hodge width is the largest minus the smallest index $p$ with nonzero $p$th Hodge graded piece. It is independent of a common grading shift. The test concerns the full convolution.
+
+A conjugate means a simultaneous scalar conjugate of the three inputs $V,F,\lambda$. The hypergeometric companion matrices are cyclotomic, and a finite group representation has a model over a number field. At each conjugate take the corresponding polarizable hypergeometric variation, unique up to shift, tensored with the indicated finite systems. No conjugation of the Hodge filtration as a holomorphic bundle is intended.
+
+Let $D$ be the least common denominator of $A,B$, and put $\res{v}\in(0,1]$ for the representative modulo $\Z$. For any unit $k$ modulo $D$, multiply the lists by $k$ and take these representatives. Read the entries less than 1 in increasing order, beginning at height zero and taking a unit up-step at each upper and a unit down-step at each lower. Repetitions give consecutive steps at one location. The terminal height is $h$. When this walk stays in $[0,h]$, let
+\[
+ l_k=\text{last location of an up-step from 0 to 1},\qquad
+ r_k=\text{first location of an up-step from $h-1$ to $h$}.
+\]
+The interval $[l_k,r_k]$ is empty if $l_k>r_k$.
+
+\begin{thm}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item Some $F,\lambda$ as above give $W$ of Hodge width at most $h-2$ at every conjugate.
+\item The same holds with $F$ the trivial line.
+\item There is a rational $q\in(0,1)$ for which $f_q$ is globally bounded.
+\item Every walk stays in $[0,h]$, and there is a rational $q\in(0,1)$ such that
+\[
+                       l_k\le\res{kq}\le r_k
+\]
+for all units $k$ modulo a common denominator of $A,B,q$.
+\end{enumerate}
+When these hold, $f$ is globally bounded. In (2) one can use $\lambda=\exp(-2\pi i q)$ for any $q$ in (3) or (4). Every such $q$ has reduced denominator at most $D$.
+
+More precisely, for every successful pair in (1), $F$ is unramified outside $\{1,\infty\}$, hence a direct sum of finite characters. Every exponent of $G_z$ at infinity, written as $-q$ modulo one with $0\le q<1$, has $q>0$ and satisfies (3) and (4). The width of $W$ at each conjugate is exactly $h-2$.
+\end{thm}
+
+Finite scalar twists of $W$ do not affect the criterion. A simultaneous fractional linear change of the two coordinates is also allowed. Indeed
+\[
+ g(x)-g(z)=\frac{(ad-bc)(x-z)}{(cx+d)(cz+d)},\qquad
+             g(x)=\frac{ax+b}{cx+d}.
+\]
+One can absorb the extra factors into $F$ and a scalar twist on the parameter line. The ramification assertion for $F$ refers to the resulting expression in the original $x$ coordinate.
+
+\subsection{Context and scope}
+Christol's criterion \cite{FY} turns global boundedness into inequalities for these walks. Fedorov \cite{Fed} computes the Hodge numbers of the corresponding irreducible variations. Jordan \cite{Jordan} uses their relation in height two. The local calculation below uses Dettweiler and Sabbah's formulas for Deligne extensions and parabolic Hodge numbers \cite{DS}. The auxiliary Kummer twist used to find the local levels is related to the line calculation in \cite[\S4]{P}. Here we must also control arbitrary finite tensor factors, repeated local eigenvalues and the positions of both extremal Hodge levels. The result concerns a single additive middle convolution. It neither addresses arbitrary nonlinear changes of variable before convolution nor rules out other geometric realizations or multiple convolution steps.
+
+\section{Arithmetic and Hodge preliminaries}
+
+\begin{lem}\label{walk}
+The series $f$ is globally bounded if and only if every walk stays in $[0,h]$. The series $f_q$ is globally bounded if and only if (4) of Theorem~\ref{main} holds for that $q$.
+\end{lem}
+\begin{proof}
+By Christol's criterion \cite[Theorem 2.3]{FY}, nonnegativity in every ordering is necessary and sufficient for the reduced lists. There are no ties between the lists. The ordering for $-k$ reverses the nonintegral part of the ordering for $k$, so the upper bound follows from nonnegativity there. Units lift to multiples of the modulus by the Chinese remainder theorem.
+
+The walk for $f_q$ is obtained by inserting one down-step at $\res{kq}$ and cancelling an up-step there if present. Its height is $h-1$. If it is globally bounded, so is $f$, since the binomial series is algebraic with rational coefficients, hence globally bounded by Eisenstein's theorem, and global boundedness is preserved by $\star$. Starting with the walk for $f$, the new range is $[0,h-1]$ precisely when the old heights strictly before the cut are at most $h-1$ and those strictly after the cut are at least 1. Here we read heights on all complementary intervals, including the intervals immediately on either side of the cut. At a jump location the steps are monotone even after insertion and cancellation, so these interval tests suffice. This gives the inclusive inequalities in (4).
+
+If $q$ has denominator $d$, choose a unit $k$ modulo $\operatorname{lcm}(D,d)$ sending $q$ to $1/d$ modulo one. As $l_k\ge1/D$ we get $d\le D$.
+\end{proof}
+
+The local-system inputs are as follows. By Levelt's theorem in the companion-matrix form \cite[Propositions 3.2--3.3 and Theorem 3.5]{BH}, $V$ is irreducible with one Jordan block per distinct lower parameter at zero, of exponent $-b$, and one block per distinct upper parameter at infinity, of exponent $a$. Block sizes are the multiplicities. At 1 the monodromy differs from the identity by rank one. These assertions hold at all conjugates with the reduced conjugate lists. The block at exponent zero at the origin has size $h$, so monodromy is infinite.
+
+\begin{lem}\label{width}
+At a fixed conjugate the width of $V$ is the difference between the maximum and minimum heights of the entire walk, minus one. In particular this width is at least $h-1$, and equality holds exactly when that walk stays in $[0,h]$.
+\end{lem}
+\begin{proof}
+Fedorov's formula \cite[Proposition 2.6 and Theorem 1]{Fed} uses the lists $\alpha=1-\res{kB}$ and $\beta=1-\res{kA}$, arranged in increasing order. With a rise at each $\alpha$ and a fall at each $\beta$, the levels immediately after the falls give the Hodge multiplicities up to a shift and possible reversal according to the dual convention. This is the original walk read backwards after appending the $h$ terminal down-steps at 1 and reversing signs. Appending does not change its extrema. The new walk starts and ends at zero, first rises by $h$, and has the same extrema. The post-fall levels range from the minimum to one below the maximum, including both endpoints. This proves the formula.
+\end{proof}
+
+\subsection{Middle convolution and width}
+We recall precisely which general results on middle convolution are used. For an irreducible nonconstant local system with regular singularities, use the minimal-extension module on the affine line. The inverse to $\MC_\lambda$ is $\MC_{\lambda^{-1}}$ on nonconstant irreducible holonomic modules \cite[Proposition 1.1.9]{DS}. The filtered construction on polarizable complex Hodge modules gives this inverse up to Tate twist \cite[Proposition 3.1.1]{DS}. The erratum \cite{Err} concerns the Thom--Sebastiani statement of Theorem 3.2.3 of that paper. We use the parabolic numerical formula, without requiring scalar monodromy at infinity.
+
+For a generic parameter the fibre of the filtered construction is the parabolic cohomology above. Indeed, use the projective pushforward of the intermediate extension in \cite[Proposition 1.1.10 and \S3.3]{DS}. Away from collisions the fixed sections and moving puncture are disjoint. Restriction to a general parameter fibre is noncharacteristic, giving the middle extension on that projective line. Proper base change gives its middle cohomology, with the filtration of \cite[\S2.3]{DS}. Equivalently, on local systems it is the image from compactly supported to ordinary first cohomology.
+
+If a variation has indices in $[c,d]$, its parabolic cohomology has indices in $[c,d+1]$. This follows from the filtered two-term complex in the proof of \cite[Proposition 2.3.3]{DS}, or directly from the numerical formula recalled below. Thus convolution increases width by at most one. The inverse bound works as well when the result has no point-supported constituents. These statements also hold for a direct sum with its given grading, since the inverse Tate twist is common to all summands.
+
+Here there are no rank-one constituents of $V\otimes F$. Indeed a quotient line or a subline would give a nonzero map between $V$ and a tensor of a rank-one character with a finite system. A power of local monodromy at zero on that tensor is scalar, incompatible with the size-$h$ block on the irreducible $V$. We use semisimplicity and the isotypic decomposition of polarizable variations \cite[Proposition 2.4.2]{DS}. No simple summand can convolve to a module supported at a point, since inverse convolution of a point gives a translated Kummer line. The inverse bound therefore applies to $V\otimes F$.
+
+Consequently (1) of Theorem~\ref{main} implies that $V\otimes F$, hence $V$, has width at most $h-1$ at every conjugate. By Lemmas~\ref{width} and \ref{walk}, $f$ is globally bounded. From now on we may assume this in proving necessity. It also holds in proving sufficiency by Lemma~\ref{walk}.
+
+\begin{lem}\label{origin}
+Under condition (1) of Theorem~\ref{main}, $F$ is unramified at zero.
+\end{lem}
+\begin{proof}
+Otherwise some eigenvalue $\eta\ne1$ of $F$ there contributes a size-$h$ block of eigenvalue $\eta$ in $V\otimes F$. By the finite-point Jordan rule \cite[Proposition 1.3.5]{DS}, a block with eigenvalue different from one either keeps its size or grows by one. Indeed the vanishing-cycle Jordan data at a finite point are shifted by the convolution character, and passing from vanishing to nearby cycles at eigenvalue one increases the corresponding size by one. A size-$h$ block on a variation forces width at least $h-1$, since after ramification the monodromy logarithm lowers the limiting Hodge indices by one \cite[\S2.2]{DS}. This contradicts (1).
+\end{proof}
+
+\section{Parabolic Hodge numbers under twisting}\label{twisting}
+Fix one conjugate. We now use $A,B$ for the lists at this conjugate. Normalize the Hodge indices of $V$ to $[0,h-1]$. For a filtered space or a variation $R$ write
+\[
+  H_R(T)=\sum_j \dim\Gr_F^j(R)\,T^j,\qquad H=H_V .
+\]
+For a puncture $x$ and exponent $a\in[0,1)$ write $P_{x,a}$ for this polynomial on the nearby eigenspace, and $P_{x,a}^{\prm}$ for the polynomial of its primitive tops for the nilpotent part of local monodromy. We omit $x$ when unambiguous. These data satisfy
+\[
+                       \sum_a P_{x,a}=H_R .
+\]
+Indeed nearby cycles after finite ramification carry the limiting filtration with unchanged ranks. A primitive top in degree $j$ of a block of size $m$ contributes $T^j+T^{j-1}+\cdots+T^{j-m+1}$ to the nearby polynomial by \cite[(2.2.3)]{DS}.
+
+\begin{lem}\label{change}
+Let $R$ underlie a polarizable variation on the punctured line, with quasi-unipotent local monodromies and no global invariants or coinvariants. Let $G$ have finite monodromy of rank $e$ and type $(0,0)$, and suppose $R\otimes G$ has no global invariants or coinvariants. Give the $e$ exponents of $G$ at each point real lifts $s_{x,i}$ and put $b=\sum_{x,i}s_{x,i}$. Then
+\begin{align}
+ H_{\Par(R\otimes G)}-eH_{\Par(R)}
+  ={}&(1-T)bH_R \notag\\
+   &+\sum_{x,i,a}\big[(T-1)\lfloor a+s_{x,i}\rfloor P_{x,a}
+       +T(\ind_{a=0}-\ind_{a+s_{x,i}\in\Z})P_{x,a}^{\prm}\big].
+       \label{changeeq}
+\end{align}
+Here the nearby data are those of $R$, and the puncture set contains all the singular points of both systems.
+\end{lem}
+
+\begin{proof}
+Let $\delta_R^j$ be the degree of the $j$th Hodge graded bundle of the Deligne lattice $R^0$ with residue eigenvalues in $[0,1)$, and set $\delta_R(T)=\sum_j\delta_R^j T^j$. For $s$ punctures the parabolic formula \cite[Proposition 2.3.3]{DS} takes the form
+\[
+ H_{\Par(R)}
+    =(T-1)\delta_R-H_R+(s-1)TH_R
+                                -T\sum_x P_{x,0}^{\prm}.
+\]
+At a finite point this uses \cite[(2.2.5)]{DS}, which identifies the vanishing-cycle polynomial at eigenvalue one with $T(P_{x,0}-P_{x,0}^{\prm})$. At infinity the primitive correction is already explicit. The formula adds over the isotypic decomposition with the given gradings.
+
+For lifts $0\le s_{x,i}<1$ the ordinary bundle tensor product $R^0\otimes G^0$ gives graded degrees $e\delta_R^j-b\dim\Gr_F^j R$, since $\deg G^0=-b$ by the residue formula on the determinant. To pass to the canonical lattice use the local split of $G$ into finite Kummer lines. The local modification for one such line is exactly the calculation of \cite[Proposition 2.3.2]{DS}. The residue exponent $a+s_{x,i}$ crosses the lattice threshold when it is at least one, adding the corresponding nearby graded dimensions to the degree. Thus
+\[
+ \delta_{R\otimes G}-e\delta_R=-bH_R+
+                   \sum_{x,i,a}\lfloor a+s_{x,i}\rfloor P_{x,a}.
+\]
+This formula is unchanged by adding integers to any of the lifts. The nearby primitive data are likewise transported by the local Kummer lines \cite[(2.2.13)]{DS}. Substitution gives \eqref{changeeq}. No global splitting of $G$ into lines has been used.
+\end{proof}
+
+\subsection{The contribution at infinity}
+Let $D^-(a)$ be the height strictly before the up-steps at $a$ and let $m_a$ be their number. Until the next subsection $P_a$ denotes the nearby polynomial at infinity.
+
+\begin{lem}\label{tops}
+For each distinct $a\in A$ one has
+\[
+ P_a=\sum_{i=1}^{m_a}T^{h-D^-(a)-i},\qquad
+ P_a^{\prm}=T^{h-D^-(a)-1}.
+\]
+Consequently $H$ is the sum of $T^{h-c}$ over all up-steps, where $c$ is the height on landing.
+\end{lem}
+\begin{proof}
+The calculation also follows from local hypergeometric Hodge formulas \cite{Fed,Mar}. We verify the orientation by an auxiliary twist as in \cite[\S4]{P}. Give a Kummer twist exponents $+s,-s$ at zero and infinity, with $0<s<1$ rational away from all locations of the walk. The parabolic space is then a line. Indeed the codimensions of local invariants are $n,1,n$, so the parabolic dimension, their sum minus $2n$, is one. This is Euler characteristic with no global invariants or coinvariants, by irreducibility. Without the twist the corresponding drops are $n-1,1,n$ and the parabolic cohomology vanishes.
+
+The index of the line lies in $[0,h]$. Across an upper location $a$ the change of its polynomial is $(1-T)P_a$ by \eqref{changeeq} on the two adjacent intervals. Thus the index falls by $m_a$, by taking the derivative at $T=1$. Likewise it rises by the multiplicity at each nonintegral lower location. The net fall is $h$, so the initial index is $h$ and the final index is zero. At $a$ we obtain
+\[
+       (1-T)P_a=T^{h-D^-(a)-m_a}-T^{h-D^-(a)}.
+\]
+There is a single block at this eigenvalue, so its primitive top has the highest index of the block. Summing the nearby polynomials gives $H$.
+\end{proof}
+
+For a twist exponent $-q$ at infinity, $0\le q<1$, put
+\[
+ A(q)=(1-T)\sum_{a<q}P_a-T\sum_{a=q}P_a^{\prm},
+                \qquad L(q)=TH+A(q).
+\]
+Both sums use distinct upper locations. The first expression is the local contribution of infinity in \eqref{changeeq}. For $q>0$ the second is the actual polynomial for the untensored middle convolution with Kummer exponent $q$, since the moving ordinary point contributes $TH$. We also use $L(0)=TH$ as a formal expression.
+
+\begin{lem}\label{interior}
+Every $L(q)$ has positive coefficients in all degrees $1,\ldots,h-1$. Both extreme coefficients, in degrees zero and $h$, vanish if and only if $q$ lies between the last up-step from zero and the first up-step reaching $h$, with equality allowed.
+\end{lem}
+\begin{proof}
+By Lemma~\ref{tops} each up-step landing at $c$ contributes $T^{h-c}$ if its location is strictly before $q$, and $T^{h-c+1}$ otherwise, except that at a location equal to $q$ we omit the first up-step there. The exception comes from the primitive top. The constant coefficient therefore counts up-steps reaching $h$ strictly before $q$, and the degree-$h$ coefficient counts up-steps from zero strictly after $q$.
+
+For $1\le j<h$, put $c=h-j$. Any up-step reaching $c$ strictly before $q$ supplies a term of degree $j$. If none does, the first visit to $c$ occurs at or after $q$. There must then be a subsequent up-step to $c+1$ since the walk ends at $h$. This cannot be the omitted first step at $q$, even in case of repetitions. It supplies the required term.
+\end{proof}
+
+\subsection{The contribution at one}
+Denote the local contribution in the sum of \eqref{changeeq} at 1 by $C(t)$ for a single twisting exponent $0\le t<1$ there. Thus $C(0)=0$. For $t>0$ we have the following two cases.
+
+If the reflection is semisimple, write $\gamma\ne0$ for the exceptional exponent and $T^p$ for its Hodge polynomial. Then
+\begin{equation}\label{Csem}
+ C(t)=TH-\ind_{t\ge1-\gamma} T^p-\ind_{t\le1-\gamma}T^{p+1}.
+\end{equation}
+Indeed the old invariant part contributes $T(H-T^p)$. At equality the exceptional exponent becomes integral and contributes $(T-1)T^p-T^{p+1}$. Above equality it contributes $(T-1)T^p$ and below it contributes zero.
+
+If the reflection is unipotent there is one size-two block and all other blocks have size one. Write $p$ for the primitive index of the size-two block. Here $1\le p\le h-1$, and
+\begin{equation}\label{Cuni}
+                      C(t)=TH-T^p
+\end{equation}
+since the whole primitive polynomial is $H-T^{p-1}$. In both cases $0\le p\le h-1$.
+
+\section{Removing the finite tensor factor}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{walk} proves the arithmetic equivalence and denominator bound. If (4) holds, use the trivial line for $F$ with the indicated character. At every conjugate the Hodge polynomial is $L(\res{kq})$ for the corresponding walk. Lemma~\ref{interior} gives width $h-2$, proving (2). This implies (1).
+
+For necessity assume (1) and work at one conjugate. The series is globally bounded by Section~2, and $G_z$ is unramified at zero by Lemma~\ref{origin}. Let $e=\rk F$. List the exponents of $G_z$ at one as $t_i\in[0,1)$ and those at infinity as $-q_i$ with $q_i\in[0,1)$, counting multiplicities. Let $m$ count the nonzero $t_i$ and $f_\infty$ the nonzero $q_i$. At all other points list only the nonzero exponents, as $s_j\in(0,1)$. Their number $r$ is at least $e$ because the monodromy at the moving point $z$ is a nonidentity scalar. Set
+\[
+                        \ell=\sum_i t_i-\sum_i q_i+\sum_j s_j .
+\]
+This is an integer by the determinant relation.
+
+First apply the parabolic formula to $G_z$ itself. It has no global invariants or coinvariants by its monodromy at $z$. Its Deligne lattice has degree $-(\ell+f_\infty)$, and it is of type $(0,0)$. Thus
+\[
+       H_{\Par(G_z)}=(\ell+f_\infty-e)+(r+m-e-\ell)T .
+\]
+Indeed the first coefficient follows by degree, and the total dimension is the sum of the drops $r+m+f_\infty$ minus $2e$. In particular
+\begin{equation}\label{ineq}
+                         \ell\ge0,\qquad r+m-e-\ell\ge0 .
+\end{equation}
+
+Next apply Lemma~\ref{change} to $V\otimes G_z$. Again the moving point excludes invariants and coinvariants. Since $\Par(V)=0$, we obtain
+\begin{align}
+ H_{W_z}
+  &=(1-T)\ell H + \sum_i A(q_i)+\sum_i C(t_i)+rTH \notag\\
+  &=\sum_i L(q_i)+\ell H+(r+m-e-\ell)TH
+                                  -b_0T^p-b_1T^{p+1}, \label{total}
+\end{align}
+where $b_0,b_1$ count the two subtractions in \eqref{Csem} or \eqref{Cuni}. Thus $0\le b_0,b_1\le m$, and $b_1=0$ in the unipotent case.
+
+Every interior coefficient of \eqref{total}, in degrees $1,\ldots,h-1$, is positive. The first sum has this property by Lemma~\ref{interior}. In each of these degrees the next two terms together contribute at least $r+m-e\ge m$, since $H$ has positive coefficients throughout $[0,h-1]$ and \eqref{ineq} holds. At most $m$ is subtracted in each degree. Width at most $h-2$ now forces both extreme coefficients to vanish and the width to be exactly $h-2$.
+
+If $p=0$, there is no subtraction in degree $h$, since $h\ge2$. The degree-$h$ equality forces $r+m-e-\ell=0$ and vanishing of all the degree-$h$ coefficients of $L(q_i)$. Then $\ell=r+m-e\ge m$. The constant coefficient can vanish only if $\ell=m$, $r=e$, and all the constant terms of $L(q_i)$ vanish.
+
+If $p>0$, there is no subtraction in degree zero. The constant equality forces $\ell=0$ and vanishing of all the constant terms of $L(q_i)$. Then $r+m-e-\ell\ge m$. The top coefficient can vanish only if $r=e$ and all the degree-$h$ coefficients of $L(q_i)$ vanish.
+
+Thus no $q_i$ is zero and every $q_i$ satisfies the cut condition for this conjugate. Following any initial exponent through all conjugates proves (4), since every cyclotomic automorphism extends to the common normal coefficient field. Finally, $r=e$ means that no ordinary puncture other than $z$ is ramified. Together with the result at zero this proves that $F$ is unramified outside $\{1,\infty\}$. The fundamental group there is cyclic, so $F$ is a sum of characters.
+\end{proof}
+
+The proof gives a stronger restriction than the existence assertion. When the reflection is unipotent, \eqref{Cuni} gives $p>0$ and $b_1=0$. In this case the top equality forces $m=0$, so $F$ must be trivial. The same conclusion holds if at any conjugate a semisimple reflection has $0<p<h-1$.
+
+\section{A geometric consequence and a rank-four obstruction}
+
+\begin{cor}\label{geom}
+Suppose $V$ remains irreducible on every connected finite cover of a nonempty open of the punctured line. Let $F$ be an irreducible finite-monodromy factor. If the local system of the convolution occurs in cohomological degree at most $h-2$ of a smooth projective family over an open of the parameter line, then (4) holds. This necessary condition also applies if a nonzero irreducible constituent after a finite base change occurs there.
+\end{cor}
+
+\begin{proof}
+The tensor $V\otimes F$ is irreducible. Restrict to the finite-index normal subgroup trivializing $F$. By the hypothesis on $V$ and Schur's lemma, any subrepresentation there has the form $V\otimes E$ for a subspace $E$ of the multiplicity space. Invariance under the whole group forces $E$ to be $F$-stable. The middle convolution is then irreducible by \cite[Proposition 1.1.9]{DS} and the absence of point-supported outputs shown above.
+
+If necessary, shrink so the finite base change is finite \'etale. The restriction of an irreducible representation to a finite-index subgroup is semisimple, by passing to a normal core and summing the translates of a simple submodule. Thus an occurrence of a constituent gives a nonzero map from the restriction to the cohomology. By adjunction this gives an embedding on the original open into the direct image of the cohomology, itself geometric in the same degree by composing the family with the finite \'etale map.
+
+The convolution has a model over a number field and its scalar conjugates are the convolutions of the conjugate inputs. For instance parabolic cohomology is the image of compactly supported cohomology in ordinary cohomology, and one can compute both and the transports by cellular cochains on a punctured sphere with boundary circles. The operations on local coefficients and images commute with extension and conjugation of coefficient fields. As the geometric system is rational, every conjugate also occurs in it. Its variations have Hodge indices between zero and the cohomological degree. By the isotypic decomposition \cite[Proposition 2.4.2]{DS}, the grading on an irreducible constituent is unique up to shift and its width cannot exceed the ambient width. Hence condition (1) holds. Apply Theorem~\ref{main}.
+\end{proof}
+
+When $h=3$ and the cut exists, $f_q$ has height two and is reduced nonresonant after any equal-parameter cancellation. Using the external preprint \cite[Theorem A]{Jordan} in rank at least three, $f_q$ is an algebraic diagonal in two variables. In rank two it is the Hadamard product of two binomials, so the same conclusion holds directly. The product with $(1-x)^{-q}$ in a separate variable gives an algebraic diagonal in three variables for $f$. The rational lift of \cite[Lemma 3.2]{HK} then gives four rational variables. The criterion and obstruction themselves do not rely on \cite{Jordan}.
+
+\begin{prop}\label{case}
+The globally bounded series
+\[
+ {}_4F_3\left(\frac{2}{15},\frac{6}{15},\frac{8}{15},\frac{9}{15};
+                             \frac13,1,1;x\right)
+\]
+fails the cut condition. No one-step convolution in Corollary~\ref{geom} for this system can occur in degree one.
+\end{prop}
+\begin{proof}
+The upper numerators sorted modulo 15, the nonintegral lower numerator and the permitted interval in units of $1/15$ are given by
+\[
+\begin{array}{c|c|c|c}
+ k\bmod15 &\text{upper}&\text{lower}&[15l_k,15r_k]\\ \hline
+ 1,4&2,6,8,9&5&[6,9]\\
+ 7,13&3,11,12,14&5&[11,14]
+\end{array}
+\]
+The remaining units are the negatives of these. All walks stay in $[0,3]$, proving global boundedness.
+
+Suppose $q$ has reduced denominator $d$. All units $k\equiv1\bmod 15$ of the common modulus must send $q$ into the arc $[2/5,3/5]$. If a prime $p$ divides $d$ to a higher exponent than it divides 15, prescribe
+\[
+              k\equiv1+j\,d/p\pmod d,\qquad k\equiv1\pmod {15},
+                      \qquad 0\le j<p .
+\]
+These congruences are compatible since $\gcd(d,15)$ divides $d/p$. All $p$ choices are units if $p^2\mid d$, and otherwise all but one are units. Their images form a regular $p$-gon, possibly with one vertex missing. An arc of length $1/5$ cannot contain the full polygon, or a polygon with one vertex missing for $p\ge3$, because the largest gap in the latter is $2/p$. The only extra factor permitted is a single 2. Hence $d\mid30$.
+
+Write $q=j/30$. The first row at $k=1$ gives $12\le j\le18$, and at $k=19$ leaves $j=12,15,18$. The second row requires $22\le kj\bmod30\le28$ for $k=7,13$. The former leaves only $j=12$ and the latter excludes it.
+
+Finally $V$ is strongly irreducible. After restriction to a finite-index normal subgroup its simple summands have equal dimension, since conjugation acts transitively on their isotypic classes. A positive power of monodromy at zero belongs to this subgroup and retains a block of size three. Thus a summand has dimension at least three, forcing a single summand of dimension four. Pass to a normal core to handle any finite cover. The result follows from Corollary~\ref{geom}.
+\end{proof}
+
+This is the rank-four series associated with the example in \cite[\S5]{P}. The question of diagonality remains open here. In particular a direct surface realization remains a separate possibility.
+
+\begin{thebibliography}{99}
+\bibitem{BH} F. Beukers and G. Heckman, \href{https://doi.org/10.1007/BF01393900}{Monodromy for the hypergeometric function $\,{}_nF_{n-1}$}, Invent. Math. 95 (1989), 325--354.
+\bibitem{DS} M. Dettweiler and C. Sabbah, \href{https://ems.press/content/serial-article-files/41214?nt=1}{Hodge theory of the middle convolution}, Publ. Res. Inst. Math. Sci. 49 (2013), 761--800.
+\bibitem{Err} M. Dettweiler and C. Sabbah, \href{https://ems.press/journals/prims/articles/15388}{Erratum to Hodge theory of the middle convolution}, Publ. Res. Inst. Math. Sci. 54 (2018), 427--431.
+\bibitem{Fed} R. Fedorov, \href{https://arxiv.org/abs/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}, Proposition 2.6 and Theorems 1 and 3.
+\bibitem{FY} F. F\"urnsinn and S. Yurkevich, \href{https://arxiv.org/abs/2308.12855v3}{Algebraicity of hypergeometric functions with arbitrary parameters}, Theorem 2.3, quoting Christol.
+\bibitem{HK} A. Harder and J. Kramer-Miller, \href{https://arxiv.org/abs/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, Lemma 3.2 in v1.
+\bibitem{Jordan} D. Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, Hexagon 2611.00628v2.
+\bibitem{Mar} N. Martin, \href{https://www.journalofsingularities.com/volume23/martin.pdf}{Middle multiplicative convolution and hypergeometric equations}, Theorem 3.6.
+\bibitem{P} \href{https://github.com/muaddiberrant/math/blob/0b6108e7300fcbb585615688973d29a31acd375a/preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/build/main.tex}{Divisor support and hypergeometric diagonals}, research preprint M0047.
+\end{thebibliography}
+\end{document}

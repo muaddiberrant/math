@@ -6,6 +6,15 @@ Run the Python scripts from this directory with assertions enabled, using Python
 
 Run `python3 -B schur_checks.py` for [M0054](../CONTENTS.md#m0054). The standard-library program computes symmetric group characters by the Frobenius coefficient formula. It compares 40 partial trace polynomials with the predicted factorizations for rectangles of size at most 8 and shifts 0 and 2. It checks 704 partition and dimension cases through seven letters, starting with both parity dimensions between 0 and 3. All 486 cases with nonzero image show strict growth in both parities. These finite calculations do not verify the assertions in Chow motives.
 
+## Cubic supports and hypergeometric factors
+
+~~~sh
+python3 -B cubic_support.py
+python3 -B convolution_walks.py
+~~~
+
+For [M0058](../CONTENTS.md#m0058), the first script enumerates 4,944 sets of surviving quadratic monomials in five variables and checks the integer bounds on the remaining rulings. For [M0059](../CONTENTS.md#m0059), the second checks all 71 reduced candidate fractions of denominator at most 15 in the order-four example and verifies a repeated-parameter control. These finite calculations do not establish the geometric or Hodge-theoretic arguments.
+
 ## Chow parity projector
 
 Run `python3 -B chow_parity.py` for [M0050](../CONTENTS.md#m0050). The standard-library script enumerates permutations in 54 signed trace cases through seven letters. It checks 540 polynomial cases by exact Euclidean division up to scalars and binomial expansion, including unequal tensor degrees, either parity dimension zero and the extra common roots at multiples of six. In degrees 2 through 6 it computes graded projector ranks by Hodge type, comparing the symmetric powers for an elliptic curve with the projective bundle formula and testing the odd letters used in Corollary 3.
@@ -147,7 +156,9 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0045 · Minimal rational diagonals for symmetric powers and the four-puncture recurrence](../preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/README.md) — four_punctures.py
 - [M0047 · Divisor support and hypergeometric diagonals](../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md) — primitive.py
 - [M0048 · Hypergeometric diagonals from the Morris identity and an obstruction to factorization in height three](../preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/README.md) — morris.py
+- [M0059 · One middle convolution and a binomial factor of a hypergeometric series](../preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md) — convolution_walks.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py
 - [M0054 · When a Schur functor detects Kimura finiteness](../preprints/when-a-schur-functor-detects-kimura-finiteness-2026-12-30/README.md) — schur_checks.py
+- [M0058 · The least degree of a support on a very general cubic threefold complement](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) — cubic_support.py

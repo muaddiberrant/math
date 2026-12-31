@@ -1,0 +1,277 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Dense variation of higher Chow images on a fixed fourfold}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Griff}{\operatorname{Griff}}
+\newcommand{\MHS}{\mathrm{MHS}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\hml}{\mathrm{hom}}
+\newcommand{\OO}{\mathcal O}
+\setlength{\emergencystretch}{2em}
+\title[Dense variation of higher Chow images]{Dense variation of higher Chow images\\ on a fixed fourfold}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Internal review only. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We propose a realization theorem for complements of smooth surfaces in one simply connected projective fourfold with no odd rational cohomology. In a connected family of complete intersections of fixed degrees we mark a constant space of Tate classes and prescribe the subspace supported in codimension two. For every rational subspace of the latter, the locus where it is exactly the higher Chow image and the marked space exhausts the Tate classes is dense in the complex topology. The image is zero very generally. The construction uses a theorem of Fakhruddin on abelian fivefolds, a Kummer quotient and torsion translations in a parameter variety.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Statement}
+All varieties are complex and coefficients are rational. Let $M$ be a smooth projective fourfold, $X\subset M$ a smooth closed surface and $U=M\setminus X$. The three spaces of interest are
+\begin{align*}
+ B_X&=\Hom_{\MHS}\big(\Q(0),H^5(U,\Q(3))\big),\\
+ S_X&=B_X\cap N^2H^5(U,\Q(3)),\\
+ R_X&=\im\big(\CH^3(U,1)\longrightarrow B_X\big).
+\end{align*}
+We identify a morphism with its value at one. Here $N^2$ is geometric coniveau, meaning vanishing outside a closed set of codimension at least two. The last map is the Betti realization of Bloch's higher Chow group. Projection of a cycle in degree one, followed by closure, gives a support of dimension at most two. Thus $R_X\subset S_X\subset B_X$.
+
+\begin{thm}\label{main}
+There exists a single smooth simply connected projective fourfold $M$ with $H^{\rm odd}(M,\Q)=0$ and a very ample class $H$ with the following property. Given $t\ge1$ and any rational subspace $S\subset\Q^t$, there are an integer $m>0$, a smooth connected algebraic parameter variety $P$ and a smooth family $X_p\subset M$ of complete intersections of two members of $|mH|$, with markings
+\[
+                         \eta_p:\Q^t\hookrightarrow B_{X_p}
+\]
+given by flat classes on the complements. The following hold.
+\begin{enumerate}
+\item For every $p$, $\eta_p^{-1}(S_{X_p})=S$.
+\item For \emph{every} rational subspace $R\subset S$, the points $p$ satisfying
+\[
+             B_{X_p}=\eta_p(\Q^t),\qquad
+             S_{X_p}=\eta_p(S),\qquad R_{X_p}=\eta_p(R)
+\]
+are dense in $P(\C)$ in the ordinary topology.
+\item At a very general point the three equalities hold with $R=0$.
+\end{enumerate}
+Here very general means outside a countable union of proper closed algebraic subsets. The degree $m$ and the family may depend on $t,S$. They are common to all $R$ for that choice.
+\end{thm}
+
+For $t=2$ and $S=\Q^2$, for instance, every rational line in the marked plane occurs densely as the exact higher Chow image. The zero image and the whole plane also occur densely. The support condition on these two classes holds throughout. The pairs $(M,X_p)$ are mutually diffeomorphic by proper smooth local triviality of the pairs, and the intersection form of the marked residues is constant. The full Hodge filtration need not be constant.
+
+\begin{cor}\label{fixed}
+For any $u,v,w\ge0$ the triple
+\[
+                (\dim R_X,\ \dim S_X/R_X,\ \dim B_X/S_X)=(u,v,w)
+\]
+occurs in the same $M$.
+\end{cor}
+\begin{proof}
+Use $t=u+v+w$, $\dim S=u+v$ and $\dim R=u$. For $t=0$ take two sufficiently positive general sections, the second very general, by the no-extra-divisors argument in Section~\ref{surface} with empty base locus.
+\end{proof}
+
+\subsection{Background and strategy}
+Jannsen's counterexample to general surjectivity in higher Chow degree one and the subsequent work of Kang--Lewis and de Jeu--Lewis relate the obstruction to Abel--Jacobi kernels \cite{Jan,KL,JL}. In \cite{Prev} a finite list in this kernel is realized on a single complete intersection surface. There the fourfold can depend on the prescribed ranks. Here the ambient variety is fixed even as the ranks grow. The stronger assertion within one family concerns the actual marked subspaces, including their positions.
+
+We use Fakhruddin's infinite-dimensionality theorem \cite[Theorem 4.4]{Fak}, a Chow Lefschetz operator and a Kummer quotient to supply the fixed ambient variety. A separate collection of algebraically trivial classes is arranged to depend additively on abelian parameters. Torsion translations vary the parameters densely without changing rational Chow classes. Passing to a family of complete intersections then requires uniform control of the curve construction and of additional divisor classes. We include the details, independently of the general Abel--Jacobi description of \cite{Prev}.
+
+\section{A fourfold with two sources of curves}
+For an abelian variety $A$ of dimension five, write $\CH^p_{(s)}(A)$ for the Beauville summand on which $[n]^*$ acts by $n^{2p-s}$, where $[n]$ is multiplication by $n$. Denote by $\Griff_1$ the group of homologically trivial one-cycles modulo algebraic equivalence, tensored with $\Q$.
+
+\begin{prop}\label{source}
+There exist a simply connected smooth projective fourfold $M$ with no odd rational cohomology and a principally polarized abelian fivefold $A$ such that
+\begin{enumerate}
+\item $\Griff_1(M)$ has infinite rational dimension,
+\item for every $t$ there are homomorphisms
+\[
+        \mu_r:\widehat A(\C)\longrightarrow\CH_1(M)_{\alg}
+                   \qquad (1\le r\le t)
+\]
+induced by families of cycles in $\CH^3(M\times\widehat A)$ and points $P_r$ with the $t$ values $\mu_r(P_r)$ linearly independent over $\Q$. Here $\widehat A=\Pic^0(A)$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\emph{The fivefold.}
+By \cite[Theorem 4.4]{Fak} the grade-two part of the Griffiths group of the generic abelian fivefold has infinite dimension for codimensions three and four. We need codimension three. The grade projectors are polynomials in $[2]^*$, so the quotient by algebraic equivalence admits the same decomposition and its elements lift grade by grade. This supplies a principally polarized complex $A$ with infinitely many independent elements modulo algebraic equivalence in $\CH^3_{(2)}(A)$. One may transport the geometric generic fibre over a complex parameter space to $\C$ by an abstract isomorphism of algebraically closed fields, since the transcendence degrees over $\Q$ agree. Membership in this summand and equivalence of cycles are algebraic conditions under this transport. Homological triviality also follows directly over $\C$, since $[2]^*$ acts by $2^4$ on these cycles and by $2^6$ in cohomological degree six.
+
+\emph{A Kummer construction.}
+Let $\pi:\widetilde A\to A$ blow up $A[2]$, let $\iota$ be the lifted negation and put $f:\widetilde A\to Y=\widetilde A/\langle\iota\rangle$. In coordinates at a point over $A[2]$, the involution negates the radial parameter and fixes all ratios. The quotient is smooth, $f$ is finite flat of degree two, and $Y$ is projective. Pullback on rational cohomology is injective by trace. All odd classes on $\widetilde A$ are anti-invariant by the blowup formula, so $Y$ has no odd cohomology.
+
+Write $A=\C^5/\Lambda$. The complement of the branch divisors in $Y$ is covered universally by $\C^5\setminus\frac12\Lambda$, simply connected by general position. Its deck group is generated by translations in $\Lambda$ and negation. For $\lambda\in\Lambda$ a meridian at the branch divisor over the class of $\lambda/2$ acts up to conjugacy by $x\mapsto\lambda-x$, by the radial description of the quotient. Vectors differing by $2\Lambda$ give conjugate reflections. Inclusion of this complement surjects on $\pi_1(Y)$ by general position. All the reflections die after restoring the divisors and their products give the translations, proving simple connectedness.
+
+Take a very ample line bundle $L$ on $Y$ and a smooth member $j:M\hookrightarrow Y$. By Lefschetz, $M$ is simply connected and has vanishing $H^1,H^3$, hence all odd cohomology vanishes by duality. Put $h=\pi_* f^*c_1(L)$. This is a symmetric ample divisor class on $A$. Indeed write
+\[
+               f^*c_1(L)=\pi^*h-\sum_{a\in A[2]} b_a E_a .
+\]
+Here $E_a$ are exceptional divisors and $b_a>0$ by testing exceptional lines. Translate any proper positive-dimensional irreducible subvariety of $A$ to avoid all the centres. Its top intersection with $h$ is positive by ampleness upstairs. Also $h^5$ has degree $\int_{\widetilde A}f^*c_1(L)^5+\sum b_a^5>0$. Apply Nakai--Moishezon.
+
+\emph{Retention of the cycles.}
+Define $\Phi=j^* f_*\pi^*$ on $\CH^3_{(2)}(A)$ with values in $\CH_1(M)$, and $\Psi=\pi_* f^* j_*$ in the opposite direction with target $\CH^4(A)$. We have
+\[
+ \Psi\Phi(z)=\pi_*\big(f^*c_1(L)\cdot(1+\iota_*)\pi^*z\big)=2hz.
+\]
+Indeed $f^* f_*=1+\iota_*$ by the fundamental cycle of the fibre product, whose two components are generically reduced, and $[-1]^*z=z$. By Beauville \cite[Proposition 5.5]{Bea}, multiplication by $h$ carries $\CH^3_{(2)}(A)$ isomorphically to $\CH^4_{(2)}(A)$ since $3+4=5+2$. This is still true modulo algebraic equivalence. To justify passage to the quotient, the $\mathfrak{sl}_2$ operators used in \cite[\S\S4--5]{Bea} act through correspondences and preserve algebraic equivalence. They preserve the grading by $s$, and the quotient is locally a sum of finite-dimensional representations. On grade two the relevant codimensions are the weights $-1$ and $1$, between which the raising operator is an isomorphism. It follows that $\Phi$ is injective both on the Chow summand and modulo algebraic equivalence. The first assertion follows.
+
+\emph{An additive supply of algebraically trivial classes.}
+We show that the squares $c_1(P)^2$ with $P\in\Pic^0(A)$ span an infinite-dimensional subspace of $\CH^2_{(2)}(A)$. To isolate degree two, choose $Q(T)=\sum_j q_j T^j\in\Q[T]$ with
+\[
+                   Q(2^s)=\begin{cases}1&s=2,\\0&s\ne2\end{cases}
+                       \qquad (0\le s\le5).
+\]
+The correspondence $\Gamma=\sum_j q_j\Gamma_{[2^j]}$ on $A\times A$ has transpose acting as the identity on holomorphic two-forms. Thus its action on zero-cycles has infinite rank.
+
+Here is the generic-point justification of this last assertion, following the support argument of Bloch--Srinivas \cite{BS}. If a finite set of zero-cycles spanned the image, choose a countable algebraically closed field of definition of the data including those generators. Embed the function field of $A$ over this field in $\C$. The specialized generic value of $\Gamma$ is a linear combination of the given generators. That equality descends to the function field by injectivity of rational Chow groups under field extension \cite[Lemma 1.2]{Vial}. By localization and base extension,
+\[
+                             \Gamma=A\times z+R
+\]
+where $R$ is supported above a proper closed subset of the first copy of $A$. The transpose of the first term kills two-forms, and the image of the transpose of the second is supported on a proper closed subset. It has no $(2,0)$ part, as follows by resolution and Gysin. This contradicts $Q(4)=1$.
+
+Under the Chow Fourier transform to $\widehat A$ the class $[x]$ maps to $\exp(c_1(\mathcal P_x))$, where $\mathcal P$ is the normalized Poincar\'e bundle. Hence $\Gamma_*[x]$ maps to $c_1(\mathcal P_x)^2/2$ by interpolation. Fourier inversion \cite{Bea} and the principal polarization give the assertion about squares on $A$. Choose $P_1,\ldots,P_t$ with independent squares. By \cite[Proposition 5.5]{Bea} multiplication by $h$ is injective on $\CH^2_{(2)}(A)$ with target $\CH^3_{(2)}(A)$. Define
+\[
+                      \mu_r(P)=\Phi\big(h\,c_1(P)c_1(P_r)\big).
+\]
+This is additive, and varying $P$ through the Poincar\'e bundle gives the asserted algebraic family. The values are algebraically trivial, and the diagonal values $\mu_r(P_r)$ are independent by the two injections.
+\end{proof}
+
+\section{Three tests on a surface}\label{surface}
+Let $X$ be a smooth successive complete intersection of two members of $|mH|$ in $M$, with $H$ very ample and $m>0$. Weak Lefschetz gives $H^1(X)=0$ and hence $\Pic^0(X)=0$. Write $i:X\to M$ for inclusion. The following description is the special case of \cite[Proposition 2.1]{Prev} with zero ambient Abel--Jacobi target. We recall its proof.
+
+\begin{lem}\label{support}
+Residue identifies $B_X$ with the rational divisor classes $D\in\CH^1(X)$ for which $i_*D$ is homologically trivial. Under this identification, $R_X$ corresponds to $i_*D=0$ in Chow, and $S_X$ to $i_*D\in\CH_1(M)_{\alg}$.
+\end{lem}
+\begin{proof}
+Since $H^5(M)=0$, Gysin identifies $H^5(U,\Q(3))$ with the kernel of $H^2(X,\Q(1))\to H^6(M,\Q(3))$. Apply Lefschetz $(1,1)$ and $\Pic^0(X)=0$. The assertion for $R_X$ follows from higher Chow localization and compatibility of Betti realization with the boundary \cite[\S3.1]{Ker}. For the reduction to a divisor boundary blow up $X$ in the ambient fourfold and push down the localization sequences, using the identity on the open part.
+
+By Borel--Moore duality a class supported on a surface in $U$ lifts to relative homology $H_3(Y,Y\cap X)$ for its projective closure $Y$. The boundary comes from a curve cycle on $Y\cap X$ homologous to zero on $Y$, as the intersection has dimension at most one. On $X$ this cycle represents $D$ even in Chow, by the divisor injectivity above. A curve cycle homologous to zero on a projective surface, possibly reducible and singular, is algebraically trivial rationally. Indeed take the disjoint resolutions of the components and a lower-dimensional exceptional set. By the proper excision sequence the homology relation lifts to the resolutions and the exceptional set downstairs after correcting by curve components of its inverse image with opposite pushforwards. The remaining relations on smooth surfaces are those for divisors, and a curve supports no homology relation on its irreducible components in top degree. See \cite[Lemma 2.2]{Prev} for details.
+
+Conversely an algebraic equivalence to zero is witnessed by families over curves. The closures of their swept sets, together with any rational equivalences needed on the level of cycles, have dimension at most two. On their union with $X$ the cycle $D$ dies in homology. Relative exactness supplies a supported lift and uniqueness of inverse residue identifies it with the given class.
+\end{proof}
+
+\section{Moving the rational-equivalence kernel}
+Choose a linear map $w:\Q^t\to\CH_1(M)_{\hml}$ with kernel $S$ whose image injects into $\Griff_1(M)$. This is possible by Proposition~\ref{source}. Put $w_i=w(e_i)$ in the standard basis and take $T=\widehat A^{t^2}$ with coordinates $y_{ir}$. The columns
+\[
+                z_i(y)=w_i+\sum_{r=1}^t\mu_r(y_{ir})
+\]
+define a map $f_y:\Q^t\to\CH_1(M)_{\hml}$. They are restrictions of classes $Z_i\in\CH^3(M\times T)$ by the construction with the Poincar\'e bundle. Membership in $S$ is detected by
+\[
+                         f_y^{-1}(\CH_1(M)_{\alg})=S
+                                  \quad(y\in T).
+\]
+
+\begin{lem}\label{torsion}
+For each rational $R\subset S$ the locus $\ker f_y=R$ contains a dense set in the complex topology. For very general $y$, $\ker f_y=0$.
+\end{lem}
+\begin{proof}
+Pick a rational matrix $(g_{ri})$ whose restriction to $S$ has kernel $R$. In $\widehat A(\C)$ choose $y_{ir}$ representing $g_{ri}P_r$, by clearing denominators and using divisibility. The homomorphisms $\mu_r$ kill torsion, so the values in the rational Chow group are independent of these choices. The projection to $\Griff_1(M)$ forces any relation into $S$. There it is exactly a relation among the independent $\mu_r(P_r)$ with coefficients given by the matrix. Hence the kernel is $R$. Translating the whole point by any torsion point of $T$ leaves every column unchanged. These translates are analytically dense.
+
+For each nonzero rational vector the locus where its image vanishes is a countable union of closed algebraic sets by \cite[Lemma 3.2]{Roi} applied to the corresponding combination of the $Z_i$ on $M\times T$. Clear denominators and take the union over positive multiples to account for torsion. None of these closed sets is all of $T$ since the zero kernel occurs. There are only countably many rational vectors.
+\end{proof}
+
+\subsection{One homomorphism suffices}
+In fact one can use $T=\widehat A^t$ with the same homomorphism for every entry and every $t$. Put $V=\widehat A(\C)\otimes\Q$ and
+\[
+                B(x,y)=\Phi\big(h\,c_1(x)c_1(y)\big)
+                 \qquad (x,y\in V).
+\]
+We show that for very general $x$ the additive map $B(x,-)$ has infinite rational rank.
+
+First the ranks cannot have a common finite bound. Otherwise take $x$ with maximal rank $d$ and put $W=B(x,V)$. For $z\in\ker B(x,-)$ and arbitrary $y$, choose $v_1,\ldots,v_d$ giving a basis of $W$ under $B(x,-)$. The polynomial
+\[
+ B(x+\lambda y,v_1)\wedge\cdots\wedge B(x+\lambda y,v_d)
+                   \wedge B(x+\lambda y,z)
+\]
+vanishes for all rational $\lambda$. Its linear coefficient forces $B(y,z)\in W$. By symmetry the bilinear map modulo $W$ factors through the $d$-dimensional quotient $V/\ker B(x,-)$ in both variables. Its values then span a finite-dimensional space, contradicting the independence of arbitrarily many diagonal values.
+
+For each $d\ge1$ choose $v_1,\ldots,v_d$ giving independent images for some $x$. Such vectors can be represented by points because $\widehat A(\C)$ is divisible. Dependence is a countable union over nonzero rational relations. For each relation the vanishing locus in $x$ is a countable union of proper closed algebraic subsets by \cite[Lemma 3.2]{Roi}, since it fails at the witness and is given by a global cycle. Thus one very general $x$ works for all $d$. Fix this $x$ and write $\mu=B(x,-)$. For any $t$ choose $P_r$ giving independent $\mu(P_r)$. In Lemma~\ref{torsion} use columns $w_i+\mu(y_i)$, choosing $y_i$ to represent $\sum_r g_{ri}P_r$. This proves the assertion. The family construction below works for either parameter space.
+
+
+\section{One family for all the kernels}
+We give the uniform version of the curve and surface argument in \cite[\S3]{Prev}. Fix a very ample divisor $H$ on the fourfold $M$ in Proposition~\ref{source}.
+
+\subsection{Disjoint curves with prescribed classes}
+Choose a common integer $\ell>0$ and vector bundles $A_i,B_i$ on $M\times T$ with
+$\ch(A_i)-\ch(B_i)=\ell Z_i$
+in the full rational Chow ring, by the Chern character isomorphism \cite[\S15]{Ful}. We use the letters $A_i,B_i$ only for these bundles. Take a common sufficiently positive external product line bundle $L$ restricting to $\OO_M(dH)$ on each fibre. Each $B_i^\vee\otimes L$ is globally generated. Dualizing evaluations embeds $B_i$ in $L^{\oplus N_i}$ with locally free quotient $Q_i$. Let $E_i=(A_i\oplus Q_i)\otimes L^{-1}$, padded by trivial summands to common rank $e\ge3$. On each fibre
+\[
+                   \ch(E_{iy})=e+\ell z_i(y)\exp(-dH).
+\]
+Thus $c_1,c_2$ vanish and $c_3=2\ell z_i(y)$ in rational Chow. For $k\gg0$,
+\begin{equation}\label{curve}
+ c_3(E_{iy}(kH))=bH^3+a z_i(y),\qquad
+                 b=\binom e3 k^3,\quad a=2\ell .
+\end{equation}
+
+Take $s=e-2$ general sections of each $E_{iy}(kH)$. The dependence locus $C_i$ has class \eqref{curve} by the degeneracy formula \cite[\S14]{Ful}. The first rank drop has codimension three and the second has codimension eight when possible. Global generation gives transversality for general choices by smoothness of evaluation and generic smoothness. Thus each locus is smooth of dimension one or empty, and the loci are disjoint since $3+3>4$. The incidence of a kernel line in $M\times\PP^{s-1}$ is the zero scheme of the corresponding section of $E_{iy}(kH)\boxtimes\OO(1)$. It projects isomorphically to $C_i$ by the rank condition.
+
+For $1\le j\le e$ the corresponding Koszul term
+\[
+      \bigwedge^j E_{iy}^\vee(-jkH)\boxtimes\OO_{\PP^{s-1}}(-j)
+\]
+where the twist is applied after taking the exterior power, has no cohomology below degree $4+s-1=e+1$. This follows by dual Serre vanishing and projective space cohomology. Hence $H^0(\OO_{C_i})=\C$ by the Koszul resolution, giving nonemptiness and connectedness. Both the generation and all these vanishings hold uniformly in $y$ by relative Serre vanishing and base change, using also the finitely many dual bundles tensored with $K_M$. The spaces of choices of sections form a vector bundle over $T$. The smoothness, rank and disjointness conditions cut out an open parameter space $P_1$ smooth and surjective over $T$. The universal curves are smooth over $P_1$ by the fibrewise transversality.
+
+\subsection{Surfaces through the curves}
+For the disjoint union $Z=\coprod_i C_i$ vary two sections of $\mathcal I_Z(mH)$ for a common sufficiently large $m$. The sections form a vector bundle over $P_1$, with generation and base change by relative Serre vanishing for the universal ideal. On the relative blowup of $M$ along the curves the line bundle $mH-E$ is relatively very ample for large $m$, writing $H$ also for its pullback and $E$ for the full exceptional divisor. These uniform statements apply because the parameter variety is noetherian and the centres are relatively smooth.
+
+For each fixed $Z$ take the open set of pairs with smooth successive cuts off $Z$ and full rank of the differentials on $Z$. It is nonempty by Bertini and the conormal condition. Indeed evaluation surjects on each twisted conormal fibre, and rank drop for a matrix with three rows and two columns has codimension two, greater than the dimension of $Z$. Equivalently one takes the open smoothness conditions on the whole projective family. We obtain a smooth irreducible parameter variety $P$ with smooth surjections $P\to P_1\to T$. The intersections $X_p$ are connected by weak Lefschetz.
+
+On the blowup each surface maps isomorphically to $X_p$, since the two sections are part of a set of three normal coordinates for $Z$ in $M$, and the remaining coordinate cuts out $Z$ as a Cartier divisor on $X_p$. The exceptional divisors restrict to $C_i$ with multiplicity one. Thus
+\begin{equation}\label{ns}
+         \NS(X_p)_\Q\ \supset\
+            \NS(M)_\Q|_{X_p}\oplus\bigoplus_i\Q[C_i]
+\end{equation}
+is a direct inclusion by weak Lefschetz on the blowup and the blowup formula.
+
+For each fixed tuple of curves the equality locus in \eqref{ns} is analytically dense among the allowed pairs. Indeed fix a good first hyperplane on the blowup. The resulting embedded threefold has $h^{2,0}=h^{2,0}(M)$ by weak Lefschetz and the blowup formula. In contrast $h^{2,0}(X_p)$ grows without bound uniformly as $m$ grows. By adjunction $K_{X_p}=(K_M+2mH)|_{X_p}$. The sections of $\lfloor m/2\rfloor H$ on $M$ restrict injectively to $X_p$ by the Koszul resolution and dual Kodaira vanishing. Multiply by a section of the remaining globally generated factor nonzero on the surface. This gives the required lower bound independently of $Z$. Thus for a very general last hyperplane Moishezon's Noether--Lefschetz theorem in the strict geometric genus case \cite[Theorem 1.11]{Nol} gives equality in \eqref{ns}. This is a statement about hyperplanes in the chosen embedding of the threefold. Varying the second section through $Z$ gives exactly these hyperplanes. Since extra rational Hodge classes occur on a countable union of closed algebraic loci \cite{CDK}, equality also holds at a very general point of $P$. Here the ambient classes and curve classes form a fixed subvariation, and one applies the Hodge locus theorem to its orthogonal complement.
+
+\subsection{The marking and density}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use $M$ of Proposition~\ref{source}. On each $X_p$ over $y\in T$ put
+\[
+             D_i=\frac1a\left(C_i-\frac b{m^2}H|_{X_p}\right).
+\]
+By \eqref{curve} and the projection formula the pushforward of $D_i$ to $M$ is exactly $z_i(y)$ in Chow. This is homologically trivial. The residue isomorphism of Lemma~\ref{support} therefore assigns unique classes $\eta_p(e_i)$ to these divisors. These classes are flat because the divisors exist relatively and the Gysin isomorphism onto the kernel respects parallel transport. The marks are independent by \eqref{ns}. Their intersection form on residues is constant by flatness, and negative definite by the Hodge index theorem since the residues are orthogonal to $H|_{X_p}$.
+
+The pushforward of ambient degree-two classes is multiplication by $m^2H^2$ and is injective by hard Lefschetz. Thus wherever equality holds in \eqref{ns}, $\eta_p$ has image all of $B_{X_p}$. At \emph{every} point, Lemma~\ref{support} gives
+\[
+                  \eta_p^{-1}(S_{X_p})=S,\qquad
+                  \eta_p^{-1}(R_{X_p})=\ker f_y.
+\]
+For a chosen $R$ the points of $T$ with the required kernel are dense by Lemma~\ref{torsion}. The map $P\to T$ is smooth and surjective and hence open in the complex topology. Any nonempty analytic open in $P$ therefore meets a fibre over such a $y$. Its intersection with that fibre is relatively open, and we may choose the final cut there with equality in \eqref{ns}. This proves the required density, including the assertion about unmarked classes. The very general assertion follows by pulling back the exceptional sets of Lemma~\ref{torsion} and adjoining the locus of extra divisor classes.
+\end{proof}
+
+\section{Why the support part is rigid}
+The constancy of $S$ in the frame has a more general explanation. It also limits attempts to obtain the same variation for geometric support.
+
+\begin{prop}\label{rigid}
+In any smooth algebraic family of such embedded complete intersection surfaces over a smooth base in this fixed $M$, membership in $S_X$ is locally constant for a locally flat rational class which remains Tate.
+\end{prop}
+\begin{proof}
+Pass to residues and to a contractible Stein chart in the smooth parameter base. After clearing denominators the class lifts to an integral cohomology class on the family of surfaces over this chart by differentiable local triviality. Its image in $H^2(\mathcal X,\OO_{\mathcal X})$ is zero. Indeed by the Stein property this group is the space of sections of $R^2p_*\OO_{\mathcal X}$ for the surface family $p$, and the image vanishes fibrewise by the Hodge type. Cohomology and base change apply because the Hodge numbers are constant. The exponential sequence supplies a holomorphic line bundle representing the lifted class.
+
+Twist by a high multiple of the fixed ambient polarization. After shrinking the chart, higher cohomology vanishes and a section on the central fibre extends to one nonzero on every fibre, by base change. The resulting effective divisors form a proper flat analytic family in $M$. Their images in the Chow variety lie in one connected component, so they are algebraically equivalent. Here one uses the analytic cycle map for a projective ambient space, or the identification of its analytic parameter space of compact subspaces with the analytified Hilbert scheme. The fixed polarization term also varies by algebraic equivalence, by intersecting the family with a fixed sufficiently general divisor locally. Thus the pushforward of the original residue is locally constant modulo algebraic equivalence. Apply Lemma~\ref{support}.
+\end{proof}
+
+The assertion concerns classes which remain Tate. It does not identify the entire Hodge structures at different parameter values. All examples use open varieties and rational coefficients. The argument does not decide the Hodge conjecture for smooth projective varieties.
+
+\begin{thebibliography}{99}
+\bibitem{Bea} A. Beauville, \href{https://arxiv.org/abs/0805.1541}{The action of $\mathrm{SL}(2)$ on abelian varieties}, especially \S\S4--5.
+\bibitem{BS} S. Bloch and V. Srinivas, \emph{Remarks on correspondences and algebraic cycles}, Amer. J. Math. 105 (1983), 1235--1253.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, \href{https://arxiv.org/abs/alg-geom/9402009}{On the locus of Hodge classes}.
+\bibitem{JL} R. de Jeu and J. D. Lewis, \href{https://arxiv.org/abs/1104.4364}{Beilinson's Hodge conjecture for smooth varieties}, Example 4.11.
+\bibitem{Fak} N. Fakhruddin, \href{https://www.numdam.org/article/CM_1996__100_1_101_0.pdf}{Algebraic cycles on generic abelian varieties}, Compositio Math. 100 (1996), 101--119, Theorem 4.4.
+\bibitem{Ful} W. Fulton, \emph{Intersection Theory}, second edition, Springer, 1998.
+\bibitem{Jan} U. Jannsen, \emph{Mixed Motives and Algebraic K-Theory}, Lecture Notes in Mathematics 1400, Springer.
+\bibitem{KL} S.-J. Kang and J. D. Lewis, \href{https://arxiv.org/abs/0801.3236}{Beilinson's Hodge conjecture for $K_1$ revisited}, \S3.
+\bibitem{Ker} M. Kerr and J. D. Lewis, \href{https://arxiv.org/abs/math/0611333}{The Abel--Jacobi map for higher Chow groups, II}, following Remark 3.2.
+\bibitem{Nol} S. Nollet, \href{https://faculty.tcu.edu/snollet/I-70.pdf}{Noether--Lefschetz theory and questions of Srinivas}, Theorem 1.11.
+\bibitem{Prev} \href{https://github.com/muaddiberrant/math/blob/10ebe4b09b7a1306b235cd6a222043e19c58a975/CONTENTS.md\#m0053}{Prescribing support and regulator ranks on complements of smooth surfaces}, preprint M0053.
+\bibitem{Vial} C. Vial, \href{https://arxiv.org/abs/1112.1080}{Remarks on motives of abelian type}, Lemma 1.2.
+\bibitem{Roi} C. Voisin, \href{https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/weyllecturesformat.pdf}{Chow rings, decomposition of the diagonal and the topology of families}, on the countability argument for rational equivalence.
+\end{thebibliography}
+\end{document}

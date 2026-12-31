@@ -1,0 +1,291 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={The least degree of a support on a very general cubic threefold complement}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\AJ}{\operatorname{AJ}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\setlength{\emergencystretch}{2em}
+\title[Support on cubic threefold complements]{The least degree of a support on a very general\\ cubic threefold complement}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Research preprint. Internal review only. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We propose that a hypersurface supporting any nonzero rational class in degree four on the complement of a very general cubic threefold has degree at least five. A single quintic supports the entire group. The lower bound reduces to excluding nonzero Gysin maps from resolutions of divisors of small degree on the cubic. An adjunction calculation and Hilbert function growth force a fibration over a curve. The last case is a family of conics whose residual lines would give an involution with a quotient of genus at most three. We exclude it using the geometry of the Fano surface and the discriminants of projection from all lines.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statement}
+Let $X\subset P=\PP^4_{\C}$ be a smooth cubic threefold, let $U=P\setminus X$ and write $H=\OO_X(1)$. Cohomology and homology have rational coefficients unless specified otherwise. A class is supported on a closed subset if its restriction to the complement vanishes. Very general means outside a countable union of proper closed algebraic subsets of the parameter space.
+
+\begin{thm}\label{main}
+For very general $X$, the following assertions hold.
+\begin{enumerate}
+\item For every hypersurface $T\subset P$ of degree at most four, the map
+\[
+                    H^4(U)\longrightarrow H^4(U\setminus T)
+\]
+is injective.
+\item For every line $L\subset X$, the cone with vertex $L$ over the discriminant quintic of projection from $L$ supports all of $H^4(U)$.
+\end{enumerate}
+Consequently the least degree of a hypersurface supporting any given nonzero class, and the least degree for one supporting the entire group, both equal five.
+\end{thm}
+
+The second part is the cubic threefold case of \cite[Theorem 5.1]{Comp}. We recall its proof, since the discriminant also enters the lower bound. The lower bound follows from the following statement on $X$. For an integral divisor $Y$ let $S\to Y$ be a smooth projective resolution and write $r:S\to X$ for the composite.
+\begin{thm}\label{gysin}
+For very general $X$, every integral $Y\in |kH|$ with $1\le k\le4$ satisfies
+\[
+                          r_*:H^1(S)(-1)\longrightarrow H^3(X),
+                  \qquad r_*=0 .
+\]
+No normality or isolated-singularity hypothesis on $Y$ is required.
+\end{thm}
+
+
+\begin{proof}[Deduction of Theorem~\ref{main}(1) from Theorem~\ref{gysin}]
+Residue identifies $H^4(U)$ with $H^3(X)(-1)$, a space of dimension ten. Indeed $H^2(X)(-1)\to H^4(P)$ is onto by the degree of $X$, and $H^5(P)=0$. Delete any factors of $T$ defining $X$ without changing $T\cap U$. For a supported class, its residue vanishes off $X\cap T$ by restriction of the Gysin sequence. Each irreducible component of the reduced intersection is an integral divisor of class $kH$ with $1\le k\le4$, by $\Pic(X)=\Z H$ and positivity of the degree.
+
+Let $Z=(X\cap T)_{\mathrm{red}}$. By duality and homology localization the supported image in $H^3(X)$ comes from $H_3(Z)$. It is spanned by the Gysin images from the resolutions of the components. To see this, take their disjoint union $\widetilde Z$, and a closed set $A\subset Z$ of dimension at most one off which $\widetilde Z\to Z$ is an isomorphism. Its inverse image $E$ also has dimension at most one. The cokernel of $H_3(\widetilde Z)\to H_3(Z)$ embeds in $H_2(E)$ by proper excision, since $H_3(A)=0$. It has weight $-2$ if nonzero, whereas $H_3(\widetilde Z)$ and $H_3(X)$ have weight $-3$. Strictness in mixed Hodge structures \cite{Del} proves the assertion. Apply Theorem~\ref{gysin} and the injectivity of residue.
+\end{proof}
+
+\subsection{Outline}
+A nonzero Gysin map makes the intermediate Jacobian a quotient of $\Pic^0(S)$. A splitting up to isogeny gives a map from $S$ to that abelian fivefold. The main alternatives are a surface image, treated by bounds on adjoint sections, and a curve image. In the latter case a lower bound on the genus of a hyperplane section leaves only conic rulings of a divisor in $|4H|$. We exclude those by a lower bound on the genus of curves of small Pl\"ucker degree in the Fano surface. All the genericity conditions will be imposed on $X$ alone.
+
+\section{Projection from an arbitrary line}
+
+Lines exist on every smooth cubic threefold. Through a smooth point the remaining two equations on the directions in the projectivized tangent plane are a quadric and a cubic, with nonempty intersection. A smooth cubic threefold contains no plane, since the two normal derivatives on such a plane would be quadrics with a common zero, making the cubic singular.
+
+\begin{lem}\label{disc}
+For a general smooth cubic threefold and \emph{every} line $L$ on it, the residual conic discriminant in $\PP^2$ is a reduced irreducible quintic with at most two nodes and no other singularities. Its normalization has genus at least four.
+\end{lem}
+\begin{proof}
+Take coordinates $[s:t:y]$ on $P$, with $y=(y_0,y_1,y_2)$ and $L=(y=0)$. Write the cubic as
+\[
+ A(y)s^2+2B(y)st+C(y)t^2+2D(y)s+2E(y)t+F(y)=0.
+\]
+The first three coefficients are linear, $D,E$ are quadratic and $F$ is cubic. On the plane of projection over $[y]$ substitute $zy$ for $y$ and divide by $z$. The matrix of the residual conic in $[s:t:z]$ is
+\[
+                  M(y)=\begin{pmatrix}A&B&D\\B&C&E\\D&E&F\end{pmatrix}.
+\]
+The total space of this family is the smooth blowup $\operatorname{Bl}_L X$. Every residual quadratic is nonzero since $X$ contains no plane. Generic smoothness gives a nonzero discriminant $\det M$, homogeneous of degree five.
+
+At a rank-two fibre the derivative of the determinant in a base direction is, up to a fixed nonzero factor, the derivative of the equation at the singular point of the conic. Some such derivative is nonzero by smoothness of the total space. At rank one the two base derivatives restricted to the two-dimensional kernel are binary quadrics with no common zero, again by smoothness. They span a pencil whose projective line meets the determinant conic transversely because in the space of binary quadratic forms a tangent line to the rank-one conic consists of forms vanishing at one common point. In coordinates splitting off the nonzero entry of the rank-one matrix, the quadratic term of $\det M$ on the base is a nonzero scalar times the determinant of that pencil. It has two distinct linear factors. This proves the ordinary-node assertion and reducedness.
+
+We give the parameter count needed for uniformity in $L$. For a fixed line the affine space of cubics containing it is the space of the displayed matrices, of dimension $9+12+10=31$. For three distinct noncollinear points of the base all six entries can be specified independently at the three points. Requiring rank at most one at each costs nine conditions, since the symmetric rank-at-most-one locus in size three has codimension three.
+
+For three distinct collinear points, restrict the upper left block to their line. The restrictions vary in a space of dimension six and the determinant vanishes identically if it vanishes at the three points. The projective conic of singular symmetric binary matrices contains no line. Thus this block is proportional on the whole line to a single rank-one matrix, or zero. Such restrictions have dimension at most three, from a projective direction on the conic and two coefficients of a linear form. The remaining entries can still be given independently at the three points. At each point, completing the block to a rank-at-most-one symmetric matrix costs two more conditions. A nonzero rank-one block leaves one free scalar. For the zero block the two off-block entries must vanish and the last diagonal entry is free. This again gives codimension at least nine.
+
+Allowing the triple to move adds at most six parameters. Allowing the line to move adds six. After projectivizing, the resulting locus of cubics has dimension at most $31-9+6+6-1=33$, below the parameter dimension $34$. Hence a general cubic admits no such triple for any line. A reduced nodal plane quintic with at most two nodes cannot split, as any partition of the components into degrees $a,5-a$ gives at least four intersection nodes by B\'ezout. The normalization has genus $6$ minus the number of nodes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(2)]
+Let $\widetilde P=\operatorname{Bl}_L P$ and $\widetilde X=\operatorname{Bl}_L X$, with $q:\widetilde X\to X$. For $\beta\in H^4(U)$ write $\alpha$ for its residue, suppressing twists. By the blowup formula $H^5(\widetilde P)=0$ since the line and $P$ have only even cohomology. Thus $q^*\alpha$ lifts by Gysin to a class on $\widetilde P\setminus\widetilde X$. Its restriction to $U$ has residue agreeing with $\alpha$ away from $L$. Restriction from $H^3(X)$ to $H^3(X\setminus L)$ is injective since $L$ has codimension two, so the lift restricts to $\beta$.
+
+Over $\PP^2\setminus V(\det M)$ the complement of the strict transform is a locally trivial analytic bundle of projective planes minus smooth conics. Locally the nonsingular symmetric matrix can be put in constant form by a holomorphic change of frame. The fibre has the rational cohomology of a point by Gysin. The base is an affine surface, so the bundle has zero fourth cohomology. Restricting the lift to this open set, and then to $U$, proves the required support. It is important to take the complement of the strict transform before discarding the exceptional divisor.
+\end{proof}
+
+
+\section{Curves of small degree on the Fano surface}
+We collect the geometric inputs and record the normalizations used in the argument. Let $(J,\theta)$ denote the principally polarized intermediate Jacobian of $X$, and $F_X$ its Fano surface of lines.
+
+For very general $X$ the Hodge group on $H^1(J)$ is the full symplectic group, as recalled in \cite[p.~2473, before Theorem 1.11]{Voi}. Thus $J$ is simple, $\End(J)=\Z$, and its rational Hodge classes in degree $2r$ are multiples of $\theta^r$, by the invariants of the standard symplectic representation. For the assertion that $J$ is not isogenous to the Jacobian of any smooth curve we use de Gaay Fortman and Schreieder \cite[Theorem 1.2]{DGS} with power one. For the earlier assertion see Naranjo and Pirola \cite[Theorem 1.2]{NP}. The proof in \cite{DGS} also addresses a gap in the older hyperelliptic argument.
+
+The Abel--Jacobi map $j:F_X\to J$ with any fixed base line is an embedding inducing $\Alb(F_X)\simeq J$, with
+\[
+                         [j(F_X)]=\theta^3/3!
+\]
+by the classical cubic threefold results \cite{CG,Hor}. We use the tangent bundle theorem of Clemens and Griffiths \cite[Theorem 12.37 and Corollary 12.38]{CG}. Under a single projective identification $\PP(T_0J)\simeq P$, the projectivization of the tangent plane of $j(F_X)$ at $j(\ell)$, translated to zero, is the original line $\ell\subset P$.
+
+\begin{lem}\label{degree}
+Let $B$ be a smooth connected projective curve and $\ell:B\to F_X$ a nonconstant morphism. Write $u:J(B)\to J$ for the homomorphism induced by $j\ell$, and $u^\dagger$ for its adjoint under the principal polarizations. For very general $X$ there is a positive integer $m$ such that
+\[
+                  uu^\dagger=m\,\mathrm{id}_J,\qquad
+                  \deg\ell^*g=\frac{15m}{2},
+\]
+where $g$ is the Pl\"ucker class on $F_X$. In particular this degree is a positive multiple of fifteen.
+\end{lem}
+\begin{proof}
+First $g=\tfrac32 j^*\theta$ numerically. We include the calculation. Pairing with $[j(F_X)]$ shows that $j^*:H^2(J)\to H^2(F_X)$ is injective by hard Lefschetz. Both spaces have dimension $45$, and $g^2=45$ while $(j^*\theta)^2=20$ as intersection numbers. Since $J$ has N\'eron--Severi rank one, the assertion follows by positivity.
+
+For the surface numbers, let $x,y$ be the Chern roots of the dual tautological bundle on $\Gr(2,5)$, and write $g=x+y$, $p=xy$ also on the Grassmannian. The Fano surface is the smooth zero locus of a regular section of the third symmetric power of this rank-two bundle. Hence
+\[
+              [F_X]=9p(2g^2+p),\qquad
+              c_2(TF_X)=(6g^2-9p)|_{F_X}.
+\]
+Indeed the normal bundle has roots $3x,2x+y,x+2y,3y$ and the Grassmannian tangent bundle has first two Chern classes $5g,11g^2+p$. The Grassmannian integrals of $g^4p,g^2p^2,p^3$ are respectively $2,1,1$ by the Pieri rule. This gives $\int_{F_X}g^2=45$, $\int_{F_X}p=27$ and Euler number $27$. Since $b_1=10$ from the Albanese description, $b_2=45$.
+
+
+Now $u$ is surjective by simplicity. The endomorphism $uu^\dagger$ is a positive integral scalar since $\End(J)=\Z$ and the polarizations are principal. For $\gamma,\delta\in H^1(J)$ one has
+\[
+ \int_B (j\ell)^*\gamma\smile (j\ell)^*\delta
+             =m\int_J \gamma\smile\delta\smile\frac{\theta^4}{4!}.
+\]
+Indeed Abel pullback identifies the canonical alternating form on $H^1(J(B))$ with cup product on $B$, and the adjoint to $u^*$ for the two forms is $(u^\dagger)^*$. Summing over a symplectic basis expression for $\theta$ gives $\deg (j\ell)^*\theta=5m$. The formula for $g$ proves the lemma, including evenness of $m$ by integrality of $\deg\ell^*g$.
+\end{proof}
+
+\begin{prop}\label{small}
+For very general $X$, if $\deg\ell^*g\le15$ and $\ell:B\to F_X$ is nonconstant, then $B$ has genus at least nine.
+\end{prop}
+\begin{proof}
+Write $b$ for the genus. The preceding lemma gives $uu^\dagger=2\,\mathrm{id}_J$. Surjectivity and the non-isogeny theorem imply $b\ge6$. Assume $b\le8$. The endomorphism
+\[
+                       \psi=1-u^\dagger u
+\]
+of $J(B)$ is an integral self-adjoint involution, hence an automorphism preserving the canonical principal polarization. Its $-1$ and $+1$ eigenspaces on tangent spaces have dimensions five and $b-5$, from $\im u^\dagger$ and $\ker u$. By strong Torelli \cite[Theorem 12.1]{Mil}, $\psi=\pm\sigma_*$ for an automorphism $\sigma$ of $B$. The action on the Jacobian is faithful, and the two eigenspaces are nonzero, so $\sigma$ is a nontrivial involution. If $\psi=-\sigma_*$, the invariant abelian subvariety up to isogeny is $\im u^\dagger$, isogenous to $J$. As it is also isogenous to $J(B/\sigma)$, this contradicts the non-isogeny theorem.
+
+Thus $\psi=\sigma_*$ and $B/\sigma$ has genus $b-5\le3$. The identity $u\sigma_*=-u$ gives
+\[
+                        j(\ell(t))+j(\ell(\sigma t))=\text{constant}.
+\]
+At a general point the two lines are distinct, since otherwise twice the nonconstant map to $J$ would be constant. Differentiation gives a common nonzero vector in their translated tangent planes in $T_0J$. By the tangent bundle theorem the lines meet. The plane spanned by them cuts $X$ along the two lines plus a residual line $L$. All plane sections have the same rational equivalence class, so the Abel--Jacobi sum implies that $j(L)$ is constant. Injectivity of $j$ makes $L$ fixed.
+
+The planes thus give a rational map from $B/\sigma$ to the discriminant of projection from $L$, since the residual conic after removing $L$ is reducible. If this map were constant, a fixed plane cubic would contain a nonconstant family of lines. By Lemma~\ref{disc} the map induces a nonconstant morphism to a smooth projective curve of genus at least four. This contradicts Riemann--Hurwitz.
+\end{proof}
+
+
+\section{Adjoint sections on the resolved divisor}
+Keep $X$ very general. Suppose for contradiction that $Y\in|kH|$, integral with $1\le k\le4$, gives a nonzero Gysin map as in Theorem~\ref{gysin}. Write $\nu:S\to Y$ for the resolution. Functoriality of Abel--Jacobi gives a homomorphism
+\[
+                        v:\Pic^0(S)\longrightarrow J
+\]
+taking a divisor algebraically equivalent to zero to the Abel--Jacobi class of its pushforward. Indeed the induced map of intermediate Jacobians is given by $r_*$ on cohomology with the appropriate twists. In the chain description the compatibility follows by pushing a bounding three-chain forward and testing against pulled-back forms. Equivalently use the relative-homology description of Abel--Jacobi \cite[Proposition 9]{Cha} and the map of pairs from $S$ with the support of the divisor to $X$ with its image. It is therefore nonzero, and surjective by simplicity. Choose a homomorphism $s:J\to\Pic^0(S)$ with $vs$ a positive multiple of the identity, by Poincar\'e complete reducibility. Dualizing $s$ and composing with the Albanese map gives $f:S\to J$, where $J$ is identified with its dual. The image generates $J$ up to translation, and $f^*$ on $\Pic^0$ is $s$ under these identifications. In particular $q(S)\ge5$.
+
+\begin{lem}\label{curve}
+The image of $f$ has dimension one.
+\end{lem}
+\begin{proof}
+If the image is a surface, $f_*[S]$ is a nonzero multiple of $\theta^3$ in cohomology, by the Hodge classes on $J$ and positivity against $\theta^2$. As in Lemma~\ref{degree}, the projection formula and hard Lefschetz give injectivity of $f^*:H^2(J)\to H^2(S)$. In particular $p_g(S)\ge\binom52=10$.
+
+The dualizing trace $\nu_*\omega_S\to\omega_Y$ is an isomorphism at the generic point, hence injective by torsion freeness. Here the target is the dualizing line bundle of the Cartier divisor, equal by adjunction to $\OO_Y(k-2)$. For $k\le3$ every section lifts to $\OO_X(k-2)$ since $H^1(X,\OO_X(-2))=0$, giving at most five sections. Hence $k=4$.
+
+Let $\II_Z(2)$ be the inverse image of $\nu_*\omega_S$ under
+$\OO_X(2)\to\OO_Y(2)$, defining a closed subscheme $Z$ of $X$. There is an exact sequence
+\[
+ 0\longrightarrow\OO_X(-2)\longrightarrow\II_Z(2)
+                \longrightarrow\nu_*\omega_S\longrightarrow0,
+\]
+viewing the last sheaf on $X$. Line bundles $\OO_X(t)$ have no intermediate cohomology. Grauert--Riemenschneider vanishing gives $R^i\nu_*\omega_S=0$ for $i>0$, using the factorization through normalization if necessary. The bundle $r^*H$ is big and nef, so Kawamata--Viehweg vanishing gives $H^1(S,\omega_S\otimes r^*H)=0$. By the sequence and its twist,
+\[
+ h^0(\II_Z(2))=p_g(S),\qquad h^1(\II_Z(2))=q(S),\qquad
+ h^1(\II_Z(3))=0.
+\]
+
+
+Define $\gamma(t)=h^0(\OO_X(t))-h^0(\II_Z(t))$. This is the Hilbert function of the homogeneous coordinate ring of $Z\subset\PP^4$ by projective normality of $X$, and $\gamma(2)\le15-10=5$. For a general hyperplane section $A$ of $X$ whose equation avoids all associated primes of $Z$, the sequence
+\[
+ 0\longrightarrow\II_Z(2)\longrightarrow\II_Z(3)
+                 \longrightarrow\II_{Z\cap A/A}(3)\longrightarrow0
+\]
+gives
+\[
+ q(S)=h^0(\II_{Z\cap A/A}(3))-h^0(\II_Z(3))+h^0(\II_Z(2))
+        \ \le\ \gamma(3)-\gamma(2).
+\]
+Here we bounded the first term by $h^0(\OO_A(3))=h^0(\OO_X(3))-h^0(\OO_X(2))$.
+
+For clarity we verify the small Hilbert function bound directly. Pass to an initial monomial ideal, preserving Hilbert functions. Mark a vertex for each variable whose square survives in degree two, and draw an edge for each surviving product of two distinct variables. If there are $l$ marked vertices and $e$ edges, $l+e=\gamma(2)\le5$. A surviving cubic must have all its quadratic divisors surviving. Thus at most $l$ pure cubes, one mixed cube for each incidence of an edge with a marked vertex, and one squarefree cube per triangle can survive. If $l=0$ there are at most two triangles with five edges, so the desired bound $\gamma(3)\le l+e+2$ holds. For $l=1$ there are at most $e$ incidences and one triangle. For $l=2$ there are at most $e+1$ incidences and one triangle. For $l\ge3$ there are at most $2e$ incidences, with $e\le2$ and no triangles. This proves $q(S)\le2$, contradicting $q(S)\ge5$. The argument allows nonnormal $Y$ and arbitrary embedded structure in $Z$.
+\end{proof}
+
+\section{The ruling}
+Let $p:S\to B$ be the Stein factorization of $f$ onto a smooth connected projective curve. Set $b=g(B)$. The induced homomorphism $J(B)\to J$ is onto, so $b\ge6$ by the non-isogeny theorem. Also $\im s\subseteq p^*\Pic^0(B)$, since $f$ factors through $B$. Thus $vp^*\ne0$. It follows that the pushforwards to $X$ of the general fibres of $p$ cannot all be rationally equivalent. Indeed differences of points from a dense open of $B$ generate $\Pic^0(B)$, and pullback followed by $v$ computes the Abel--Jacobi classes of the corresponding differences of fibre cycles.
+
+
+Write $P_S=r^*H$ as a divisor class, $D=P_S^2=3k$ and $a=P_S\cdot S_t$ for a general fibre $S_t$ of $p$. The fibre is smooth and irreducible, and it maps birationally to its image since $r$ is birational onto $Y$. A general hyperplane section pulls back to a smooth connected curve $C$ on $S$ by Bertini, as the system is base point free and defines a birational map onto a surface. Its image is the integral complete intersection of type $(3,k)$ in $\PP^3$, using surjectivity of $H^0(P,\OO_P(k))\to H^0(X,\OO_X(k))$. The degree of $C\to B$ is $a$. Riemann--Hurwitz and the arithmetic genus of the image give
+\begin{equation}\label{g}
+               1+a(b-1)\le g(C)\le 1+\frac{3k(k-1)}2 .
+\end{equation}
+Thus $a=1$ for $k\le3$, while $a\le3$ for $k=4$.
+
+\begin{lem}\label{ruled}
+If the general fibre is rational then
+\[
+             g(C)\ge 1+a(b-1)+\frac{D}{2}(1-1/a).
+\]
+\end{lem}
+\begin{proof}
+Contract vertical exceptional curves to reach a geometrically ruled surface $S_0$ over $B$, using the classification of ruled surfaces \cite[Chapter V, \S2]{Har}. Equivalently, the genus-zero generic fibre has a point by Tsen's theorem, and one takes a relatively minimal model over $B$. Write $P_0$ for the pushforward of $P_S$. On this model
+\[
+                 K_{S_0}\cdot P_0=2a(b-1)-P_0^2/a.
+\]
+Indeed for a section $C_0$ with square $-e_0$ and fibre $F_0$, write $P_0\equiv aC_0+tF_0$ and $K_{S_0}\equiv-2C_0+(2b-2-e_0)F_0$.
+
+At each successive blowup write $P_i=\pi_i^*P_{i-1}-m_iE_i$ for the pushforward of $P_S$ on the successive models. These classes are nef by the projection formula for pullbacks of effective divisors. Testing $E_i$ gives $m_i\ge0$. A fibre component through the centre has $P_{i-1}$-degree at most $a$ by nefness, so testing its strict transform gives $m_i\le a$. The blowup formulas now give
+\[
+ K_S\cdot P_S=2a(b-1)-D/a+\sum_i m_i(1-m_i/a)
+                          \ \ge\ 2a(b-1)-D/a.
+\]
+Adjunction proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{gysin}]
+We finish the contradiction begun in Section~4. If $a=1$, the general fibres map to lines, giving a nonconstant morphism $\ell:B\to F_X$ by extension from a dense open. The map from $S$ to the family of lines remembers $p$ and $r$ and is birational on generic fibres. Since $r$ is birational onto $Y$, so is evaluation from the line family. The projective bundle formula on the family therefore gives $\deg\ell^*g=D\le12$, contrary to Lemma~\ref{degree}.
+
+For $a=3$ we must have $k=4$. A planar general image would be a complete plane section of $X$, so the fibre images would all be rationally equivalent. The other possibility is a nonplanar integral cubic curve, necessarily rational. Indeed on its normalization the degree-three hyperplane bundle has at least four independent sections, so removing two points leaves a degree-one bundle with at least two sections. By Lemma~\ref{ruled} we would have $g(C)\ge1+3\cdot5+4=20$, whereas \eqref{g} gives $g(C)\le19$.
+
+It remains to consider $k=4$, $a=2$. The general image is a smooth plane conic. Lemma~\ref{ruled} gives $2b+2\le g(C)\le19$, so $6\le b\le8$. The general conics span planes, giving a morphism to the Grassmannian of planes after extending over $B$. Let $\EE\subset\OO_B^5$ be the corresponding rank-three subbundle, with $\deg\EE=-e$. On the bundle $\pi:\PP_B(\EE)\to B$ of lines put $\xi=c_1(\OO(1))$. The closure of the family of conics is an integral divisor of class $2\xi+\pi^*D_B$, where $\deg D_B=l$. As in the line case its map to $Y$ is birational. Thus
+\[
+                      12=D=\int_{\PP_B(\EE)}\xi^2(2\xi+\pi^*D_B)=2e+l.
+\]
+The relative quadratic form has determinant a nonzero section of
+$(\det\EE^\vee)^2\otimes\OO_B(3D_B)$, since the generic conic is smooth. This gives
+\[
+                         0\le 2e+3l=36-4e,\qquad e\le9 .
+\]
+The plane section by $X$ has a residual line, defining a morphism $\ell:B\to F_X$. The morphism is nonconstant since a fixed residual line would make the general conics rationally equivalent on $X$. There is no vertical divisor in the pullback of $X$ to the plane bundle, as no fibre plane lies in $X$. Thus the residual divisor is exactly the family of lines, of class $3\xi-(2\xi+\pi^*D_B)$. Its Pl\"ucker degree, computed by intersecting with $\xi^2$, is
+\[
+                            \deg\ell^*g=3e-12\le15 .
+\]
+Proposition~\ref{small} forces $b\ge9$, the final contradiction.
+\end{proof}
+
+The conclusion concerns the minimum degree of a hypersurface in the ambient projective space. It permits singular supports and puts no restriction on their components beyond the degree bound. The argument does not give the same lower bound for every smooth cubic, or in higher dimension.
+
+
+\begin{thebibliography}{99}
+\bibitem{Cha} F. Charles,
+\href{https://arxiv.org/abs/0902.1948}{On the zero locus of normal functions and the \'etale Abel--Jacobi map}, Proposition 9.
+\bibitem{CG} C. H. Clemens and P. A. Griffiths,
+\href{https://mathweb.ucsd.edu/~eizadi/207A-2016/ClemensGriffiths.pdf}{The intermediate Jacobian of the cubic threefold},
+Ann. of Math. (2) 95 (1972), 281--356.
+\bibitem{DGS} O. de Gaay Fortman and S. Schreieder,
+\href{https://www.iag.uni-hannover.de/fileadmin/iag/homepages/schreieder/publications/curves-on-powers.pdf}{Abelian varieties with no power isogenous to a Jacobian},
+Theorem 1.2.
+\bibitem{Del} P. Deligne, \emph{Th\'eorie de Hodge II, III},
+Publ. Math. IH\'ES 40 (1971) and 44 (1974).
+\bibitem{Har} R. Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Mathematics 52, Springer, 1977.
+\bibitem{Hor} A. H\"oring,
+\href{https://arxiv.org/abs/0802.0978v2}{Minimal classes on the intermediate Jacobian of a generic cubic threefold}, introduction.
+\bibitem{Mil} J. S. Milne, \href{https://jmilne.org/math/xnotes/JVs.pdf}{Jacobian varieties},
+Theorem 12.1.
+\bibitem{NP} J. C. Naranjo and G. P. Pirola,
+\href{https://arxiv.org/abs/1705.10154}{Hyperelliptic Jacobians and isogenies},
+Theorem 1.2.
+
+\bibitem{Voi} C. Voisin,
+\href{https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/PAMQ-20-5-a14-VOISIN.pdf}{Cycle classes on abelian varieties and the geometry of the Abel--Jacobi map},
+Pure Appl. Math. Q. 20 (2024), 2469--2496.
+\bibitem{Comp}
+\href{https://github.com/muaddiberrant/math/blob/10ebe4b09b7a1306b235cd6a222043e19c58a975/CONTENTS.md\#m0052}{Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements},
+research preprint M0052, Theorem 5.1.
+\end{thebibliography}
+\end{document}
