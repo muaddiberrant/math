@@ -20,7 +20,7 @@ The CM theorem is used as an external preprint input. The general support assert
 ## Related work
 
 - [M0048 · Hypergeometric diagonals from the Morris identity and an obstruction to factorization in height three](../../preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/README.md)
-- [M0044 · Logarithms at the origin and the number of variables of a rational diagonal](../../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md)
+- [M0044 · Logarithms, rational diagonals and algebraic independence of lattice Green functions](../../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md)
 
 ## Manuscript files
 

@@ -19,7 +19,7 @@ A contributor supplied the projective residue reduction, the closure argument an
 ## Related work
 
 - [M0053 · Prescribing support and regulator ranks on complements of smooth surfaces](../../preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/README.md)
-- [M0044 · Logarithms at the origin and the number of variables of a rational diagonal](../../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md)
+- [M0044 · Logarithms, rational diagonals and algebraic independence of lattice Green functions](../../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md)
 - [M0047 · Divisor support and hypergeometric diagonals](../../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md)
 
 ## Manuscript files

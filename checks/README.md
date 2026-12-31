@@ -63,6 +63,22 @@ For [M0047](../CONTENTS.md#m0047), the first program checks all eight unit order
 
 For [M0048](../CONTENTS.md#m0048), the second checks the eight prefixes, examples of the denominator calculation and fifteen direct Vandermonde coefficient extractions. The programs use exact arithmetic. The geometry, the external preprint inputs and the arguments for unbounded parameter ranges require mathematical review.
 
+## Lattice Green functions and special values
+
+For [M0044, revision 1](../CONTENTS.md#m0044), run the three programs below as well as the original two example checks in the next section. They use only the standard library. Each prints the SHA-256 hashes of the consolidated source and the program.
+
+~~~sh
+python3 -B green_series.py
+python3 -B green_degrees.py
+python3 -B green_values.py
+~~~
+
+- The first checks the Apéry telescoping identity on an interpolation grid of size 8 by 7, the recurrence through index 80, the five-variable example through degree 16 and 1,056 moment identities. It tests Lucas congruences at 5, 7, 11, 13 and 17 through index $6p-1$. For eleven series the 234 columns with total function degree at most two and polynomial coefficient degree at most two have full rank through index 270 modulo 1,000,003. Adding a duplicate leaves rank 234 among 273 columns.
+- The second computes the joint field and sum degrees for three triples at the 22 primes from 11 to 101, using the multiplicities of truncation roots. It compares the index with character enumeration at 11, 13, 17 and 19 and tests duplicate and constant inputs.
+- The third clears polynomial denominators to verify the four differential substitutions of Lemma 13.1 exactly. It rejects four altered prefactors, checks the coefficient recurrences through degree 30 and the Apéry boundary factor, and distinguishes 152 denominator supports at primes from 5 through 400.
+
+The bounded rank and degree tests do not establish the unbounded independence or growth statements. The polynomial identities leave the analytic, geometric and transcendence arguments to mathematical review. There is no associated Lean proof.
+
 ## Rational diagonals and spectral periods
 
 For [M0044](../CONTENTS.md#m0044), [M0045](../CONTENTS.md#m0045) and [M0046](../CONTENTS.md#m0046), run these programs in the checks directory.
@@ -175,7 +191,7 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0032 · Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/README.md) — separated_translates.py
 - [M0033 · Gaussian selection and approximation of homogeneous kernels](../preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/README.md) — gaussian_kernels.py
 - [M0034 · Sharp moment growth in optimal Gaussian row and column splittings](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/README.md) — optimal_splits.py
-- [M0044 · Logarithms at the origin and the number of variables of a rational diagonal](../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) — diagonal_examples.py, parity_diagonal.py
+- [M0044 · Logarithms, rational diagonals and algebraic independence of lattice Green functions](../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) — diagonal_examples.py, parity_diagonal.py, green_series.py, green_degrees.py, green_values.py
 - [M0045 · Minimal rational diagonals for symmetric powers and the four-puncture recurrence](../preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/README.md) — four_punctures.py
 - [M0047 · Divisor support and hypergeometric diagonals](../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md) — primitive.py
 - [M0048 · Hypergeometric diagonals from the Morris identity and an obstruction to factorization in height three](../preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/README.md) — morris.py

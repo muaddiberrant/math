@@ -1,0 +1,458 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Values and derivatives of five lattice Green functions and the Apéry series}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Qa}{\overline{\mathbb Q}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{2em}
+\title[Values of return and Apéry series]{Values and derivatives of five lattice Green functions\\and the Apéry series}
+\date{30 December 2026. Extract from M0044, revision 1, Sections 12--15}
+\thanks{ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim or independent human review. Section 4 uses a stated external hypothesis.}
+\begin{document}
+\begin{abstract}
+At a positive algebraic argument inside the disk of convergence,
+each of five normalized lattice Green functions and the Ap\'ery
+series gives an algebraically independent pair consisting of its
+value and first derivative. We deduce this from Chudnovsky's theorem
+by explicit elliptic substitutions. At the convergence boundaries
+the Ap\'ery and simple cubic values are proportional. Assuming
+the period orbit theorem of OpenAI, we determine the ideal of
+relations among the four finite boundary values and $\pi$, and
+give an infinite family of jointly independent interior values
+and derivatives.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Functions and numbers}
+Set $b_n=4^{-n}\binom{2n}n$ and let
+\[
+ C_m(n)=\sum_{\substack{k_1+\cdots+k_m=n\\ k_i\ge0}}
+                  \binom{n}{k_1,\ldots,k_m}^{\!2}.
+\]
+Use the generating functions below, in the normalization of M0044.
+For the walks the coefficient of $t^n$ is the probability of a return
+at time $2n$. It includes paths returning earlier.
+\[
+\begin{array}{cll}
+\toprule
+ F & [t^n]F(t) & \text{model}\\
+\midrule
+ L=B_2=S_2 & b_n^2 & \text{square}\\
+ B_3 & b_n^3 & \text{body-centred cubic}\\
+ D_2 & C_3(n)/9^n & \text{honeycomb}\\
+ D_3 & C_4(n)/16^n & \text{diamond}\\
+ S_3 & b_n C_3(n)/9^n & \text{simple cubic}\\
+ \A & \displaystyle\sum_{j=0}^n\binom nj^2\binom{n+j}j^2&
+                  \text{Ap\'ery for }\zeta(3)\\
+\bottomrule
+\end{array}
+\]
+The five walk radii equal $1$, and the Ap\'ery radius is
+$R=17-12\sqrt2$. The arguments below are independent of the
+proposed Hodge-theoretic arguments in M0044.
+
+\begin{theorem}\label{pair}
+For any one row $F$ and any real algebraic $t$ strictly between
+zero and its radius of convergence, $F(t),F'(t)$ are algebraically
+independent over $\Qa$.
+\end{theorem}
+
+The quantifier \emph{any one row} matters. The known transformation
+between the Ap\'ery and simple cubic periods \cite[eq.~(3.6)]{cut}
+gives
+\begin{equation}\label{identity}
+ S_3\!\left(\frac{36t}{(1+t)^2}\right)=(1+t)\A(t),
+ \qquad 0\le t\le R .
+\end{equation}
+In particular,
+\[
+             \boxed{\displaystyle
+             \A(R)=\frac{3+2\sqrt2}{6}\,S_3(1).}
+\]
+Each of $\A(R),S_3(1),B_3(1),D_3(1)$ separately is algebraically
+independent with $\pi$. For joint independence of different curves
+we give a conditional result in Section~4. The assertion for $\A$
+concerns a generating series, with no inference about $\zeta(3)$ itself.
+
+\section{Elliptic substitutions}
+Use the modulus convention
+\[
+ K(k)=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-k^2\sin^2 u}},
+ \qquad L(v)=\frac{2}{\pi}K(\sqrt v).
+\]
+The last equality follows by binomial expansion and the even sine
+moments. Put
+\[
+ H(z)=\sum_{n\ge0}C_3(n)z^n,\quad
+ P(s)=(1-s)^3(1+3s),\quad M(s)=16s^3/P(s).
+\]
+For $0<s<1/3$,
+\begin{equation}\label{honey}
+ D_2(9s^2)=H(s^2)=P(s)^{-1/2}L(M(s)).
+\end{equation}
+Indeed $C_3(n)$ is the mean of $|1+e^{iu}+e^{iv}|^{2n}$ on the
+two-torus. Sum the geometric series and average first in $v$, using
+the mean $(a-b\cos v)^{-1}\mapsto (a^2-b^2)^{-1/2}$ for $a>|b|$.
+Writing $|1+e^{iu}|^2=4\cos^2(u/2)$ gives
+\[
+ \frac{2}{\pi(1-s^2)}\int_0^{\pi/2}
+ \frac{\dd w}{\sqrt{(1-a\sin^2 w)(1-b\sin^2 w)}},
+ \qquad a=\frac{4s^2}{(1-s)^2},\quad b=\frac{4s^2}{(1+s)^2}.
+\]
+The substitution $\tan u=\sqrt{1-b}\tan w$ gives the parameter
+$(a-b)/(1-b)=M(s)$ and proves \eqref{honey}.
+
+\begin{lemma}\label{subs}
+For each of the following rows $F(T(s))=G(s)h(s)^2$ on the
+interval $0<s<s_*$, where $z=s^2$ and $r=(1-s)(1+3s)$.
+\[
+\renewcommand{\arraystretch}{1.7}
+\begin{array}{ccccc}
+\toprule
+F & T(s)&G(s)&h(s)&s_*\\
+\midrule
+B_3&4s(1-s)&1&L(s)&1/2\\
+D_3&\dfrac{16s(1+s)(1-3s)}{r^2}&r^2&H(z)&2/\sqrt3-1\\
+S_3&\dfrac{36z(1-z)(1-9z)}{(1-9z^2)^2}&1-9z^2&H(z)&(\sqrt2-1)/\sqrt3\\
+\A&\dfrac{z(1-9z)}{1-z}&1-z&H(z)&(\sqrt2-1)/\sqrt3\\
+\bottomrule
+\end{array}
+\]
+Each $T$ has positive derivative on the indicated interval and maps
+it onto the open positive interval up to the corresponding radius.
+\end{lemma}
+
+\begin{proof}
+We check the substitutions directly. The elliptic representations of
+these walks have a long history \cite{Gutt,Zucker}. Write
+$\theta=t\,\dd/\dd t$. Annihilators for the four rows have the form
+$\theta^3+tP_1(\theta)+t^2P_2(\theta)$ with
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{ccc}
+F&P_1(X)&P_2(X)\\
+\midrule
+B_3&-(X+1/2)^3&0\\
+D_3&-(2X+1)(5X^2+5X+2)/8&(X+1)^3/4\\
+S_3&-(2X+1)(10X^2+10X+3)/18&(X+1)(2X+1)(2X+3)/36\\
+\A&-(2X+1)(17X^2+17X+5)&(X+1)^3 .
+\end{array}
+\]
+The first follows from the ratio for $b_n$. The last is the classical
+Ap\'ery recurrence \cite[eqs.~(13)--(14)]{Straub}. For the middle
+two use $U(x)=\sum_{n\ge0}x^n/(n!)^2$ and $\delta=x\,\dd/\dd x$.
+Then $\delta^2 U=xU$. Apply
+\[
+ \delta V_j=(m-j)V_{j+1}+jx V_{j-1},
+ \qquad V_j=U^{m-j}(\delta U)^j
+\]
+with endpoint terms omitted. Solving successively from $V_0$ to
+$V_m$ and using the last equation gives
+\[
+\begin{array}{rl}
+m=3:\quad & [\delta^4-x(10\delta^2+10\delta+3)+9x^2]V_0=0,\\
+m=4:\quad & [\delta^5-2x(2\delta+1)(5\delta^2+5\delta+2)
+                +64x^2(\delta+1)]V_0=0.
+\end{array}
+\]
+Since $[x^n]V_0=C_m(n)/(n!)^2$, multiply the coefficient equations
+by $(n!)^2$ and divide by $n^2$ for $n\ge1$. This gives the $D_3$
+operator on scaling by $16^{-n}$ and, in the other case,
+\[
+  [\tht^2-z(10\tht^2+10\tht+3)+9z^2(\tht+1)^2]H=0,
+                       \quad\tht=z\,\dd/\dd z .
+\]
+Multiplication of its coefficients termwise by $b_n/9^n$ gives
+the displayed $S_3$ equation.
+
+For clarity the rational identities needed after substitution
+can be checked with only three entries. Write $D=s\,\dd/\dd s$,
+$D^2h=ah+bDh$. Then
+\[
+ (a,b)=
+ \begin{cases}
+ (s,4s)/(4(1-s)),&h=L(s),\\
+ (4z(3-9z),2z(10-18z))/((1-z)(1-9z)),&h=H(z).
+ \end{cases}
+\]
+Starting at $v_0=(G,0,0)$, set
+\[
+ v_{j+1}=\frac{T}{DT}
+ \left(Dv_j+v_j
+ \begin{pmatrix}
+ 0&2&0\\a&b&1\\0&2a&2b
+ \end{pmatrix}\right).
+\]
+These are the coefficient rows of $\theta^j$ acting on the proposed
+expression with respect to $h^2,hDh,(Dh)^2$. Substituting the
+fractions and clearing denominators gives in each case
+\[
+         v_3+\sum_{i=1}^2 T^i\sum_{j=0}^3 [X^j]P_i(X)\,v_j=(0,0,0).
+\]
+The accompanying \texttt{green\_values.py} performs these polynomial
+identities over $\Z[s]$. Since $T$ vanishes at zero with order
+$e=1$ or $2$, the difference of the proposed and true germs
+has zero constant term and cannot have first nonzero degree $n>0$.
+Its lowest coefficient in the transformed equation would be
+multiplied by $(n/e)^3$.
+
+For $\A$ the derivative with respect to $z$ has numerator
+$1-18z+9z^2$, positive up to its first zero $z=s_*^2$.
+The endpoint value of $T_{\A}$ is $R$. The simple cubic argument is
+$36T_{\A}/(1+T_{\A})^2$, increasing up to 1. The diamond argument
+is $4u(1-u)$ with $u=4s/r$, increasing up to $u=1/2$.
+The first row is immediate. All the identities continue on these
+real intervals since $M$ increases from 0 to 1 on $(0,1/3)$.
+In fact $1-M=(1+s)^3(1-3s)/P(s)$ and $M'(s)>0$ there.
+\end{proof}
+
+The walk radii follow directly from their probability integrals
+\cite{Gutt}, since each underlying variable is bounded by 1 and
+attains 1 in the support. For $\A$ the positive coefficients and
+the location of the first positive singularity of its equation
+give radius at least $R$. The stationary point of $T_\A$ at $s_*$
+is simple and $(1-z)H(z)^2$ has strictly positive derivative there.
+Indeed $C_3(n+1)\ge C_3(n)$ by adding one to the first index, and
+$C_3(1)>C_3(0)$. Thus $(1-z)H(z)$ has nonnegative coefficients
+and strictly positive linear coefficient. The chain rule excludes
+holomorphy of $\A$ at $R$. Both right sides in the last two rows
+remain finite at their common endpoint, so monotone convergence
+allows evaluation there. Their quotient gives \eqref{identity}.
+
+\section{Individual algebraic independence}
+
+We use Chudnovsky's theorem in the following classical form
+\cite[Corollaries 31--32]{Wald}. For an elliptic curve with algebraic
+Weierstrass invariants, a nonzero period $\Omega$ and its
+quasiperiod $\eta$, the numbers $\pi/\Omega$ and $\eta/\Omega$ are
+algebraically independent. In the case of complex multiplication
+(CM), $\pi$ and $\Omega$ are algebraically independent.
+
+\begin{proof}[Proof of Theorem~\ref{pair}]
+For algebraic $0<v<1$ use the Legendre curve and the forms
+\[
+  E_v:\ y^2=x(x-1)(x-v),\qquad
+           \omega=\dd x/y,\qquad \xi=x\omega .
+\]
+On the cycle surrounding $[0,v]$, with positive real period,
+$\int\omega=4K(\sqrt v)=2\pi L(v)$ by $x=v\sin^2 u$.
+The Gauss--Manin derivative of this form is
+\[
+       \nabla_v[\omega]=\frac{[\xi]-v[\omega]}{2v(v-1)} .
+\]
+Indeed $\partial_v\omega=\omega/(2(x-v))$ and the difference from
+the displayed representative is a multiple of $\dd(y/(x-v))$.
+Writing $x=\wp(w)+(1+v)/3$ and $y=\wp'(w)/2$ gives
+$\omega=2\dd w$ and $\xi=2(\wp(w)+(1+v)/3)\dd w$.
+Thus for the period $\Omega=\pi L(v)$ of $\dd w$ the quasiperiod
+convention $\int\wp(w)\dd w=-\eta$ gives
+\[
+          \frac{L'(v)}{L(v)}
+          =\frac{(1-2v)/3-\eta/\Omega}{2v(v-1)} .
+\]
+Chudnovsky's pair generates the same field over $\Qa$ as
+$L(v),L'(v)$. This proves the assertion for $L$.
+
+Every other row at the stated arguments has the local form
+$F(t)=c(t)L(v(t))^e$ with $e=1$ or $2$, $c,v$ algebraic functions
+over $\Qa$, $c\ne0$, $0<v<1$ and $v'\ne0$ by \eqref{honey} and
+Lemma~\ref{subs}. Their values and derivatives are algebraic there.
+Recover $L(v)$ algebraically from $F$, then $L'(v)$ from
+$F'=c'L(v)^e+ecv'L(v)^{e-1}L'(v)$. The two fields have the same
+transcendence degree, proving the result.
+\end{proof}
+
+In particular the first-return generating function $1-1/F$ of
+each walk and its first derivative are also independent at each
+such argument, by an invertible rational transformation.
+
+\subsection{The finite boundary values}
+For each $j\in\{1,3,6\}$ use the unique modulus $k_j\in(0,1)$ for which
+$K(\sqrt{1-k_j^2})/K(k_j)=\sqrt j$. Watson's evaluations as recorded
+in \cite[eqs.~(1.5), (1.8), (1.9) and p.~600]{Zucker} give
+\[
+\begin{aligned}
+ B_3(1)&=4 K(k_1)^2/\pi^2,\\
+ D_3(1)&=4\sqrt3 K(k_3)^2/\pi^2,\\
+ S_3(1)&=12(18+12\sqrt2-10\sqrt3-7\sqrt6)K(k_6)^2/\pi^2 .
+\end{aligned}
+\]
+The normalizations are $W_B,4W_F,3W_S$ in that reference. For
+example the diamond structure function for pairs of steps is
+$(1+\cos x\cos y+\cos y\cos z+\cos z\cos x)/4$ as in
+\cite[\S1.1]{Gutt}, accounting for the factor 4. The moduli are
+$1/\sqrt2$, $(\sqrt3-1)/(2\sqrt2)$ and
+$(2-\sqrt3)(\sqrt3-\sqrt2)$ respectively. The corresponding
+period ratios are $i\sqrt j$, so the CM fields are
+$\Q(i),\Q(\sqrt{-3}),\Q(\sqrt{-6})$.
+The CM part of Chudnovsky's theorem and \eqref{identity} prove
+the separate boundary assertions of Section~1. No joint statement
+for several CM fields follows just by applying that theorem repeatedly.
+
+\section{Joint values subject to a period hypothesis}
+
+\subsection{External hypothesis}
+Assume the following part of \cite[Theorem 7.3]{orbit} for a
+finite direct sum $U$ of first cohomologies of elliptic curves over
+a common number field. In a rational Betti marking the connected
+Zariski closure of the $2$-adic Galois image descends to a group $G$
+over $\Q$. The field over $\Qa$ generated by the Betti--de Rham
+comparison matrix has transcendence degree at least $\dim G$.
+Only this dimension bound and the rational descent are used.
+The direct sum is a compatible presentation in the sense of
+\cite[\S\S5.3, 8.1]{orbit}, with no projected cycles or auxiliary
+subquotients required. We have inspected the statement and have
+not verified the underlying proof or run a formal build.
+
+\begin{theorem}[Conditional]\label{joint}
+Under this hypothesis the following list is algebraically independent
+over $\Qa$. Each assertion concerns a finite sublist.
+\[
+ \pi,\quad B_3(1),\quad D_3(1),\quad S_3(1),\quad
+ \left\{L(p^{-2}),\, L'(p^{-2}),\, B_3(p^{-2}),\, B_3'(p^{-2})
+                  : p\text{ prime},\ p\ge5\right\}.
+\]
+Adjoining $\A(R)$ produces the single generator
+$6X_{\A}-(3+2\sqrt2)X_{S_3}$ of the ideal of polynomial relations
+for the full list. In particular one can exchange $S_3(1)$ for
+$\A(R)$.
+\end{theorem}
+
+\begin{lemma}\label{prod}
+Under the external hypothesis, take a nonempty list of $c$ CM
+elliptic curves with distinct imaginary quadratic fields and $u$
+non-CM elliptic curves, the latter pairwise nonisogenous over $\Qa$.
+The field of all their periods and quasiperiods has transcendence
+degree $1+c+3u$. A transcendence basis consists of $\pi$, one
+nonzero holomorphic period per CM curve, and, per non-CM curve,
+the periods of a first algebraic de Rham basis element along two
+independent rational cycles and the period of the second basis
+element along the first cycle. Take the first element holomorphic.
+\end{lemma}
+\begin{proof}
+Enlarge the common number field so that the monodromy closure is
+connected and all geometric endomorphisms are defined. Neither the
+identity component nor the period field over $\Qa$ changes. By
+Faltings's semisimplicity and isogeny theorems \cite{Fal} the
+group is reductive, the commutant on each block is its geometric
+endomorphism algebra extended to $\Q_2$ (up to taking opposites),
+and distinct non-CM blocks have no intertwiner. These statements
+hold after extension to an algebraic closure of $\Q_2$ by linear
+algebra on commutants. All determinants agree and have dense image
+by the cyclotomic character.
+
+On each non-CM block the connected reductive image acts absolutely
+irreducibly, so its derived Lie algebra is $\mathfrak{sl}_2$.
+Indeed a proper Lie subalgebra of $\mathfrak{sl}_2$ in characteristic
+zero is solvable. The total derived Lie algebra has dimension $3u$.
+To see this, work over an algebraic closure. Each simple ideal
+projects to an ideal of each $\mathfrak{sl}_2$. A nonzero such
+projection is an isomorphism. If one ideal served two blocks, their
+representations of the derived Lie algebra would be equivalent by
+uniqueness of the two-dimensional irreducible representation.
+The connected center acts by scalars and their squares agree by
+the determinant condition, so the two central characters agree.
+This would give a nonzero intertwiner for the connected group,
+contradicting Faltings. The CM projections are commutative, so
+there are no other derived factors.
+
+For each CM field $K_i$ its endomorphisms act rationally on the
+Betti space. The projection of $G$ centralizes them, since this
+holds after extension to $\Q_2$. Thus the group maps, by the
+common determinant and CM blocks, to the rational torus
+\[
+ \{(d,t_1,\ldots,t_c)\in
+  \mathbb G_m\times\prod_i\operatorname{Res}_{K_i/\Q}\mathbb G_m:
+                        N_{K_i/\Q}(t_i)=d\}.
+\]
+Its rational cocharacter space splits as the trivial line and the
+$c$ distinct quadratic characters attached to the $K_i$. Over a
+splitting field these are the common sum and the differences of
+the two coordinates in each pair. The image projects nontrivially
+on the trivial line by the determinant, and on every difference
+line because no CM block acts only by scalars. Otherwise its
+commutant would have dimension four instead of two.
+The image is a rational subtorus, so its cocharacter space is
+stable under the global Galois group. The characters are distinct
+and occur once, giving the full dimension $1+c$. This is where
+rational descent matters. Distinct quadratic fields need not stay
+distinct after completion at 2. Since the derived group maps
+trivially to this torus we obtain $\dim G\ge 1+c+3u$.
+
+The determinant of each period matrix is a nonzero algebraic
+multiple of $2\pi i$ by cup product. Period matrices and their
+inverses generate the same field. For a non-CM block the three
+indicated entries and $\pi$ therefore give the fourth. For a CM
+block take the two de Rham eigenlines of $K_i$, one holomorphic.
+In each row the two entries have algebraic ratio, by using a rational
+cycle and its image under a nonscalar CM endomorphism as basis.
+The determinant gives the second row from the first and $\pi$.
+These $1+c+3u$ generators meet the lower bound and hence are
+independent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+The three boundary values come from the three different CM fields
+above. For each $p\ge5$ consider the two Legendre parameters
+\[
+      v_p=p^{-2},\qquad w_p=\frac{1-\sqrt{1-p^{-2}}}{2}.
+\]
+Their $j$-invariants, from $j(v)=256(1-v+v^2)^3/(v^2(1-v)^2)$, are
+\[
+       \frac{256(p^4-p^2+1)^3}{p^4(p^2-1)^2},
+              \qquad \frac{64(4p^2-1)^3}{p^2}.
+\]
+Both are nonintegral at $p$, excluding CM by integrality of singular
+moduli. In each reduced denominator the largest prime is $p$,
+since the prime factors of $p-1$ and $p+1$ are smaller.
+For the same $p$, only the first reduced denominator is divisible
+by 3, since $p^2\equiv1\bmod 3$. The sets of primes of nonintegrality
+are thus pairwise distinct. This excludes even geometric isogenies.
+Indeed an isogeny over $\Qa$ factors into prime-degree isogenies,
+and the classical modular polynomial for each step is integral and
+monic in both variables. At any finite place integrality of one
+$j$ implies integrality of the other in both directions.
+
+Use Lemma~\ref{prod} on the combined list. On each non-CM block
+choose $\omega$ and $\nabla_v\omega$ as the de Rham basis, valid by
+Section~3, and the real cycle as the first cycle. Dividing these
+first-cycle periods by $2\pi$ gives $L$ and $L'$ at the relevant
+parameter. The $B_3$ row of Lemma~\ref{subs} replaces the pair at
+$w_p$ by the value and derivative of $B_3$ at $v_p$, preserving
+transcendence degree. Likewise replacing the CM periods by their
+normalized squares preserves transcendence degree since $\pi$
+is included. Discarding the unused second-cycle periods now gives
+the stated independent list. The relation ideal after adjoining
+$\A(R)$ follows by eliminating that coordinate using \eqref{identity}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Fal} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten
+\"uber Zahlk\"orpern, Invent. Math. 73 (1983), 349--366, with erratum.
+See also \href{https://www.ihes.fr/~/ullmo/publications/maninmumford-2024.pdf#page=16}{the Tate-module statement in \S4.1}.
+\bibitem{Gutt} A. J. Guttmann,
+\href{https://arxiv.org/pdf/1004.1435v1#page=4}{Lattice Green functions in all dimensions},
+J. Phys. A 43 (2010), 305205.
+\bibitem{orbit} OpenAI,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L2990-L3003}{Monodromy and algebraic relations among periods}, December 11, 2026 edition, Theorem 7.3, used as a hypothesis.
+\bibitem{cut} M. D. Schwartz,
+\href{https://arxiv.org/pdf/2610.36128v1#page=13}{Landau singularity of the K3 maximal cut in black-hole scattering at fifth post-Minkowskian order}, eq.~(3.6) and references there to Peters--Stienstra and Bertin.
+\bibitem{Straub} A. Straub,
+\href{https://arxiv.org/pdf/1401.0854#page=5}{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra Number Theory 8 (2014), 1985--2008.
+\bibitem{Wald} M. Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf#page=24}{Elliptic functions and transcendence}, \S5.2, Corollaries 31 and 32.
+\bibitem{Zucker} I. J. Zucker,
+\href{https://www.inp.nsk.su/~silagadz/Watson_Integral.pdf#page=2}{70+ years of the Watson integrals}, J. Stat. Phys. 145 (2011), 591--612.
+\end{thebibliography}
+\end{document}

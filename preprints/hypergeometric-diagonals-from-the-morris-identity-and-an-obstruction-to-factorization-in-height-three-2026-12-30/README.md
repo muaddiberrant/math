@@ -20,7 +20,7 @@ These two results do not use Okechukwu’s progression theorem. The further conc
 ## Related work
 
 - [M0047 · Divisor support and hypergeometric diagonals](../../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md)
-- [M0044 · Logarithms at the origin and the number of variables of a rational diagonal](../../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md)
+- [M0044 · Logarithms, rational diagonals and algebraic independence of lattice Green functions](../../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md)
 
 ## Manuscript files
 

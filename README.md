@@ -15,7 +15,7 @@ This archive collects 65 preprints and two computational reports on arithmetic, 
 | Motives and parity | [Schur functors](CONTENTS.md#m0054) · [Even tensor degrees](CONTENTS.md#m0055) · [Cyclotomic K3 periods](CONTENTS.md#m0056) |
 | Chow motives | [Spectral multiplicities and K3 surfaces](CONTENTS.md#m0049) · [A Chow-action test](CONTENTS.md#m0050) · [Hook Schur functors](CONTENTS.md#m0051) |
 | Christol’s conjecture | [Middle convolution](CONTENTS.md#m0059) · [Divisor support and primitives](CONTENTS.md#m0047) · [Morris diagonals in every height](CONTENTS.md#m0048) |
-| Diagonals and monodromy | [Logarithms and the minimum number of variables](CONTENTS.md#m0044) · [Symmetric powers and four punctures](CONTENTS.md#m0045) |
+| Diagonals and monodromy | [Rational diagonals and lattice Green functions](CONTENTS.md#m0044) · [Values and derivatives](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf#page=23) · [Symmetric powers and four punctures](CONTENTS.md#m0045) |
 | Collatz dynamics | [Edit distance](CONTENTS.md#m0028) · [Leading digits and the median test](CONTENTS.md#m0029) · [Confined trajectories](CONTENTS.md#m0030) · [Block erasure](CONTENTS.md#m0031) |
 | Fractal geometry | [Information loss under smooth maps](CONTENTS.md#m0035) · [Exact projection entropy](CONTENTS.md#m0038) |
 | Free algebra | [A single matrix size for free inversion](CONTENTS.md#m0039) |

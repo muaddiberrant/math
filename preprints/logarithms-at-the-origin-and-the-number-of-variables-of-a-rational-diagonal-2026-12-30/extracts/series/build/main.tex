@@ -1,0 +1,605 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Lattice Green functions and degree growth modulo primes}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\DD}{\operatorname{Diag}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\setlength{\emergencystretch}{2em}
+\title[Lattice Green functions and degree growth]{Lattice Green functions and degree growth\\ modulo primes}
+\date{30 December 2026. Extract from M0044, revision 1}
+\thanks{ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+We give a proposed proof that the normalized return series for three
+lattice families are jointly algebraically independent with the
+Ap\'ery series, after removing a duplicate. A comparison at interior
+critical values separates series with the same radius. For any $q$
+distinct series in this list the algebraic degree of their sum modulo
+$p$ is of order $p^q$. The same estimate applies to the sum of $q$
+factorial series studied by Adamczewski and Bell. This extract treats
+a common Taylor center and requires no result on limit Hodge structures
+from the full manuscript.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Return probabilities and degree}
+\begin{theorem}\label{headline}
+For $n\ge0$ put $b_n=4^{-n}\binom{2n}{n}$ and
+\[
+ p_{m,n}=m^{-2n}\!\sum_{k_1+\cdots+k_m=n}
+          \binom{n}{k_1,\ldots,k_m}^{\!2}.
+\]
+Consider the ordinary generating functions in $t$ of the following
+sequences, with $n$ indexing the coefficient.
+\[
+\begin{array}{lll}
+ B_d & b_n^d & d\ge2,\\
+ S_d & b_n p_{d,n} & d\ge3,\\
+ D_d & p_{d+1,n} & d\ge2,\\
+ \mathcal A & \displaystyle\sum_{j=0}^n
+           \binom{n}{j}^2\binom{n+j}{j}^2 & \text{(Ap\'ery).}
+\end{array}
+\]
+These series are jointly algebraically independent over $\C(t)$.
+The assertion concerns every finite sublist.
+\end{theorem}
+
+The first three rows are the body-centred cubic, simple cubic and
+diamond Green functions in dimension $d$, with $t$ counting pairs
+of steps and coefficients normalized to be return probabilities
+\cite[\S\S2.1--2.4]{Gutt}. This normalization puts \emph{all} their
+dominant positive singularities at 1. We omit $S_2=B_2$. Any of the
+first three rows may be replaced entry by entry by the first-return
+series $1-1/F$ of the corresponding walk, by the renewal identity
+and birationality. One cannot include both versions of an entry.
+The assertion is about functions. It makes no assertion about their
+values at a fixed argument.
+
+Section~\ref{degree} gives an arithmetic application. At the
+origin, for any fixed $q$ distinct series in Theorem~\ref{headline},
+the reduction of their sum has algebraic degree of order $p^q$
+over $\mathbb F_p(t)$ for all sufficiently large primes $p$.
+This exponent is best possible because each individual field degree
+is at most $p-1$.
+
+For $R$ rational and regular at zero we write
+$\DD R=\sum_{n\ge0}[x_1^n\cdots x_m^n]R\,t^n$. The diagonal
+presentations below explain the relation to the full paper.
+For the degree application we use the classical
+Andr\'e--Chudnovsky--Katz theorem as stated in \cite[\S2.5]{BSS}.
+Each rational-coefficient series used for that application is
+$D$-finite by the displayed differential systems, has positive radius
+and is integral after dilation by the coefficient formulas. Its minimal
+operator is therefore regular singular with rational exponents.
+
+\section{Three lattice families and the Ap\'ery series}\label{walks}
+
+\subsection{A weighted statement}
+For $m\ge2$ and real $w_i>0$ with $\sum_{i=1}^m w_i=1$ put
+\[
+ P_n(w)=\sum_{|k|=n}\binom{n}{k_1,\ldots,k_m}^{\!2}\prod_i w_i^{2k_i},
+ \quad
+ S_w(t)=\sum_{n\ge0} b_n P_n(w)t^n,\qquad
+ D_w(t)=\sum_{n\ge0} P_n(w)t^n .
+\]
+We use $D_w$ for $m\ge3$ and $S_w$ for $m\ge2$, excluding
+$w=(1/2,1/2)$. Give these series the pairs
+\[
+              S_w:\ (m,\min_i w_i),\qquad
+              D_w:\ (m-1,\min_i w_i).
+\]
+The first coordinate is the dimension of the integral used below.
+
+\begin{theorem}\label{anisotropic}
+One can replace the $S_d,D_d$ of
+Theorem~\ref{headline} by any list of $S_w,D_w$ whose indicated
+pairs are distinct in that list. The entries $B_d$ and
+$\mathcal A$ may be retained. The weights can be arbitrary
+positive reals subject to the stated conditions.
+\end{theorem}
+
+Taking equal weights gives the pairs $(d,1/d)$ and $(d,1/(d+1))$
+in the two rows. Thus Theorem~\ref{anisotropic} implies
+Theorem~\ref{headline}. Different pairs are a sufficient condition.
+For example one may take at the same center all the square-lattice
+walks with horizontal probabilities $0<w<1/2$ and vertical
+probabilities $1-w$, each split equally between opposite directions,
+along with the isotropic series $B_2$. This assertion also allows
+transcendental weights.
+
+\subsection{A reduction for arbitrary weights}
+We give a version of the Lucas argument of Adamczewski, Bell and
+Delaygue \cite[Theorem 4.1 in the preprint]{ABD}. We include the
+proof to allow parameters and relation coefficients in the same
+finitely generated ring, without an algebraicity assumption on either.
+
+\begin{lemma}\label{lucas}
+Let $F_1,\ldots,F_q\in 1+tR[[t]]$ for a finitely generated
+$\Z$-subalgebra $R\subset\C$. Suppose that under every map
+$R\to\mathbb F_p$ for sufficiently large $p$ their reductions satisfy
+\[
+       \bar F_i=A_i(t)\bar F_i^p,\qquad \deg A_i\le p-1 .
+\]
+If the series are algebraically dependent over $\C(t)$, a nontrivial
+Laurent monomial in them belongs to $\C(t)^\times$.
+\end{lemma}
+\begin{proof}
+Fix a relation $\sum_{\alpha\in I}c_\alpha(t)F^\alpha=0$ with
+distinct exponents and nonzero polynomial coefficients. Enlarge the
+ring by their coefficients and invert one nonzero coefficient of each
+$c_\alpha$. After a map to $\mathbb F_p$ as above, the series
+$\bar F_i$ generate a finite Galois extension of $\mathbb F_p(t)$
+since $\bar F_i^{p-1}=1/A_i$ and the roots of unity of order $p-1$
+are in the base. Each monomial is an eigenvector. Distinct characters
+give independent eigenspaces, so two different exponents have the
+same character. Their quotient $\bar F^{\alpha-\beta}$ is rational.
+Its height, the maximum of reduced numerator and denominator degrees,
+is at most $h=\max_{\alpha,\beta\in I}\sum_i|\alpha_i-\beta_i|$,
+by raising to the $(p-1)$st power.
+
+If no such quotient $Q=F^{\alpha-\beta}$ is rational of height at
+most $h$, for every distinct pair the coefficient columns of
+\[
+        1,t,\ldots,t^h,\ Q,tQ,\ldots,t^hQ
+\]
+are independent. Invert a nonzero maximal minor for each pair in
+the same enlarged ring. A map from this ring to a sufficiently large
+prime field now gives a contradiction. Such maps exist for arbitrarily
+large $p$. Take a closed point after tensoring with $\Q$, obtaining
+a map into a number field, and write the images of the finite generator
+list in $\Z[\alpha,1/c]$ for an integral primitive element $\alpha$
+and a nonzero integer $c$. Infinitely many primes admit a root of its
+minimal polynomial modulo $p$. Indeed a nonconstant integer polynomial
+$P$ takes values with infinitely many prime divisors, since for
+$P(a)\ne0$ and a proposed finite product $M$ of all such primes,
+$P(a+MP(a)n)/P(a)$ is integral, congruent to 1 modulo $M$ and
+unbounded. Avoid the primes dividing $c$ and specialize at a root.
+\end{proof}
+
+Here $P_n(w)$ is the constant term of $Q_w^n$, where
+\[
+          Q_w=\Big(\sum_i w_i x_i\Big)\Big(\sum_i w_i/x_i\Big).
+\]
+The exponents of every variable in $Q_w$ are in $[-1,1]$.
+For $n=ph+r$ with $0\le r<p$, reduction to a prime field gives
+$Q_w^n=Q_w(x^p)^h Q_w^r$. The only exponent vector of the second
+factor divisible by $p$ coordinatewise is zero, so
+$P_{ph+r}=P_hP_r$ in the residue field. The same reasoning works for
+$b_n$ using $(2+x+x^{-1})/4$. Termwise products preserve this
+property. Summation over $h,r$ gives the lemma's hypothesis.
+
+These functions are rational diagonals. For any such Laurent
+polynomial $Q$, the full diagonal of
+$(1-y x_1\cdots x_m Q)^{-1}$ has coefficients
+$\operatorname{CT}Q^n$, and we use disjoint variables for termwise
+products. With $m=2$ and equal weights, Vandermonde gives
+$P_n=b_n$, explaining the duplicate $S_2$.
+
+\subsection{The Ap\'ery row}
+We give details so that no minimality computation is needed.
+Write $a_n=[t^n]\mathcal A$. Straub's presentation \cite{Straub} is
+\[
+ \mathcal A=\DD\frac{1}{(1-x_1-x_2)(1-x_3-x_4)-x_1x_2x_3x_4}.
+\]
+Indeed the term of index $n-j$ in expansion in the product contributes
+the square of $[x^j y^j](1-x-y)^{-(n-j+1)}=
+\binom nj\binom{n+j}j$. For a reciprocal of a polynomial $Q$ with
+constant term 1 and degree at most one in each variable, the identity
+$Q^{-1}=Q^{p-1}/Q(x^p)$ over $\mathbb F_p$ gives the same Lucas
+rule by taking the diagonal, as all exponents of the numerator are
+between 0 and $p-1$.
+
+Recall the recurrence \cite[Example 5]{BSS}
+\[
+ (n+1)^3a_{n+1}-(2n+1)(17n^2+17n+5)a_n+n^3a_{n-1}=0 .
+\]
+For a direct check let $u(n,j)=\binom nj^2\binom{n+j}j^2$,
+vanishing for $j>n$, and $p_n(j)=4(2n+1)(j(2j+1)-(2n+1)^2)$.
+For $n\ge1$ replace each $a$ by the corresponding $u$ at index
+$j$. The left side equals
+\[
+              p_n(j)u(n,j)-p_n(j-1)u(n,j-1)
+\]
+with the negative-index term zero. For $0\le j\le n$, divide by
+$u(n,j)$ and use the three ratios
+$(n+j+1)^2/(n-j+1)^2$, $(n-j)^2/(n+j)^2$ and
+$j^4/((n-j+1)^2(n+j)^2)$, respectively, then clear denominators.
+At $j=n+1$ the equality is
+$(n+1)^3\binom{2n+2}{n+1}^2=-p_n(n)\binom{2n}n^2$.
+Summation and $a_1=5$ prove the recurrence. Its Euler operator has
+top coefficient $1-34t+t^2$, so the only possible nonzero finite
+singularities are positive.
+
+The radius $R$ of $\mathcal A$ is positive by the binomial bounds and
+less than 1 by the $j=n$ term. Also $\sum a_n R^n$ is finite. Here is
+a short derivation. The exponential rate of $u(n,j)$ at $x=j/n$ is
+$\exp(n\phi(x))$ with
+\[
+ \phi(x)=2((1+x)\log(1+x)-(1-x)\log(1-x)-2x\log x).
+\]
+The unique maximum is at $x_*=1/\sqrt2$ and $\phi''(x_*)<0$.
+On a fixed small closed neighborhood of $x_*$, Stirling bounds
+$u(n,j)$ above and below by positive constants times
+$n^{-2}\exp(n\phi(x))$. Off it the elementary factorial estimates
+$\log r!=r\log r-r+O(\log(n+2))$ for $0\le r\le2n$ give an
+exponential saving, using $0\log0=0$. Summing the Gaussian upper
+bound about the maximum and taking the nearest integer term for the
+lower exponential rate give $R=e^{-\phi(x_*)}$ and
+$a_nR^n=O(n^{-3/2})$.
+
+In a rational Laurent monomial as in Lemma~\ref{lucas}, the exponent
+of $\mathcal A$ is therefore zero. All the walk series are analytic
+and positive at $R$, as their coefficients are probabilities.
+The monomial has a finite nonzero limit there. A nonzero exponent
+would give a holomorphic root expressing $\mathcal A$ locally at $R$,
+contrary to Pringsheim's theorem.
+
+\subsection{Location of possible singularities on all branches}
+Write $\vartheta=t\,d/dt$. The equation
+$(\vartheta^d-t(\vartheta+1/2)^d)B_d=0$ follows from the coefficient
+ratio. For the two weighted families we prove that the only possible
+finite singularities away from zero belong to
+\[
+ \left\{\left(\sum_i\epsilon_i w_i\right)^{-2}:
+           \epsilon_i=\pm1,\ \sum_i\epsilon_i w_i\ne0\right\}.
+ \tag{*}\label{signed}
+\]
+Take independent uniform angles $\theta_i$ on the circle, write
+$c_i=\cos\theta_i$, $X=\sum_i w_i c_i$ and for a subset $J$ put
+$M_J(k)=\mathbb E[X^k\prod_{i\in J}c_i]$. The empty entry of
+$M(2n)$ is $b_n P_n(w)$ by expansion. Define
+\[
+ (Tv)_J=\sum_i w_i v_{J\triangle\{i\}},\quad
+ H(k)_{JJ}=\frac{k}{k+|J|}.
+\]
+For $k\ge1$, $M(k)=H(k)TM(k-1)$. In fact replacing $c_i^2$ by 1
+for $i\in J$ adds
+$w_i\mathbb E[(1-c_i^2)X^{k-1}\prod_{j\in J\setminus\{i\}}c_j]
+=M_J(k)/k$, by integrating the derivative of
+$\sin\theta_i\,X^k\prod_{j\in J\setminus\{i\}}c_j$.
+
+For $V_n=M(2n)$ or $M(2n)/b_n$ the step matrix from $V_{n-1}$ to
+$V_n$ is therefore $H(2n)TH(2n-1)T$ times 1 or $2n/(2n-1)$.
+Both tend to $T^2$. Clearing a monic common denominator gives
+$q(n)V_n=P(n)V_{n-1}$ with top coefficients $1,T^2$ at the same
+degree. For $V(t)=\sum V_nt^n$ the system
+\[
+         (q(\vartheta)I-tP(\vartheta+1))V=q(0)V_0
+\]
+has leading Euler matrix $I-tT^2$. The subset flips commute and
+their simultaneous characters give eigenvalues $\sum\epsilon_i w_i$
+for $T$. This proves \eqref{signed} on all branches.
+
+\subsection{The first interior critical value}
+For a walk series $F$, write
+\[
+             F(t)=\mathbb E(1-tY)^{-1},\qquad
+             R_Y(z)=F(1/z)/z=\mathbb E(z-Y)^{-1}.
+\]
+The variables in the three rows are respectively
+\[
+     Y_B=\prod_{j=1}^d\cos^2\theta_j,\qquad
+     Y_S=X^2,\qquad
+     Y_D=\left|\sum_i w_i e^{i\theta_i}\right|^2.
+\]
+These identities follow by taking moments. For $Y_D$ remove the
+common rotation by fixing one angle at 0. The remaining angles are
+uniform on a torus of dimension $m-1$. Use the branch in
+$\operatorname{Im}z>0$ reached from $z>1$. All the resolvents have
+nonzero imaginary part in that half-plane.
+
+For $S_w,D_w$ let $\delta=\min w_i$, $r=1-2\delta>0$ and
+$\lambda=r^2$. Among the critical values strictly between 0 and 1,
+the largest is $\lambda$. For $S_w$ a critical point at positive
+value requires all angles to be 0 or $\pi$. For $D_w$ the nonzero
+resultant must be parallel to each summand by differentiation,
+including the fixed one by rotation invariance. Thus again the
+critical values are squared signed sums. To be as close to 1 as
+possible below it, the smaller group of weights must consist of a
+single weight $\delta$. In contrast, $Y_B$ has no critical value in
+$(0,1)$ since at a positive value every factor is nonzero.
+
+All critical points over $\lambda$ are nondegenerate with the same
+signature. Choose signs so that $v_i=\epsilon_i w_i$ sum to $r$.
+Exactly one $v_i$ is negative. For $S_w$ the quadratic term is
+$-r\sum_i v_i h_i^2$ in angle displacements $h_i$. For $D_w$ it is
+\[
+              \left(\sum_i v_i h_i\right)^2-r\sum_i v_i h_i^2 .
+\]
+Modulo common rotation take $\sum_i v_i h_i=0$. This removes the
+positive direction $(1,\dots,1)$ for the form $\sum_i v_i h_i^2$.
+In both cases there is one positive and $d-1$ negative directions
+for the quadratic term, with $d$ the dimension in the pair assigned
+to the series. In particular ties between several smallest weights
+within one walk add contributions of the same phase.
+
+\begin{lemma}\label{boundary}
+At $z=\lambda+i\eta$, $\eta\downarrow0$, put $k=\lceil d/2\rceil-1$.
+For the corresponding weighted walk the derivatives of $R_Y$ of
+orders less than $k$ have finite limits, while for some $c\ne0$
+\[
+ R_Y^{(k)}(\lambda+i\eta)=
+ \begin{cases}
+ c\log(1/\eta)+O(1), & d\ \text{even},\\
+ c\,\eta^{-1/2}+O(1), & d\ \text{odd}.
+ \end{cases}
+\]
+Every fixed derivative has a finite limit at a regular value in
+$(0,1)$. At any of the points in this statement where the value of
+$R_Y$ has a finite limit, that limit is nonzero.
+\end{lemma}
+
+\begin{proof}
+Use a smooth cutoff $\chi(Y)$ equal to 1 near the test value and
+supported in an interval containing no other critical value. The
+discarded part of the resolvent is holomorphic near the point.
+For the retained part use
+\[
+ -i\int_0^\infty e^{isz}\,\mathbb E[\chi(Y)e^{-isY}]\,ds .
+\]
+At a regular value the inner integral decreases faster than every
+power by integration by parts. At the critical value, stationary
+phase gives for $s\ge1$
+\[
+       \mathbb E[\chi(Y)e^{-isY}]
+       =e^{-is\lambda}\left(C s^{-d/2}+O(s^{-d/2-1})\right),
+                  \qquad C\ne0 .
+\]
+Indeed in Morse coordinates each leading coefficient is a positive
+multiple of the same Gaussian phase, with the positive measure
+density divided by the square root of the absolute Hessian
+determinant. Equivalently, for a localized quadratic phase
+$-\tfrac12 h^t Lh$ and smooth compactly supported amplitude $a$, Fourier
+inversion and the Fresnel integral give the factor
+$(2\pi/s)^{d/2}e^{-i\pi\operatorname{sgn}(L)/4}/\sqrt{|\det L|}$
+times $a(0)+O(1/s)$. The error follows from
+$|e^{i\xi^t L^{-1}\xi/(2s)}-1|\le C_L|\xi|^2/s$ and rapid decay
+of the Fourier transform of $a$.
+
+Differentiation $k$ times inserts $(is)^k$. The remainder is
+integrable, and the main power is $s^{-1}$ or $s^{-1/2}$, giving the
+claimed estimates with the factor $e^{-\eta s}$. For smaller orders
+it is integrable. Finally a regular preimage of the test value gives
+a positive lower bound for $-\operatorname{Im}R_Y$ as $\eta\downarrow0$
+by integrating the Poisson kernel in a submersion chart. Such a
+preimage exists at every interior value in the range for $B$ and
+$S$ by varying the cosines together. For $D$ the values used below
+are at or above its own first interior critical value. Rotate a
+group of summands of total weight $u$ against the others. This
+sweeps from 1 to $(1-2u)^2$, with nonzero derivative in between.
+For values above $\lambda$ use $u=\delta$. At $\lambda$ itself
+a regular preimage is also provided by any nonvertex point of the
+local quadratic cone at a saddle. For completeness, at a regular
+value outside the range the resolvent instead has constant strict
+sign in the defining integral.
+\end{proof}
+
+\subsection{Excluding all products}
+\begin{proof}[Proof of Theorem~\ref{anisotropic}]
+First work at one center, taken to be zero. Lemma~\ref{lucas}
+reduces the problem to ruling out a rational Laurent monomial.
+The Ap\'ery exponent has already been removed. After replacing $t$
+by $1/z$ and absorbing powers of $z$, we get a rational product of
+the resolvents. If any $S_w$ or $D_w$ occurs with nonzero exponent,
+select the largest $\lambda$ among those occurring, then the smallest
+dimension $d$ at this $\lambda$. The selected entry is unique by
+the pair condition. Every other entry is regular at this test value
+or has the same critical value in strictly larger dimension.
+Here regularity refers to the value of $Y$ on the real torus.
+
+If $d=2$, just the selected value grows logarithmically. Every other
+factor has a finite nonzero limit. A nonzero integral power of this
+logarithm cannot give the order of a rational function, including
+when the exponent is negative. For $d\ge3$ all values have finite
+nonzero limits, so the rational function has neither pole nor zero.
+Take the $k$th derivative of its local logarithm for
+$k=\lceil d/2\rceil-1$. For the selected factor its leading term
+is $R_Y^{(k)}/R_Y$, multiplied by its nonzero integer exponent.
+All terms involving lower derivatives are bounded. Larger dimensions
+give bounded terms except when $d$ is odd and the next dimension is
+$d+1$, in which case the divergence is at most logarithmic. This is
+$o(\eta^{-1/2})$. Lemma~\ref{boundary} now contradicts boundedness
+of the rational logarithmic derivative and its derivatives.
+
+Only the $B_d$ remain. Use $t\uparrow1$ and select the least
+dimension occurring. By Stirling,
+$b_n^d\sim\pi^{-d/2}n^{-d/2}$.
+For $d=2$ there is logarithmic divergence of the value, while the
+others converge to positive numbers. For $d\ge3$ the same comparison
+of logarithmic derivatives applies with $1-t$ in place of $\eta$.
+Indeed the coefficients after $k$ derivatives have leading order
+$n^{-1}$ or $n^{-1/2}$ with a positive constant, up to the index
+shift, and all lower derivatives converge. This follows also by
+comparison with $-\log(1-t)$ and $(1-t)^{-1/2}$. There is no
+nontrivial rational monomial. This proves independence over $\C(t)$
+at one center.
+\end{proof}
+
+\section{Sharp degree growth for sums modulo primes}\label{degree}
+
+There is a quantitative consequence at a \emph{common} Taylor center.
+The field degree of a sum can have the same order of growth as the
+product of all the individual upper bounds. The argument retains the
+ordinary-point multiplicities in the method of Adamczewski and Bell
+\cite[\S8]{AB} as the rows of a single integer matrix. We give a proof
+including the multiplicity estimate \cite[Lemma 2.1.4]{CFV}.
+
+\begin{theorem}\label{degreebound}
+Let $f_1,\ldots,f_q\in 1+t\Q[[t]]$ be algebraically independent over
+$\C(t)$. Suppose each satisfies a regular singular equation over
+$\Q(t)$ of order $r_i$ with rational local exponents everywhere,
+including infinity. Suppose also that at every prime of an infinite
+set $\mathcal P$ the coefficients are $p$-integral and the series
+satisfy the Lucas rule of Lemma~\ref{lucas}. Put
+\[
+  C=q!\prod_{i=1}^q(r_i-1),\qquad
+  L_p=\mathbb F_p(t)(\bar f_1,\ldots,\bar f_q).
+\]
+For all sufficiently large $p\in\mathcal P$, the Galois group
+of $L_p$ is a subgroup of $(\mathbb F_p^\times)^q$ of index at
+most $C$. In particular for \emph{every} $c_i\in\mathbb F_p(t)^\times$,
+\[
+ \frac{(p-1)^q}{C}\ \le\
+ [\mathbb F_p(t)(\textstyle\sum_i c_i\bar f_i):\mathbb F_p(t)]
+       =[L_p:\mathbb F_p(t)]\ \le\ (p-1)^q .
+\]
+The threshold may depend on the fixed list, independently of the
+$c_i$. For a fixed nonzero Laurent polynomial in the $f_i$ over
+$\Q(t)$, the degree of its reduction is $\asymp (p-1)^h$, where
+$h$ is the rank over $\Q$ of the exponent vectors in its support.
+\end{theorem}
+
+\begin{proof}
+First, for every nonzero integer vector $a$, the series
+$J=\prod_i f_i^{a_i}$ cannot have rational logarithmic derivative.
+Otherwise its continuation is scalar up to multiplication by a
+constant for each loop. Locally after ramification, $J$ is rational
+in $\log s$ over convergent Laurent germs by the regular singular
+and rational exponent hypotheses. Translation of $\log s$ by
+$2\pi i$ can multiply a nonzero rational function by a constant only
+if the constant is 1, by its leading term at infinity. The function
+must then be independent of $\log s$. Consequently the local
+multipliers before ramification are roots of unity, including at
+infinity and at poles of the logarithmic derivative. The fundamental
+group of a punctured sphere is generated by finitely many peripheral
+loops. A common positive power of $J$ is therefore single-valued
+meromorphic on the sphere and rational, contradicting independence.
+In particular $r_i\ge2$.
+
+Clear the fixed operators to polynomial coefficients and let $Q$
+be the product of their leading coefficients. Ignore finitely many
+bad primes. Write $m=p-1$ and $A_i=\bar f_i^{\,1-p}$, polynomials
+of degrees $\le m$ with constant 1. Each $A_i$ satisfies the
+corresponding reduced equation since
+$\bar f_i=A_i\bar f_i^p$ and the last factor differentiates to zero.
+At any root $\xi$ away from $Q$ its order of vanishing is at most
+$r_i-1$. Indeed if the order were $e$ with $r_i\le e<p$, the top
+derivative alone would have a nonzero term of degree $e-r_i$ in
+the local equation.
+
+Form the integer matrix with rows
+\[
+    (\operatorname{ord}_{\xi} A_1,\ldots,\operatorname{ord}_{\xi} A_q)
+\]
+for the union of the roots over $\overline{\mathbb F}_p$ away from
+$Q=0$. It has rank $q$ over $\Q$ for all sufficiently large primes
+in the set. Otherwise the rows come from a fixed finite box, so on
+an infinite subsequence the same nonzero $a\in\Z^q$ kills them all
+over the integers. The rational function $\prod_i A_i^{a_i}$ then
+has all its finite zeros and poles among the roots of $Q$. Its
+logarithmic derivative has at most simple poles and vanishes at
+infinity. Consequently
+\[
+           Q \sum_i a_i\frac{\bar f_i'}{\bar f_i}
+            = Q\sum_i a_i\frac{A_i'}{A_i}
+\]
+is a polynomial of degree at most $\deg Q$ at every such prime.
+The left side reduces a \emph{fixed} rational-coefficient series.
+Each coefficient in higher degrees vanishes at infinitely many primes
+and thus in characteristic zero. This contradicts the obstruction
+for $J$.
+
+Choose $q$ rows with determinant $\Delta\ne0$. The multiplicity
+bounds give $|\Delta|\le C$. The joint field is Galois, since it
+is generated by $m$th roots of $1/A_i$ and the base contains all
+$m$th roots of unity. Let $G_p\subset\mu_m^q$ be its action by
+coordinatewise scalars. A character $a\in(\Z/m)^q$ trivial on $G_p$
+gives a monomial $\prod_i\bar f_i^{a_i}$ in the base field. Taking
+$m$th powers shows the chosen rows kill $a$ modulo $m$. By Smith
+normal form, the kernel of the square matrix modulo $m$ has size
+at most $|\Delta|$, since each invariant factor $e$ contributes
+$\gcd(m,e)$. The character annihilator has size $[\mu_m^q:G_p]$,
+which proves the bound.
+
+For large $m$, distinct exponents in any fixed finite list restrict
+to distinct characters on $G_p$. Indeed any fixed nonzero difference
+has order tending to infinity modulo $m$, whereas the annihilator
+has bounded order. Its distinct character terms are linearly
+independent over the base, so an element of $G_p$ fixes a sum
+precisely when it fixes each term. Taking the standard unit vectors
+proves the assertion for all the linear combinations at once.
+For a fixed Laurent support the orbit size is the image size of
+$G_p$ under the characters of the support. On $\mu_m^q$ this is
+$\asymp m^h$ by Smith normal form of the fixed exponent matrix.
+Restriction loses at most the index $C$. The orbit size is the
+degree, as asserted.
+\end{proof}
+
+\begin{corollary}\label{large}
+For any fixed $q$ distinct entries at zero of Theorem~\ref{headline},
+or of Theorem~\ref{anisotropic} with rational weights, their sum has
+degree $\asymp p^q$ over $\mathbb F_p(t)$ for all sufficiently large
+primes. The same holds for the sum of $q$ series chosen from
+\[
+             H_r(t)=\sum_{n\ge0}\frac{(rn)!}{(n!)^r}t^n,
+                    \qquad r=3,4,5,\dots
+\]
+with distinct indices. For the latter sum one can take
+$C=q!\prod_r(r-2)$ in Theorem~\ref{degreebound}.
+\end{corollary}
+\begin{proof}
+For the first list use the common-center proof of independence in
+Section~\ref{walks}, the Lucas checks and regular singularity with
+rational exponents for rational diagonals. For $H_r$ the equation is
+\[
+        \left(\vartheta^{r-1}-r^r t
+                \prod_{j=1}^{r-1}(\vartheta+j/r)\right)H_r=0 .
+\]
+It is the usual regular singular hypergeometric equation with rational
+parameters and exponents. The multinomial Lucas rule follows by
+extracting $x_1^n\cdots x_r^n$ in $(x_1+\cdots+x_r)^{rn}$.
+In detail for $n=ph+b$, $0\le b<p$, split off the $p$th power
+$(\sum x_i)^{rph}$. In the remaining degree $rb$, exponents
+congruent to $b$ modulo $p$ must all equal $b$. This also works
+when the corresponding coefficient vanishes modulo $p$.
+
+To exclude a rational monomial, take the largest index present,
+whose radius $r^{-r}$ is strictly smallest. By Stirling its
+coefficients after scaling by the radius are asymptotic to a
+positive constant times $n^{-(r-1)/2}$. For $r=3$ the divergence
+is logarithmic and no nonzero power has meromorphic behavior.
+For $r\ge4$ the limit is finite and positive, so a rational monomial
+would give a holomorphic root at the radius, contrary to Pringsheim.
+All other factors are regular and positive there.
+Lemma~\ref{lucas} and Theorem~\ref{degreebound} finish the proof.
+\end{proof}
+
+For $r=6,\ldots,5+q$ this improves the exponent $q/2$ in the
+bound for the univariate sum used in the proof of
+\cite[Theorem 1.5]{AB} to the optimal exponent $q$. In the
+complete-diagonal convention with $R=5+q$ variables the input
+for that sum is
+\[
+           \sum_{r=6}^{R}
+             \frac{1}{1-x_1-\cdots-x_r}
+             \prod_{j=r+1}^{R}\frac{1}{1-x_j}.
+\]
+The padding matters. A summand missing a variable contributes only
+its constant term to the full diagonal. The comparison here is to
+the univariate sum specified in that proof. The degree argument
+uses simultaneous Taylor reduction at one center, with no reduction
+of analytic continuation constants.
+
+\begin{thebibliography}{99}
+\bibitem{AB} B. Adamczewski and J. P. Bell,
+\href{https://smf.emath.fr/system/files/2017-08/ens_ann-sc_46_963-1004.pdf}{Diagonalization and rationalization of algebraic Laurent series},
+Ann. Sci. \'Ec. Norm. Sup\'er. 46 (2013), 963--1004, Theorem 1.5 and \S8.
+\bibitem{ABD} B. Adamczewski, J. P. Bell and \'E. Delaygue,
+\href{https://arxiv.org/abs/1603.04187v1}{Algebraic independence of $G$-functions and congruences \textquotedblleft à la Lucas\textquotedblright}, Theorem 4.1 in the preprint.
+\bibitem{BSS} A. Bostan, B. Salvy and M. F. Singer, \href{https://arxiv.org/abs/2504.16697v2}{On deciding transcendence of power series}, v2, Example 5, Conjecture 10 and Theorem 12.
+\bibitem{CFV} X. Caruso, F. F\"urnsinn and D. Vargas-Montoya, \href{https://arxiv.org/abs/2504.09429v2}{Galois groups of reductions modulo $p$ of $D$-finite series}, Lemma 2.1.4.
+\bibitem{Gutt} A. J. Guttmann, \href{https://arxiv.org/abs/1004.1435v1}{Lattice Green functions in all dimensions}, J. Phys. A 43 (2010), 305205.
+\bibitem{Straub} A. Straub, \href{https://arxiv.org/abs/1401.0854}{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra Number Theory 8 (2014), 1985--2008, Theorem 1.1.
+\end{thebibliography}
+\end{document}

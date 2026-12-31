@@ -19,7 +19,7 @@ The proof uses weight-one realization and the expansion of periods at a node. Th
 
 ## Related work
 
-- [M0044 · Logarithms at the origin and the number of variables of a rational diagonal](../../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md)
+- [M0044 · Logarithms, rational diagonals and algebraic independence of lattice Green functions](../../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md)
 - [M0040 · Frobenius shifts and dyadic rigidity in an Apéry-like recurrence](../../preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/README.md)
 
 ## Manuscript files

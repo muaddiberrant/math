@@ -1,8 +1,8 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
 \usepackage[margin=1.03in]{geometry}
-\usepackage[hidelinks,pdfauthor={},pdftitle={Logarithms at the origin and the number of variables of a rational diagonal}]{hyperref}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Logarithms, rational diagonals and algebraic independence of lattice Green functions}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -10,21 +10,45 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
 \newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Qa}{\overline{\mathbb Q}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\dd}{\mathrm d}
 \newcommand{\PP}{\mathbb P}
 \newcommand{\DD}{\operatorname{Diag}}
 \newcommand{\Gr}{\operatorname{Gr}}
 \newcommand{\im}{\operatorname{im}}
 \newcommand{\Lie}{\operatorname{Lie}}
 \setlength{\emergencystretch}{2em}
-\title[Logarithms and rational diagonals]{Logarithms at the origin and the number\\of variables of a rational diagonal}
-\date{30 December 2026}
-\thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Review was internal. No independent human peer review or claim of priority.}
+\title[Diagonals and lattice Green functions]{Logarithms, rational diagonals and algebraic\\independence of lattice Green functions}
+\date{30 December 2026 (revision 1)}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Internal AI review only. No independent human peer review or claim of priority. Section~\ref{valuejoint} assumes the stated period bound and descent.}
 \begin{document}
 \begin{abstract}
-We propose that for every nonrational diagonal of a rational function over a subfield of $\C$ the minimum number of rational variables equals two plus the largest logarithm exponent at zero. The proposed upper bound passes from a small torus class to a low-dimensional residue using the limit weight grading and the theorem of the fixed part. The argument allows a period quotient that need not be a quotient of variations of mixed Hodge structure. The finite local monodromy case would give algebraicity for rational diagonals. Separately we give a three-variable example of orthogonal type with irreducible denominator and irreducible minimal equation.
+For a nonrational diagonal of a rational function we propose that
+the fewest variables required equal two plus the largest logarithm
+exponent of its minimal equation at zero. The action on the lowest
+limit weight also gives a separation theorem for fields of functions.
+We apply it to Andr\'e's algebraicity conjecture under a hypothesis
+on algebraic extensions and primitives over the differential field
+of Taylor diagonals.
+
+We propose joint algebraic independence of normalized simple cubic,
+body-centred cubic and diamond lattice Green functions, the Ap\'ery
+series and their translates, omitting one duplicate. At the origin,
+Lucas congruences and interior singularities give a separate proof.
+For a fixed list of $q$ distinct standard series the degree of their
+sum modulo $p$ grows as $p^q$ up to constant factors. For six series
+we deduce from Chudnovsky's theorem that the value and first derivative
+at a positive algebraic argument inside the convergence disk are
+algebraically independent. Joint results for values on different
+elliptic curves use an additional period hypothesis.
 \end{abstract}
 \maketitle
 \raggedbottom
+\setcounter{tocdepth}{1}
+\tableofcontents
 
 \section{Statement and conventions}
 For a field $K\subset\C$ and $R$ rational over $K$, regular at the origin, write
@@ -43,6 +67,121 @@ This addresses the logarithm prediction of Hassani, Maillard and Zenine \cite[fo
 A rational diagonal is algebraic if its minimal differential equation has finite local monodromy at the expansion point. In that case all its monodromy is finite.
 \end{corollary}
 Indeed the algebraic assertion is the zero-logarithm case. An algebraic germ has finitely many continuations. Their span is the full solution space of its minimal equation by regular singular Riemann--Hilbert and minimality. This concerns the diagonal case of the prediction in \cite[Conjectures 1.3.6 and 5.1.2]{LL}. For example a rational-coefficient diagonal over $\Q$ has coefficients in $\Z[1/D]$ for some integer $D$ by clearing denominators in its input. Finite local monodromy of any Fuchsian annihilator implies the same for the minimal equation by taking a solution subspace. The existence of a rational diagonal presentation of an arbitrary globally bounded $D$-finite series is not assumed or proved.
+
+\subsection{Two further questions}
+Does adjoining a diagonal help to express a solution of a different
+equation which has no logarithms at zero? Can one detect all the
+algebraic relations between families of return probabilities, even
+when their radii of convergence coincide? We give proposed answers
+using the action on the \emph{whole} lowest limit weight.
+
+Work with germs on a sector at zero and make consistent choices of
+continuation. Write $A$ for the algebraic closure of $\C(t)$ in
+convergent Puiseux germs there and $\mathcal D$ for the differential
+field over $A$ generated by the Taylor germs of all rational
+diagonals over $\C$. Thus the starting branches are specified.
+In particular we do not adjoin all their continuations.
+
+\begin{theorem}[Separation]\label{separate}
+Let $E$ be the field over $A$ generated by solutions of linear
+differential equations over $\C(t)$ with finite local monodromy at
+zero on their full solution spaces. Then $\mathcal D$ and $E$ are
+linearly disjoint over $A$. The same conclusion holds on adjoining
+to $E$ all single-valued meromorphic functions on the plane and all
+iterated integrals of algebraic differentials.
+\end{theorem}
+
+Here linear disjointness means that every finite list from one field
+linearly independent over $A$ remains so over the other. In particular
+an algebraically independent list of diagonals stays algebraically
+independent over the indicated coefficient field. The finite-order
+condition concerns only one point. The other systems may have large
+global monodromy. A log-free Taylor solution taken alone would impose
+too little, as the series $L$ of Section~\ref{parity} shows.
+
+\begin{theorem}[Algebraic extensions and integration]\label{tower}
+Let $f\in\Q[[t]]$ be globally bounded and $D$-finite. Suppose that
+its minimal homogeneous equation has a logarithm-free fundamental
+system at zero. If $f$ belongs to a finite tower over $\mathcal D$
+in which each step adjoins an algebraic element or a primitive of an
+element of the preceding field, then $f$ is algebraic over $\Q(t)$.
+\end{theorem}
+
+A primitive means $y$ with $y'$ in the preceding field. Arbitrary
+interleavings are allowed. The tower is taken in a common differential
+overfield with constants $\C$ containing the local solutions, as for
+analytic germs. We use global boundedness in the sense of positive
+radius and $a f(bt)\in\Z[[t]]$ for nonzero integers $a,b$.
+This gives a sufficient condition in Andr\'e's conjecture
+\cite[Conjecture 10(3)]{BSS}. For an algebraic extension of
+$\mathcal D$ alone, separation already suffices once finite local
+monodromy is known. The tower hypothesis in Theorem~\ref{tower}
+has not been deduced from global boundedness.
+
+\begin{theorem}[Return probabilities at different centers]\label{headline}
+For $n\ge0$ put $b_n=4^{-n}\binom{2n}{n}$ and
+\[
+ p_{m,n}=m^{-2n}\!\sum_{k_1+\cdots+k_m=n}
+          \binom{n}{k_1,\ldots,k_m}^{\!2}.
+\]
+Consider the ordinary generating functions in $t$ of the following
+sequences, with $n$ indexing the coefficient.
+\[
+\begin{array}{lll}
+ B_d & b_n^d & d\ge2,\\
+ S_d & b_n p_{d,n} & d\ge3,\\
+ D_d & p_{d+1,n} & d\ge2,\\
+ \mathcal A & \displaystyle\sum_{j=0}^n
+           \binom{n}{j}^2\binom{n+j}{j}^2 & \text{(Ap\'ery).}
+\end{array}
+\]
+For every complex center $a$, take this whole list at $t-a$.
+The union over all centers is algebraically independent over the
+field of single-valued meromorphic functions on $\C$, even after
+adjoining algebraic functions and iterated integrals of algebraic
+differentials. Each assertion concerns a finite sublist. At a given
+center continue the Taylor germs together along one path to a common
+comparison point. The paths for different centers may differ.
+\end{theorem}
+
+The first three rows are the body-centred cubic, simple cubic and
+diamond Green functions in dimension $d$, with $t$ counting pairs
+of steps and coefficients normalized to be return probabilities
+\cite[\S\S2.1--2.4]{Gutt}. This normalization puts \emph{all} their
+dominant positive singularities at 1. We omit $S_2=B_2$. Any of the
+first three rows may be replaced entry by entry by the first-return
+series $1-1/F$ of the corresponding walk, by the renewal identity
+and birationality. One cannot include both versions of an entry.
+Theorem~\ref{headline} concerns functions. Specializing their
+arguments can introduce algebraic relations, as in \eqref{identity} below.
+
+Section~\ref{degree} gives an arithmetic application. At the
+origin, for any fixed $q$ distinct series in Theorem~\ref{headline},
+the reduction of their sum has algebraic degree of order $p^q$
+over $\mathbb F_p(t)$ for all sufficiently large primes $p$.
+This exponent is best possible because each individual field degree
+is at most $p-1$.
+
+Sections~\ref{orbit}--\ref{walks} prove Theorems~\ref{separate}--\ref{headline}. They use the
+local torus calculation and fixed part from Sections~2--3. They do
+not require the proposed minimum in Theorem~\ref{main}, the spanning
+of limit weights by tori, or any conjecture on global boundedness.
+In particular Section~\ref{walks} proves the common-center assertion
+over $\C(t)$ independently of the Hodge arguments. The step from
+one center to arbitrary centers uses Theorem~\ref{separate}.
+
+\subsection{From functions to values}
+Sections~\ref{values}--\ref{valueindividual} treat the values of
+$B_2,B_3,D_2,D_3,S_3$ and $\mathcal A$ by explicit elliptic
+substitutions. Each value and its derivative form an independent
+pair at the arguments of Theorem~\ref{pair}. In contrast, at the
+respective convergence boundaries,
+\[
+      6\mathcal A(17-12\sqrt2)=(3+2\sqrt2)S_3(1).
+\]
+Theorem~\ref{joint} describes joint relations under the additional
+hypothesis of Section~\ref{valuejoint}. The individual result and
+the boundary identity are independent of that hypothesis.
 
 \section{Two filtrations and one grading}
 Work on a smooth complex algebraic curve with a distinguished puncture. All variations below are graded-polarizable admissible rational variations of mixed Hodge structure of geometric origin with integral lattice modulo torsion, or subquotients thereof. We shrink the open curve and make finite covers when needed. We make local monodromy unipotent and the Zariski closure $G$ of global monodromy connected by finite-index restriction. We write $H$ for the complexified limiting fibre, identified with a nearby fibre using a sector and a choice of parameter. Write $N$ for the logarithm of local monodromy, ignoring the constant $2\pi i$ in its Tate convention.
@@ -155,7 +294,7 @@ By the proposition it suffices to compute one local period in the indicated coor
 \]
 with nonnegative integers $b,c_j$ and $A$ regular at the point. In fact the logarithmic wedge is a generator there on the complement, and the only possible poles locally are along the displayed components. Indeed the wedge trivializes top forms after inverting $s\prod y_j$ in the chart, and any additional nonzero function inverted on the generic base is locally a unit times a power of $s$. The representative and its identification with the class spread out after shrinking. The Taylor expansion of $A$ is algebraic over the coordinate field by \'etaleness and is convergent.
 
-Put $x_a=s/(x_1\cdots x_{a-1})$. Integrating first in the $y$ circles takes the fixed coefficient $[y^c]A$; this is algebraic by differentiation and specialization. Integration in the other circles selects exactly the equal exponents of the $a$ vertical coordinates. Apart from $(2\pi i)^k$ and orientation the period is therefore $s^{-b}\DD([y^c]A)(s)$, and $a\le n+1$. One may take all vertical radii equal to $|s|^{1/a}$, with small fixed horizontal radii in a common polydisc. This is the higher-dimensional version of the period at a node in \cite[\S7]{Jordan}.
+Put $x_a=s/(x_1\cdots x_{a-1})$. Integrating first in the $y$ circles takes the fixed coefficient $[y^c]A$. This is algebraic by differentiation and specialization. Integration in the other circles selects exactly the equal exponents of the $a$ vertical coordinates. Apart from $(2\pi i)^k$ and orientation the period is therefore $s^{-b}\DD([y^c]A)(s)$, and $a\le n+1$. One may take all vertical radii equal to $|s|^{1/a}$, with small fixed horizontal radii in a common polydisc. This is the higher-dimensional version of the period at a node in \cite[\S7]{Jordan}.
 
 Use extra factors $(1-x_i)^{-1}$ to bring every term to $n+1$ variables. Taking a common Laurent shift amounts to multiplication by powers of the product of all variables. The sum still has algebraic input, as required.
 \end{proof}
@@ -219,7 +358,7 @@ where the subscript denotes rising factorial. Thus the diagonal is
 The result is an existence statement and gives no bound on the degrees of the new presentation. It requires an ordinary rational diagonal to start with. A formal integral solution of a differential equation is not known in general to come with the limiting Tate class used in the proof. We obtain no such assertion from the arithmetic of its coefficients alone. The use of both filtrations in Proposition~\ref{mixed} is essential. In particular, a cycle invariant under local monodromy need not belong to the smallest possible limit weight.
 
 \section{Variable count and the symmetry type}\label{parity}
-There is a separate prediction in \cite[formula (4)]{HMZ} that the parity of the smallest variable count distinguishes orthogonal from symplectic type. The following example has a three-variable rational presentation with absolutely irreducible denominator. Its minimal operator has order four, is irreducible and has orthogonal type. We use the full differential Galois group; its identity component on this solution space acts reducibly.
+There is a separate prediction in \cite[formula (4)]{HMZ} that the parity of the smallest variable count distinguishes orthogonal from symplectic type. The following example has a three-variable rational presentation with absolutely irreducible denominator. Its minimal operator has order four, is irreducible and has orthogonal type. We use the full differential Galois group. Its identity component on this solution space acts reducibly.
 
 \subsection{A finite factor}
 Take
@@ -283,19 +422,1396 @@ Here $k_+(3/4)=1$. A turn about zero acts by $\operatorname{diag}(i,-i)$ on the 
 \subsection{A sufficient multiplicity condition}
 A useful distinction is the multiplicity of the largest block. An invariant nondegenerate alternating form on a unipotent representation forces odd-sized blocks to occur with even multiplicity, and a symmetric one forces this of even-sized blocks. For a largest block size $d$ this follows immediately by taking the form $(x,y)\mapsto B(x,N^{d-1}y)$ on the quotient by $\ker N^{d-1}$, where $N$ is the logarithm of the unipotent and is skew-adjoint for $B$. The induced form is nondegenerate and its symmetry sign is the original sign times $(-1)^{d-1}$. Hence odd multiplicity of the largest block forces the predicted parity. The example has even multiplicity.
 
+\section{The orbit of the lowest limit weight}\label{orbit}
+
+Take a finite direct sum $H$ of the homology variations used for
+diagonals, twisting the summand in degree $k$ by $(-k)$. The limit
+Hodge indices are now nonnegative. Indeed $F^{k+1}=0$ on cohomology,
+and the bound persists in the limit and on all its pure graded pieces.
+Consequently
+\[
+             M_{-1}H=0,\qquad U=M_0H\ \text{has type }(0,0).
+\]
+All the chosen torus classes, with the twists understood, belong to
+$U$. Twists only change constant normalizations of their periods.
+Use one connected finite cover as in Section~2 and one choice of
+puncture over zero. Let $G$ denote the connected algebraic monodromy
+of this \emph{direct sum}. All groups are viewed over $\C$ for the
+orbit statements, with their rational structures retained where
+specified.
+
+Let $K$ be the closed normal subgroup of $G$ generated by $\exp(zN)$
+for $z\in\C$. It is connected since it is generated in the Zariski topology by connected subgroups. Write $K^{(0)}=K$,
+$K^{(i+1)}=\overline{[K^{(i)},K^{(i)}]}$ with Zariski closure.
+These groups are connected and normal in $G$.
+
+\begin{proposition}\label{orbitprop}
+For every $i\ge0$ and every tuple $\boldsymbol u$ of vectors in $U$,
+\[
+                  K^{(i)}\boldsymbol u=G\boldsymbol u .
+\]
+The action on a tuple uses the same group element on all coordinates.
+\end{proposition}
+
+A statement about coinvariants alone would leave open the possibility
+of nonlinear relations on the smaller orbit. We prove the
+orbit assertion by looking at the weight filtration on $\Lie G$.
+
+\subsection{Two facts about the adjoint representation}
+Write $\mathfrak g=\Lie G$ and give it the filtration induced from
+$\operatorname{End}H$, so that $W_j$ consists of maps sending
+$W_a$ into $W_{a+j}$ for every $a$. In particular
+$W_0\mathfrak g=\mathfrak g$. On $V=\bigoplus_a\Gr^W_a H$ the image
+of $\mathfrak g$ is
+\[
+            \mathfrak r=\Gr^W_0\mathfrak g
+             \ \subset\ \bigoplus_a\operatorname{End}(\Gr^W_a H).
+\]
+It is semisimple over $\Q$. Indeed the image on $V$ is reductive
+by semisimplicity of the pure graded systems, and has no torus
+quotient by Deligne \cite[Corollaries 4.2.8--4.2.9]{Del}. One can
+apply 4.2.9(b) separately to the geometric cohomologies on the
+cover, passing to their duals and graded images. The connected
+reductive image on the sum projects onto the semisimple graded
+images, so its connected center is trivial.
+
+We will use the pure variation of weight zero on $\mathfrak r$ and
+on each rational simple ideal. To see it directly, the fixed-part
+argument of Lemma~\ref{normal} at each smooth fibre shows that the
+Hodge action there normalizes the algebraic monodromy on $V$.
+Indeed apply the same tensor-line argument to $V$, with its split
+pure weights. Conjugation thus preserves $\mathfrak r$. The Hodge
+torus is connected and cannot permute its finitely many complex
+simple ideals nontrivially. The connected monodromy group likewise
+preserves them. Each rational simple ideal is therefore a flat
+subspace which is a Hodge substructure at every point, hence a
+subvariation. The Hodge ranks are locally constant by continuity of
+the Hodge projectors. These variations inherit polarizations and
+lattices by restriction. At the limit, the inclusion and the action
+on each $\Gr^W_a H$ are morphisms of mixed Hodge structures.
+
+Write $\bar N$ for the image of $N$ in $\mathfrak r$, and decompose
+over $\Q$ as
+\[
+ \mathfrak r=\mathfrak s\oplus\mathfrak c,\qquad
+ \mathfrak s=\text{the ideal generated by }\bar N,
+\]
+where $\mathfrak c$ is the sum of the remaining simple ideals.
+The ideal generated over $\C$ is the complexification of the one
+over $\Q$, by the description in terms of repeated brackets.
+The image of $\Lie K$ is $\mathfrak s$. Indeed the connected
+normal subgroup generated in the graded image projects trivially
+to the adjoint group of $\mathfrak c$, and its Lie algebra contains
+$\bar N$. The image stays $\mathfrak s$ for every derived subgroup
+since $\mathfrak s$ is perfect.
+
+\begin{lemma}\label{invisible}
+The ideal $\mathfrak c$ acts trivially on
+$\bigoplus_a M_0\Gr^W_a H$.
+\end{lemma}
+\begin{proof}
+Let $\mathfrak l$ be a rational simple ideal of $\mathfrak c$.
+Its adjoint local logarithm is zero since $[\bar N,\mathfrak l]=0$.
+Its limit is therefore pure of weight zero. Its action on the
+displayed space is a morphism of rational Hodge structures to the
+endomorphisms of a space of type $(0,0)$. This follows by restricting
+the limit action to the lowest weight, using $M_{-1}=0$.
+If nonzero, the action is injective by rational simplicity. Thus
+$\mathfrak l$ itself would have type $(0,0)$ at the limit. Its Hodge
+numbers persist, so this would hold on the smooth fibres as well.
+The polarization would be definite and the integral monodromy finite.
+Connectedness would then give trivial adjoint action on
+$\mathfrak l$, contrary to $[\mathfrak l,\mathfrak l]=\mathfrak l$.
+The use of rational ideals here is important for the lattice argument.
+\end{proof}
+
+\subsection{Removing the positive degrees}
+\begin{proof}[Proof of Proposition~\ref{orbitprop}]
+Put $P=K^{(i)}$, $\mathfrak p=\Lie P$ and
+$\mathfrak q=\mathfrak g/\mathfrak p$. The grading $\tau$ of
+Lemma~\ref{normal} normalizes $P$, since it scales $N$ and normalizes
+$G$. It preserves $W$, and hence splits the induced $M$ on all
+these spaces and their $W$-graded pieces. On $\operatorname{End}H$
+the local logarithm is $\operatorname{ad}N$.
+
+On $\Gr^W_j\mathfrak q$ the induced $M$ is the monodromy filtration
+centered at $j$. Indeed this is a global representation subquotient
+of
+\[
+  \Gr^W_j\operatorname{End}H=
+  \bigoplus_a\operatorname{Hom}(\Gr^W_a H,\Gr^W_{a+j}H).
+\]
+It splits as a representation there, hence also for the logarithm.
+The induced filtrations can be taken in this order because the
+subspaces, quotient kernels and $W$ steps respect $\tau$, exactly
+as in Lemma~\ref{lower}. The displayed tensor variation is pure of
+weight $j$.
+
+Now choose $X\in\mathfrak p$ lifting $\bar N$, possible by the
+graded image calculation. On $\mathfrak q$ the bracket with $N$
+equals the bracket with $N-X\in W_{-1}\mathfrak g$, which strictly
+lowers $W$. Thus the logarithm vanishes on each $\Gr^W_j\mathfrak q$.
+Its only possible $\tau$-degree is $j$. Consequently $\mathfrak q$
+has no positive degrees and its degree-zero part maps isomorphically
+as a Lie algebra to
+\[
+          \Gr^W_0\mathfrak q=\mathfrak r/\mathfrak s
+                       \simeq\mathfrak c .
+\]
+
+Negative-degree lifts annihilate $U$. For degree zero write
+$\mathfrak g_0,\mathfrak p_0$ for the corresponding eigenspaces,
+and let $\rho$ be restriction of degree-zero operators to $U$.
+Consider the surjection
+\[
+  \mathfrak c\simeq\mathfrak g_0/\mathfrak p_0
+       \longrightarrow \rho(\mathfrak g_0)/\rho(\mathfrak p_0).
+\]
+Each class on the left has a degree-zero lift with graded action in
+$\mathfrak c$ alone. In fact $\mathfrak c$ has degree zero by its
+trivial local logarithm, and $\mathfrak g\to\mathfrak r$ is a
+graded surjection. Such a lift acts on $U$ by strictly lowering $W$,
+by Lemma~\ref{invisible} and
+$\Gr^W_a U=M_0\Gr^W_a H$. The target is therefore a quotient of
+the subalgebra of $\rho(\mathfrak g_0)$ strictly lowering $W$ on $U$.
+It is nilpotent and also a quotient of a semisimple algebra, hence zero.
+
+We have proved
+$\mathfrak g=\mathfrak p+\{Y\in\mathfrak g:YU=0\}$.
+The product of $P$ and the pointwise stabilizer of $U$ in $G$
+is a subgroup by normality. The differential of multiplication is
+surjective there at the identity, so the product is open in the
+complex Lie group $G$ and equals $G$ by connectedness. This proves
+the assertion simultaneously for all the vectors.
+\end{proof}
+
+\section{Relations over a larger coefficient field}\label{relations}
+
+\subsection{From loops to the full orbit}
+\begin{proof}[Proof of Theorem~\ref{separate}]
+Everything is finite in a proposed linear relation. Take a common
+punctured algebraic curve on which all the systems involved are
+nonsingular. Make a connected finite cover on which the simultaneous
+geometric monodromy is Zariski dense in its identity component $G$,
+the local geometric operator over zero is unipotent, and the finitely
+many algebraic coefficients and algebraic differentials in use are
+single-valued. Remove their poles as needed. Take further ramification
+so that the chosen local loop $T$ acts identically on all the auxiliary
+solution systems with finite local monodromy. The latter conclusion
+holds on the full spaces, so that every conjugate of $T$ acts
+identically there as well. Further finite covers retain density in
+$G$. We can equally use finite-index subgroups and the corresponding
+compactified covering curves.
+
+Let $\Delta$ be the normal subgroup generated by this loop in the
+fundamental group of the cover. Its image on $H$ has Zariski closure
+$K$. Indeed the closure is normal by density and contains the
+one-parameter group obtained by taking the closure of the integral
+powers of $\exp N$. Conversely all conjugates lie in $K$.
+The image of the $i$th abstract derived group of $\Delta$ is dense in
+$K^{(i)}$, by the commutator morphism and induction.
+
+On the span of all subwords of the finitely many iterated integrals,
+continuation acts by triangular matrices with ones on the diagonal.
+To see this, concatenate a loop with the integration path and split
+the ordered integration simplex at the join. Apart from the original
+integral each term is a constant times a shorter integral. Thus for
+some finite $i$ the $i$th derived group of $\Delta$ fixes every
+coefficient in use. Meromorphic single-valued functions require no
+restriction on the loops. Poles are allowed in continuation as
+meromorphic germs.
+
+Suppose $d_1,\ldots,d_m\in\mathcal D$ are independent over $A$.
+In a putative relation $\sum_j e_jd_j=0$ over the indicated enlarged
+field, clear the denominators of the $d_j$ by a common multiplier.
+This preserves independence. We may now assume they are polynomials
+in finitely many diagonals and their derivatives with coefficients
+algebraic on the cover. They are polynomial expressions in periods
+of a tuple of torus vectors $\boldsymbol u$ as above. Differentiation
+acts on the de Rham section by the connection, leaving the flat
+vector unchanged.
+
+For $g\in G$ denote by $d_j[g]$ the expression obtained by using
+$g\boldsymbol u$ instead. This depends polynomially on matrix entries
+with coefficients in germs. Continuing the relation along the derived
+group just chosen gives
+\[
+                   \sum_j e_j d_j[g]=0
+                  \qquad (g\in K^{(i)})
+\]
+by density. For example one can expand the finitely many coefficient
+germs in a basis of their complex span. Proposition~\ref{orbitprop}
+extends the identity to \emph{every} $g\in G$, keeping the coefficients
+$e_j$ fixed.
+
+\subsection*{Rank of the continued rows}
+Take the matrix whose rows are the continuations of $(d_1,\ldots,d_m)$
+along loops of the cover. It has rank $m$ over the field of meromorphic
+germs at the base point. Otherwise choose a maximal independent set
+of columns and express a remaining column in terms of these. This
+uses a finite nonzero minor, and the coefficients are unique for the
+whole row set. Continuing them around a loop permutes the rows, so
+uniqueness makes the coefficients single-valued on the cover.
+
+They extend meromorphically across each missing point. Indeed the
+minor ratios involve only regular singular geometric periods,
+derivatives and algebraic functions. In a local coordinate $s$ after
+finite ramification they belong to $\C(\!\{s\}\!)(\log s)$, where
+$\C(\!\{s\}\!)$ denotes convergent Laurent germs with finite pole
+order. Invariance under translation of $\log s$ by $2\pi i$ eliminates
+this variable from a rational expression. This uses the transcendence
+of $\log s$ over meromorphic germs, also immediate from translation.
+Descent through the finite local ramification preserves meromorphy.
+The compactified cover is algebraic, so the coefficients are algebraic
+over $\C(t)$. The identity row now contradicts independence over $A$.
+Thus the matrix has full rank. The identity with the $e_j$ held fixed
+annihilates every row, forcing $e_j=0$ for all $j$.
+\end{proof}
+
+\begin{corollary}\label{shifts}
+Suppose an algebraically independent list of Taylor diagonals over
+$\C(t)$ is given at each of finitely many distinct centers.
+Assume the centers can be ordered so that at each center every
+later list has finite local monodromy on its entire continuation
+span. Then the lists together are algebraically independent over
+the meromorphic and iterated-integral coefficient field of
+Theorem~\ref{headline}.
+\end{corollary}
+\begin{proof}
+Continue a proposed relation back to the first center along the
+reverse of its chosen path. The later branches are solutions of
+regular singular equations with finite local monodromy there.
+Indeed one may take the equation of the continuation span by regular
+singular Riemann--Hilbert. Alternatively the proof above only needs
+the action on all continuations. The monomials of the first list are
+independent over the algebraic closure of $\C(t)$, since extending by
+algebraic scalars preserves algebraic independence. Separation
+makes all the coefficient expressions in the later lists zero.
+Continue back and repeat.
+\end{proof}
+
+\subsection{Why the starting branch matters}
+Put $E_2=B_2$, $C(y)=(1-y)^{-1/2}$ and $C_j=[y^j]C(y)$. The
+rational diagonal
+\[
+ F(t)=\DD_{a,b,u,v,w}
+ \frac{1}{
+ (1-a(1+bw/2)(1+u)^2(1+v)^2/16)
+ (1-2auv)(1-b(1+w)^2/4)}
+\]
+exhibits a failure if one adjoins arbitrary continuations of the
+diagonals. Expanding the three geometric factors and equating the
+degrees of $a,u,v$ and then $b,w$ gives
+\[
+ F(t)=\DD_{x,y}\frac{E_2(x(1+y/2))C(y)}{1-2x}
+  =\sum_{j\ge0} C_j t^j[x^j]\frac{E_2(x+t/2)}{1-2x}.
+\]
+Subtracting $E_2((1+t)/2)$ from the numerator in the sum makes
+the pole at $x=1/2$ removable. The resulting quotient is holomorphic
+for $|t|\le 3/5$, $|x|\le2/3$, since $2/3+3/10<1$. By Cauchy's
+estimate the resulting sum $J(t)$ is holomorphic on $|t|<3/5$.
+Thus
+\[
+           F(t)=C(2t) E_2((1+t)/2)+J(t).
+\]
+One turn about $1/2$ changes $F$ by $-2C(2t)E_2((1+t)/2)$. The
+shifted elliptic integral $E_2((1+t)/2)$ lies in the coefficient
+field $E$ because its Gauss equation is ordinary at $t=0$.
+It is transcendental since $b_n^2\sim1/(\pi n)$ gives logarithmic
+divergence of $E_2$ at 1. Thus a field containing the two branches
+of $F$ and $A$ actually intersects $E$ outside $A$. In particular
+the two branches are algebraically independent over $A$ by
+Theorem~\ref{separate} once $F$ is known transcendental. The
+displayed difference proves this last point since branches of an
+algebraic function would have algebraic difference.
+
+\section{An arithmetic consequence of separation}\label{arithmetic}
+
+We recall a consequence of Andr\'e's theorem on primitives
+\cite[p.~149]{AGF}, also discussed in \cite[Remark 4.6]{FY}.
+If a Laurent series over a number field is globally bounded after
+removing its principal part, and its derivative is algebraic, then
+the series is algebraic. Subtract the principal part and the constant.
+For the remaining series $H\in sK[[s]]$, take $a,b$ such that
+$aH(bs)\in\mathcal O_K[[s]]$. For a trace-dual basis $\beta_i$
+over $\Q$, take $c>0$ clearing its denominators. Then
+$ac\operatorname{Tr}_{K/\Q}(\beta_i H(bs))$ has integral coefficients.
+Each trace derivative is a sum of algebraic conjugates and is
+algebraic over $\Q(s)$. Its primitive converges and a nonpolynomial
+integral trace has finite radius. Apply the rational coefficient
+theorem to these traces and recombine by trace duality. We only use this for series built from a rational globally
+bounded series, its derivatives and algebraic Puiseux germs over
+$\overline{\Q}$. After a fixed power substitution and clearing finite
+principal parts these have a common dilation by Eisenstein's theorem.
+
+\begin{lemma}\label{torusPV}
+Let $P/F$ be a Picard--Vessiot field with algebraically closed
+constants $\C$, and $F=F_0\subset\cdots\subset F_h$ a tower of
+algebraic adjunctions and primitives in a common differential field
+with the same constants. Then every algebraic torus of
+$\operatorname{Gal}(P/F)$ is contained in the restriction of
+$\operatorname{Gal}(PF_h/F_h)$.
+\end{lemma}
+\begin{proof}
+At each stage the compositum remains Picard--Vessiot over the
+new base, using the same fundamental matrix. Its group identifies
+by restriction with a closed subgroup of the preceding one.
+An algebraic adjunction preserves dimension by the transcendence
+degree formula, hence preserves the identity component.
+For a primitive $y$ over the current base $B$, the extension
+$B(y)/B$ is Picard--Vessiot with group contained in the additive
+group. The joint group of $PB(y)/B$ projects onto the current group
+and the additive group image. The kernel of the second projection
+maps onto the new subgroup of the current group. Thus the new
+subgroup is normal with quotient an algebraic quotient of a subgroup
+of the additive group. Every torus maps trivially to that quotient.
+Induction proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tower}]
+The zero series is immediate. Let $L_f$ be the minimal operator over
+$\Q(t)$, also minimal over $\C(t)$ by linear algebra on a relation
+of bounded degrees. By the Andr\'e--Chudnovsky--Katz theorem for
+$G$-functions \cite[\S2.5]{BSS} it is regular singular with rational
+exponents. The no-logarithm hypothesis therefore gives finite local
+monodromy. For its Picard--Vessiot field $P$ over $\C(t)$, the
+field $PA$ lies in $E$ of Theorem~\ref{separate}, since for the
+full solution space $V$ each $\partial^j V$ is Galois-stable.
+Its monic Wronskian operator descends to $\C(t)$, has that space
+as its full solution space and has local monodromy a quotient of
+the given one. Zero derivative spaces can be omitted. In particular
+\[
+ \operatorname{Gal}(P\mathcal D/\mathcal D)
+     =\operatorname{Gal}(PA/A)
+     \simeq\operatorname{Gal}(P/\C(t))^\circ .
+\]
+The first equality follows by extending automorphisms through the
+injective tensor product of the two fields. The second is the
+standard connected-component theorem of Picard--Vessiot theory
+\cite{PV}, since $A$ is an algebraic closure of the base field.
+
+Apply Lemma~\ref{torusPV} over $\mathcal D$. Every torus of the
+identity component fixes $f$, as $f$ belongs to the final tower
+field. All its conjugate tori under the full original group are
+again in the identity component. Hence each torus fixes the entire
+orbit of $f$ under the full group. That orbit spans the solution
+space by minimality, as the monic Wronskian operator of a smaller
+invariant span would descend to $\C(t)$. The representation on the
+solution space is faithful. A connected linear algebraic group with
+no nontrivial torus is unipotent, by the reductive quotient and Levi
+decomposition.
+
+Over $A$ the companion system $Y'=CY$ therefore admits an algebraic
+gauge $Z=BY$ in which $Z'=RZ$ with $R$ strictly lower triangular.
+Indeed the unipotent group has a complete invariant flag with trivial
+one-dimensional quotients. Descend this flag to differential modules
+over $A$, choose horizontal generators of the trivial quotients and
+lift a basis, reversing the order if necessary. This is the flag
+correspondence of Picard--Vessiot theory.
+
+We explain why this gauge can be taken over
+$\overline{\Q(t)}$. Put its entries and the inverse determinant in
+one finite extension of $\C(t)$ with primitive element $v$ and monic
+separable defining polynomial $q$. Represent the entries by
+polynomials in $v$ of degree less than $\deg q$ with rational-function
+coefficients in $t$. The equations
+\[
+       B'+BC=RB,\qquad (\det B)w=1
+\]
+and the zero entries of $R$ can be imposed modulo $q$, using
+$v'=-q_t/q_v$ and including an inverse of $q_v$ modulo $q$. Bound
+all degrees by those of this one solution, clear the denominators
+and require them nonzero by retaining one nonzero coefficient of
+each with an inverse. This finite polynomial system over
+$\overline{\Q}$ has a complex point, hence an algebraic point.
+If $q$ now factors, take any field factor. The inverse equations
+preserve separability and invertibility.
+
+Use this gauge on the particular column
+$Y=(f,f',\ldots,f^{(\operatorname{ord}L_f-1)})^t$.
+After $t=s^e$ all entries of $Z$ are Laurent series over one number
+field, globally bounded after subtraction of principal parts.
+The first entry is constant. Successively the derivative with
+respect to $s$ of each next entry is algebraic by strict triangularity,
+including the factor $e s^{e-1}$. The primitive theorem makes that
+entry algebraic. Inverting the gauge proves algebraicity of $f$.
+Descent to $\Q(t)$ follows by linear algebra on a polynomial
+relation among the powers of $f$.
+\end{proof}
+
+For any counterexample to Andr\'e's conjecture the identity
+component of its differential Galois group would be non-unipotent,
+and the series would remain outside every such tower. This argument does not produce a tower for
+an arbitrary globally bounded solution. No condition is imposed on
+the denominators of the intermediate primitives in a given tower.
+
+\begin{corollary}
+On the promise of global boundedness and membership in such a tower,
+Algorithm 3 of \cite[Theorem 12]{BSS} gives the correct algebraicity
+decision in both directions.
+\end{corollary}
+\begin{proof}
+The algebraic verdict uses exactly the logarithm-free implication
+of Theorem~\ref{tower}. The transcendence verdict already follows
+from the local properties of algebraic functions and their minimal
+operators. This gives no procedure to certify tower membership.
+\end{proof}
+
+\section{Three lattice families and the Ap\'ery series}\label{walks}
+
+\subsection{A weighted statement}
+For $m\ge2$ and real $w_i>0$ with $\sum_{i=1}^m w_i=1$ put
+\[
+ P_n(w)=\sum_{|k|=n}\binom{n}{k_1,\ldots,k_m}^{\!2}\prod_i w_i^{2k_i},
+ \quad
+ S_w(t)=\sum_{n\ge0} b_n P_n(w)t^n,\qquad
+ D_w(t)=\sum_{n\ge0} P_n(w)t^n .
+\]
+We use $D_w$ for $m\ge3$ and $S_w$ for $m\ge2$, excluding
+$w=(1/2,1/2)$. Give these series the pairs
+\[
+              S_w:\ (m,\min_i w_i),\qquad
+              D_w:\ (m-1,\min_i w_i).
+\]
+The first coordinate is the dimension of the integral used below.
+
+\begin{theorem}\label{anisotropic}
+At each center one can replace the $S_d,D_d$ of
+Theorem~\ref{headline} by any list of $S_w,D_w$ whose indicated
+pairs are distinct within that center. The entries $B_d$ and
+$\mathcal A$ may be retained. The weights can be arbitrary
+positive reals subject to the stated conditions.
+\end{theorem}
+
+Taking equal weights gives the pairs $(d,1/d)$ and $(d,1/(d+1))$
+in the two rows. Thus Theorem~\ref{anisotropic} implies
+Theorem~\ref{headline}. Different pairs are a sufficient condition.
+For example one may take at the same center all the square-lattice
+walks with horizontal probabilities $0<w<1/2$ and vertical
+probabilities $1-w$, each split equally between opposite directions,
+along with the isotropic series $B_2$. This assertion also allows
+transcendental weights.
+
+\subsection{A reduction for arbitrary weights}
+We give a version of the Lucas argument of Adamczewski, Bell and
+Delaygue \cite[Theorem 4.1 in the preprint]{ABD}. We include the
+proof to allow parameters and relation coefficients in the same
+finitely generated ring, without an algebraicity assumption on either.
+
+\begin{lemma}\label{lucas}
+Let $F_1,\ldots,F_q\in 1+tR[[t]]$ for a finitely generated
+$\Z$-subalgebra $R\subset\C$. Suppose that under every map
+$R\to\mathbb F_p$ for sufficiently large $p$ their reductions satisfy
+\[
+       \bar F_i=A_i(t)\bar F_i^p,\qquad \deg A_i\le p-1 .
+\]
+If the series are algebraically dependent over $\C(t)$, a nontrivial
+Laurent monomial in them belongs to $\C(t)^\times$.
+\end{lemma}
+\begin{proof}
+Fix a relation $\sum_{\alpha\in I}c_\alpha(t)F^\alpha=0$ with
+distinct exponents and nonzero polynomial coefficients. Enlarge the
+ring by their coefficients and invert one nonzero coefficient of each
+$c_\alpha$. After a map to $\mathbb F_p$ as above, the series
+$\bar F_i$ generate a finite Galois extension of $\mathbb F_p(t)$
+since $\bar F_i^{p-1}=1/A_i$ and the roots of unity of order $p-1$
+are in the base. Each monomial is an eigenvector. Distinct characters
+give independent eigenspaces, so two different exponents have the
+same character. Their quotient $\bar F^{\alpha-\beta}$ is rational.
+Its height, the maximum of reduced numerator and denominator degrees,
+is at most $h=\max_{\alpha,\beta\in I}\sum_i|\alpha_i-\beta_i|$,
+by raising to the $(p-1)$st power.
+
+If no such quotient $Q=F^{\alpha-\beta}$ is rational of height at
+most $h$, for every distinct pair the coefficient columns of
+\[
+        1,t,\ldots,t^h,\ Q,tQ,\ldots,t^hQ
+\]
+are independent. Invert a nonzero maximal minor for each pair in
+the same enlarged ring. A map from this ring to a sufficiently large
+prime field now gives a contradiction. Such maps exist for arbitrarily
+large $p$. Take a closed point after tensoring with $\Q$, obtaining
+a map into a number field, and write the images of the finite generator
+list in $\Z[\alpha,1/c]$ for an integral primitive element $\alpha$
+and a nonzero integer $c$. Infinitely many primes admit a root of its
+minimal polynomial modulo $p$. Indeed a nonconstant integer polynomial
+$P$ takes values with infinitely many prime divisors, since for
+$P(a)\ne0$ and a proposed finite product $M$ of all such primes,
+$P(a+MP(a)n)/P(a)$ is integral, congruent to 1 modulo $M$ and
+unbounded. Avoid the primes dividing $c$ and specialize at a root.
+\end{proof}
+
+Here $P_n(w)$ is the constant term of $Q_w^n$, where
+\[
+          Q_w=\Big(\sum_i w_i x_i\Big)\Big(\sum_i w_i/x_i\Big).
+\]
+The exponents of every variable in $Q_w$ are in $[-1,1]$.
+For $n=ph+r$ with $0\le r<p$, reduction to a prime field gives
+$Q_w^n=Q_w(x^p)^h Q_w^r$. The only exponent vector of the second
+factor divisible by $p$ coordinatewise is zero, so
+$P_{ph+r}=P_hP_r$ in the residue field. The same reasoning works for
+$b_n$ using $(2+x+x^{-1})/4$. Termwise products preserve this
+property. Summation over $h,r$ gives the lemma's hypothesis.
+
+These functions are rational diagonals. For any such Laurent
+polynomial $Q$, the full diagonal of
+$(1-y x_1\cdots x_m Q)^{-1}$ has coefficients
+$\operatorname{CT}Q^n$, and we use disjoint variables for termwise
+products. With $m=2$ and equal weights, Vandermonde gives
+$P_n=b_n$, explaining the duplicate $S_2$.
+
+\subsection{The Ap\'ery row}
+We give details so that no minimality computation is needed.
+Write $a_n=[t^n]\mathcal A$. Straub's presentation \cite{Straub} is
+\[
+ \mathcal A=\DD\frac{1}{(1-x_1-x_2)(1-x_3-x_4)-x_1x_2x_3x_4}.
+\]
+Indeed the term of index $n-j$ in expansion in the product contributes
+the square of $[x^j y^j](1-x-y)^{-(n-j+1)}=
+\binom nj\binom{n+j}j$. For a reciprocal of a polynomial $Q$ with
+constant term 1 and degree at most one in each variable, the identity
+$Q^{-1}=Q^{p-1}/Q(x^p)$ over $\mathbb F_p$ gives the same Lucas
+rule by taking the diagonal, as all exponents of the numerator are
+between 0 and $p-1$.
+
+Recall the recurrence \cite[Example 5]{BSS}
+\[
+ (n+1)^3a_{n+1}-(2n+1)(17n^2+17n+5)a_n+n^3a_{n-1}=0 .
+\]
+For a direct check let $u(n,j)=\binom nj^2\binom{n+j}j^2$,
+vanishing for $j>n$, and $p_n(j)=4(2n+1)(j(2j+1)-(2n+1)^2)$.
+For $n\ge1$ replace each $a$ by the corresponding $u$ at index
+$j$. The left side equals
+\[
+              p_n(j)u(n,j)-p_n(j-1)u(n,j-1)
+\]
+with the negative-index term zero. For $0\le j\le n$, divide by
+$u(n,j)$ and use the three ratios
+$(n+j+1)^2/(n-j+1)^2$, $(n-j)^2/(n+j)^2$ and
+$j^4/((n-j+1)^2(n+j)^2)$, respectively, then clear denominators.
+At $j=n+1$ the equality is
+$(n+1)^3\binom{2n+2}{n+1}^2=-p_n(n)\binom{2n}n^2$.
+Summation and $a_1=5$ prove the recurrence. Its Euler operator has
+top coefficient $1-34t+t^2$, so the only possible nonzero finite
+singularities are positive.
+
+The radius $R$ of $\mathcal A$ is positive by the binomial bounds and
+less than 1 by the $j=n$ term. Also $\sum a_n R^n$ is finite. Here is
+a short derivation. The exponential rate of $u(n,j)$ at $x=j/n$ is
+$\exp(n\phi(x))$ with
+\[
+ \phi(x)=2((1+x)\log(1+x)-(1-x)\log(1-x)-2x\log x).
+\]
+The unique maximum is at $x_*=1/\sqrt2$ and $\phi''(x_*)<0$.
+On a fixed small closed neighborhood of $x_*$, Stirling bounds
+$u(n,j)$ above and below by positive constants times
+$n^{-2}\exp(n\phi(x))$. Off it the elementary factorial estimates
+$\log r!=r\log r-r+O(\log(n+2))$ for $0\le r\le2n$ give an
+exponential saving, using $0\log0=0$. Summing the Gaussian upper
+bound about the maximum and taking the nearest integer term for the
+lower exponential rate give $R=e^{-\phi(x_*)}$ and
+$a_nR^n=O(n^{-3/2})$.
+
+In a rational Laurent monomial as in Lemma~\ref{lucas}, the exponent
+of $\mathcal A$ is therefore zero. All the walk series are analytic
+and positive at $R$, as their coefficients are probabilities.
+The monomial has a finite nonzero limit there. A nonzero exponent
+would give a holomorphic root expressing $\mathcal A$ locally at $R$,
+contrary to Pringsheim's theorem.
+
+\subsection{Location of possible singularities on all branches}
+Write $\vartheta=t\,d/dt$. The equation
+$(\vartheta^d-t(\vartheta+1/2)^d)B_d=0$ follows from the coefficient
+ratio. For the two weighted families we prove that the only possible
+finite singularities away from zero belong to
+\[
+ \left\{\left(\sum_i\epsilon_i w_i\right)^{-2}:
+           \epsilon_i=\pm1,\ \sum_i\epsilon_i w_i\ne0\right\}.
+ \tag{*}\label{signed}
+\]
+Take independent uniform angles $\theta_i$ on the circle, write
+$c_i=\cos\theta_i$, $X=\sum_i w_i c_i$ and for a subset $J$ put
+$M_J(k)=\mathbb E[X^k\prod_{i\in J}c_i]$. The empty entry of
+$M(2n)$ is $b_n P_n(w)$ by expansion. Define
+\[
+ (Tv)_J=\sum_i w_i v_{J\triangle\{i\}},\quad
+ H(k)_{JJ}=\frac{k}{k+|J|}.
+\]
+For $k\ge1$, $M(k)=H(k)TM(k-1)$. In fact replacing $c_i^2$ by 1
+for $i\in J$ adds
+$w_i\mathbb E[(1-c_i^2)X^{k-1}\prod_{j\in J\setminus\{i\}}c_j]
+=M_J(k)/k$, by integrating the derivative of
+$\sin\theta_i\,X^k\prod_{j\in J\setminus\{i\}}c_j$.
+
+For $V_n=M(2n)$ or $M(2n)/b_n$ the step matrix from $V_{n-1}$ to
+$V_n$ is therefore $H(2n)TH(2n-1)T$ times 1 or $2n/(2n-1)$.
+Both tend to $T^2$. Clearing a monic common denominator gives
+$q(n)V_n=P(n)V_{n-1}$ with top coefficients $1,T^2$ at the same
+degree. For $V(t)=\sum V_nt^n$ the system
+\[
+         (q(\vartheta)I-tP(\vartheta+1))V=q(0)V_0
+\]
+has leading Euler matrix $I-tT^2$. The subset flips commute and
+their simultaneous characters give eigenvalues $\sum\epsilon_i w_i$
+for $T$. This proves \eqref{signed} on all branches. Control of
+the original Taylor branch alone would not suffice in
+Corollary~\ref{shifts}.
+
+\subsection{The first interior critical value}
+For a walk series $F$, write
+\[
+             F(t)=\mathbb E(1-tY)^{-1},\qquad
+             R_Y(z)=F(1/z)/z=\mathbb E(z-Y)^{-1}.
+\]
+The variables in the three rows are respectively
+\[
+     Y_B=\prod_{j=1}^d\cos^2\theta_j,\qquad
+     Y_S=X^2,\qquad
+     Y_D=\left|\sum_i w_i e^{i\theta_i}\right|^2.
+\]
+These identities follow by taking moments. For $Y_D$ remove the
+common rotation by fixing one angle at 0. The remaining angles are
+uniform on a torus of dimension $m-1$. Use the branch in
+$\operatorname{Im}z>0$ reached from $z>1$. All the resolvents have
+nonzero imaginary part in that half-plane.
+
+For $S_w,D_w$ let $\delta=\min w_i$, $r=1-2\delta>0$ and
+$\lambda=r^2$. Among the critical values strictly between 0 and 1,
+the largest is $\lambda$. For $S_w$ a critical point at positive
+value requires all angles to be 0 or $\pi$. For $D_w$ the nonzero
+resultant must be parallel to each summand by differentiation,
+including the fixed one by rotation invariance. Thus again the
+critical values are squared signed sums. To be as close to 1 as
+possible below it, the smaller group of weights must consist of a
+single weight $\delta$. In contrast, $Y_B$ has no critical value in
+$(0,1)$ since at a positive value every factor is nonzero.
+
+All critical points over $\lambda$ are nondegenerate with the same
+signature. Choose signs so that $v_i=\epsilon_i w_i$ sum to $r$.
+Exactly one $v_i$ is negative. For $S_w$ the quadratic term is
+$-r\sum_i v_i h_i^2$ in angle displacements $h_i$. For $D_w$ it is
+\[
+              \left(\sum_i v_i h_i\right)^2-r\sum_i v_i h_i^2 .
+\]
+Modulo common rotation take $\sum_i v_i h_i=0$. This removes the
+positive direction $(1,\dots,1)$ for the form $\sum_i v_i h_i^2$.
+In both cases there is one positive and $d-1$ negative directions
+for the quadratic term, with $d$ the dimension in the pair assigned
+to the series. In particular ties between several smallest weights
+within one walk add contributions of the same phase.
+
+\begin{lemma}\label{boundary}
+At $z=\lambda+i\eta$, $\eta\downarrow0$, put $k=\lceil d/2\rceil-1$.
+For the corresponding weighted walk the derivatives of $R_Y$ of
+orders less than $k$ have finite limits, while for some $c\ne0$
+\[
+ R_Y^{(k)}(\lambda+i\eta)=
+ \begin{cases}
+ c\log(1/\eta)+O(1), & d\ \text{even},\\
+ c\,\eta^{-1/2}+O(1), & d\ \text{odd}.
+ \end{cases}
+\]
+Every fixed derivative has a finite limit at a regular value in
+$(0,1)$. At any of the points in this statement where the value of
+$R_Y$ has a finite limit, that limit is nonzero.
+\end{lemma}
+
+\begin{proof}
+Use a smooth cutoff $\chi(Y)$ equal to 1 near the test value and
+supported in an interval containing no other critical value. The
+discarded part of the resolvent is holomorphic near the point.
+For the retained part use
+\[
+ -i\int_0^\infty e^{isz}\,\mathbb E[\chi(Y)e^{-isY}]\,ds .
+\]
+At a regular value the inner integral decreases faster than every
+power by integration by parts. At the critical value, stationary
+phase gives for $s\ge1$
+\[
+       \mathbb E[\chi(Y)e^{-isY}]
+       =e^{-is\lambda}\left(C s^{-d/2}+O(s^{-d/2-1})\right),
+                  \qquad C\ne0 .
+\]
+Indeed in Morse coordinates each leading coefficient is a positive
+multiple of the same Gaussian phase, with the positive measure
+density divided by the square root of the absolute Hessian
+determinant. Equivalently, for a localized quadratic phase
+$-\tfrac12 h^t Lh$ and smooth compactly supported amplitude $a$, Fourier
+inversion and the Fresnel integral give the factor
+$(2\pi/s)^{d/2}e^{-i\pi\operatorname{sgn}(L)/4}/\sqrt{|\det L|}$
+times $a(0)+O(1/s)$. The error follows from
+$|e^{i\xi^t L^{-1}\xi/(2s)}-1|\le C_L|\xi|^2/s$ and rapid decay
+of the Fourier transform of $a$.
+
+Differentiation $k$ times inserts $(is)^k$. The remainder is
+integrable, and the main power is $s^{-1}$ or $s^{-1/2}$, giving the
+claimed estimates with the factor $e^{-\eta s}$. For smaller orders
+it is integrable. Finally a regular preimage of the test value gives
+a positive lower bound for $-\operatorname{Im}R_Y$ as $\eta\downarrow0$
+by integrating the Poisson kernel in a submersion chart. Such a
+preimage exists at every interior value in the range for $B$ and
+$S$ by varying the cosines together. For $D$ the values used below
+are at or above its own first interior critical value. Rotate a
+group of summands of total weight $u$ against the others. This
+sweeps from 1 to $(1-2u)^2$, with nonzero derivative in between.
+For values above $\lambda$ use $u=\delta$. At $\lambda$ itself
+a regular preimage is also provided by any nonvertex point of the
+local quadratic cone at a saddle. For completeness, at a regular
+value outside the range the resolvent instead has constant strict
+sign in the defining integral.
+\end{proof}
+
+\subsection{Excluding all products}
+\begin{proof}[Proof of Theorem~\ref{anisotropic}]
+First work at one center, taken to be zero. Lemma~\ref{lucas}
+reduces the problem to ruling out a rational Laurent monomial.
+The Ap\'ery exponent has already been removed. After replacing $t$
+by $1/z$ and absorbing powers of $z$, we get a rational product of
+the resolvents. If any $S_w$ or $D_w$ occurs with nonzero exponent,
+select the largest $\lambda$ among those occurring, then the smallest
+dimension $d$ at this $\lambda$. The selected entry is unique by
+the pair condition. Every other entry is regular at this test value
+or has the same critical value in strictly larger dimension.
+Here regularity refers to the value of $Y$ on the real torus.
+
+If $d=2$, just the selected value grows logarithmically. Every other
+factor has a finite nonzero limit. A nonzero integral power of this
+logarithm cannot give the order of a rational function, including
+when the exponent is negative. For $d\ge3$ all values have finite
+nonzero limits, so the rational function has neither pole nor zero.
+Take the $k$th derivative of its local logarithm for
+$k=\lceil d/2\rceil-1$. For the selected factor its leading term
+is $R_Y^{(k)}/R_Y$, multiplied by its nonzero integer exponent.
+All terms involving lower derivatives are bounded. Larger dimensions
+give bounded terms except when $d$ is odd and the next dimension is
+$d+1$, in which case the divergence is at most logarithmic. This is
+$o(\eta^{-1/2})$. Lemma~\ref{boundary} now contradicts boundedness
+of the rational logarithmic derivative and its derivatives.
+
+Only the $B_d$ remain. Use $t\uparrow1$ and select the least
+dimension occurring. By Stirling,
+$b_n^d\sim\pi^{-d/2}n^{-d/2}$.
+For $d=2$ there is logarithmic divergence of the value, while the
+others converge to positive numbers. For $d\ge3$ the same comparison
+of logarithmic derivatives applies with $1-t$ in place of $\eta$.
+Indeed the coefficients after $k$ derivatives have leading order
+$n^{-1}$ or $n^{-1/2}$ with a positive constant, up to the index
+shift, and all lower derivatives converge. This follows also by
+comparison with $-\log(1-t)$ and $(1-t)^{-1/2}$. There is no
+nontrivial rational monomial. This proves independence over $\C(t)$
+at one center.
+
+Finally order the finite list of centers by nondecreasing real part,
+breaking ties arbitrarily. At a given center the arguments of every
+later list are nonzero and have nonpositive real part. All nonzero
+finite possible singularities of those lists are positive real by
+\eqref{signed} and the two scalar equations above. Apply
+Corollary~\ref{shifts}. This also handles coincidences of a later
+center with an earlier singularity.
+\end{proof}
+
+\section{Sharp degree growth for sums modulo primes}\label{degree}
+
+There is a quantitative consequence at a \emph{common} Taylor center.
+The field degree of a sum can have the same order of growth as the
+product of all the individual upper bounds. The argument retains the
+ordinary-point multiplicities in the method of Adamczewski and Bell
+\cite[\S8]{AB} as the rows of a single integer matrix. We give a proof
+including the multiplicity estimate \cite[Lemma 2.1.4]{CFV}.
+
+\begin{theorem}\label{degreebound}
+Let $f_1,\ldots,f_q\in 1+t\Q[[t]]$ be algebraically independent over
+$\C(t)$. Suppose each satisfies a regular singular equation over
+$\Q(t)$ of order $r_i$ with rational local exponents everywhere,
+including infinity. Suppose also that at every prime of an infinite
+set $\mathcal P$ the coefficients are $p$-integral and the series
+satisfy the Lucas rule of Lemma~\ref{lucas}. Put
+\[
+  C=q!\prod_{i=1}^q(r_i-1),\qquad
+  L_p=\mathbb F_p(t)(\bar f_1,\ldots,\bar f_q).
+\]
+For all sufficiently large $p\in\mathcal P$, the Galois group
+of $L_p$ is a subgroup of $(\mathbb F_p^\times)^q$ of index at
+most $C$. In particular for \emph{every} $c_i\in\mathbb F_p(t)^\times$,
+\[
+ \frac{(p-1)^q}{C}\ \le\
+ [\mathbb F_p(t)(\textstyle\sum_i c_i\bar f_i):\mathbb F_p(t)]
+       =[L_p:\mathbb F_p(t)]\ \le\ (p-1)^q .
+\]
+The threshold may depend on the fixed list, independently of the
+$c_i$. For a fixed nonzero Laurent polynomial in the $f_i$ over
+$\Q(t)$, the degree of its reduction is $\asymp (p-1)^h$, where
+$h$ is the rank over $\Q$ of the exponent vectors in its support.
+\end{theorem}
+
+\begin{proof}
+First, for every nonzero integer vector $a$, the series
+$J=\prod_i f_i^{a_i}$ cannot have rational logarithmic derivative.
+Otherwise its continuation is scalar up to multiplication by a
+constant for each loop. Locally after ramification, $J$ is rational
+in $\log s$ over convergent Laurent germs by the regular singular
+and rational exponent hypotheses. Translation of $\log s$ by
+$2\pi i$ can multiply a nonzero rational function by a constant only
+if the constant is 1, by its leading term at infinity. The function
+must then be independent of $\log s$. Consequently the local
+multipliers before ramification are roots of unity, including at
+infinity and at poles of the logarithmic derivative. The fundamental
+group of a punctured sphere is generated by finitely many peripheral
+loops. A common positive power of $J$ is therefore single-valued
+meromorphic on the sphere and rational, contradicting independence.
+In particular $r_i\ge2$. For diagonals the same obstruction follows
+directly from Theorem~\ref{separate}, since $J(0)=1$.
+
+Clear the fixed operators to polynomial coefficients and let $Q$
+be the product of their leading coefficients. Ignore finitely many
+bad primes. Write $m=p-1$ and $A_i=\bar f_i^{\,1-p}$, polynomials
+of degrees $\le m$ with constant 1. Each $A_i$ satisfies the
+corresponding reduced equation since
+$\bar f_i=A_i\bar f_i^p$ and the last factor differentiates to zero.
+At any root $\xi$ away from $Q$ its order of vanishing is at most
+$r_i-1$. Indeed if the order were $e$ with $r_i\le e<p$, the top
+derivative alone would have a nonzero term of degree $e-r_i$ in
+the local equation.
+
+Form the integer matrix with rows
+\[
+    (\operatorname{ord}_{\xi} A_1,\ldots,\operatorname{ord}_{\xi} A_q)
+\]
+for the union of the roots over $\overline{\mathbb F}_p$ away from
+$Q=0$. It has rank $q$ over $\Q$ for all sufficiently large primes
+in the set. Otherwise the rows come from a fixed finite box, so on
+an infinite subsequence the same nonzero $a\in\Z^q$ kills them all
+over the integers. The rational function $\prod_i A_i^{a_i}$ then
+has all its finite zeros and poles among the roots of $Q$. Its
+logarithmic derivative has at most simple poles and vanishes at
+infinity. Consequently
+\[
+           Q \sum_i a_i\frac{\bar f_i'}{\bar f_i}
+            = Q\sum_i a_i\frac{A_i'}{A_i}
+\]
+is a polynomial of degree at most $\deg Q$ at every such prime.
+The left side reduces a \emph{fixed} rational-coefficient series.
+Each coefficient in higher degrees vanishes at infinitely many primes
+and thus in characteristic zero. This contradicts the obstruction
+for $J$.
+
+Choose $q$ rows with determinant $\Delta\ne0$. The multiplicity
+bounds give $|\Delta|\le C$. The joint field is Galois, since it
+is generated by $m$th roots of $1/A_i$ and the base contains all
+$m$th roots of unity. Let $G_p\subset\mu_m^q$ be its action by
+coordinatewise scalars. A character $a\in(\Z/m)^q$ trivial on $G_p$
+gives a monomial $\prod_i\bar f_i^{a_i}$ in the base field. Taking
+$m$th powers shows the chosen rows kill $a$ modulo $m$. By Smith
+normal form, the kernel of the square matrix modulo $m$ has size
+at most $|\Delta|$, since each invariant factor $e$ contributes
+$\gcd(m,e)$. The character annihilator has size $[\mu_m^q:G_p]$,
+which proves the bound.
+
+For large $m$, distinct exponents in any fixed finite list restrict
+to distinct characters on $G_p$. Indeed any fixed nonzero difference
+has order tending to infinity modulo $m$, whereas the annihilator
+has bounded order. Its distinct character terms are linearly
+independent over the base, so an element of $G_p$ fixes a sum
+precisely when it fixes each term. Taking the standard unit vectors
+proves the assertion for all the linear combinations at once.
+For a fixed Laurent support the orbit size is the image size of
+$G_p$ under the characters of the support. On $\mu_m^q$ this is
+$\asymp m^h$ by Smith normal form of the fixed exponent matrix.
+Restriction loses at most the index $C$. The orbit size is the
+degree, as asserted.
+\end{proof}
+
+\begin{corollary}\label{large}
+For any fixed $q$ distinct entries at zero of Theorem~\ref{headline},
+or of Theorem~\ref{anisotropic} with rational weights, their sum has
+degree $\asymp p^q$ over $\mathbb F_p(t)$ for all sufficiently large
+primes. The same holds for the sum of $q$ series chosen from
+\[
+             H_r(t)=\sum_{n\ge0}\frac{(rn)!}{(n!)^r}t^n,
+                    \qquad r=3,4,5,\dots
+\]
+with distinct indices. For the latter sum one can take
+$C=q!\prod_r(r-2)$ in Theorem~\ref{degreebound}.
+\end{corollary}
+\begin{proof}
+For the first list use the common-center proof of independence in
+Section~\ref{walks}, the Lucas checks and regular singularity with
+rational exponents for rational diagonals. For $H_r$ the equation is
+\[
+        \left(\vartheta^{r-1}-r^r t
+                \prod_{j=1}^{r-1}(\vartheta+j/r)\right)H_r=0 .
+\]
+It is the usual regular singular hypergeometric equation with rational
+parameters and exponents. The multinomial Lucas rule follows by
+extracting $x_1^n\cdots x_r^n$ in $(x_1+\cdots+x_r)^{rn}$.
+In detail for $n=ph+b$, $0\le b<p$, split off the $p$th power
+$(\sum x_i)^{rph}$. In the remaining degree $rb$, exponents
+congruent to $b$ modulo $p$ must all equal $b$. This also works
+when the corresponding coefficient vanishes modulo $p$.
+
+To exclude a rational monomial, take the largest index present,
+whose radius $r^{-r}$ is strictly smallest. By Stirling its
+coefficients after scaling by the radius are asymptotic to a
+positive constant times $n^{-(r-1)/2}$. For $r=3$ the divergence
+is logarithmic and no nonzero power has meromorphic behavior.
+For $r\ge4$ the limit is finite and positive, so a rational monomial
+would give a holomorphic root at the radius, contrary to Pringsheim.
+All other factors are regular and positive there.
+Lemma~\ref{lucas} and Theorem~\ref{degreebound} finish the proof.
+\end{proof}
+
+For $r=6,\ldots,5+q$ this improves the exponent $q/2$ in the
+bound for the univariate sum used in the proof of
+\cite[Theorem 1.5]{AB} to the optimal exponent $q$. In the
+complete-diagonal convention with $R=5+q$ variables the input
+for that sum is
+\[
+           \sum_{r=6}^{R}
+             \frac{1}{1-x_1-\cdots-x_r}
+             \prod_{j=r+1}^{R}\frac{1}{1-x_j}.
+\]
+The padding matters. A summand missing a variable contributes only
+its constant term to the full diagonal. The comparison here is to
+the univariate sum specified in that proof. The degree argument
+uses simultaneous Taylor reduction at one center, with no reduction
+of analytic continuation constants.
+
+\section{Values at algebraic arguments}\label{values}
+
+We now specialize six functions of Theorem~\ref{headline}. The
+variable counts pairs of steps, and the return probabilities include
+walks that returned earlier. In these sections put $L=B_2=S_2$ in
+the probability normalization. This is the series denoted by $L$
+in Section~\ref{parity} evaluated at $t/16$. Put
+$C_m(n)=m^{2n}p_{m,n}$, the sum of the squared multinomial coefficients.
+With the same $b_n$ and $\A$ as in Theorem~\ref{headline}, the five
+walk series have coefficients
+\[
+\begin{array}{c|ccccc}
+ F & L & B_3 & D_2 & D_3 & S_3\\
+ \midrule
+ {[t^n]F} & b_n^2 & b_n^3 & C_3(n)/9^n & C_4(n)/16^n & b_n C_3(n)/9^n.
+\end{array}
+\]
+These walks are the square, body-centred cubic, honeycomb, diamond
+and simple cubic walks, respectively. Use $R=17-12\sqrt2$ for the
+Ap\'ery radius. The walk radii equal 1. We give a direct check of
+the radii with the substitutions below.
+
+\begin{theorem}\label{pair}
+For any one $F\in\{L,B_3,D_2,D_3,S_3,\A\}$ and any real algebraic $t$ strictly between
+zero and its radius of convergence, $F(t),F'(t)$ are algebraically
+independent over $\Qa$.
+\end{theorem}
+
+The quantifier \emph{any one function} matters. The known transformation
+between the Ap\'ery and simple cubic periods \cite[eq.~(3.6)]{cut}
+gives
+\begin{equation}\label{identity}
+ S_3\!\left(\frac{36t}{(1+t)^2}\right)=(1+t)\A(t),
+ \qquad 0\le t\le R .
+\end{equation}
+In particular,
+\[
+             \boxed{\displaystyle
+             \A(R)=\frac{3+2\sqrt2}{6}\,S_3(1).}
+\]
+Each of $\A(R),S_3(1),B_3(1),D_3(1)$ separately is algebraically
+independent with $\pi$. For joint independence of different curves
+we give a conditional result in Section~\ref{valuejoint}. The assertion for $\A$
+concerns a generating series, with no inference about $\zeta(3)$ itself.
+
+\section{Elliptic substitutions}
+Use the modulus convention
+\[
+ K(k)=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-k^2\sin^2 u}},
+ \qquad L(v)=\frac{2}{\pi}K(\sqrt v).
+\]
+The last equality follows by binomial expansion and the even sine
+moments. Put
+\[
+ H(z)=\sum_{n\ge0}C_3(n)z^n,\quad
+ P(s)=(1-s)^3(1+3s),\quad M(s)=16s^3/P(s).
+\]
+For $0<s<1/3$,
+\begin{equation}\label{honey}
+ D_2(9s^2)=H(s^2)=P(s)^{-1/2}L(M(s)).
+\end{equation}
+Indeed $C_3(n)$ is the mean of $|1+e^{iu}+e^{iv}|^{2n}$ on the
+two-torus. Sum the geometric series and average first in $v$, using
+the mean $(a-b\cos v)^{-1}\mapsto (a^2-b^2)^{-1/2}$ for $a>|b|$.
+Writing $|1+e^{iu}|^2=4\cos^2(u/2)$ gives
+\[
+ \frac{2}{\pi(1-s^2)}\int_0^{\pi/2}
+ \frac{\dd w}{\sqrt{(1-a\sin^2 w)(1-b\sin^2 w)}},
+ \qquad a=\frac{4s^2}{(1-s)^2},\quad b=\frac{4s^2}{(1+s)^2}.
+\]
+The substitution $\tan u=\sqrt{1-b}\tan w$ gives the parameter
+$(a-b)/(1-b)=M(s)$ and proves \eqref{honey}.
+
+\begin{lemma}\label{subs}
+For each of the following rows $F(T(s))=G(s)h(s)^2$ on the
+interval $0<s<s_*$, where $z=s^2$ and $r=(1-s)(1+3s)$.
+\[
+\renewcommand{\arraystretch}{1.7}
+\begin{array}{ccccc}
+\toprule
+F & T(s)&G(s)&h(s)&s_*\\
+\midrule
+B_3&4s(1-s)&1&L(s)&1/2\\
+D_3&\dfrac{16s(1+s)(1-3s)}{r^2}&r^2&H(z)&2/\sqrt3-1\\
+S_3&\dfrac{36z(1-z)(1-9z)}{(1-9z^2)^2}&1-9z^2&H(z)&(\sqrt2-1)/\sqrt3\\
+\A&\dfrac{z(1-9z)}{1-z}&1-z&H(z)&(\sqrt2-1)/\sqrt3\\
+\bottomrule
+\end{array}
+\]
+Each $T$ has positive derivative on the indicated interval and maps
+it onto the open positive interval up to the corresponding radius.
+\end{lemma}
+
+\begin{proof}
+We check the substitutions directly. The elliptic representations of
+these walks have a long history \cite{Gutt,Zucker}. Write
+$\theta=t\,\dd/\dd t$. Annihilators for the four rows have the form
+$\theta^3+tP_1(\theta)+t^2P_2(\theta)$ with
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{ccc}
+F&P_1(X)&P_2(X)\\
+\midrule
+B_3&-(X+1/2)^3&0\\
+D_3&-(2X+1)(5X^2+5X+2)/8&(X+1)^3/4\\
+S_3&-(2X+1)(10X^2+10X+3)/18&(X+1)(2X+1)(2X+3)/36\\
+\A&-(2X+1)(17X^2+17X+5)&(X+1)^3 .
+\end{array}
+\]
+The first follows from the ratio for $b_n$. The last is the classical
+Ap\'ery recurrence \cite[eqs.~(13)--(14)]{Straub}. For the middle
+two use $U(x)=\sum_{n\ge0}x^n/(n!)^2$ and $\delta=x\,\dd/\dd x$.
+Then $\delta^2 U=xU$. Apply
+\[
+ \delta V_j=(m-j)V_{j+1}+jx V_{j-1},
+ \qquad V_j=U^{m-j}(\delta U)^j
+\]
+with endpoint terms omitted. Solving successively from $V_0$ to
+$V_m$ and using the last equation gives
+\[
+\begin{array}{rl}
+m=3:\quad & [\delta^4-x(10\delta^2+10\delta+3)+9x^2]V_0=0,\\
+m=4:\quad & [\delta^5-2x(2\delta+1)(5\delta^2+5\delta+2)
+                +64x^2(\delta+1)]V_0=0.
+\end{array}
+\]
+Since $[x^n]V_0=C_m(n)/(n!)^2$, multiply the coefficient equations
+by $(n!)^2$ and divide by $n^2$ for $n\ge1$. This gives the $D_3$
+operator on scaling by $16^{-n}$ and, in the other case,
+\[
+  [\tht^2-z(10\tht^2+10\tht+3)+9z^2(\tht+1)^2]H=0,
+                       \quad\tht=z\,\dd/\dd z .
+\]
+Multiplication of its coefficients termwise by $b_n/9^n$ gives
+the displayed $S_3$ equation.
+
+For clarity the rational identities needed after substitution
+can be checked with only three entries. Write $D=s\,\dd/\dd s$,
+$D^2h=ah+bDh$. Then
+\[
+ (a,b)=
+ \begin{cases}
+ (s,4s)/(4(1-s)),&h=L(s),\\
+ (4z(3-9z),2z(10-18z))/((1-z)(1-9z)),&h=H(z).
+ \end{cases}
+\]
+Starting at $v_0=(G,0,0)$, set
+\[
+ v_{j+1}=\frac{T}{DT}
+ \left(Dv_j+v_j
+ \begin{pmatrix}
+ 0&2&0\\a&b&1\\0&2a&2b
+ \end{pmatrix}\right).
+\]
+These are the coefficient rows of $\theta^j$ acting on the proposed
+expression with respect to $h^2,hDh,(Dh)^2$. Substituting the
+fractions and clearing denominators gives in each case
+\[
+         v_3+\sum_{i=1}^2 T^i\sum_{j=0}^3 [X^j]P_i(X)\,v_j=(0,0,0).
+\]
+The accompanying \texttt{green\_values.py} performs these polynomial
+identities over $\Z[s]$. Since $T$ vanishes at zero with order
+$e=1$ or $2$, the difference of the proposed and true germs
+has zero constant term and cannot have first nonzero degree $n>0$.
+Its lowest coefficient in the transformed equation would be
+multiplied by $(n/e)^3$.
+
+For $\A$ the derivative with respect to $z$ has numerator
+$1-18z+9z^2$, positive up to its first zero $z=s_*^2$.
+The endpoint value of $T_{\A}$ is $R$. The simple cubic argument is
+$36T_{\A}/(1+T_{\A})^2$, increasing up to 1. The diamond argument
+is $4u(1-u)$ with $u=4s/r$, increasing up to $u=1/2$.
+The first row is immediate. All the identities continue on these
+real intervals since $M$ increases from 0 to 1 on $(0,1/3)$.
+In fact $1-M=(1+s)^3(1-3s)/P(s)$ and $M'(s)>0$ there.
+\end{proof}
+
+The walk radii follow directly from their probability integrals
+\cite{Gutt}, since each underlying variable is bounded by 1 and
+attains 1 in the support. For $\A$ the positive coefficients and
+the location of the first positive singularity of its equation
+give radius at least $R$. The stationary point of $T_\A$ at $s_*$
+is simple and $(1-z)H(z)^2$ has strictly positive derivative there.
+Indeed $C_3(n+1)\ge C_3(n)$ by adding one to the first index, and
+$C_3(1)>C_3(0)$. Thus $(1-z)H(z)$ has nonnegative coefficients
+and strictly positive linear coefficient. The chain rule excludes
+holomorphy of $\A$ at $R$. Both right sides in the last two rows
+remain finite at their common endpoint, so monotone convergence
+allows evaluation there. Their quotient gives \eqref{identity}.
+
+\section{Individual algebraic independence}\label{valueindividual}
+
+We use Chudnovsky's theorem in the following classical form
+\cite[Corollaries 31--32]{Wald}. For an elliptic curve with algebraic
+Weierstrass invariants, a nonzero period $\Omega$ and its
+quasiperiod $\eta$, the numbers $\pi/\Omega$ and $\eta/\Omega$ are
+algebraically independent. In the case of complex multiplication
+(CM), $\pi$ and $\Omega$ are algebraically independent.
+
+\begin{proof}[Proof of Theorem~\ref{pair}]
+For algebraic $0<v<1$ use the Legendre curve and the forms
+\[
+  E_v:\ y^2=x(x-1)(x-v),\qquad
+           \omega=\dd x/y,\qquad \xi=x\omega .
+\]
+On the cycle surrounding $[0,v]$, with positive real period,
+$\int\omega=4K(\sqrt v)=2\pi L(v)$ by $x=v\sin^2 u$.
+The Gauss--Manin derivative of this form is
+\[
+       \nabla_v[\omega]=\frac{[\xi]-v[\omega]}{2v(v-1)} .
+\]
+Indeed $\partial_v\omega=\omega/(2(x-v))$ and the difference from
+the displayed representative is a multiple of $\dd(y/(x-v))$.
+Writing $x=\wp(w)+(1+v)/3$ and $y=\wp'(w)/2$ gives
+$\omega=2\dd w$ and $\xi=2(\wp(w)+(1+v)/3)\dd w$.
+Thus for the period $\Omega=\pi L(v)$ of $\dd w$ the quasiperiod
+convention $\int\wp(w)\dd w=-\eta$ gives
+\[
+          \frac{L'(v)}{L(v)}
+          =\frac{(1-2v)/3-\eta/\Omega}{2v(v-1)} .
+\]
+Chudnovsky's pair generates the same field over $\Qa$ as
+$L(v),L'(v)$. This proves the assertion for $L$.
+
+Every other row at the stated arguments has the local form
+$F(t)=c(t)L(v(t))^e$ with $e=1$ or $2$, $c,v$ algebraic functions
+over $\Qa$, $c\ne0$, $0<v<1$ and $v'\ne0$ by \eqref{honey} and
+Lemma~\ref{subs}. Their values and derivatives are algebraic there.
+Recover $L(v)$ algebraically from $F$, then $L'(v)$ from
+$F'=c'L(v)^e+ecv'L(v)^{e-1}L'(v)$. The two fields have the same
+transcendence degree, proving the result.
+\end{proof}
+
+In particular the first-return generating function $1-1/F$ of
+each walk and its first derivative are also independent at each
+such argument, by an invertible rational transformation.
+
+\subsection{The finite boundary values}
+For each $j\in\{1,3,6\}$ use the unique modulus $k_j\in(0,1)$ for which
+$K(\sqrt{1-k_j^2})/K(k_j)=\sqrt j$. Watson's evaluations as recorded
+in \cite[eqs.~(1.5), (1.8), (1.9) and p.~600]{Zucker} give
+\[
+\begin{aligned}
+ B_3(1)&=4 K(k_1)^2/\pi^2,\\
+ D_3(1)&=4\sqrt3 K(k_3)^2/\pi^2,\\
+ S_3(1)&=12(18+12\sqrt2-10\sqrt3-7\sqrt6)K(k_6)^2/\pi^2 .
+\end{aligned}
+\]
+The normalizations are $W_B,4W_F,3W_S$ in that reference. For
+example the diamond structure function for pairs of steps is
+$(1+\cos x\cos y+\cos y\cos z+\cos z\cos x)/4$ as in
+\cite[\S1.1]{Gutt}, accounting for the factor 4. The moduli are
+$1/\sqrt2$, $(\sqrt3-1)/(2\sqrt2)$ and
+$(2-\sqrt3)(\sqrt3-\sqrt2)$ respectively. The corresponding
+period ratios are $i\sqrt j$, so the CM fields are
+$\Q(i),\Q(\sqrt{-3}),\Q(\sqrt{-6})$.
+The CM part of Chudnovsky's theorem and \eqref{identity} prove
+the separate boundary assertions of Section~\ref{values}. No joint statement
+for several CM fields follows just by applying that theorem repeatedly.
+
+\section{Joint values subject to a period hypothesis}\label{valuejoint}
+
+\subsection{External hypothesis}
+Assume the following part of \cite[Theorem 7.3]{PeriodOrbit} for a
+finite direct sum $U$ of first cohomologies of elliptic curves over
+a common number field. In a rational Betti marking the connected
+Zariski closure of the $2$-adic Galois image descends to a group $G$
+over $\Q$. The field over $\Qa$ generated by the Betti--de Rham
+comparison matrix has transcendence degree at least $\dim G$.
+Only this dimension bound and the rational descent are used.
+The direct sum is a compatible presentation in the sense of
+\cite[\S\S5.3, 8.1]{PeriodOrbit}, with no projected cycles or auxiliary
+subquotients required. We have inspected the statement and have
+not verified the underlying proof or run a formal build.
+
+\begin{theorem}[Conditional]\label{joint}
+Under this hypothesis the following list is algebraically independent
+over $\Qa$. Each assertion concerns a finite sublist.
+\[
+ \pi,\quad B_3(1),\quad D_3(1),\quad S_3(1),\quad
+ \left\{L(p^{-2}),\, L'(p^{-2}),\, B_3(p^{-2}),\, B_3'(p^{-2})
+                  : p\text{ prime},\ p\ge5\right\}.
+\]
+Adjoining $\A(R)$ produces the single generator
+$6X_{\A}-(3+2\sqrt2)X_{S_3}$ of the ideal of polynomial relations
+for the full list. In particular one can exchange $S_3(1)$ for
+$\A(R)$.
+\end{theorem}
+
+\begin{lemma}\label{prod}
+Under the external hypothesis, take a nonempty list of $c$ CM
+elliptic curves with distinct imaginary quadratic fields and $u$
+non-CM elliptic curves, the latter pairwise nonisogenous over $\Qa$.
+The field of all their periods and quasiperiods has transcendence
+degree $1+c+3u$. A transcendence basis consists of $\pi$, one
+nonzero holomorphic period per CM curve, and, per non-CM curve,
+the periods of a first algebraic de Rham basis element along two
+independent rational cycles and the period of the second basis
+element along the first cycle. Take the first element holomorphic.
+\end{lemma}
+\begin{proof}
+Enlarge the common number field so that the monodromy closure is
+connected and all geometric endomorphisms are defined. Neither the
+identity component nor the period field over $\Qa$ changes. By
+Faltings's semisimplicity and isogeny theorems \cite{Fal} the
+group is reductive, the commutant on each block is its geometric
+endomorphism algebra extended to $\Q_2$ (up to taking opposites),
+and distinct non-CM blocks have no intertwiner. These statements
+hold after extension to an algebraic closure of $\Q_2$ by linear
+algebra on commutants. All determinants agree and have dense image
+by the cyclotomic character.
+
+On each non-CM block the connected reductive image acts absolutely
+irreducibly, so its derived Lie algebra is $\mathfrak{sl}_2$.
+Indeed a proper Lie subalgebra of $\mathfrak{sl}_2$ in characteristic
+zero is solvable. The total derived Lie algebra has dimension $3u$.
+To see this, work over an algebraic closure. Each simple ideal
+projects to an ideal of each $\mathfrak{sl}_2$. A nonzero such
+projection is an isomorphism. If one ideal served two blocks, their
+representations of the derived Lie algebra would be equivalent by
+uniqueness of the two-dimensional irreducible representation.
+The connected center acts by scalars and their squares agree by
+the determinant condition, so the two central characters agree.
+This would give a nonzero intertwiner for the connected group,
+contradicting Faltings. The CM projections are commutative, so
+there are no other derived factors.
+
+For each CM field $K_i$ its endomorphisms act rationally on the
+Betti space. The projection of $G$ centralizes them, since this
+holds after extension to $\Q_2$. Thus the group maps, by the
+common determinant and CM blocks, to the rational torus
+\[
+ \{(d,t_1,\ldots,t_c)\in
+  \mathbb G_m\times\prod_i\operatorname{Res}_{K_i/\Q}\mathbb G_m:
+                        N_{K_i/\Q}(t_i)=d\}.
+\]
+Its rational cocharacter space splits as the trivial line and the
+$c$ distinct quadratic characters attached to the $K_i$. Over a
+splitting field these are the common sum and the differences of
+the two coordinates in each pair. The image projects nontrivially
+on the trivial line by the determinant, and on every difference
+line because no CM block acts only by scalars. Otherwise its
+commutant would have dimension four instead of two.
+The image is a rational subtorus, so its cocharacter space is
+stable under the global Galois group. The characters are distinct
+and occur once, giving the full dimension $1+c$. This is where
+rational descent matters. Distinct quadratic fields need not stay
+distinct after completion at 2. Since the derived group maps
+trivially to this torus we obtain $\dim G\ge 1+c+3u$.
+
+The determinant of each period matrix is a nonzero algebraic
+multiple of $2\pi i$ by cup product. Period matrices and their
+inverses generate the same field. For a non-CM block the three
+indicated entries and $\pi$ therefore give the fourth. For a CM
+block take the two de Rham eigenlines of $K_i$, one holomorphic.
+In each row the two entries have algebraic ratio, by using a rational
+cycle and its image under a nonscalar CM endomorphism as basis.
+The determinant gives the second row from the first and $\pi$.
+These $1+c+3u$ generators meet the lower bound and hence are
+independent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+The three boundary values come from the three different CM fields
+above. For each $p\ge5$ consider the two Legendre parameters
+\[
+      v_p=p^{-2},\qquad w_p=\frac{1-\sqrt{1-p^{-2}}}{2}.
+\]
+Their $j$-invariants, from $j(v)=256(1-v+v^2)^3/(v^2(1-v)^2)$, are
+\[
+       \frac{256(p^4-p^2+1)^3}{p^4(p^2-1)^2},
+              \qquad \frac{64(4p^2-1)^3}{p^2}.
+\]
+Both are nonintegral at $p$, excluding CM by integrality of singular
+moduli. In each reduced denominator the largest prime is $p$,
+since the prime factors of $p-1$ and $p+1$ are smaller.
+For the same $p$, only the first reduced denominator is divisible
+by 3, since $p^2\equiv1\bmod 3$. The sets of primes of nonintegrality
+are thus pairwise distinct. This excludes even geometric isogenies.
+Indeed an isogeny over $\Qa$ factors into prime-degree isogenies,
+and the classical modular polynomial for each step is integral and
+monic in both variables. At any finite place integrality of one
+$j$ implies integrality of the other in both directions.
+
+Use Lemma~\ref{prod} on the combined list. On each non-CM block
+choose $\omega$ and $\nabla_v\omega$ as the de Rham basis, valid by
+Section~\ref{valueindividual}, and the real cycle as the first cycle. Dividing these
+first-cycle periods by $2\pi$ gives $L$ and $L'$ at the relevant
+parameter. The $B_3$ row of Lemma~\ref{subs} replaces the pair at
+$w_p$ by the value and derivative of $B_3$ at $v_p$, preserving
+transcendence degree. Likewise replacing the CM periods by their
+normalized squares preserves transcendence degree since $\pi$
+is included. Discarding the unused second-cycle periods now gives
+the stated independent list. The relation ideal after adjoining
+$\A(R)$ follows by eliminating that coordinate using \eqref{identity}.
+\end{proof}
+
 \begin{thebibliography}{99}
+\bibitem{AB} B. Adamczewski and J. P. Bell,
+\href{https://smf.emath.fr/system/files/2017-08/ens_ann-sc_46_963-1004.pdf}{Diagonalization and rationalization of algebraic Laurent series},
+Ann. Sci. \'Ec. Norm. Sup\'er. 46 (2013), 963--1004, Theorem 1.5 and \S8.
+\bibitem{ABD} B. Adamczewski, J. P. Bell and \'E. Delaygue,
+\href{https://arxiv.org/abs/1603.04187v1}{Algebraic independence of $G$-functions and congruences \textquotedblleft à la Lucas\textquotedblright}, Theorem 4.1 in the preprint.
+\bibitem{AGF} Y. Andr\'e, \emph{G-Functions and Geometry}, Aspects of Mathematics E13, Vieweg, 1989, p.~149.
 \bibitem{Andre} Y. Andr\'e, \href{https://www.numdam.org/article/CM_1992__82_1_1_0.pdf}{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, especially \S1 and the proof of Theorem 1 in \S5.
+\bibitem{BSS} A. Bostan, B. Salvy and M. F. Singer, \href{https://arxiv.org/abs/2504.16697v2}{On deciding transcendence of power series}, v2, Example 5, Conjecture 10 and Theorem 12.
+\bibitem{CFV} X. Caruso, F. F\"urnsinn and D. Vargas-Montoya, \href{https://arxiv.org/abs/2504.09429v2}{Galois groups of reductions modulo $p$ of $D$-finite series}, Lemma 2.1.4.
 \bibitem{Del} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0/}{Th\'eorie de Hodge II}, \S\S3--4.
 \bibitem{DL} J. Denef and L. Lipshitz, \emph{Algebraic power series and diagonals}, J. Number Theory 26 (1987), 46--67.
+\bibitem{Fal} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten
+\"uber Zahlk\"orpern, Invent. Math. 73 (1983), 349--366, with erratum.
+See also \href{https://www.ihes.fr/~/ullmo/publications/maninmumford-2024.pdf#page=16}{the Tate-module statement in \S4.1}.
+\bibitem{FY} F. F\"urnsinn and S. Yurkevich, \href{https://doi.org/10.1112/blms.13103}{Algebraicity of hypergeometric functions with arbitrary parameters}, Bull. Lond. Math. Soc. (2024).
+\bibitem{Gutt} A. J. Guttmann,
+\href{https://arxiv.org/pdf/1004.1435v1#page=4}{Lattice Green functions in all dimensions},
+J. Phys. A 43 (2010), 305205.
 \bibitem{HK} A. Harder and J. Kramer-Miller, \href{https://arxiv.org/abs/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, preprint numbering. See also \href{https://doi.org/10.1093/imrn/rnag040}{published Theorem 2.6 and Remark 2.8}.
 \bibitem{HMZ} S. Hassani, J.-M. Maillard and N. Zenine, \href{https://doi.org/10.1088/1751-8121/adde02}{On the diagonals of rational functions: the minimal number of variables}, J. Phys. A 58 (2025), 255202. \href{https://arxiv.org/abs/2502.05543v1}{Unabridged version}.
 \bibitem{Jordan} D. Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, v2, especially Proposition D(b) and the calculation at a node, Propositions 7.1 and 7.3.
 \bibitem{Kas} M. Kashiwara, \href{https://doi.org/10.2977/prims/1195177264}{A study of variation of mixed Hodge structure}, \S\S4--5.
 \bibitem{KK} J. Koll\'ar, \href{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf#page=92}{Families of varieties of general type}, 20 July 2017 draft, Theorem 2.60 on semistable reduction with boundary.
 \bibitem{LL} Y. H. J. Lam and D. Litt, \href{https://arxiv.org/abs/2501.13175v1}{Algebraicity and integrality of solutions to differential equations}, Conjectures 1.3.6 and 5.1.2.
+\bibitem{PeriodOrbit} OpenAI,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L2990-L3003}{Monodromy and algebraic relations among periods}, December 11, 2026 edition, Theorem 7.3, used as a hypothesis.
+\bibitem{PV} M. van der Put and M. F. Singer, \emph{Galois Theory of Linear Differential Equations}, Grundlehren 328, Springer, 2003, Chapters 1--2.
 \bibitem{SS} C. Sabbah and C. Schnell, \href{https://arxiv.org/abs/2206.08166v1}{Degenerating complex variations of Hodge structure in dimension one}, \S\S224--228 on the splitting.
 \bibitem{Sai} M. Saito, \href{https://ems.press/journals/prims/articles/3552}{Mixed Hodge Modules}, Publ. RIMS 26 (1990), 221--333. See Theorem 2.14, Proposition 2.4 and \S\S4.3--4.5.
 \bibitem{Sch} W. Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping}, Invent. Math. 22 (1973), 211--319.
+\bibitem{cut} M. D. Schwartz,
+\href{https://arxiv.org/pdf/2610.36128v1#page=13}{Landau singularity of the K3 maximal cut in black-hole scattering at fifth post-Minkowskian order}, eq.~(3.6) and references there to Peters--Stienstra and Bertin.
 \bibitem{SZ} J. Steenbrink and S. Zucker, \emph{Variation of mixed Hodge structure I}, Invent. Math. 80 (1985), 489--542, especially the theorem of the fixed part.
+\bibitem{Straub} A. Straub,
+\href{https://arxiv.org/pdf/1401.0854#page=5}{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra Number Theory 8 (2014), 1985--2008.
+\bibitem{Wald} M. Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf#page=24}{Elliptic functions and transcendence}, \S5.2, Corollaries 31 and 32.
+\bibitem{Zucker} I. J. Zucker,
+\href{https://www.inp.nsk.su/~silagadz/Watson_Integral.pdf#page=2}{70+ years of the Watson integrals}, J. Stat. Phys. 145 (2011), 591--612.
 \end{thebibliography}
 \end{document}
