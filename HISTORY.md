@@ -2,6 +2,8 @@
 
 ## 30 December 2026
 
+- Added [M0073](CONTENTS.md#m0073) on Galois groups and degrees of hypergeometric series modulo primes.
+
 - Added [M0072](CONTENTS.md#m0072) on integral solutions of inhomogeneous hypergeometric equations. For the rank-four family the splitting theorem separates the algebraic term from the open diagonal problem for the homogeneous solution.
 
 - Added [M0071](CONTENTS.md#m0071) on odd toric rank, mixed fibre powers of abelian schemes and the arithmetic comparison.

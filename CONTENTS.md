@@ -24,7 +24,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
-- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (5)
+- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (6)
 
 ## Logarithmic connections
 
@@ -1117,3 +1117,18 @@ The diagonal for that homogeneous rank-four series and both general conjectures 
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [inhomogeneous_jets.py](checks/inhomogeneous_jets.py)
+
+### M0073
+
+**[Frobenius jumps and Galois groups of two hypergeometric series](preprints/frobenius-jumps-and-galois-groups-of-two-hypergeometric-series-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For Christol’s $\,{}_3F_2$ with upper list $(1,4,5)/9$ and the $\,{}_4F_3$ with upper list $(2,6,8,9)/15$, the paper proposes exact splitting groups and algebraic degrees of their reductions at all sufficiently large primes. The geometric groups alternate between multiplicative groups and full two-dimensional linear groups over finite fields. The proof treats mixed lists of distinct rational substitutions vanishing at zero. For the rank-four series the individual degree is $p^4-1$ at $p\equiv 7,13\pmod{15}$ and $p^2-1$ in the remaining large prime classes.
+
+The rank-three result addresses the sufficiently-large-prime version of the prediction in Caruso–Fürnsinn–Vargas-Montoya (2.1.11). The individual finite checks through 211 leave a gap to the unspecified asymptotic threshold. The rank-four rational diagonal remains open. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.
+
+[M0073 record and build](preprints/frobenius-jumps-and-galois-groups-of-two-hypergeometric-series-2026-12-30/README.md) · [LaTeX](preprints/frobenius-jumps-and-galois-groups-of-two-hypergeometric-series-2026-12-30/build/main.tex) · Related [M0044](#m0044) · [M0059](#m0059) · [M0069](#m0069) · [M0072](#m0072)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [hypergeometric_frobenius.py](checks/hypergeometric_frobenius.py)

@@ -1,0 +1,447 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1in,vmargin=1.04in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Frobenius jumps and Galois groups of two hypergeometric series}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lct}{\operatorname{lct}}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PSL}{\mathrm {PSL}}
+\newcommand{\PGL}{\mathrm {PGL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\bF}{\overline{\mathbb F}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\title[Frobenius jumps and hypergeometric Galois groups]{Frobenius jumps and Galois groups\\ of two hypergeometric series}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+We give a proposed proof, for all sufficiently large primes, of the Galois groups predicted by Caruso, F\"urnsinn and Vargas-Montoya for Christol's $\,{}_3F_2$ with upper parameters $(1,4,5)/9$. We also compute the groups for the $\,{}_4F_3$ with upper parameters $(2,6,8,9)/15$ and obtain independence under distinct rational substitutions. The geometric group changes between a multiplicative group and a full two-dimensional linear group. The proof uses a height bound for Frobenius solution matrices and a characteristic-zero argument to control simultaneous zeros of their polynomial factors. A change in the number of surviving digit ranges requires a separate analysis of high multiplicities. These results concern reductions of series and do not prove diagonal representations.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The degree and splitting field}\label{statement}
+Put
+\begin{align*}
+  F_9(z)&={}_3F_2(1/9,4/9,5/9;1/3,1;z),\\
+  F_{15}(z)&={}_4F_3(2/15,6/15,8/15,9/15;1/3,1,1;z).
+\end{align*}
+The factorial is included in the hypergeometric convention. For each prime $p\nmid45$ define $q_d=p^{\ell_d}$ and $r$ by the following table, reading the first residue column modulo 9 and the second modulo 15.
+\[
+\begin{array}{c|cc|cc}
+ &p\bmod9&\ell_9&p\bmod15&\ell_{15}\\ \hline
+ r=2&1&1&1,4&1\\
+    &4,7&3&7,13&2\\ \hline
+ r=1&8&2&2,8,11,14&2\\
+    &2,5&6& &
+\end{array}
+\]
+Thus $r=2$ for $p\equiv1\bmod3$ and $r=1$ for $p\equiv2\bmod3$. The two columns are independent lookups with the same $r$.
+
+Fix a nonempty finite list of distinct pairs $(d_i,\phi_i)$, $d_i\in\{9,15\}$ and $\phi_i\in\Q(t)$ nonconstant, regular at zero with $\phi_i(0)=0$. Distinct functions are required among the substitutions at each fixed $d$. Write $f_i$ for the reduction of $F_{d_i}(\phi_i(t))$ and $q_i=q_{d_i}$. All sufficiently large primes admit these reductions. Galois groups below are those of splitting fields.
+
+\begin{thm}\label{result}
+For all sufficiently large $p$ the geometric Galois group for the list over $\bF_p(t)$ is
+\begin{equation}\label{geom}
+                       \prod_i \GL_r(\F_{q_i}).
+\end{equation}
+The arithmetic Galois group over $\F_p(t)$ is its semidirect product by the simultaneous field Frobenius, of order $\operatorname{lcm}_i\ell_{d_i}$ on the constants. The constant field of the splitting field is exactly $\F_{p^{\operatorname{lcm}_i\ell_{d_i}}}$.
+For \emph{every} choice $c_i\in\F_p(t)^\times$ one has
+\[
+ \left[\F_p(t)\left(\sum_i c_i f_i\right):\F_p(t)\right]
+       =[\F_p(t)(f_i:i):\F_p(t)]
+       =\prod_i(q_i^r-1).
+\]
+In particular each such sum generates the same ordinary extension and has the same splitting field as the list.
+\end{thm}
+
+For one copy of $F_9$ this is the sufficiently-large-prime form of the prediction following (2.1.11) of Caruso, F\"urnsinn and Vargas-Montoya \cite[Example 3.2.14]{CFV}. They gave the inclusions in these groups. We do not assert an exceptional-prime cutoff here. For $K$, the degree for one copy is $p^4-1$ at $p\equiv7,13\bmod15$ and $p^2-1$ in all the other classes, with a change in the group even among classes of equal degree. The statement for $h$ distinct substitutions of $K$ raises these degrees to the $h$th power.
+
+\subsection{Method and provenance}
+We use the digit method of \cite[\S3]{CFV} and give the short calculation specific to our lists. The proof of the joint lower bound extends the multiplicity argument in revision 2 of \cite{M44}. That argument uses a one-digit Lucas equation and a matrix of ordinary root multiplicities. Here some steps require two states. In other classes a return to a one-dimensional state occurs only \emph{after} a two-state step, and the resulting polynomial has degree on the scale of $p^2$. A root of large multiplicity can then be invisible to a first derivative. We will separate this contribution and produce an ordinary simple root of each required factor, away from every other factor.
+
+For the noncommutative case one must also rule out proper projective images, including subfield groups, and common simple quotients of different factors. We do so using a height bound on the entire solution matrix. Relations of bounded degree in characteristic $p$ would lift at an ordinary point to algebraic relations on arbitrary solutions in characteristic zero. We supply the necessary independence argument for both input equations. No zeta zero hypothesis enters the proof.
+
+\section{Rows, local systems and their independence}\label{rows}
+Write $A_d$ for the multiset of upper fractions of $F_d$ and $n=|A_d|$. For a unit $k\bmod d$ multiply the upper list and $1/3$ by $k$ and take representatives in $(0,1]$. A \emph{row} is the resulting ordered upper list $A$ in increasing order and the resulting nonintegral lower entry $b$. The full lower list consists of $b$ and $n-1$ copies of 1. A row is called positive here if $k\equiv1\bmod3$ and negative otherwise. This is just a convention for the two types in this proof. The positive rows are
+\[
+\begin{array}{c|c|c|c}
+d&k&dA& db\\ \hline
+9&1&(1,4,5)&3\\
+9&4&(2,4,7)&3\\
+9&7&(1,7,8)&3\\
+15&1,4&(2,6,8,9)&5\\
+15&7,13&(3,11,12,14)&5
+\end{array}
+\]
+The negative rows are obtained by replacing each fraction other than 1 by its complement and sorting. Each positive row has precisely one upper below $b$, each negative row precisely $n-1$. All upper and lower labels are disjoint. The corresponding series $F$ has operator
+\begin{equation}\label{op}
+     L=\theta^{n-1}(\theta+b-1)-zP(\theta),\qquad
+     P(X)=\prod_{\alpha\in A}(X+\alpha),\quad
+     \theta=z\,\dd/\dd z .
+\end{equation}
+Each row has the same local system after shifting any parameters by integers, by the companion description with disjoint spectra \cite[Theorem 3.5]{BH}.
+
+For a fixed choice of sign and each pair $(d_i,\phi_i)$, take any subset of the \emph{distinct} rows of this sign, each at most once. Pull their operators back along $\phi_i$, using a common nonsingular open, and allow integer shifts.
+
+
+\begin{lem}\label{indep}
+The connected joint monodromy of the indicated list is the product of the standard $\SL_n$'s. This holds for either fixed sign.
+\end{lem}
+\begin{proof}
+At zero there is one block of size $n-1$ and one isolated nonunit eigenvalue. The point 1 has a semisimple reflection and infinity has $n$ distinct eigenvalues. These facts and irreducibility follow from \cite[\S3]{BH}. Imprimitivity would give blocks of dimension at most $n/2$ preserved by a local power at zero, impossible. A scalar shift of a finite group is likewise impossible. The lower spectrum has multiplicities $n-1$ and 1 with ratio of order three, so cannot be made reciprocal by a scalar shift. Thus the connected group is $\SL_n$ by \cite[Theorem 6.5]{BH} and finiteness of the determinant. These facts about the connected group persist under finite pullback.
+
+We give the parameter argument in both ranks. The differential construction uses the classical relative invariants of a linear scalar equation, as recalled in \cite[\S2]{Wil}. By \cite[Proposition 2.6 and Theorem 1]{Fed}, the ordered Hodge numbers for a solution system on a fixed sign and rank are asymmetric, with an extreme line. Indeed for the dual on the positive rows the three-dimensional multiplicities are $(1,2)$ and the four-dimensional ones $(1,1,2)$ in ascending order. Use the zero list $0,\ldots,0,b$ and infinity list $A$ in Fedorov's convention. For clarity the counts for the positive rows are $\#\{i:\alpha_i<\beta_j\}-j$, with $\alpha$ the zero list and $\beta$ the infinity list. They give $(1,1,0)$ or $(2,2,1,0)$ as the list of degrees. Passing to the solution system or negating all labels reverses the multiplicities. The same orientation, choosing the system or its dual, gives a top Hodge line on all rows of the chosen rank and sign. These flags are unique up to overall shift, even on the finite covers in use, by \cite[Proposition 1.13]{Del}. The bases are complements of finite sets in compact curves and the restrictions are irreducible.
+
+In flat coordinates take a generator of the top line. Its components are independent over constants since the continued lines span by irreducibility. Divide by the $n$th root of the Wronskian to remove the next-to-highest term of the scalar equation on the components. Write $a,b_0$ for the coefficients of orders $n-2,n-3$ in the normalized monic equation in coordinate $x$. They are meromorphic on the compactification for an algebraic coordinate. Indeed the untwisted Hodge flag extends after local unipotent ramification by \cite[(4.9)]{Sch}. The algebraic curve and its canonical connection extension allow a meromorphic flag by GAGA and descent. The equation uses covariant derivatives of a generator and the logarithmic derivative of the Wronskian. Neither the generator nor a constant change of flat frame affects its normalized coefficients.
+
+The cubic differential
+\[
+               \left(b_0-\frac{n-2}{2}a'\right)(\dd x)^3
+\]
+is intrinsic. This follows by substituting $(x')^{-(n-1)/2}y(x(u))$ for a normalized solution under change to $u$, with $x'=\dd x/\dd u$. For rank four the two relevant transformed coefficients are
+\[
+      (x')^2a+5(l'-l^2/2),\qquad
+      (x')^3 b_0+2(x')^2 l a+5(l''-ll').
+\]
+For rank three they are
+\[
+ (x')^2a+2(l'-l^2/2),\quad
+ (x')^3 b_0+(x')^2 l a+l''-ll',\qquad l=x''/x'.
+\]
+Vanishing would make the fourth-order operator formally self-adjoint or the third-order one skew-adjoint. The resulting nondegenerate alternating or symmetric concomitant would contradict full projective monodromy. In rank three the pairing is $f''g-f'g'+fg''+afg$. In rank four it is $f'''g-f''g'+f'g''-fg'''+a(f'g-fg')$.
+
+Use a local $u$ with $\dd u$ a cube root of this differential. Under $u\mapsto\omega u+\text{constant}$, $\omega^3=1$, the normalized coefficient of derivative order $j$ scales by $\omega^{j-n}$ and each further derivative in $u$ adds a factor $\omega^{-1}$. The field generated over $\C$ by the weight-zero modulo three monomials in all these coefficients and their derivatives therefore consists of intrinsic meromorphic functions. It commutes with pullback. It is nonconstant, since otherwise the cubes of all coefficients are constant and translations of $u$ on the cubic cover give abelian projective monodromy. Write the field on the original line as $\C(h)$ by L\"uroth. Rewriting the normalized equation in coordinate $h$ uses only rational expressions in these jets, invariant under the cube-root change. They belong to $\C(h)$ by multiplying denominators by their other phase translates and averaging numerators. Thus the projective equation descends to $h$. The projective orders of the component equation are those of the original local system, since the normalized components continue by its matrices up to scalars and the dual convention. Apparent points of the component description have trivial projective order.
+
+For projective local orders $m_y$ downstairs and $n_x$ upstairs, Riemann--Hurwitz gives
+\[
+      -2+\sum_x(1-1/n_x)\ \ge\ \deg(h)\left(-2+\sum_y(1-1/m_y)\right).
+\]
+Indeed $n_x=m_y/\gcd(m_y,e_x)$ for ramification index $e_x$ and finite $m_y$, and the difference is the sum of $e_x/m_y-1/n_x\ge0$, taking $1/\infty=0$. The descended group contains a projectively dense subgroup, so it has at least three points with nontrivial projective monodromy. One has infinite order and another finite order divisible by the original order at infinity. In rank four the orders upstairs are $\infty,3,15$, giving $3/5$ on the left and a lower bound $13/30$ in parentheses on the right. In rank three the orders upstairs are $\infty,9,9$, giving $7/9$ on the left and a lower bound $7/18$ in parentheses. In fact degree two is impossible. It would require downstairs orders $\infty,2,9$, with both order-nine points upstairs unramified over the same point. Their local matrices would be projectively conjugate, contrary to the reflection at 1 and simple spectrum at infinity. Hence $h$ has degree one in either rank.
+
+If two pullbacks of the same rank agree on a common finite cover, their intrinsic Hodge flags agree. Comparing the invariant fields recovers each argument as rational in the other, hence the arguments differ by a M\"obius transformation. The resulting two systems on one argument line agree up to a character. Indeed the space of intertwiners on a normal finite-index subgroup of agreement is a line by strong irreducibility and is preserved by the full group. The three points are distinguished by their orders and multiplicities, so the M\"obius transformation is the identity. At 0 and 1 the repeated eigenvalue one forces the character to be trivial. Infinity therefore gives the very same row. Identification with a dual is impossible by the asymmetric Hodge numbers.
+
+Finally the joint Lie algebra projects onto every simple factor. Its radical is zero, and each projection is an isomorphism on precisely one simple ideal. Sharing such an ideal would give isomorphic or dual representations on a finite cover, since the only nontrivial irreducibles of $\sll_n$ of dimension $n$ here are the standard and its dual. Hence the projections are independent.
+\end{proof}
+
+
+\section{An estimate for common zeros}\label{transfer}
+Use a fixed set of systems as in Lemma~\ref{indep} and their fixed rational pullbacks. For each one take the vector of Euler derivatives $y,\theta y,\ldots,\theta^{n-1}y$ or the exterior product of two such vectors. The matrices for the resulting first-order systems in $t$ are over $\Q(t)$. The Euler operators refer to the corresponding argument variable. In applying the following lemmas use one such choice per independent system. Write $X$ for the product of the vector spaces and the cones of decomposable bivectors so chosen. In dimensions three and four the latter are respectively affine three-space and the cone
+\begin{equation}\label{plucker}
+             w_{01} w_{23}-w_{02}w_{13}+w_{03}w_{12}=0.
+\end{equation}
+We require the vector in each factor to be generically nonzero. Each such complex initial tuple has dense orbit in $X$. In fact $\SL_n$ is transitive on nonzero vectors and on nonzero decomposable bivectors here. The two chosen basis vectors still leave at least one other on which to correct the determinant. Thus a polynomial in $t$ and the coordinates of a solution tuple that vanishes identically must vanish on $\A^1\times X$, by continuation at every ordinary point.
+
+\begin{lem}[Transfer of bounded-degree relations]\label{lift}
+Fix degree bounds in $t$ and in the coordinates of $X$. At every sufficiently large prime, any solution tuple as above in a finite separable extension of $\bF_p(t)$ satisfies no polynomial relation within those bounds other than the defining relations of $X$. Coefficients of the polynomial can be arbitrary in $\bF_p$.
+\end{lem}
+\begin{proof}
+Suppose there are exceptions at infinitely many primes. Write polynomials in a monomial basis modulo \eqref{plucker} in the relevant factors, for example by eliminating monomials divisible by the leading quadratic monomial in each disjoint group of variables. The basis works in all characteristics under consideration. Use as unknowns the coefficients of a nonzero polynomial in that basis, an ordinary point $t_0$ and an initial tuple in $X$. Nonvanishing of a selected coefficient, a selected coordinate in each factor and the required denominators is expressed by adjoining inverses. There are only finitely many choices of the selections.
+
+Require that the polynomial and every successive total derivative along the system vanish at this point. These are polynomial equations over a localization of $\Z$ after clearing the ordinary denominators. At each exceptional prime choose an unramified good point on the covering curve where all the requirements on the tuple hold. Differentiation of the asserted relation gives all these equations. The derivation in a separable extension is well defined. Allow the chosen points and coefficients to vary with the prime.
+
+If the equations had no complex solution, a finite combination would yield 1 over $\Q$, by the Nullstellensatz and descent of a linear system. Clearing its integer denominators contradicts solvability at infinitely many primes. A complex solution produces a local analytic solution tuple by the ordinary initial value theorem. Bivectors stay decomposable by exterior transport. All derivatives of the evaluated polynomial vanish, hence it vanishes identically. The dense-orbit assertion rules this out.
+\end{proof}
+
+\begin{lem}[Codimension two]\label{gcd}
+Consider rational solution tuples $Y_p(t)$ in $X$ as in Lemma~\ref{lift}, with coordinate heights $O(N_p)$, where height of a rational function is the larger of the degrees of its coprime numerator and denominator and $N_p\to\infty$. Let $Z\subset X$ be a fixed closed cone over $\Q$ of codimension at least two, with a fixed spread by homogeneous equations. Then the number of ordinary geometric points of the affine $t$-line at which all coordinates are regular and $Y_p(t)\in Z$ is $o(N_p)$.
+\end{lem}
+\begin{proof}
+Let $m=\dim X$. Use the total grading in the vector coordinates. The degree-$D$ part of $\Q[X]$ has dimension $\gg D^{m-1}$ and its image in $\Q[Z]$ has dimension $O(D^{m-3})$ by the Hilbert polynomial. Use the scheme given by the fixed equations if necessary. For a sufficiently small fixed $\delta>0$ and a large fixed $D$ put $T=\lfloor\delta D^2\rfloor$. Seek a nonzero element $R$ of $\Q[t]\otimes\Q[X]$ of $t$-degree at most $T$ and homogeneous degree $D$ on $X$.
+
+Write the first-order system as $Y'=M(t)Y$ and take a nonzero polynomial $Q$ clearing denominators. The derivation
+\[
+ \mathcal L=Q(t)\frac{\partial}{\partial t}
+        +\sum_j \big(Q(t)M(t)Y\big)_j\frac{\partial}{\partial Y_j}
+\]
+preserves the cone equations as an ideal, since exterior transport preserves decomposability. It preserves the homogeneous degree and increases the $t$-degree by at most a fixed constant. Require $\mathcal L^j R$ to vanish on $\A^1\times Z$ for $0\le j<T$. The number of linear conditions is $O(T^2D^{m-3})$ on a space of dimension $\gg TD^{m-1}$. The constants are independent of $\delta,D$ for $T\ge1$. Thus a nonzero $R$ exists with the indicated order when $\delta$ is small.
+
+Keep $D,T,R$ fixed while $p$ grows. The conditions persist by clearing denominators in the finitely many ideal memberships. Lemma~\ref{lift} implies that $R(t,Y_p(t))$ is nonzero for large $p$. Its height is at most $T+C D N_p$ for a constant $C$ independent of $D$, by clearing common coordinate denominators. At every indicated point outside the fixed zero set of $Q$ its order is at least $T$, since $p>T$ and the first $T$ iterates of $Q(t)\dd/\dd t$ vanish there, starting with the zeroth. The upper limit of the number of points divided by $N_p$ is at most $CD/T$. Let $D$ tend to infinity.
+\end{proof}
+
+We will use the loci defined by $y_0=y_1=0$, by $w_{01}=w_{02}=0$, or by one first coordinate in each of two distinct factors. They have codimension two. For the four-dimensional exterior square setting the two coordinates to zero in \eqref{plucker} still leaves the nonzero equation $w_{03}w_{12}=0$. This checks the potentially reducible locus. These bounds concern the number of distinct points. Valuations that can grow with $p$ will be handled separately.
+
+
+\section{The Frobenius jumps}\label{digits}
+For each $p$ outside a fixed finite set, let the successor of a row multiply its labels modulo one by $p^{-1}$. Starting at either original list the cycle length is $\ell_d$ in the table, by direct multiplication. Subscripts on rows will be cyclic. We first work in the argument $z$.
+
+If $F$ is a positive row, let $a=\min A$. Define $G$ by increasing both $a,b$ by one and $C$ by increasing only $b$ by one. Write $P(X)=(X+b)Q_0(X)+P(-b)$. Then
+\begin{equation}\label{shift}
+ F=C+\theta C/b,\qquad G=C+\theta C/a,\qquad
+ C=\frac b{P(-b)}\big(z^{-1}\theta^{n-1}-Q_0(\theta)\big)F.
+\end{equation}
+The first two identities are immediate on coefficients. For the last use $\theta^{n-1}(\theta+b)C=zP(\theta)C$. The factor $P(-b)$ is nonzero by disjointness. Denote the resulting operator $F\mapsto G$ by $T$. These identities give differential transformations also on the whole solution spaces. One can check the last assertion by continuing the nonzero vector $F$, whose orbit spans by irreducibility. The differential equations and identities on jets are algebraic and remain valid away from finitely many characteristics. In particular $TF/F$ uses two independent linear forms on the jet space. It is a nonconstant rational function there, since the coefficient of $\theta^{n-1}$ in the expression for $C$ is $b(z^{-1}-1)/P(-b)$.
+
+\subsection{Endpoint convention}
+We give the elementary special case of the hypergeometric relation graph of \cite[Proposition 3.2.6]{CFV}. In the following calculations all series are reduced at $p$ and we retain their symbols. For an input fraction $\alpha$, possibly increased by one, let $\alpha^*$ be its successor in $(0,1]$ and put
+\[
+             j_\alpha=p\alpha^*-\alpha\in\{0,\ldots,p-1\},
+             \qquad \epsilon_\alpha(r)=[r>j_\alpha].
+\]
+Thus $j_1=p-1$. There is no jump at equality. For $m\ge0$ and $0\le r<p$ the exact rational coefficient $u_{pm+r}$ is
+\begin{equation}\label{digit}
+             u_r\,u_m\big((\alpha^*+\epsilon_\alpha(r))_{\alpha}\big)
+                                \ \cdot\ \text{a unit congruent to }1\bmod p ,
+\end{equation}
+where the second coefficient uses all the modified upper and lower entries, including the factorial. Indeed the factors divisible by $p$ in $(\alpha)_{pm+r}$ give $p^{m+\epsilon_\alpha}(\alpha^*)_{m+\epsilon_\alpha}$. Divide out the corresponding factors in $(\alpha)_r$. For the remaining units each complete block contributes $-1$ modulo $p$ and the residual segment has the same units as in $(\alpha)_r$. The numbers of upper and lower complete blocks are equal.
+
+For clarity, a positive first jump count cannot be canceled by a later negative contribution here. For every $p^l$ the corresponding crossing position is $p^l\alpha^{*l}-\alpha$. For all sufficiently large $p$ their order for $F,G$ is the order of the reduced starred fractions, since different fractions are separated by at least $1/15$ for the denominator-15 list and $1/9$ for the other. The only repeated entries are the final 1's. Counting factors divisible by each $p^l$ expresses the valuation as a sum of the upper-minus-lower counts for the successive remainders. Every such count is nonnegative by the table of rows. This proves integrality, and at any digit with positive first count the coefficient vanishes modulo $p$.
+
+Let $j_{(1)}<j_{(2)}$ be the two earliest upper positions for the input row, and $j_b$ the position for the nonintegral lower, including any shift. If the successor is positive then the surviving ranges are exactly
+\[
+          0\le r\le j_{(1)},\qquad j_b<r\le j_{(2)} .
+\]
+The modified lists in \eqref{digit} are respectively the successor $F^*$ and its companion $G^*$. Each coefficient $u_r$ in these intervals is a unit, as all higher counts vanish for $r<p$ when $p$ is large. If the successor is negative, only the first range survives, with the unshifted successor. In particular a negative successor has no second state. The shifted bottom in $G$ moves the lower crossing one place to the left. A shift in an upper moves the corresponding upper crossing even if it ceases to be the earliest upper at the next step.
+
+\subsection{Two states throughout}
+For $p\equiv1\bmod3$ denote the two coefficient polynomials of $F$ on these ranges by $A_0,A_1$, retaining the actual powers $z^r$. Use $B_0,B_1$ for $G$. Then
+\begin{equation}\label{matrix}
+       \binom{F}{G}=M\binom{(F^*)^p}{(G^*)^p},\qquad
+           M=\begin{pmatrix} A_0&A_1\\ B_0&B_1\end{pmatrix}.
+\end{equation}
+The first column has constant entries 1 at zero. The orders of the second column are $(p-1)/3+1,(p-1)/3$ respectively. Thus $M$ is invertible over $\F_p(z)$. The degrees in its first and second columns are bounded by the first and second crossing positions of the unshifted row. Their sum is strictly less than $p$ for large $p$, since in every positive row the first two upper fractions sum to less than one.
+
+\begin{lem}\label{columns}
+For all large $p$ each column $(f,g)^t$ of $M$ satisfies $Lf=0,\ g=Tf$ in characteristic $p$. Equivalently
+\[
+         f=c+\theta c/b,\quad g=c+\theta c/a,
+         \qquad c=(ag-bf)/(a-b)
+\]
+for a solution of the lower-shifted equation. The two $c$'s are independent polynomials of degree below $p$.
+\end{lem}
+\begin{proof}
+Apply $L$ and $T$ to \eqref{matrix}, using that derivatives annihilate $p$th powers. Each asserted identity on the given series gives a relation
+\[
+                       U(z)(F^*)^p+W(z)(G^*)^p=0
+\]
+with polynomial coefficients of degree $O(p)$, after clearing the fixed denominators. Write each polynomial as $\sum_{0\le j<p}z^j U_j(z^p)$. The $U_j,W_j$ have bounded degrees independent of $p$. Since the series have coefficients in $\F_p$, separating residue classes gives $U_j F^*+W_j G^*=0$ for each $j$. No bounded-degree relation of this kind survives for large $p$. Indeed in characteristic zero the ratio $G^*/F^*$ is transcendental by \eqref{shift} and the dense vector orbit. The finite list of its series multiples and the corresponding multiples of 1 of the bounded degrees has an invertible coefficient minor, which remains invertible outside finitely many primes. There are only finitely many successor rows. This proves the column identities, including the lower-shifted equation by the same argument applied to the linear combination defining $C$. Independence follows from $\det M\ne0$.
+\end{proof}
+
+\subsection{A change of rank}
+For $p\equiv2\bmod3$ the cycle alternates. Start at a negative row $L_0$, using this letter here for its series. Call the next positive pair $(F,G)$ and the following negative row $L_1$. The digit rule gives
+\begin{equation}\label{collapse}
+             L_0=A_0 F^p+A_1 G^p,\qquad
+             F=P_0 L_1^p,\qquad G=P_1 L_1^p .
+\end{equation}
+Here $A_0,A_1$ are again the two blocks of the first step, and $P_0,P_1$ are the single blocks for the next step. All have degree below $p$. Consequently
+\begin{equation}\label{H}
+     L_0=H L_1^{p^2},\qquad
+     H=A_0 P_0^p+A_1 P_1^p,\qquad \deg H<p^2 .
+\end{equation}
+The two $A$'s are independent polynomials solving the negative row equation, by the same bounded-relation argument and their disjoint supports. Also $H$ solves that equation by differentiation. The column $(P_0,P_1)^t$ satisfies the identities of Lemma~\ref{columns} for the positive equation, directly by dividing by $L_1^p$. Its corresponding $c$ is a nonzero polynomial of degree less than $p$. Notice that a degree bound below $p$ is unavailable for $H$ itself.
+
+
+\section{Simple zeros exclusive to one factor}\label{roots}
+We prove that each determinant in the two-state cycles, or each scalar factor \eqref{H} in the alternating cycles, has a simple zero away from all the others. We count over $\bF_p$. An ordinary point in the argument line will mean a finite point outside $0,1$. All the estimates below are uniform over the finite lists of rows.
+
+\subsection{Polynomials of degree below the characteristic}
+A nonzero polynomial solution of degree below $p$ of one of our order-$n$ equations has vanishing order at an ordinary point at most $n-1$. Otherwise only the highest derivative could contribute to the lowest nonzero local term, since the factorial multiplier of the leading term is a unit. At $0,1,\infty$ its local orders, using negative degree at infinity, reduce modulo $p$ to roots of the corresponding indicial polynomials. This follows by the same leading-term calculation in a regular singular equation. The possible orders lie in fixed finite lists of affine functions of $p$ with rational coefficients, restricted as needed to progressions. Indeed the indicial roots are fixed rationals and the order has absolute value less than $p$. Concretely at zero the exponents are $0$ repeated $n-1$ times and $1-b$, at infinity the upper labels, and at 1 the exponents $0,\ldots,n-2$ and $\sum_{\rm lower}\beta-1-\sum_{\rm upper}\alpha$, with the factorial in the lower list. Increase $b$ by 1 for the lower-shifted equation.
+
+For a nonzero polynomial $P_0$ of \eqref{collapse}, the total ordinary zero degree is
+\begin{equation}\label{ordP}
+                  \deg P_0-\ord_1 P_0\gg p
+\end{equation}
+since $P_0(0)=1$. In fact the left side is among the affine functions just described. If it were bounded along a subsequence, the logarithmic derivative $P_0'/P_0$ would have bounded rational height. Its only poles are simple, supported at the roots, and it vanishes at infinity. Clearing bounded denominators would give a relation of bounded degree on $P_0,\theta P_0$, contrary to Lemma~\ref{lift}. Here and below one may select a single row on an infinite subsequence. A nonnegative quantity given by a finite list of affine functions and escaping every bounded set has the asserted linear lower bound.
+
+\subsection{Determinants}
+Let $\Delta=\det M$ in \eqref{matrix}. For the two lower-shifted polynomials $c_0,c_1$ of Lemma~\ref{columns},
+\[
+               \Delta=(1/a-1/b)(c_0\theta c_1-c_1\theta c_0).
+\]
+Thus apart from the scalar it is $w_{01}$ on the jet bivector, and its Euler derivative is $w_{02}$. At any finite point choose a basis of the same polynomial plane with distinct vanishing orders $i<j<p$, by leading-term cancellation. At an ordinary point $\ord\Delta=i+j-1\le2n-4$. At 0 the order is $i+j$, at 1 it is $i+j-1$. At infinity take two distinct polynomial degrees and add them for the degree of $\Delta$. In each case the difference of the leading orders is a unit, so no cancellation is lost. All three special orders are therefore among fixed finite lists of affine functions of $p$.
+
+The total ordinary zero degree of $\Delta$ is $\gg p$. Otherwise its logarithmic derivative has bounded height on an infinite subsequence as above. The resulting relation on $w_{01},w_{02}$ is nontrivial even on the decomposable cone, contradicting Lemma~\ref{lift}. The ordinary multiple roots have total multiplicity $o(p)$ by Lemma~\ref{gcd} on $w_{01}=w_{02}=0$ and the ordinary order bound. Every jet coordinate used here has height $O(p)$.
+
+\subsection{Scalar factors of larger degree}
+Let $H$ be as in \eqref{H}. At any finite point $\xi$ set $m_\xi=\min(\ord_\xi P_0,\ord_\xi P_1)$. Then
+\begin{align}
+         \ord_\xi H&=p m_\xi+e_\xi,\qquad 0\le e_\xi<p,\label{largezero}\\
+         \deg H&=p\max(\deg P_0,\deg P_1)+O(p).\notag
+\end{align}
+To see the first assertion divide out $(z-\xi)^{p m_\xi}$. Modulo $(z-\xi)^p$ the result agrees with a nontrivial constant linear combination of $A_0,A_1$, which is nonzero of degree below $p$. In particular at an ordinary point $e_\xi\le n-1$. The degree assertion follows from the highest $p$-block by the same independence. Hence \eqref{ordP}, $H(0)=1$ and \eqref{largezero} show that the ordinary zero degree of $H$ is $\gg p^2$.
+
+The common zeros of $P_0,P_1$ at ordinary points are zeros of $c,\theta c$ for the lower-shifted polynomial in \eqref{collapse}. There are $o(p)$ by Lemma~\ref{gcd} with $N_p=p$, and $m_\xi\le n-1$ there. Thus the total degree in ordinary roots with $m_\xi>0$ is $o(p^2)$. On the remaining ordinary roots use Lemma~\ref{gcd} with $N_p=p^2$, this time on $H,\theta H$ in the negative equation. There are $o(p^2)$ further multiple roots, each now of order at most $n-1$. We obtain $\gg p^2$ simple ordinary roots. Applying the second estimate alone would not bound the total multiplicity in the first set.
+
+\begin{prop}\label{exclusive}
+For each pair in the list take the determinant at every row of its cycle if $p\equiv1\bmod3$, and the polynomial $H$ at every negative row of its cycle otherwise. Substitute the corresponding $\phi_i$. For every sufficiently large $p$, each of these rational functions has a simple zero at which all the other functions on this list are units.
+\end{prop}
+\begin{proof}
+Remove all poles and critical points of the substitutions and all inverse images of the three singularities. This removes a bounded number of geometric points for each $p$. Each factor retains $\gg p$ or $\gg p^2$ simple ordinary zeros respectively. In the first case the underlying jet bivectors are from distinct positive rows or distinct substitutions, so Lemma~\ref{indep} applies to the lower-shifted systems. Apply Lemma~\ref{gcd} to $w_{01}$ in each of two factors, with $N_p=p$, to bound the common zeros by $o(p)$. In the other case apply the same argument to the first coordinates for the distinct negative systems, with $N_p=p^2$. The heights retain their bounds after the fixed substitutions and the given vectors solve the pulled-back systems. There are only finitely many possible lists as $p$ varies, so the losses are simultaneous.
+\end{proof}
+
+
+\section{The projective groups}\label{projective}
+Work now over $k=\bF_p(t)$, in the case $p\equiv1\bmod3$. Use $X^{[p]}$ for entrywise $p$th power, acting also on the variable. For any starting row in the cycle of a fixed pair, let
+\[
+        M_* =M_0 M_1^{[p]}\cdots M_{\ell-1}^{[p^{\ell-1}]},
+               \qquad q=p^\ell ,
+\]
+with the fixed substitution in every factor, and the indices here relative to this starting row. The column equation is $Y=M_*Y^{[q]}$. Its solutions in a separable closure form a two-dimensional $\F_q$-space with an invertible solution basis matrix $X$. For a direct proof, over an algebraic closure the equations $Y^{[q]}=M_*^{-1}Y$ have leading monomials $Y_1^q,Y_2^q$ in a degree order, a Gr\"obner basis since they are relatively prime. Thus the length is $q^2$ and the Jacobian is invertible. Proportional nonzero solutions have ratio in $\F_q$, giving the basis.
+
+Write $\bar\rho$ for the projective Galois action in this basis. Changing the starting row to its successor gives the same action up to a $p$-field twist and choice of bases. Indeed $Y\mapsto M_0Y^{[p]}$ identifies the successor solution space with the present one semilinearly. The corresponding relation holds for the full representations.
+
+\subsection{Uniform height and two exclusions}
+Use the absolute projective height on algebraic function fields over $\bF_p$, normalized by dividing the sum of the negative minima of the coordinate valuations by the degree over $k$. This is independent of finite extension by the valuation degree formula. For rational points it is the maximum degree after writing a primitive polynomial tuple. Denote by $h(X)$ the height of the tuple of four matrix entries. Since $X^{[q]}=M_*^{-1}X$,
+\begin{equation}\label{matrixheight}
+             (q-1)h(X)\le h(M_*^{-1})=h(M_*)=O(q).
+\end{equation}
+Indeed matrix multiplication adds at most the heights by the local inequality on minimum orders. Inversion for a projective two-by-two matrix is linear in its entries. The bound follows by summing the heights $O(p)$ of the individual matrices with their indicated powers, giving $O(q)$. Hence $h(X)=O(1)$. In particular $Xv$ for any nonzero constant vector $v\in\bF_p^2$ has bounded projective height.
+
+Any such vector $Xv$ is of the form $(f,Tf)^t$ with $f$ a nonzero solution of the appropriate pulled-back $L$. In fact each column of $X$ is a linear combination of the first-step columns with coefficients killed by differentiation, by factoring out $M_0$ from the equation. Apply Lemma~\ref{columns}. If the first coordinate vanished identically, so would the second.
+
+\begin{lem}\label{projobst}
+For all sufficiently large primes in this case, the following hold.
+\begin{enumerate}
+\item The image of $\bar\rho$ has no orbit of size at most 60 on $\PP^1(\bF_p)$.
+\item For two distinct positive rows in use, or for different pairs on the list, the projective representations with the corresponding starting rows are not conjugate over $\bF_p$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+In the first assertion a point $[v]$ of small orbit makes $w=(Tf)/f$ for $Xv$ algebraic over $k$ of degree at most 60. All its conjugates have bounded height by \eqref{matrixheight}. Hence it satisfies an equation in $w,t$ of bounded bidegree over $\bF_p$. For example the elementary symmetric functions of at most 60 quantities of bounded height have bounded height, and clearing their denominators suffices. After inserting $Tf/f$ and clearing the fixed differential denominators this is a nontrivial relation on the jet vector by \eqref{shift}. Lemma~\ref{lift} rules it out.
+
+For the second assertion, an intertwiner $B$ on the constant projective solution coordinates would give $X_i B X_j^{-1}\in\PGL_2(k)$ by Galois invariance. Its height is bounded by \eqref{matrixheight}, even allowing $B$ over $\bF_p$. This rational projectivity takes the ratio for any $X_jv$ to that for $X_i Bv$. It gives a bounded-degree relation on two jet vectors, nontrivial since the two ratios involve independent linear forms on their respective vector spaces. Apply Lemma~\ref{lift} and the distinctness in Lemma~\ref{indep}.
+\end{proof}
+
+
+\begin{prop}\label{largegroup}
+For large $p\equiv1\bmod3$ the simultaneous geometric Galois image in the product of the linear groups, taking the original starting row for each pair, contains $\prod_i\SL_2(\F_{q_i})$.
+\end{prop}
+\begin{proof}
+By the finite subgroup classification of $\PGL_2$ \cite[Theorems C and 6.1]{Faber} over the algebraic closure in characteristic $p>5$, each projective image is conjugate to $\PSL_2$ or $\PGL_2$ over a finite subfield. The other groups have a fixed point, preserve a pair, or have order at most 60, contrary to Lemma~\ref{projobst}. For a subgroup of $\PGL_2(\F_q)$ that field has size $p^e$ with $e\mid\ell$, by \cite[Theorem A]{Faber}. If $e<\ell$, the image is projectively conjugate to its $p^e$-field twist. By the first-step identifications this contradicts Lemma~\ref{projobst}(2) for distinct rows of this same cycle. Therefore each projected group contains $\PSL_2(\F_q)$, since in $\PGL_2(\F_q)$ a subgroup of index two contains the commutator subgroup.
+
+Here are the group facts needed for the product argument. For these $q$ the elementary unipotents generate $\SL_2(\F_q)$ and are commutators there, using a diagonal matrix with first entry $a$ and $a^2\ne1$. Thus $\SL_2$ and $\PSL_2$ are perfect and the commutator of $\PGL_2$ is $\PSL_2$. The latter simple group acts faithfully and doubly transitively on its projective line. To recall simplicity, a nontrivial normal subgroup is transitive by primitivity. The full group is then the product of this subgroup with a point stabilizer. In the quotient the images of all the conjugates of the translation subgroup coincide, since it is normal in the stabilizer. These conjugates generate, so the quotient is abelian and hence trivial.
+
+Every automorphism of $\PSL_2(\F_q)$ acts on its projective line by a projectivity followed by a field automorphism. Indeed the points are the Sylow $p$-subgroups, each acting as translations in a suitable chart. Their permutation realizes the automorphism by conjugation since the action on them is faithful. Normalize the permutation by a projectivity to fix $\infty,0,1$. Normalizing translations makes the remaining permutation additive. The stabilizer of $\infty,0$ consists of multiplication by squares, so the permutation $\sigma$ satisfies $\sigma(bx)=\sigma(b)\sigma(x)$ for square $b$. Every element is a sum of two squares by counting, giving multiplicativity on all elements. Also the centralizer of $\PSL_2$ in $\PGL_2$ is trivial, by the two opposite unipotent subgroups.
+
+Take the commutator of the joint image and project to the product of the simple projective groups. It surjects on each factor. If the image is proper, some two factors have graph image under an isomorphism. Indeed use induction in the number of factors and Goursat's lemma. A simple quotient of a direct product of nonabelian simple groups comes from one factor, since the factor images are commuting normal subgroups. The two groups in the graph have equal $q$ by their orders. By the automorphism description the graph is given by conjugation and a field power $p^a$, $0\le a<\ell$. The whole joint image normalizes that graph. Triviality of the projective centralizer therefore identifies the two projective actions of the whole Galois group up to that same conjugation and field power. Absorb the field power by changing the starting row in one cycle. Lemma~\ref{projobst}(2) again gives a contradiction.
+
+The commutator thus lies in the product of the special linear groups and surjects onto the product of their projective quotients. Together with the centre it fills the product of the special linear groups. Taking commutators once more and using perfectness proves the claim.
+\end{proof}
+
+\section{From the factors to the degree}\label{last}
+We use one elementary radical observation over $k=\bF_p(t)$. Suppose $d_i^{m_i}=R_i(t)\in k^\times$ with $m_i$ prime to $p$, and for each $i$ some place has valuation coprime to $m_i$ on $R_i$ and zero on all the others. The simultaneous group acts by the entire product $\prod_i\mu_{m_i}$. Indeed a character trivial on it gives a monomial in the $d_i$ in the base field. At the indicated place the monomial has integral valuation only if the corresponding exponent is divisible by $m_i$. This kills the annihilator.
+
+For $p\equiv1\bmod3$ the determinant of a solution basis matrix satisfies
+\[
+             (\det X_i)^{q_i-1}=
+                  \left(\prod_{j=0}^{\ell_i-1}
+                      \Delta_{ij}^{p^j}\right)^{-1},
+\]
+where $\ell_i=\ell_{d_i}$ and $\Delta_{ij}$ denotes the determinant for the $j$th row with its substitution. By Proposition~\ref{exclusive} the radical observation applies. The determinant characters are therefore independent and surjective. Together with Proposition~\ref{largegroup} this gives the full product of general linear groups.
+
+For $p\equiv2\bmod3$ start instead at the first negative row $L_{i,0}$ of each cycle. Iterating \eqref{H} gives
+\[
+             L_{i,0}^{q_i-1}=
+                  \left(\prod_{j=0}^{\ell_i/2-1}
+                                H_{ij}^{p^{2j}}\right)^{-1}.
+\]
+Here $j$ indexes consecutive negative rows, and again the substitutions are understood. The same argument gives independent full multiplicative groups. The original $f_i=P_0 L_{i,0}^p$ generates the same field as $L_{i,0}$, since $p$ is prime to $q_i-1$.
+
+In the two-dimensional case the solutions $Y$ of the matrix equation inject into scalar functions by first projection, since the second entry is $T$ applied to the first. They form a copy of the natural Galois module over $\F_{q_i}$. The orbit of $f_i$ is the set of all $q_i^2-1$ nonzero such functions. In the one-dimensional case it is all $q_i-1$ nonzero constant multiples by $\F_{q_i}^\times$. The joint geometric orbit of a tuple is the product. A linear combination with nonzero coefficients in $\F_p(t)$ separates these tuples. If two gave the same sum, act on their difference by the element $-I$ in just one factor and subtract. This kills all other terms, so the two entries of this factor coincide. This works for every factor at once for $p>2$.
+
+Finally each tuple and each sum lies in $\F_p((t))$, so its generated field has no extra constants. It is linearly disjoint from the constant extension, or one can compare degrees using the linear independence of a constant basis in Laurent series. The same degrees therefore hold over $\F_p(t)$. In either case the conjugates of each $f_i$ contain all the nonzero vectors of its space of scalar solutions. Their ratios include $\F_{q_i}^\times$. The arithmetic splitting field contains the asserted compositum of constant fields and carries a faithful action by simultaneous semilinear maps on these solution spaces. The image contains the full linear product already over $\bF_p(t)$ and surjects onto the cyclic group on the compositum. It is consequently the full indicated semidirect product and has no further constant extension. This proves Theorem~\ref{result}.
+
+
+\section{Adding an algebraic function}\label{addition}
+The proof also gives stability under fixed algebraic extensions. Here all claims are for the sufficiently large primes of Theorem~\ref{result}, with the cutoff allowed to depend on the extra data. They are independent of the individual finite tests below.
+
+\begin{cor}\label{add}
+Over $k=\bF_p(t)$ the simultaneous splitting field is linearly disjoint from every finite Galois extension of bounded degree whose branch set has bounded size, uniformly for any fixed bounds. In particular the degree of the sum in Theorem~\ref{result} is unchanged after adjoining reductions of any fixed finite list of algebraic functions.
+
+If $g(t)$ is a fixed algebraic Taylor series over $\Q(t)$ with rational coefficients, then for every nonzero $c_i\in\F_p(t)$
+\[
+ \big[\F_p(t)(\bar g+\textstyle\sum_i c_i f_i):\F_p(t)\big]
+      = [\Q(t)(g):\Q(t)] \prod_i(q_i^r-1).
+\]
+\end{cor}
+\begin{proof}
+The argument of Proposition~\ref{exclusive} provides a number of eligible simple zeros tending to infinity, so one may avoid any bounded set of points. A common geometric Galois quotient with an extension of bounded degree kills the special linear factors for large $p$, since these are generated by elements of order $p$. The quotient therefore factors through the determinant characters, including the one-dimensional ones. For each such character take a simple zero as above outside the branch set of the other extension. In the determinant product the inertia group there contains the entire indicated cyclic factor: its own radicand has valuation prime to its order and all the others are units. The roots of those units are unramified since the orders are prime to $p$. Thus the common quotient kills every factor and is trivial.
+
+A fixed algebraic function of degree $d$ has reduction with Galois closure of bounded degree and bounded branch count, by removing the zeros of the leading coefficient and discriminant of a fixed separable equation. Its Taylor series reduces almost everywhere by Eisenstein's theorem. For a rational-coefficient series the degree stays $d$ geometrically for all large $p$. Indeed $1,g,\ldots,g^{d-1}$ are independent over $\C(t)$ by linear equations on Taylor coefficients with bounded polynomial multipliers. The irreducible polynomial after clearing denominators is thus absolutely irreducible, so remains so for large primes by the closedness of the reducible-form loci, using fixed total degree and homogenization. The geometric orbit of the sum is consequently obtained by making all choices independently. To distinguish two choices apply the element $-I$ in each linear factor to a purported equality and subtract. This determines all the $f_i$ terms, and the remaining term determines the conjugate of $g$. As before, extension of the constant field preserves degree for the given Laurent series.
+\end{proof}
+
+For instance, let $h\in\Q(t)$ be nonzero and regular at zero, let $a/b$ be reduced with $b>0$, and let $c\in\Q^\times$. The degree of the reduction of
+\[
+                         (1-t)^{a/b}h(t)+c F_{15}(t)
+\]
+is $b(q_{15}^{\,r}-1)$. The degree $b$ comes already from the valuation at 1. By the splitting assertion in \cite[\S6]{M72}, this applies to the nontrivial two-term case of the globally bounded solutions treated there. That splitting assertion is an additional input only for the classification of those solutions.
+
+
+\section{Computational controls and limits}
+The companion program \texttt{hypergeometric\_frobenius.py} runs with Python 3.11 or later and assertions enabled. It constructs the blocks by the integer recurrence, removing powers of $p$ before unit division. For the 41 primes from 17 through 211 and both input lists the replay includes 6,342 endpoint tests, 533,262 digit recursions and 960,838 coefficients in the comparison with the collapsed polynomials, including trailing zeros up to the end of each two-digit block. It checks the orders at zero of 74 two-state determinants. It also checks an exclusive simple ordinary root for each of the 144 step factors in the two original lists together, taken separately at each prime in that range.
+
+The argument concerns the arithmetic prediction in \cite[(2.1.11)]{CFV}. Neither these checks nor the asymptotic theorem supplies a cutoff connecting the finite and sufficiently-large-prime ranges. The existence of algebraic reductions does not supply a single rational diagonal in characteristic zero. We leave that question open for $F_{15}$.
+
+\subsection{Finite verification for the original arguments}
+We now treat one unsubstituted series at a time. This separate finite calculation does not bound the exceptional set above 211.
+
+\begin{prop}\label{small}
+For $F_9$ the individual group and degree of Theorem~\ref{result} hold at every prime $p\le211$ other than 3. For $F_{15}$ they hold in that range except at $2,3,5$, and $\overline F_{15}=1$ at 2.
+\end{prop}
+\begin{proof}
+We reduce the verification to exact calculations over finite fields. For each series omit the primes dividing its parameter denominator. The one-variable polynomials and the extension fields used below are computed by the companion program. We describe the certificates explicitly.
+
+For $p\equiv2\bmod3$, compute a transition from a negative row directly in blocks of size $p^2$. For unshifted labels the positions $P\gamma^*-\gamma$, with $P$ a power of $p$ and $\gamma^*$ the corresponding successor, always have the weak order of the successor. Indeed the inputs are in $(0,1]$ so a strict reversal would require an integer difference of the wrong sign with absolute value below 1. Consequently even with ties a negative successor has just its initial zero interval. For an index $p^2N+r$ with $0\le r<p^2$, every digit beyond that interval has positive second-level count, and all other levels are nonnegative. Inside the interval no residual factor is divisible by $p^2$. Extract the multiples of $p^2$ first. In a complete block each label has $p-1$ factors of valuation one. Their unit parts modulo $p$ run through the nonzero residues. So do the remaining unit factors in complete sets. In the residual segment adding multiples of $p^2$ preserves these unit parts. Thus the exact two-step multiplier modulo $p$ is the polynomial of the first $p^2$ coefficients of the negative row. The initial step from the original row to the first negative row uses the same proof with block size $p$ and multiplies by a polynomial of constant term one.
+
+At $p=2$ the negative multiplier for $F_{15}$ is 1, and the first multiplier is 1. The equation of the negative series $L=L^4$ with constant term 1 gives the asserted constant. For $F_9$ the successive negative multipliers at 2 are $1+z,1,1$, giving order 63 for the radical extension. At the remaining primes in these classes the program verifies that some multiplier has a simple zero shared by none of the others. This suffices for the splitting group by the radical argument.
+
+For $p\equiv1\bmod3$, $p\ge7$, the program uses the actual integer recurrences for both states. At each digit it counts the factors divisible by $p$ and checks that the first count is nonnegative and that the unit digits are exactly the ones with count zero. In every unit case the exact shifted successor multisets from \eqref{digit} are checked against the two states. All higher-level counts are nonnegative by the order of sites, since $p^2/15>2$. The two-by-two transition is therefore valid even when the first-level crossings coincide. Determinants are nonzero and again at least one has a simple zero shared by none of the others in its cycle. For the individual conclusion a simple zero may be anywhere. The program includes 160 monic polynomial witnesses, indexed by $(p,d,k)$ and stored in increasing order of coefficients. For a factor $U$ and witness $g$ it checks $\deg g>0$, $g\mid U$, and coprimality of $g$ with $U'$ and all the other factors of the same cycle. This proves existence of an exclusive simple root without requiring irreducibility of $g$. For $p\ge17$ every factor is tested and the roots at 0 and 1 and those of the other series are excluded as well. The certificates were found using PARI/GP. The verification uses only the Python standard library.
+
+Here is the extra certificate for the linear group. Over $\F_q(z)$ use the return $Y=M_*Y^{[q]}$. At $z=a\in\F_q$ with $\det M_*(a)\ne0$, the $q$-power action on the fibre of the solution space is represented up to conjugation over $\bF_p$ by $M_*(a)^{-1}$. Indeed the polynomial system with invertible Jacobian extends as a finite \'etale system there (write it in the monic form used in Section~\ref{projective}). A solution basis in this fibre satisfies $X^{[q]}=M_*(a)^{-1}X$, so its Frobenius matrix is $X^{-1}M_*(a)^{-1}X$. By unramified specialization it represents an element of the arithmetic image over $\F_q(z)$.
+
+For each positive case two such elements are found. One is split semisimple of projective order $s>5$, and if $\ell>1$ also $s>p+1$. The other is nonsplit semisimple of projective order $r>2$. This suffices here because $\ell$ is 1, 2 or 3. A point stabilizer over $\F_q$ has no nonsplit element of order greater than two. A cyclic or dihedral group cannot contain both types of orders, since their elements of order greater than two all share the same fixed pair. Exceptional groups have no element of order greater than five, and the only possible proper subfield groups have maximum element order at most $p+1$. In the $p$-irregular point-stabilizer case the unique fixed point is rational, since it is Galois invariant. Thus the classification in \cite{Faber} gives the full projective special linear subgroup. The geometric subgroup contains the commutator because the constant quotient is cyclic. Perfectness lifts the inclusion to $\SL_2$. The determinant test supplies $\GL_2$. For the actual scalar solution the first-coordinate projection is injective on this solution space, since its kernel is Galois invariant and it is nonzero as a map. Thus the full degree and arithmetic group follow just as in Section~\ref{last}.
+
+For reproduction the program prints the defining polynomial of $\F_q$ and the specializations as pairs $(j,\text{order})$. For $\ell>1$ write $\alpha$ for the residue of the field variable. The point is $\alpha+\sum_{u=0}^{\ell-1} j_u\alpha^u$, with $j_u$ the base-$p$ digits of $j$ starting at the units digit. At $\ell=1$ use $j$ itself. The program determines the type by the discriminant and tests the order by successive division from $q-1$ or $q+1$ with a scalar-matrix check. For example the two orders at $p=7$ are $171,344$ for $F_9$ and $24,10$ for $F_{15}$. The whole calculation covers 44 two-state and 47 alternating cases, counting the exception at 2.
+
+\end{proof}
+
+
+\begin{thebibliography}{99}
+\bibitem{BH} F.~Beukers and G.~Heckman,
+\href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function $\,{}_nF_{n-1}$}, Invent.\ Math.\ 95 (1989), 325--354, \S\S3,6.
+\bibitem{CFV} X.~Caruso, F.~F\"urnsinn and D.~Vargas-Montoya,
+\href{https://arxiv.org/pdf/2504.09429v2}{Galois groups of reductions modulo $p$ of $D$-finite series}, v2, especially (2.1.11), Proposition 3.2.6 and Example 3.2.14.
+\bibitem{Del} P.~Deligne, \href{https://publications.ias.edu/sites/default/files/56_Untheoremede.pdf}{Un th\'eor\`eme de finitude pour la monodromie}, Proposition 1.13.
+\bibitem{Faber} X.~Faber, \href{https://arxiv.org/pdf/1112.1999}{Finite $p$-irregular subgroups of $\PGL_2(k)$}, Theorems A, C and 6.1.
+\bibitem{Fed} R.~Fedorov, \href{https://arxiv.org/pdf/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}.
+\bibitem{Sch} W.~Schmid, \href{https://www.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf}{Variation of Hodge structure, the singularities of the period mapping}, Invent.\ Math.\ 22 (1973), 211--319.
+\bibitem{M44} \href{https://github.com/muaddiberrant/math/blob/dbf898d1aec6d33477706c4b8205f67d7dae62ad/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/build/main.tex}{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, revision 2, M0044, section on sharp degree growth for sums modulo primes.
+\bibitem{Wil} B.~Doubrov, \href{https://arxiv.org/pdf/math/0702251}{Generalized Wilczynski invariants for non-linear ordinary differential equations}, \S2.
+\bibitem{M72} \href{https://github.com/muaddiberrant/math/blob/5743d1ca6bdced2d19db3a7398f95f64fa91ec4e/preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/build/main.tex}{Integral solutions of inhomogeneous hypergeometric equations}, M0072, \S6.
+\end{thebibliography}
+\end{document}

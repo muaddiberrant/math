@@ -192,6 +192,8 @@
 
 [M0072](../preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/README.md) · [Integral solutions of inhomogeneous hypergeometric equations](../preprints/integral-solutions-of-inhomogeneous-hypergeometric-equations-2026-12-30/paper.pdf)
 
+[M0073](../preprints/frobenius-jumps-and-galois-groups-of-two-hypergeometric-series-2026-12-30/README.md) · [Frobenius jumps and Galois groups of two hypergeometric series](../preprints/frobenius-jumps-and-galois-groups-of-two-hypergeometric-series-2026-12-30/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.
