@@ -2,6 +2,15 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Height three and exterior cubes
+
+~~~sh
+python3 -B height_three.py
+python3 -B exterior_cube.py
+~~~
+
+For [M0078](../CONTENTS.md#m0078), the first program verifies the discriminant and Weierstrass change as polynomial identities, reconstructs the eight unit orderings, compares 128 coefficients and checks the conjugation step on 3,164 nonresonant pairs through denominator 72. For [M0079](../CONTENTS.md#m0079), the second program checks the two pencil witnesses, the fifteen crossings, the monodromy span and 42 period coefficients. Run with assertions enabled. Finite checks do not verify the cohomological arguments.
+
 ## Geometry of rational diagonals
 
 ~~~sh
@@ -269,6 +278,8 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0059 · One middle convolution and a binomial factor of a hypergeometric series](../preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md) — convolution_walks.py
 - [M0076 · Surface realizations of a rank-four hypergeometric series](../preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/README.md) — rank_four_surfaces.py
 - [M0077 · Rational diagonals for tensor constructions on abelian schemes](../preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/README.md) — abelian_widths.py, ninths_covers.py
+- [M0078 · A rank-four family of rational diagonals of height three](../preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/README.md) — height_three.py
+- [M0079 · A surface for the exterior cube of a cyclic triple cover](../preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/README.md) — exterior_cube.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py

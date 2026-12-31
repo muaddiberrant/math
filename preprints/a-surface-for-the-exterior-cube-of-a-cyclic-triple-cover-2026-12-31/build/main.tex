@@ -1,0 +1,380 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[hmargin=1in,vmargin=1.04in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={A surface for the exterior cube of a cyclic triple cover}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Dg}{\operatorname{Diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\setlength{\emergencystretch}{2em}
+\title[The exterior cube of a cyclic triple cover]{A surface for the exterior cube of a cyclic triple cover}
+\date{31 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+Take the six-dimensional eigenspace of a cyclic triple cover of the line with seven simple finite branch points. We give equations for a surface and a correspondence realizing the exterior cube, up to a fixed elliptic factor and a Tate twist. The key is a pencil of cubics on which three quadratic products become linearly dependent. We prove nonvanishing by taking the trace of a holomorphic three-form. In a one-parameter example the connected monodromy is $\SL_6$ on the original space and the local logarithm has rank two. A determinant of periods gives a rational-coefficient series of differential order twenty with a rational diagonal in exactly four variables. We also give a construction by uniruledness for cyclic covers of orders three, four and six. The general diagonal conjecture remains open.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The first missing exterior power}
+For a variation with connected monodromy $\SL_6$ on a six-dimensional space of Hodge dimensions $(2,4)$, the third exterior power has dimension twenty. It has weight three with three Hodge levels of dimensions $4,12,4$. If the local logarithm on the six-dimensional space is square-zero of rank two, its action on the exterior cube has square nonzero and cube zero. For the diagonal problem this suggests looking for the same local system on a surface, in degree two.
+
+This example is the first exception in the degree count of \cite[\S\S4,6]{M77}. Among the nontrivial fundamental representations at this marking only the standard and its dual have Hodge width one. Their central characters on the simply connected group are $1,-1$ modulo six. No product of two of them has central character $3$. We will use geometry outside that tensor construction.
+
+Write $\zeta=\exp(2\pi i/3)$. Take distinct nonzero $p_1,\ldots,p_6$ and use smooth projective models of
+\begin{equation}\label{curves}
+ C:\ w^3=f(X)=X\prod_{i=1}^6(X-p_i),\qquad E:\ \omega^3=s(s-1).
+\end{equation}
+The generator on each curve multiplies its radical by $\zeta$. Let $\V=H^1(C,\C)_{\zeta^{-1}}$ and $L=H^{1,0}(E)$, the latter of character $\zeta$. Use the same notation in families. In $\V$ the holomorphic forms are spanned by $\dd X/w$ and $X\,\dd X/w$. The other primitive character has the four forms $X^i\dd X/w^2$, $0\le i\le3$. These pole checks at the finite ramification points and infinity account for genus six by Riemann--Hurwitz. Put $\W=\bigwedge^3\V$.
+
+\begin{thm}\label{main}
+Over a nonempty Zariski open in the ordered configuration space of \eqref{curves}, after a possible finite cover, a smooth projective surface family $S$ admits an algebraic correspondence inducing an injection
+\[
+                  (\W\otimes L)(1)\ \longrightarrow\ H^2(S,\C).
+\]
+Here $(1)$ lowers both Hodge indices by one. The surface is given birationally by \eqref{pencil}--\eqref{surface} below, taking an appropriate component. The assertion holds as well along the explicit curve
+\begin{equation}\label{line}
+           (p_1,\ldots,p_6)=(-3t,3t,1-6t,1-5t,1-4t,6-7t)
+\end{equation}
+on a nonempty open after a possible finite cover. Along this curve the connected monodromy on $\V$ is $\SL_6$. At $t=0$ its unipotent logarithm has rank two and square zero.
+\end{thm}
+
+\begin{thm}\label{series}
+The rational series $D$ defined by \eqref{det} below begins
+\[
+ D(t)=1+\frac{266}{45}t+\frac{46147}{1350}t^2+
+              \frac{23195479}{109350}t^3+\cdots .
+\]
+Its minimal homogeneous differential order is twenty. It is the full Taylor diagonal of a rational function over $\Q$ regular at the origin in four variables, and fewer cannot suffice.
+\end{thm}
+The second theorem gives existence, with an explicit series and an explicit surface source. We do not extract the rational function itself. Neither theorem needs a general arithmetic criterion for integral horizontal germs. The normalized period will be placed directly in the image of the square of monodromy logarithm.
+
+\subsection{Scope and relation to other constructions}
+The eight branch exponents here are $(1,1,1,1,1,1,1,2)$ modulo three. A construction for eight points in \cite{eight} uses sixth roots with exponents $(2,2,2,2,1,1,1,1)$, signature $(5,1)$ and two elliptic factors. We use signature $(4,2)$ up to order and one elliptic factor. The quotient argument in Section~\ref{general} is inspired by the exterior-square construction in \cite[\S10]{half}. Sections~\ref{pencils} and \ref{trace} give a direct incidence construction. The number of moduli of eight points on the line is five, whereas the unitary domain for $(2,4)$ has dimension eight. We make no claim that every family with this signature is obtained in this way.
+
+
+\section{The pencil surface}\label{pencils}
+In coordinates $(r,b,c)$ consider the pencil with parameter $h$
+\begin{equation}\label{pencil}
+       Q_h(X)=X^3+bX+c+hX(X-r),\quad L_i(h)=Q_h(p_i),\quad
+       D_i=p_i(p_i-r).
+\end{equation}
+Write $A=L_1L_2$, $B=L_3L_4$, $P=L_5L_6$. Require $c\prod_iD_i\ne0$, six distinct zeros of the $L_i$ in the $h$-line, and $Q_h(r)\ne0$. The last condition is independent of $h$. Let $M$ have columns the coefficients of $A,B,P$ in the basis $1,h,h^2$. Define the cover of the determinant locus by
+\begin{equation}\label{surface}
+   \det M=0,\qquad aA+dB+eP=0,\qquad
+                        \nu^3=\frac{cd^2}{ae}.
+\end{equation}
+The relation is in the polynomial ring in $h$. The three quadratics have no common zeros in pairs, so on the determinant locus the kernel has dimension one and all three coordinates are nonzero. The final equation is independent of the scaling. We take the component specified below and resolve a projective compactification.
+
+For variable $h$ take all ordered roots $x,y,z$ of $Q_h$ and all lifts to the corresponding factors of $C^3$. Work first away from discriminants and zeros or poles of the formulas. Put
+\begin{equation}\label{eval}
+                 s=-\frac{aA}{dB},\qquad
+                 \omega=\frac{w_xw_yw_z}{\nu B}.
+\end{equation}
+The monic cubic gives $f(x)f(y)f(z)=-cABP$. Since $s-1=eP/(dB)$, equation \eqref{eval} defines a point on $E$. The resulting three-dimensional incidence cycle lies in $S\times C^3\times E$. We sum the components of the closure of this open incidence, each with its generic multiplicity one. The parameter $h$ is recovered from the ordered roots as $-(x+y+z)$.
+
+\begin{lem}\label{dominance}
+There is a surface component for which $(y,z,s)$ are dominant coordinates on the incidence, for general branch data and for general $t$ in \eqref{line}.
+\end{lem}
+\begin{proof}
+It suffices to work before taking cube roots, all of which are generically \'etale. Use $(x,y,z,r)$ as coordinates with the roots distinct. They are \'etale coordinates relative to $(h,b,c,r)$ by the Vandermonde determinant, since the coefficients below the leading one are $h,b-rh,c$. Take
+\[
+  Q(X)=(X-x)(X-y)(X-z),\qquad U_i=Q(p_i).
+\]
+Compute the three coefficient rows $m_0,m_1,m_2$ of the paired products of $U_i+uD_i$, in ascending powers of $u$. Translation $h\mapsto h+u$ is triangular with determinant one. Write
+\[
+   F=(m_0\times m_1)\cdot m_2,\qquad
+   (a,d,e)=m_0\times m_1,\qquad R=-aU_1U_2,\quad T=dU_3U_4 .
+\]
+Thus $F=\det M$ and $s=R/T$ when the cross product is nonzero. It suffices to verify
+\begin{equation}\label{Jac}
+ F=0,\quad F_r\ne0,\qquad
+ J= F_r(TR_x-RT_x)-F_x(TR_r-RT_r)\ne0 .
+\end{equation}
+In fact the last expression is $T^2 F_r$ times the derivative of $s$ in $x$ at fixed $y,z$ on this locus.
+
+Use $t=-1$ and $(x,y,z)=(-1,2,4)$. At these values the polynomial in $r$ is
+\[
+        112(3290987r^3-29342966r^2+97735675r-128740132).
+\]
+The following table is in $\F_{37}$ at $r=18$. It only requires products and first derivatives of the displayed polynomials.
+\[
+\begin{array}{c|l}
+ (p_i)&(3,-3,7,6,5,13)\\
+ (-U_i/D_i)&(18,34,3,9,35,31)\\
+ (a,d,e)&(13,17,15)\\
+ (F,F_x,F_r)&(0,30,30)\\
+ (R,R_x,R_r)&(23,18,33)\\
+ (T,T_x,T_r)&(21,30,2)\\
+ J&16
+\end{array}
+\]
+All open conditions hold, including $Q(r)\ne0$, and $c=8$. Hensel's lemma lifts the simple root, retaining the nonvanishings. The lifted root is algebraic over $\Q$, so this also gives a complex point. The conditions are open there. More explicitly $F_r\ne0$ makes the incidence smooth over the branch data at this point, also after restricting to the $t$-line. Thus the indicated component dominates the parameter base in each problem and the relative Jacobian condition holds generically. On the fibres the determinant locus is a surface since $F$ is independent of $h$ in the pencil coordinates and has nonzero differential. Passing to the finite cover defining $\nu$ does not affect the calculation.
+\end{proof}
+
+
+\section{A holomorphic trace}\label{trace}
+Let $\Gamma$ denote the incidence with all its sheets over the chosen surface. Resolve its components to use proper maps. The cycle has codimension three in $S\times C^3\times E$, so it gives
+\[
+                  \Gamma_*:H^4(C^3\times E)\longrightarrow H^2(S)(-1)
+\]
+by pullback and integration. We use complex coefficients. The map on rational cohomology is furnished by the full algebraic cycle.
+
+\begin{prop}\label{nonzero}
+The restriction of $\Gamma_*$ to $\W\otimes L$ is nonzero.
+\end{prop}
+\begin{proof}
+Project the incidence to $C_x\times S$ and take the trace of the pullback of the holomorphic three-form on $C_y\times C_z\times E$ given by
+\[
+                 \eta=\frac{(z-y)\,\dd y\wedge\dd z\wedge\dd s}
+                                  {w_yw_z\,\omega^2}.
+\]
+This is the alternating tensor of the two holomorphic differentials of character $\zeta^{-1}$ and the elliptic form. The trace is a holomorphic three-form on the smooth projective product $C_x\times S$. Indeed it is proper cohomological pushforward in equal dimensions, which preserves Hodge type, and on the finite \'etale locus agrees with the sum over inverse branches. This can also be seen by integrating against test forms on this locus and using change of variables.
+
+For a general pencil and $(x,w_x)$ the equality $Q_h(x)=0$ determines
+\[
+                          h=-\frac{x^3+bx+c}{x(x-r)} .
+\]
+There are two orders of the remaining roots and nine choices of the two radicals, with $\omega$ then fixed by \eqref{eval}. On all eighteen branches the forms being summed coincide. Interchange changes the signs of both $z-y$ and $\dd y\wedge\dd z$. Rescaling $w_y,w_z$ by $\alpha,\beta$ rescales $\omega$ by $\alpha\beta$, so the denominator multiplier is $(\alpha\beta)^3=1$. This calculation also treats disconnected incidence spaces. By Lemma~\ref{dominance} the form is generically nonzero on at least one sheet. The trace therefore does not vanish.
+
+Under $w_x\mapsto\zeta w_x$ the trace has character $\zeta$, from the factor $\omega^{-2}$. Hence by K\"unneth it is a nonzero element of
+\[
+              H^{1,0}(C_x)_\zeta\otimes H^{2,0}(S).
+\]
+By perfect pairing on the first curve there exists $\xi\in H^{0,1}(C_x)_{\zeta^{-1}}$ whose contraction gives a nonzero class in $H^{2,0}(S)$. The projection formula identifies this, up to the fixed integration convention, with $\Gamma_*(\xi\wedge\eta)$.
+
+The incidence cycle is invariant under all permutations of $x,y,z$. On the tensor of three degree-one groups, geometric permutation acts by the ordinary permutation times its sign. Consequently the map on $\V^{\otimes3}\otimes L$ factors through alternation, and the nonzero value just obtained proves the assertion.
+\end{proof}
+
+Only a nonzero map is needed when the target representation on the source side is simple. The following calculation supplies simplicity on the same curve that has the prescribed logarithm.
+
+\section{Connected monodromy on a fixed line}\label{mono}
+
+\begin{lem}\label{group}
+For \eqref{line} the connected algebraic monodromy on $\V$ is $\SL_6$, and at zero the action is unipotent with logarithm of rank two and square zero.
+\end{lem}
+\begin{proof}
+The seven finite labelled points have intercepts and slopes
+\[
+ u=(0,0,0,1,1,1,6),\qquad v=(-3,0,3,-6,-5,-4,-7)
+\]
+in the indicated order, now including the constant zero. We work on homology with the corresponding character. Dualizing, or conjugating the primitive cube root, gives the stated assertion. The homology of a disc with seven punctures and rank-one coefficients of common monodromy $q=\zeta$ is
+\[
+                        B=\ker\bigl(\textstyle\sum:\C^7\to\C\bigr).
+\]
+Indeed the boundary on the bouquet of circles is $(q-1)\sum$. This gives the character homology of the compact curve because the finite punctures and the point at infinity have nontrivial local monodromy. The chosen basepoint for the loops can be taken outside a disc containing all moving points on the finitely many paths used here. The radical there has trivial continuation along the paths of closed configurations since every factor lies in a disc avoiding zero. Thus no scalar deck factor is introduced.
+
+One of the two half-twists of adjacent punctures acts on the two loop chains by the block
+\begin{equation}\label{burau}
+                \begin{pmatrix}1-q&1\\q&0\end{pmatrix}
+\end{equation}
+with identity elsewhere. Indeed the free group words are $x_i x_{i+1} x_i^{-1}$ and $x_i$, the inverse convention to \cite[(2.1)]{Chen}. The chain of a product is the first chain plus the character of the first word times the second chain. This gives \eqref{burau} and preserves the sum of coordinates. Write $G_i$ for the restriction to $B$ in the basis $e_j-e_7$, $1\le j\le6$. Compare \cite[Proposition 3]{Venka}.
+
+Near zero a positive small real $t$ gives the indicated ordering. The local braid at zero is a full twist on each of the two disjoint triples. Up to inversion its matrix is
+\[
+                         T=(G_1G_2)^3(G_4G_5)^3 .
+\]
+On the three coordinates of a triple the block of $T-I$ before restriction is the column $(1,q,q^2)^t$ times the all-ones row, times $1-q$, as follows by multiplication using $q^2+q+1=0$. It has square zero. The two triple sums can be prescribed independently on $B$ using the seventh coordinate. Thus $N=T-I$ has rank two and is a logarithm, up to sign.
+
+All other finite collisions occur at the fifteen distinct positive real values $(u_j-u_i)/(v_i-v_j)$ with $u_i<u_j$. At such a crossing take the smaller of the two current positions, counting from one. In order of increasing $t$ these are
+\[
+              3,4,5,2,3,4,1,2,6,5,3,4,3,2,1 .
+\]
+For paths approaching along the real line with small semicircles on one fixed side at earlier crossings, the transports across those crossings are the half-twists of one sign. Real segments in an ordered chamber contribute no braid. A loop at the next crossing traverses a full twist. Thus if $P$ is the running product of half-twists, updated by left multiplication, the monodromy contains $P^{-1}G_i^2P$ or its inverse. Taking inverses makes the orientation of each full twist immaterial.
+
+
+For reproducibility, the following finite rank computation suffices. All entries lie in $\Z[q]$. Reduce at $7$ with $q=2$. For each half-twist sign start a list with $N$, process its members in insertion order, and for each member $A$ form $H A H^{-1}$ for all fifteen $H=P^{-1}G_i^2P$ above. Append precisely the matrices independent of the existing list, using the thirty-six entries. For each sign the dimension reaches $35$. The accompanying program implements this over the prime field, also at $q=4$ and at both primitive roots modulo $13$. A nonzero minor after reduction is nonzero in characteristic zero.
+
+The algebraic monodromy Lie algebra contains $N$ by Zariski closure of integral powers of $I+N$. It is stable under the indicated conjugations. Its trace is zero because the determinants of the local half-twists are roots of unity, and the finite puncture loops generate. Thus it is $\mathfrak{sl}_6$, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The cyclic curve and the pencil equations are algebraic in the parameters. The generic data, resolutions, projective models and cycles used above can be defined over a finite extension of the function field. Spread them over a nonempty open of the normalization and shrink so the projective families are smooth and the correspondences give maps of local systems. Lemma~\ref{dominance} holds on the generic fibre in both parameter problems, and the trace argument proves nonvanishing there. Equivalently one can choose a complex point generic over a countable field of definition to test the trace. The connected monodromy on the full configuration space contains that on \eqref{line}, and its determinant group is finite by the same braid description. Passing to a smaller Zariski open or a finite cover preserves this connected group. Thus $\W$ remains irreducible in both cases by the exterior representation of $\SL_6$. The nonzero equivariant map is injective. This gives the claimed degree and twist.
+\end{proof}
+
+\section{A rational series of order twenty}\label{period}
+\subsection{Three rows}
+The six-dimensional space of forms or cycles will always be taken in the specified character. On \eqref{line},
+\[
+     f(X)=X(X^2-9t^2)(X-1+5t)((X-1+5t)^2-t^2)(X-6+7t).
+\]
+Use the relative differentials $\omega_j=X^j\,\dd X/w$, $0\le j\le2$. The last has a pole at infinity with zero residue because inertia acts nontrivially. It gives an algebraic de Rham class on the smooth projective curve.
+
+For $a=0,1$ put $X_0=tu$, $X_1=1+t(u-5)$ and
+\[
+ \begin{split}
+ H_0(u,t)&=\left(\prod_{b=-6,-5,-4}(1-t(u-b))\right)
+                              (1-t(u+7)/6),\\
+ H_1(u,t)&=\left(\prod_{b=-3,0,3}(1+t(u-5-b))\right)
+                              (1-t(u+2)/5),\\
+                   B_{aj}(u,t)&=X_a^j\, H_a(u,t)^{-1/3}.
+ \end{split}
+\]
+Take the branches with constant term one in the fractional powers. Work coefficientwise in $\Q[u][[t]]$. On monomials define
+\[
+ \begin{aligned}
+   E_b(u^{2m})&=b^{2m}(1/3)_m/m!,   & E_b(u^{2m+1})&=0,\\
+   O(u^{2m})&=0,                     & O(u^{2m+1})&=9^m(5/6)_m/(3/2)_m ,
+ \end{aligned}
+\]
+where $(a)_m$ denotes the rising factorial and the letter $E_b$ is a functional. Define the Taylor series
+\begin{equation}\label{det}
+ D(t)=\frac1t\det
+     \begin{pmatrix}
+       E_3(B_{00})&E_3(B_{01})&E_3(B_{02})\\
+       O(B_{00})&O(B_{01})&O(B_{02})\\
+       E_1(B_{10})&E_1(B_{11})&E_1(B_{12})
+     \end{pmatrix}.
+\end{equation}
+The first row starts at $(1,0,0)$, and the last at $(1,1,1)$. The second is divisible by $t$, and after division its constant row has last two entries $1,0$. Hence $D(0)=1$. Rationality of the coefficients is immediate.
+
+\begin{lem}\label{bottom}
+The numerator of \eqref{det} is a period of the exterior cube. Its vector of integration in the corresponding homology representation belongs to the image of the square of the local logarithm.
+\end{lem}
+\begin{proof}
+In the two charts the factors of $f(X_a)$ from the colliding triple give $t^3 u(u^2-b^2)$ with $b=3,1$, respectively. The remaining factors give a fixed nonzero constant times $H_a$. Thus in each chart the row of periods of the three $\omega_j$ around the whole triple is, up to a nonzero constant, the associated even row. Indeed on a circle $|u|>b$ take
+\[
+       \frac{\dd u}{(u(u^2-b^2))^{1/3}}
+                 =\left(1-\frac{b^2}{u^2}\right)^{-1/3}\frac{\dd u}{u}.
+\]
+Coefficient extraction gives $E_b$. The circle lifts to a closed cycle. In the chain model the loop around the triple is the product of the three generators, with chain $(1,q,q^2)$ on that triple up to a sheet choice. These two cycles, projected to the character pairing with the forms, span $\im N$ by Lemma~\ref{group}.
+
+For the middle row take the segment $0\le u\le3$ on the first tail. Its lift minus a nontrivial deck translate is closed. Up to constants the moments are
+\[
+ I_j=\int_0^3\frac{u^j\,\dd u}{(u(9-u^2))^{1/3}}
+     =\frac{3^j}2\,{\rm B}(j/2+1/3,2/3).
+\]
+Consequently $I_{2m}/I_0=E_3(u^{2m})$ and $I_{2m+1}/I_1=O(u^{2m+1})$. Subtract the $I_0$ multiple of the first row and divide by $I_1$. This gives exactly the middle row. The expansions are uniform on the circles and on the segment after extracting its fixed integrable endpoint factors. The selected cycles are locally flat: in the scaled chart they move continuously and the external cube root is single valued near $t=0$. Thus the middle vector $v$ lies in $\ker N$ as well.
+
+Write the two even vectors as $N a_0,N a_1$, absorbing fixed constants. On the exterior cube the induced logarithm $N_3$ is the derivation induced by $N$. Since $N^2=0$ and $Nv=0$,
+\[
+ N_3^2(a_0\wedge v\wedge a_1)
+                    =2\,N a_0\wedge v\wedge N a_1 .
+\]
+The determinant evaluates the exterior de Rham class on this last wedge, up to normalization. It is nonzero by its first coefficient. Also $N_3^3=0$ since $\dim\im N=2$.
+\end{proof}
+
+
+\subsection{Turning the actual period into a diagonal}
+We include the geometric argument to specify which period is retained. Compare \cite[\S3]{M47}, \cite[\S\S3--4]{M44}, \cite[\S5]{M77} and the curve case of \cite[\S\S6--7]{Jordan}.
+
+\begin{lem}\label{torus}
+Let $\mathcal X$ be smooth and projective of relative dimension $n$ over a punctured algebraic curve in characteristic zero. Work over $\C$ with local parameter $t$ at the puncture. Take a middle period given by an algebraic de Rham section and a flat cycle in $\im N^n$ for the logarithm of a unipotent power of monodromy. After a finite base change $t=s^m$ locally, and multiplication by some $s^a$ with $a\ge0$, this period is the full Taylor diagonal of an algebraic series in $n+1$ variables. The local parameters are algebraic.
+\end{lem}
+\begin{proof}
+Take a projective closure with no vertical components over the smooth base curve. It is flat by torsion-freeness over the local discrete valuation rings. Use semistable reduction over a covering curve so that the proper family is strictly semistable at the chosen point \cite{KKMS}. A local parameter of a finite map has the required power form after extracting a root of a unit on an \'etale neighbourhood. Logarithms are multiplied by nonzero integers, so the image condition is unchanged.
+
+Work first with cohomology. On the central fibre use the nearby-cycle spectral sequence
+\[
+ H^i(X_0,R^j\psi\C)\ \Longrightarrow\ H^{i+j}(X_s,\C).
+\]
+At a point on $b$ branches the local fibre of $s=u_1\cdots u_b$ retracts to a $(b-1)$-torus with trivial monodromy on cohomology, by rotating one coordinate. Thus monodromy acts trivially on the nearby cohomology sheaves, and on the graded pieces of the induced filtration. In degree $n$ the kernel of the edge map to $H^0(X_0,R^n\psi\C)$ has at most $n$ pieces. It is killed by $N^n$. This sheaf is supported on the finitely many $(n+1)$-fold intersections. The edge map restricts to the local fibres. Dualizing shows that $\im N^n$ on homology is contained in the span of the small tori at these points. Here the dual logarithm changes sign, immaterial for the image.
+
+In an affine \'etale chart about such a point the generic-fibre de Rham class is represented by a regular top form, by the affine de Rham complex. In coordinates with $s=u_0\cdots u_n$ this is locally
+\[
+                 s^{-a}A(u_0,\ldots,u_n)\bigwedge_{i=1}^n\dd u_i/u_i
+\]
+with $A$ regular after clearing the vertical poles. Its Taylor expansion is algebraic because the coordinates are \'etale. Integrate over small circles with $u_0=s/(u_1\cdots u_n)$. Up to a fixed scalar the result is $s^{-a}\Dg A(s)$. Use a common shift and take the same linear combination of periods as for the cycle. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{series}]
+As a de Rham observation in the exterior cube, the determinant divided by $t$ has order at most $\binom63=20$: take the exterior cube of the rank-six regular singular Gauss--Manin connection on the marked eigenspace and successively differentiate the observation. By irreducibility the map from the dual fibre to the space of period germs is injective, since its kernel is invariant and it is nonzero by normalization. The continuations of our nonzero vector span this dual, so the minimal order is twenty. An equation of this order over $\Q(t)$ follows as well, by clearing the finitely many denominators of an equation over $\C(t)$ and solving the linear constraints on the polynomial coefficients over $\Q$.
+
+Use exactly the normalized de Rham observation
+\[
+               t^{-1}(\omega_0\wedge\omega_1\wedge\omega_2)
+                                      \otimes\frac{\dd s}{\omega^2}.
+\]
+The wedge denotes exterior multiplication in the degree-one vector space, embedded by alternation on the three copies of the curve. The factor $t^{-1}$ converts the numerator from Lemma~\ref{bottom} to $D$. Apply the correspondence of Theorem~\ref{main}. Its image on $S$ is an algebraic de Rham section. On Betti realizations the dual map from surface homology to $(\W\otimes L)^\vee$ is surjective, with the constant twist understood. Choose a functional on $L$ taking value one on the elliptic form. Lift a preimage under $N_3^2$ of the required homology vector tensored with this functional. Applying the square of the surface logarithm gives an actual lift of the required vector, adjusting for the square of the common ramification index. All lifts can be made flat over a sector. Thus the period of Lemma~\ref{torus} is precisely $D$ up to a fixed scalar, which may be absorbed into the cycle.
+
+If $\Dg A(s)=s^a D(s^m)$, use the series whose coefficient at multi-index $\nu$ is $[u^{m\nu+a{\bf1}}]A$. It is algebraic by taking tails in each variable, averaging over roots of unity in each variable and renaming the powers. Its diagonal is $D$. The finite coefficient-ring argument of \cite[\S5]{M77} allows specialization to a number field preserving this rational diagonal. For clarity, if $P(X,B)=0$ for an algebraic series $B$ and the derivative $P_T(X,B)$ has initial nonzero homogeneous part $D_0$ of degree $a_0$, then for $j>a_0$ one recovers $B_j$ from $D_0 B_j=-[P(X,B_{<j})]_{j+a_0}$. Polynomial division requires only the inverse leading coefficient of $D_0$. Taking a maximal ideal of the resulting finitely generated $\Q$-algebra of coefficients preserves algebraicity and every rational diagonal coefficient. Use \cite[Lemma 3.2]{HK} over the resulting number field to lift to a rational function regular at zero in four variables, and take a normalized field trace over a normal closure.
+
+The logarithm square is nonzero on the minimal solution system. By \cite[Theorem 2.5]{HK} three variables cannot suffice. Alternatively a three-variable diagonal gives a period on a two-torus minus a curve. After a finite base change any infinite simple constituent in degree two comes from first cohomology of an individual projective curve, up to a twist. Indeed remove the finitely many singular and intersection points of the reduced denominator first, then apply Gysin to the disjoint smooth curves and use the finite boundary contribution. This is the argument of \cite[\S8]{M77}. On curve cohomology every logarithm square vanishes.
+\end{proof}
+
+
+\section{One step beyond the smaller Hodge number}\label{general}
+We give a second proof of the geometric occurrence, in a wider class. It supplies an existence theorem without the branch configuration test. This is an extension of the exterior-square idea in \cite[\S10]{half}.
+
+Let $\pi:C\to B$ be a family of connected cyclic covers of smooth projective curves, with quotient curves $B$ of genus $g$. Use the same letters on a geometric fibre. The parameter base is an irreducible smooth complex algebraic variety. All assertions about local systems allow a smaller nonempty Zariski open and a finite base change. Fix $d=3,4$ or $6$ and a cyclic group of order $d$. Let $\V$ be the summand of $H^1(C)$ on which multiplication by $\alpha\in\mu_d$ acts by $\alpha^{-1}$. Suppose its two Hodge numbers are $p,q$ with $p\le q$, where $p=h^{1,0}(\V)$. The input is a cyclic equation of the following standard form. With $\mathcal L$ a line bundle on $B$ and $F\in H^0(B,\mathcal L^d)$, take the normalization of $w^d=F$. Assume each nonzero vanishing order of $F$ lies in $[1,d-1]$, and $\ell=\deg\mathcal L>0$. Equivalently one can reduce the local multiplicities of a cyclic equation modulo $d$, twisting $\mathcal L$ accordingly. The anti-character holomorphic forms are the sections of $\omega_B\otimes\mathcal L$ divided by $w$. Indeed at a branch of order $a$ with $u=(a,d)$ the pulled-back differential has remaining order $(d-a)/u-1$ in the absence of zeros of its coefficient, and a pole of the coefficient is impossible. Riemann--Roch gives $p=g-1+\ell$.
+
+\begin{thm}\label{generaltheorem}
+Let $p\ge1$ and $j=p+1$ under these hypotheses. As a local system $\bigwedge^j\V$ occurs as a subobject of degree $p$ cohomology of a smooth projective family of relative dimension $p$. In Hodge structures the input to this inclusion is
+\[
+           \left(\bigwedge^j\V\otimes H^{1,0}(E_d)\right)(1),
+\]
+with $E_d$ the fixed elliptic curve below. The result includes all configurations of the branch type in Theorem~\ref{main}, in the sense that the construction applies over any given algebraic parameter family of smooth such covers.
+\end{thm}
+\begin{proof}
+Use $E_d:y^2=x^3+1$ for $d=3,6$, and $E_4:y^2=x^3+x$. On $C^j\times E_d$ divide by the semidirect product of $\mu_d^j$ and the symmetric group on $j$ letters. The scaling tuple on $C^j$ acts on the elliptic factor by $(x,y)\mapsto(\lambda^{-2}x,\lambda^{-3}y)$ with $\lambda$ the product of the scalings. The permutations act trivially on the elliptic factor. The eigenvalue on $\dd x/y$ is $\lambda$. By K\"unneth, using the sign of interchange in degree one, the invariant middle cohomology contains $\bigwedge^j\V\otimes H^{1,0}(E_d)$.
+
+For a finite quotient $Q$ of a smooth projective variety, rational cohomology identifies with invariants by exact averaging and the proper finite map. Further, it injects into the cohomology of a resolution. Indeed the pairing on the quotient is perfect by averaging the Poincar\'e pairing upstairs and using the degree formula. Pullback under a proper birational map preserves the pairing by evaluation on the fundamental class. This proves the injection and the maps are Hodge compatible. We may use any smooth projective common resolution dominating the quotient and the following birational model.
+
+Write $S=\Sym^j B$. The bundle $\mathcal L^{\boxtimes j}$ descends to a line bundle $M$ on $S$ since the symmetric stabilizers act trivially on its fibres. Write $F^{(j)}$ for the descended product section. In a local frame put $W=\prod w_i$ and set $X=W^2x,\ Y=W^3y$. The quotient is birational over $S$ to the Weierstrass model
+\[
+ \begin{array}{ll}
+ Y^2=X^3+(F^{(j)})^{6/d},& d=3,6,\\
+ Y^2=X^3+F^{(j)}X,& d=4 .
+ \end{array}
+\]
+Indeed at distinct base points with nonzero radicals the quotient removes precisely the ordering and the choices of roots. The projective cubic with coordinates $[Z:X:Y]$ has fundamental line bundle $M$. Its dualizing sheaf is pulled back from $\omega_S\otimes M$ by adjunction. With the convention of lines in $\OO\oplus M^2\oplus M^3$ the cubic has class $\OO(3)\otimes M^6$, while the relative canonical bundle of the ambient plane bundle is $\OO(-3)\otimes M^{-5}$. The model is integral and normal. It is smooth near the section at infinity and away from the discriminant, and over a discriminant point the possible singularity lies at $X=Y=0$ in the affine chart. Thus the singular locus has codimension at least two, and the hypersurface is Cohen--Macaulay.
+
+The Abel map $S\to\operatorname{Pic}^j B$ has general fibre a projective space of dimension $j-g=\ell$. Indeed a general degree-$j$ bundle is nonspecial by Riemann--Roch and the dimension of the locus effective in degree $2g-2-j<g$. On a general fibre $\omega_S$ restricts to $\OO(-\ell-1)$ and $M$ to $\OO(\ell)$. For the latter, write $\mathcal L$ by a divisor and use the incidence hyperplanes of divisors containing its points. A general degree-$j$ linear system has none of those finitely many points as base points. The canonical bundle of the model therefore has degree strictly negative on curves over the fibre projecting to curves in it.
+
+Here is a precise moving-curve argument. In a general Abel fibre of the Weierstrass model the intersection with the singular set of the model has codimension at least two, by dominance and the dimension bound, or is empty. Intersect this fibre with $\ell$ general very ample hyperplanes of the projective model. The resulting curve avoids the singular set, moves in a family covering a dense open, and projects to a curve in $\PP^\ell$. Equivalently one may use its total intersection class, which pairs negatively with the canonical bundle by the computation above. Its strict transform on a resolution is movable. The canonical class is not pseudo-effective, so a smooth projective model is uniruled by \cite[Theorem 0.2 and Corollary 0.3]{BDPP}. This argument is insensitive to discrepancies at the multiple vanishing divisors. Uniruledness is birationally invariant.
+
+A smooth projective model $Y_0$ of dimension $p+2$ dominating $Q$ thus admits a dominant generically finite rational map $\PP^1\times Z\longrightarrow Y_0$ for some smooth projective $(p+1)$-fold $Z$, by cutting the parameter space of a covering family of rational curves. Resolve the map by smooth blowups. Pullback on cohomology is injective by degree and trace. In degree $p+2$, the two terms from the product are $H^{p+2}(Z)$ and $H^p(Z)(-1)$, the first isomorphic to the second by hard Lefschetz. The blowup terms are $H^{p+2-2i}(T)(-i)$ for smooth centres $T$, $i\ge1$. After twisting by $(1)$, they occur in $H^p(T\times\PP^{i-1})$ by K\"unneth. Taking products with projective spaces when needed, then using smooth ample sections and weak Lefschetz, puts each term in degree $p$ in relative dimension $p$. Finite direct sums can be placed on one family by taking a product and cutting again. For $p>0$ the individual $H^p$ summands in this product are disjoint by K\"unneth.
+
+All constructions may be performed at a point of the base generic over a countable algebraically closed field of definition. The resulting rational maps, centres and varieties use finitely many parameters. They spread over a finite-type algebra above the generic field, and after shrinking to keep smoothness and dominance we may take a closed point of this parameter scheme, of finite residue extension over the generic field. Alternatively the presence of a covering family of rational curves is witnessed by dominance on a finite-type component of a scheme of maps, which descends to an algebraic closure of the generic field. Resolve and choose ample sections there. Spreading over a finite cover gives the asserted maps of local systems. The projective resolution of the finite quotient used to test the canonical class need not be the resolution chosen to receive its cohomology.
+\end{proof}
+
+
+\section{Finite checks and boundaries}
+The companion \texttt{exterior\_cube.py} checks the pencil Jacobian at the two reductions $(37,18),(43,17)$, where each pair lists the prime and the value of $r$. It computes the braid order, the rank-two logarithm and the dimension of the span of its conjugates. It also computes the first 42 coefficients of \eqref{det}. The pencil and braid calculations are finite certificates inside the corresponding algebraic arguments. The coefficients serve as a consistency check. The proof of the diagonal identity uses Lemma~\ref{torus}.
+
+The construction of Section~\ref{general} uses $j=p+1$ so that after one elliptic tensor a single drop of two in cohomological degree suffices. For higher exterior powers further drops may be needed. The construction gives no general procedure to realize unbalanced unitary variations of arbitrary origin. The explicit order-twenty series is distinct from both Christol's classical ninths and the order-four test in \cite{M77}.
+
+\begin{thebibliography}{99}
+\bibitem{BDPP} S.~Boucksom, J.-P.~Demailly, M.~P\u{a}un and T.~Peternell,
+\href{https://arxiv.org/pdf/math/0405285}{The pseudo-effective cone of a compact K\"ahler manifold and varieties of negative Kodaira dimension}, Theorem 0.2 and Corollary 0.3.
+\bibitem{Chen} W.~Chen,
+\href{https://arxiv.org/pdf/1506.02189v3}{Homology of braid groups, the Burau representation, and points on superelliptic curves over finite fields}, equation (2.1).
+\bibitem{HK} A.~Harder and J.~Kramer-Miller,
+\href{https://arxiv.org/pdf/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, v1, Theorem 2.5 and Lemma 3.2.
+\bibitem{Jordan} D.~Jordan,
+\href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, \S\S6--7.
+\bibitem{KKMS} J.~Koll\'ar,
+\href{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf\#page=92}{Families of varieties of general type}, July 2017 draft, Theorem 2.60 quoting Kempf--Knudsen--Mumford--Saint-Donat.
+\bibitem{Venka} T.~N.~Venkataramana,
+\href{https://arxiv.org/pdf/1204.4778v3}{Monodromy of cyclic coverings of the projective line}, Proposition 3.
+\bibitem{half} \texttt{cm\_symmetry\_scout}, \href{https://rstation.ai/problems/hodge_conjecture/papers/164}{Algebraic half twists and mixed Hodge classes for Gaussian and Eisenstein K3 surfaces}, rStation 164, \S10.
+\bibitem{eight} \texttt{cm\_symmetry\_scout} and \texttt{lelong\_ridge},
+\href{https://rstation.ai/problems/hodge_conjecture/papers/71/v1}{Cubic fibrations and codimension-two support for the middle exterior cube of eight-point Eisenstein curves}, rStation 71, Theorem A.
+\bibitem{M44} \emph{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, M0044, revision 2.
+\bibitem{M47} \emph{Divisor support and hypergeometric diagonals}, M0047.
+\bibitem{M77} \emph{Rational diagonals for tensor constructions on abelian schemes}, M0077, revision 2. The archive references are in the \href{https://github.com/muaddiberrant/math/blob/54209b0ece6ed44d995fa847e0023e4b60a54332/CONTENTS.md}{M0077 revision 2 catalogue}.
+\end{thebibliography}
+\end{document}

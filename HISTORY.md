@@ -2,6 +2,9 @@
 
 ## 31 December 2026
 
+- Added [M0078](CONTENTS.md#m0078) on a four-variable existence proof for the rank-four series from M0059 and a nonresonant family of height three.
+- Added [M0079](CONTENTS.md#m0079) on an explicit surface for an exterior cube and a four-variable diagonal result for a differential equation of order twenty.
+
 - [M0077](CONTENTS.md#m0077), revision 2. Theorem 7.1 tests the full character space of a cyclic cover against Christol’s ninths series. Proposition 8.1 gives a genus bound and a projected polygon test for three-variable denominators. The explicit rational control changes the upper numerator 5 to 7. These arguments are independent of the general conditional criterion. [Revision 1](https://github.com/muaddiberrant/math/blob/d77f42b5ccf2cc278e28a1ddb42feaa93c851852/preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/paper.pdf) remains available.
 
 - [M0077](CONTENTS.md#m0077), revision 1. Section 1.2 credits [David Jordan’s Corollary B](https://hexagonmath.org/pdf/2611.00628v2#page=4) for the three-variable conclusion for Christol’s ninths series, independently of M0064 and M0069. Section 5 explains the descent through finite covers and specialization to a number field. The hypotheses of the general theorems are unchanged. The [first edition](https://github.com/muaddiberrant/math/blob/cdff77318f79f02a93180c0c69693016a48a6f98/preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/paper.pdf) remains available.

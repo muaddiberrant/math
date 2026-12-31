@@ -1,0 +1,319 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[hmargin=1in,vmargin=1.04in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={A rank-four family of rational diagonals of height three}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Dg}{\operatorname{Diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\e}{\mathrm e}
+\title[A rank-four family of rational diagonals]{A rank-four family of rational diagonals of height three}
+\date{31 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+We give a geometric argument for the rational diagonality of the hypergeometric series with upper parameters $2/15,6/15,8/15,9/15$ and lower parameters $1/3,1,1$. It applies to a family in which the upper parameters modulo integers are $b-\delta,b+\delta,2\delta,-2\delta$ and the unique nonintegral lower parameter is $b=1/3$ or $2/3$. We impose nonresonance. The construction couples a threefold period with a fixed curve. After a change of coordinates the resulting fourfold is dominated by an elliptic fibration over $\PP^2\times\PP^1$ whose dualizing sheaf pulls back from $\mathcal O(-1,l)$ for an integer $l$. A resolution is uniruled. This puts the system in degree two of a surface family, and the actual Taylor solution is a period of a sum of local tori. Four rational variables are necessary and sufficient. We prove existence and do not extract a particular rational function.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statement}
+For a rational function $R$ in $m$ variables regular at the origin write
+\[
+ \Dg R(t)=\sum_{n\ge0}[X_1^n\cdots X_m^n]R\,t^n.
+\]
+All variables are counted. In a hypergeometric series we include the factorial in the full lower list. The number of integral entries in that list is the height.
+
+\begin{thm}\label{main}
+Take $b\in\{1/3,2/3\}$ and $\delta\in\Q$. Let $A$ be a multiset of four rational numbers congruent in some order modulo integers to
+\begin{equation}\label{upper}
+                  b-\delta,\quad b+\delta,\quad 2\delta,\quad -2\delta .
+\end{equation}
+Let $B$ be the full lower multiset consisting of $1$, two positive integers and one rational number congruent to $b$ modulo integers. Assume that no entry of $A$ is congruent to any entry of $B$ modulo integers. Then
+\[
+ F(t)=\sum_{n\ge0}\frac{\prod_{\alpha\in A}(\alpha)_n}
+                        {\prod_{\beta\in B}(\beta)_n}\,t^n
+\]
+is the diagonal of an algebraic Taylor series in three variables over a number field and the diagonal of a rational function over $\Q$ regular at the origin in four variables. Fewer rational variables do not suffice. After a finite cover of the parameter curve the dual solution system occurs in $H^2$ of a smooth projective family of surfaces.
+\end{thm}
+
+In particular for $b=1/3$ and $\delta=1/5$ the series
+\begin{equation}\label{target}
+ K(t)={}_4F_3(2/15,6/15,8/15,9/15;1/3,1,1;t)
+       =1+\frac{32}{625}t+\frac{21896}{1171875}t^2+\cdots
+\end{equation}
+has this conclusion. Its operator, with $\theta=t\,\dd/\dd t$, is
+\[
+ L=\theta^3(\theta-2/3)-t\prod_{a\in\{2,6,8,9\}}(\theta+a/15).
+\]
+Its exponents at $0,1,\infty$ are respectively
+\[
+        (0,0,0,2/3),\qquad(0,1,2,2/3),\qquad(2,6,8,9)/15.
+\]
+This example is the subject of the single-convolution test in \cite{M59}. Its eight arithmetic orders can be read from the following table. The cut is the numerator of the nonintegral lower parameter after conjugation, using fifteenths.
+\[
+\begin{array}{c|c|c}
+ k\bmod 15& \text{sorted upper numerators}&\text{cut}\\ \hline
+ 1,4&2,6,8,9&5\\
+ 2,8&1,3,4,12&10\\
+ 7,13&3,11,12,14&5\\
+ 11,14&6,7,9,13&10
+\end{array}
+\]
+For every row there is an upper entry on each side of the cut. Yet at $k=1,13,4,7$ respectively the unique entry below the cut comes from the original numerator $2,6,8,9$. No one deletion retains that property in all rows. The argument below does not divide out a Hadamard factor.
+
+\subsection{Relation to the support problem}
+M0047 \cite[\S5]{M47} gives a conditional approach by divisor support and equalization of Hodge indices. M0076 \cite[\S6]{M76} gives an explicit fixed curve and a genus-one chart for \eqref{target}. The key calculation here is a compactification of that chart. The canonical degree in the moving plane directions is negative even though the individual genus-one fibres provide no rational ruling. We give the cohomology argument directly, including a proof that the compact period retains the prescribed branch. We need no generalized Hodge conjecture, Hodge conjecture for CM abelian varieties or semistable integrality criterion. Jordan's result \cite{Jordan} concerns height two. The present argument uses the plane compactification special to \eqref{upper} and does not treat all height-three series or the full conjecture of Christol.
+
+
+\section{A compact threefold period}\label{compact}
+
+We first prove the cohomological assertion for $\delta=1/M$ with $M\ge4$, $M\ne6$. More generally the construction works with $\delta=a/M$ in lowest terms and $0<\delta<1/3$ under nonresonance. Work first with the representatives
+\[
+ (a_1,a_2,a_3,a_4)=(b-\delta,b+\delta,2\delta,1-2\delta),
+   \qquad (b_1,b_2,b_3,b_4)=(b,1,1,1).
+\]
+Then $0<a_i<b_i\le1$ for each $i$. In this section $F$ denotes their series. Write $l=\operatorname{lcm}(3,M)$.
+
+On $xyqw=t$ take $X_1=x,X_2=y,X_3=q,X_4=w$. Remove the loci $X_i=0,1$ and take the cyclic cover
+\begin{equation}\label{h}
+ h^l=\left[x^{-b}(1-x)^\delta(1-y)^{-b-\delta}
+                   (1-q)^{-2\delta}(1-w)^{2\delta-1}\right]^l .
+\end{equation}
+The bracket to the $l$th power means the rational function obtained by multiplying the exponents by $l$. Let $X_t$ be a smooth projective model with its deck action. Work over a smooth open of the $t$-line avoiding zero and one. Such models and actions are obtained over the generic field by equivariant resolution in characteristic zero and spreading. The cover has degree $l$ even geometrically. The entries $\delta$ and $-b-\delta$ at $x=1$ and $y=1$ generate $\frac1l\Z/\Z$ after reduction modulo one. These remain distinct divisors of the generic fibre, so the Kummer class has order $l$.
+
+\begin{lem}\label{period}
+In $H^3(X_t,\C)$ the eigenspace on which $h\mapsto\zeta_l h$ acts by $\zeta_l$ contains the dual of the solution system for $F$ as a subquotient.
+\end{lem}
+\begin{proof}
+Use the three-form
+\[
+ \eta=\prod_{i=1}^4 X_i^{1-b_i}(1-X_i)^{b_i-a_i-1}
+                    \frac{\dd x}x\wedge\frac{\dd y}y\wedge\frac{\dd q}q .
+\]
+Its coefficient is a rational multiple of $h$. We first verify that it extends holomorphically. With respect to multiplicative area measure on the three independent coordinates, its squared density on the base, ignoring an absolute constant, is the product of
+\[
+                  G_i(X)=|X|^{2(1-b_i)}|1-X|^{2(b_i-a_i)-2}.
+\]
+The singularity at one is integrable, the density is bounded near zero and at infinity it decays as $|X|^{-2a_i}$. To account for simultaneous approaches to the boundary, write $v_i=\log|X_i|$, so $\sum v_i=\log|t|$. Fix $t\ne0,1$. Some $X_j$ is outside a fixed small neighbourhood of one. On the corresponding piece eliminate $X_j$. The logarithmic volume changes only by sign. Since $\sum_i\max(v_i,0)=(\sum_i|v_i|+\log|t|)/2$, we bound the density above by a constant depending on $t$ times
+\[
+   \prod_{i\ne j} e^{-\epsilon|v_i|}
+   \left(1+\mathbf1_{|X_i-1|<1/2}|1-X_i|^{2(b_i-a_i)-2}\right)
+\]
+for sufficiently small $\epsilon>0$. Each factor is integrable in multiplicative area. The integral on the finite cover is finite too. A meromorphic top form with a pole along any divisor of a smooth model would have divergent squared integral at a general point of that divisor. This proves holomorphicity.
+
+Set $X_i=1/u_i$ for $1\le i\le3$, so $w=tu_1u_2u_3$. Up to fixed nonzero constants the Euler integral becomes
+\[
+ \int \prod_{i=1}^3 u_i^{a_i-1}(1-u_i)^{b_i-a_i-1}
+                   (1-tu_1u_2u_3)^{-a_4}\,\dd u_1\,\dd u_2\,\dd u_3 .
+\]
+Take the product of three Pochhammer commutators around zero and one. For small $t$ the last factor is single valued there. Each commutator has trivial continuation on the cyclic cover, so the product lifts to a closed cycle. Expanding in $t$ and shrinking the individual contours to the intervals gives, up to a common nonzero constant,
+\[
+        \frac{(a_4)_n}{n!}
+              \prod_{i=1}^3\frac{(a_i)_n}{(b_i)_n}
+\]
+at every index $n$. Indeed a shift by the integer $n$ leaves the endpoint multipliers unchanged. Both endpoint exponents $a_i,b_i-a_i$ lie strictly between zero and one, so the small endpoint circles vanish and the factors $1-\exp(2\pi i a_i)$ and $1-\exp(2\pi i(b_i-a_i))$ are nonzero. Normalizing the constant term gives $F$.
+
+The balanced operator
+\begin{equation}\label{op}
+         L_{A,B}=\prod_{\beta\in B}(\theta+\beta-1)
+                   -t\prod_{\alpha\in A}(\theta+\alpha)
+\end{equation}
+annihilates the series by its coefficient recurrence. It is regular singular and irreducible by nonresonance \cite[Propositions 3.2--3.3]{BH}. Thus the continuations of the period span its full solution system. Project the lifted cycle to the character pairing with $\eta$. Period evaluation on the span of the continued cycles gives the solution space as a quotient. This is well defined on homology by the holomorphic extension. Dualizing gives the assertion. The monodromy argument here is on the original parameter line, with only a finite set of points removed.
+\end{proof}
+
+
+\section{An auxiliary curve and a quadratic equation}
+Let $D$ be the smooth projective model of the connected cyclic curve
+\begin{equation}\label{curve}
+                         j^l=\left[v^b(1-v)^{-\delta}\right]^l .
+\end{equation}
+The two displayed exponents generate the full character denominator $l$. The three branch residues are $b,-\delta,\delta-b$, all nonintegral. Thus $H^1(D,\C)_{\zeta_l}$ for $j\mapsto\zeta_l j$ is a line. Indeed the corresponding nontrivial character on the unramified part gives a rank-one system on the three-punctured line, with vanishing local invariants at all three ends. The ordinary first cohomology has dimension one by Euler characteristic and is unchanged on this character by compactification. For \eqref{target} the curve is $j^{15}=v^5/(1-v)^3$, of genus four.
+
+Let $Q_t$ be the quotient of $X_t\times D$ by
+\[
+                         (h,j)\longmapsto(\zeta_l h,\zeta_l^{-1} j).
+\]
+The character in Lemma~\ref{period} tensored with the specified line is invariant. Since $D$ is constant over the parameter, it contributes a trivial one-dimensional local system. Hence the dual solution system occurs as a subquotient of $H^4(Q_t,\C)$. Here we use the identification of rational cohomology of a finite quotient with the invariants, by the finite map and exact averaging. Moreover the pullback to any projective resolution of $Q_t$ is injective. The invariant classes have a perfect complementary pairing by averaging the pairing on the smooth product. The degree formula identifies it with a nonzero multiple of the pairing on the quotient, and a resolution preserves that pairing by pushforward of the fundamental class.
+
+The function field of $Q_t$ over the base coordinates is generated by $hj$, since the two covers are independent on the product. Define
+\[
+  S_0=\frac{v}{x(1-y)},\qquad
+  R_0=\frac{(1-x)(1-w)^2}{(1-v)(1-y)(1-q)^2}.
+\]
+Inspection of \eqref{h} and \eqref{curve} gives the identity
+\begin{equation}\label{couple}
+                (hj)^l=S_0^{bl}R_0^{\delta l}(1-w)^{-l}.
+\end{equation}
+Adjoin $s^3=S_0$ and $r^M=R_0$, with $a=M\delta$. Sending $hj$ to $s^{3b}r^a/(1-w)$ gives a dominant generically finite map to $Q_t$. At $v=0$ the first radicand has order one, and at $x=1$ the second has order one while the first is a unit. The cubic extension is unramified at the latter valuation, so Eisenstein there gives degree $M$ after adjoining $s$. Thus the new extension has degree $3M$ over the base. Its degree over the quotient is $\gcd(3,M)$, which need not be one.
+
+Put
+\[
+      H=\frac{t}{qw}=xy,\qquad z=x-H,\qquad
+      d=r^M\frac{(1-q)^2}{(1-w)^2}.
+\]
+Then $1-y=z/x$, $v=zs^3$ and $d z(1-zs^3)=(z+H)(1-z-H)$. Hence
+\begin{equation}\label{quart}
+ (1-ds^3)z^2+(d-1+2H)z-H(1-H)=0 .
+\end{equation}
+With $Y=2(1-ds^3)z+d-1+2H$ we obtain
+\begin{equation}\label{genus}
+ Y^2=A-Bs^3,\qquad A=(1-d)^2+4Hd,\qquad B=4dH(1-H).
+\end{equation}
+All substitutions are reversible on a dense open. In particular the formula for $Y$ recovers $z$, then $x=z+H$, $y=H/x$ and $v=zs^3$. The variables $q,w,r,s$ are algebraically independent over $\C(t)$ by this finite description and the dimension. The right side of \eqref{genus} is not a square over their rational function field since it has odd degree in $s$. We have a birational model of the larger cover. At fixed $q,w,r$ the generic curve in \eqref{genus} has genus one. We keep the relation $H=t/(qw)$ throughout.
+
+
+\section{The plane compactification}\label{plane}
+Set $X_*=-Bs$, $Y_*=BY$. Then $Y_*^2=X_*^3+AB^2$. Make the rational changes $q=U/(U+1)$, $w=V/(V+1)$, and put
+\[
+ \begin{aligned}
+ P&=UV, & L&=(U+1)(V+1), & \Delta&=P-tL,\\
+ G&=P\big((U+1)^2-r^M(V+1)^2\big)^2+4tr^M L^3 .
+ \end{aligned}
+\]
+Here $U,V$ will be coordinates of a single affine plane. Directly
+\[
+ A=\frac{G}{P(U+1)^4},\qquad
+ B=\frac{4tr^M(V+1)^3\Delta}{(U+1)P^2}.
+\]
+Write $2M=6h_0+\epsilon$ with $0\le\epsilon<6$. The sixth-power separation is
+\begin{equation}\label{six}
+ AB^2=\left(\frac{r^{h_0}(V+1)}{P(U+1)}\right)^6
+           \underbrace{16t^2r^\epsilon P\Delta^2G}_{J}.
+\end{equation}
+Dividing $X_*,Y_*$ by the square and cube of the parenthesis gives the birational equation
+\begin{equation}\label{weier}
+                              Y_1^2=X_1^3+J.
+\end{equation}
+The total degree of $J$ in $(U,V)$ is at most $2+4+6=12$ for every $M$. Its degree in $r$ is at most $2M+\epsilon$. This bound in the plane variables is the key feature of \eqref{six}. For $M=5$ the exponent $\epsilon$ is four and the bound in $r$ is fourteen.
+
+\begin{prop}\label{uniruled}
+A smooth projective model of the larger cover is uniruled. The same holds for a smooth projective resolution of $Q_t$ for general $t$.
+\end{prop}
+\begin{proof}
+Put $m=\lceil (2M+\epsilon)/6\rceil$, $T=\PP^2\times\PP^1$ and $\mathcal L=\OO_T(2,m)$. Homogenize $J$ to bidegree $(12,6m)$, obtaining a section of $\mathcal L^6$. Use the projective bundle of lines in $\OO_T\oplus\mathcal L^2\oplus\mathcal L^3$. In local frames take the projective cubic
+\[
+                  \mathcal Y:\quad Y_1^2 Z=X_1^3+J Z^3 .
+\]
+Its class is $\OO(3)\otimes\mathcal L^6$, suppressing pullbacks. The relative canonical bundle of the ambient bundle is $\OO(-3)\otimes\mathcal L^{-5}$. By adjunction for the Cartier hypersurface, with $\pi:\mathcal Y\to T$,
+\begin{equation}\label{canonical}
+           \omega_{\mathcal Y}=\pi^*(\omega_T\otimes\mathcal L)
+                               =\pi^*\OO_T(-1,m-2).
+\end{equation}
+The model is integral. It has an integral generic fibre, all fibres have dimension one and the hypersurface has no embedded components. The section at infinity is smooth by the $Z$ derivative there. A singular point in the affine chart must have $X_1=Y_1=0$ and $J=0$. This bounds the singular set by dimension two, even if a discriminant component has high multiplicity. Hence the hypersurface is normal.
+
+Let $R$ denote the pullback of the point class of the $r$-line and let $H$ be the plane hyperplane class, also pulled back. Choose a very ample class $D_0$ on $\mathcal Y$. The intersection of a general $R$ with two general members of $D_0$ avoids the singular set. Indeed the general $r$-slice meets this set in dimension at most one. On a resolution $\rho:\widetilde{\mathcal Y}\to\mathcal Y$ that is an isomorphism over the smooth locus we have
+\[
+ K_{\widetilde{\mathcal Y}}\cdot\rho^*R\cdot(\rho^*D_0)^2
+           =-H\cdot R\cdot D_0^2<0.
+\]
+The equality follows from \eqref{canonical} and $R^2=0$. Strict negativity holds because $H R$ is represented by a nonempty surface and $D_0$ is ample. The other three factors on the left are nef, so a pseudo-effective canonical divisor would give a nonnegative intersection, by first testing effective divisors and then taking limits. Thus $\widetilde{\mathcal Y}$ is uniruled by \cite[Corollary 0.3]{BDPP}. We have not assumed that a resolution is crepant. A dominant generically finite rational image of a uniruled variety of equal dimension is uniruled, by composing a generically finite rational covering by a product with $\PP^1$. This applies to the quotient resolution.
+\end{proof}
+
+
+\section{From the fourfold to the normalized branch}
+\begin{lem}\label{surface}
+For the lists of Section~\ref{compact}, the dual solution system is a subquotient of second cohomology of a smooth projective surface family after finite base change on a smaller open.
+\end{lem}
+\begin{proof}
+Take the smooth projective resolution of $Q_t$. A covering family of rational curves gives a dominant generically finite rational map from $\PP^1\times T_3$ with $T_3$ a smooth projective threefold. Indeed one can take a dominating component in a scheme of parametrized rational curves, cut the parameter space to dimension three with the evaluation still dominant, then compactify and resolve. For the cut one can take a general slice transverse to the kernel of evaluation at a point of full rank where the rational-curve direction is nonzero. Resolve indeterminacies of the map by smooth blowups. Pullback on cohomology through the resulting morphism is injective by trace and degree.
+
+We make these operations in families. Define the data over a countable algebraically closed subfield of $\C$ and take $t$ transcendental over it. The resulting smooth model over the geometric generic point has a dominant evaluation as above after extending scalars to $\C$. This is a finite-type condition for the degree of the particular family of maps used. One may also spread the dominating rational map and its source over a finite-type algebra over the generic field. Smoothness, the required dimensions and dominance persist after shrinking, the latter by a nonzero Jacobian in characteristic zero. Taking a closed point gives data over a finite extension of the generic field. Resolve and make the remaining projective choices over a further finite extension as required. Spreading over an open of the normalization of the parameter curve now gives morphisms of local systems. Restricting a local-system subquotient to this open and to the finite cover preserves the subquotient statement.
+
+On $\PP^1\times T_3$ the degree-four groups are $H^4(T_3)$ and $H^2(T_3)(-1)$. Hard Lefschetz identifies the first with the second by a relative ample class. Each blowup adds in this degree only terms of the form $H^2(Z)(-1)$ or $H^0(Z)(-2)$ for smooth centres of dimension at most two. After one twist these are all realized in degree two, using a projective line to supply a Tate class if needed. A smooth ample surface section retains $H^2(T_3)$ by weak Lefschetz. One can put the finite direct sum in the cohomology of a connected family by taking products, separating components by finite base change first, then cutting again to relative dimension two. The K\"unneth summands from individual factors in positive degree are disjoint. This proves the assertion, since the constant twists do not affect local systems.
+\end{proof}
+
+\subsection{Remaining parameters}
+Write $\delta$ modulo integers with reduced denominator $M$. Nonresonance excludes $M=1,2,3,6$. For $M=3$ one of $b\pm\delta$ is integral, and for $M=6$ one of $\pm2\delta$ equals $b$ modulo integers. Given any remaining $\delta$ choose a unit $k$ modulo $l=\operatorname{lcm}(3,M)$ with $k/M\equiv\delta\bmod\Z$, possible by lifting units. Choose $b_0\in\{1/3,2/3\}$ with $kb_0\equiv b\bmod\Z$. Apply Lemma~\ref{surface} to $b_0,1/M$, which satisfy the required inequalities. The solution system has a cyclotomic companion model by \cite[Theorem 3.5]{BH}, and the representation on the chosen cover is given by the corresponding subgroup. The surface cohomology is rational in the Betti realization. Conjugating coefficients by an automorphism sending $\zeta_l$ to $\zeta_l^k$ therefore gives occurrence on the same cover for the target lists. One can conjugate a splitting of the representation over algebraic numbers, or simply act on complex matrix entries by an extension to $\C$. The Betti loops are unchanged. Integral shifts of the parameters preserve the local system by the same companion description. This gives the asserted occurrence for every list in the theorem.
+
+\subsection{Lifting precisely the Taylor solution}
+Let $\sol$ be the solution local system of \eqref{op} for the lists in the theorem. The local monodromy $T_0$ at zero has a single size-three block at one and one simple eigenvalue of order three. This follows from the companion matrix since the implicit factorial and the two positive integer parameters contribute exactly three copies of one. Hence for a unipotent power and its logarithm $N$,
+\begin{equation}\label{inN}
+                  \im N^2=\ker(T_0-I)=\C F,\qquad N^3=0 .
+\end{equation}
+In particular a finite cover can enlarge the fixed space but leaves this particular image line unchanged.
+
+On the cover of Lemma~\ref{surface}, semisimplicity of the polarized projective variation \cite[Proposition 4.2.5 and Theorem 4.2.6]{Del} splits the subquotient on local systems. Dualizing gives a quotient of second homology onto the pullback of $\sol$. Take a further cover for semistable reduction at the chosen point above zero. Keep the logarithms on both sides normalized to the same loop. Choose a precursor of $F$ under $N^2$ by \eqref{inN} and lift that precursor to second homology. Applying the square of the surface logarithm to the lift gives a vector mapping exactly to $F$. Work on a sector to transport it. The scalar evaluation of the original companion column pulls back to an algebraic de Rham observation on the surface over $\C$. Indeed both connections are regular singular, the geometric one by regularity of Gauss--Manin \cite[II.7.9]{Reg}, so regular singular comparison \cite[II.5.9]{Reg} carries the dual of the quotient to an algebraic map of connections. Evaluate it on the cyclic generator of the differential module of \eqref{op}. This realizes the required germ as an actual period on the indicated image of the logarithm.
+
+
+\section{Extraction and minimality}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Here are the local period and field steps, in the form needed for surfaces. Compare \cite[\S3]{M47}, \cite[\S\S3--4]{M44}, \cite[\S5]{M77} and the curve case of \cite[\S7]{Jordan}. Use a projective model flat over the base curve, obtained by closure without vertical components, and semistable reduction in characteristic zero \cite[Theorem 2.60]{KK}. After extracting a root of a unit in an \'etale chart, the map to the original parameter is $t=s^e$ locally. Proper nearby cycles have the spectral sequence
+\[
+ H^i(X_0,R^j\psi\C)\ \Longrightarrow\ H^{i+j}(X_s,\C)
+\]
+for the semistable surface family, here denoted $X$. At a point where $b$ components meet, $s=u_1\cdots u_b$ in local coordinates. The nearby local fibre retracts to a $(b-1)$-torus, and rotating one coordinate gives trivial monodromy on its cohomology. Thus every nearby cohomology sheaf has trivial monodromy. The kernel of the edge map in degree two to $H^0(X_0,R^2\psi\C)$ has at most two graded pieces and is killed by the square of the logarithm. The target is supported at the finitely many triple points. The edge map is restriction to their local fibres. Dually the image of the logarithm square on homology is spanned, in the sense of containment, by the small real two-tori at the triple points. This uses no degeneration claim about the spectral sequence.
+
+In an affine \'etale chart about such a point the generic-fibre class is represented by a regular two-form by affine de Rham theory. Write it locally as
+\[
+             s^{-a}B(u_1,u_2,u_3)\,
+                      \frac{\dd u_1}{u_1}\wedge\frac{\dd u_2}{u_2}
+\]
+with $a\ge0$ and $B$ regular after clearing vertical poles. Its Taylor expansion is algebraic by \'etaleness. Substituting $u_3=s/(u_1u_2)$ and integrating over the first two circles selects the equal exponents of all three coordinates. Combining the actual lifted cycles from the preceding section, absorbing their constants and aligning the shifts by monomials gives
+\[
+                       s^a F(s^e)=\Dg B(s)
+\]
+for an algebraic Taylor series $B$ in three variables over $\C$. Remove degrees below $a$ in each coordinate and shift down by $a$. Average independently over all $e$th roots of unity in each coordinate and rename the $e$th powers. Algebraicity persists by differentiation, specialization and transitivity over the finite power substitution. The new series has diagonal $F$.
+
+To descend, take an annihilating polynomial $P(X,T)$ for the new series $B'$ with $P_T(X,B')\ne0$. Let $G$ be the first nonzero homogeneous part of this derivative, of degree $b$. For $j>b$ the degree-$(j+b)$ equation reads
+\[
+             G B'_j=-[P(X,B'_{<j})]_{j+b}
+\]
+because the quadratic tail starts above $j+b$. Thus all coefficients belong to the finitely generated $\Q$-algebra given by the coefficients of $P$, the series through degree $b$ and the reciprocal of a leading coefficient of $G$. Indeed each exact polynomial division uses just that inverse. Specialize modulo a maximal ideal. Its residue field is a number field and the derivative stays nonzero. The diagonal still equals $F$ because its coefficients are rational. Apply \cite[Lemma 3.2]{HK} over this number field. In the intermediate weighted lift in its proof, the fourth variable records total degree, so the three indices $n,n,n$ require fourth index $3n$. Retaining powers divisible by three in that variable and renaming its cube once gives the full four-variable rational diagonal with unit denominator. Average over a Galois closure of the coefficient field to obtain a rational function over $\Q$.
+
+Finally, in three rational variables a diagonal is a two-torus period on the complement of the specialized denominator after substituting $X_3=t/(X_1X_2)$. The same continuation argument places $\sol^\vee$ in the subquotients of its second cohomology. Delete first the singular points and intersections of the reduced curve, separating components after finite base change. Removing finitely many points does not change the ambient second cohomology, by Gysin in codimension two. Removing the remaining disjoint smooth curves contributes only subquotients of their first cohomology up to a twist, and compactification of each adds only finite boundary systems.
+
+To apply this to a simple system that might split on restriction, take a normal finite refinement of the cover of the open. The restriction of an irreducible to a finite-index normal subgroup is semisimple, since translates of a simple subspace span it. At least one simple summand still has nonzero logarithm square, by \eqref{inN}. Neither the constant ambient system nor a finite boundary system can supply it. First cohomology of a smooth projective curve has logarithm square zero by semistable reduction and the same nearby-cycle argument in degree one. This contradiction rules out three rational variables. Fewer variables can be padded by independent geometric series.
+\end{proof}
+
+\subsection{The range of the calculation}
+The proof gives existence of a surface family and the minimal number of variables without computing a parametrization of the rational curves on a resolution of \eqref{weier}. In particular we do not give the four-variable rational function itself. The exponents $b\pm\delta$ give \eqref{couple} and the exponents $\pm2\delta$ control the plane degree in \eqref{six}. For a general globally bounded list of height three these identities are not available. The conclusion does not settle Christol's conjecture for arbitrary globally bounded $D$-finite functions.
+
+
+\subsection{Finite controls}
+The program \texttt{height\_three.py} checks the discriminant, the change to Weierstrass form and the cleared identity in \eqref{six} by integer polynomial arithmetic, keeping $r^M$ as an indeterminate. It tests the arithmetic orders of \eqref{target} and compares 128 coefficients from the beta products and the differential recurrence. It checks the lifting of units for the 3,164 nonresonant residue pairs with denominator of $\delta$ at most 72. The proof of Theorem~\ref{main} uses no cutoff on that denominator and no inference of identity from a Taylor prefix.
+
+\begin{thebibliography}{99}
+\bibitem{BH} F.~Beukers and G.~Heckman,
+\href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function}, Invent.\ Math.\ 95 (1989), especially Propositions 3.2, 3.3 and Theorem 3.5.
+\bibitem{BDPP} S.~Boucksom, J.-P.~Demailly, M.~P\u{a}un and T.~Peternell,
+\href{https://arxiv.org/pdf/math/0405285}{The pseudo-effective cone of a compact K\"ahler manifold and varieties of negative Kodaira dimension}, Theorem 0.2 and Corollary 0.3.
+\bibitem{Del} P.~Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II}, \S4.
+\bibitem{Reg} P.~Deligne, \href{https://translations.thosgood.net/978-3-540-05190-9.pdf}{Differential equations with regular singular points}, Chapter II, Theorems 5.9 and 7.9.
+\bibitem{HK} A.~Harder and J.~Kramer-Miller,
+\href{https://arxiv.org/pdf/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, v1, Lemma 3.2.
+\bibitem{Jordan} D.~Jordan,
+\href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, \S7.
+\bibitem{KK} J.~Koll\'ar,
+\href{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf\#page=92}{Families of varieties of general type}, July 2017 draft, Theorem 2.60 on semistable reduction.
+\bibitem{M44} \emph{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, M0044, revision 2.
+\bibitem{M47} \emph{Divisor support and hypergeometric diagonals}, M0047.
+\bibitem{M59} \emph{One middle convolution and a binomial factor of a hypergeometric series}, M0059.
+\bibitem{M76} \emph{Surface realizations of a rank-four hypergeometric series}, M0076.
+\bibitem{M77} \emph{Rational diagonals for tensor constructions on abelian schemes}, M0077, revision 2. All archive references are in the \href{https://github.com/muaddiberrant/math/blob/54209b0ece6ed44d995fa847e0023e4b60a54332/CONTENTS.md}{M0077 revision 2 catalogue}.
+\end{thebibliography}
+\end{document}

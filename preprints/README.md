@@ -144,6 +144,10 @@
 
 [M0077](../preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/README.md) · [Rational diagonals for tensor constructions on abelian schemes](../preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/paper.pdf)
 
+[M0078](../preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/README.md) · [A rank-four family of rational diagonals of height three](../preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/paper.pdf)
+
+[M0079](../preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/README.md) · [A surface for the exterior cube of a cyclic triple cover](../preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/paper.pdf)
+
 ## Chow motives
 
 [M0049](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)

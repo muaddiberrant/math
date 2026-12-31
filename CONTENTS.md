@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (7)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (9)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
@@ -799,6 +799,36 @@ The general results depend on preprint inputs, including the use of M0064 in M00
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [abelian_widths.py](checks/abelian_widths.py), [ninths_covers.py](checks/ninths_covers.py)
+
+### M0078
+
+**[A rank-four family of rational diagonals of height three](preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/paper.pdf)**
+
+Preprint · 31 December 2026
+
+The paper proposes that the series $K={}_4F_3(2/15,6/15,8/15,9/15;1/3,1,1;t)$ is the full Taylor diagonal of a rational function over $\mathbb Q$ in exactly four variables. Theorem 1.1 treats upper residues $b-\delta,b+\delta,2\delta,-2\delta$ for rational $\delta$ and lower residues $b,0,0,0$ including the factorial, with $b=1/3$ or $2/3$, under nonresonance and the stated lower-parameter conditions. A plane compactification of a coupled fourfold gives a negative canonical intersection. Uniruledness then gives a surface realization, and the image of the logarithm square retains the Taylor solution.
+
+This supplies a proposed existence proof for the rank-four test in M0059 and M0076. It gives no explicit rational function for $K$. Christol’s conjecture in general remains open here. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.
+
+[M0078 record and build](preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/README.md) · [LaTeX](preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/build/main.tex) · Related [M0076](#m0076) · [M0059](#m0059) · [M0047](#m0047) · [M0044](#m0044) · [M0073](#m0073) · [M0079](#m0079)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [height_three.py](checks/height_three.py)
+
+### M0079
+
+**[A surface for the exterior cube of a cyclic triple cover](preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/paper.pdf)**
+
+Preprint · 31 December 2026
+
+The paper gives equations for a surface and a correspondence for the exterior cube of a rank-six character space in a family of cyclic triple covers. A one-parameter example has connected monodromy $\mathrm{SL}_6$ on the generating piece and a square-zero logarithm of rank two. A normalized period determinant has order twenty and a proposed rational diagonal in exactly four variables. A separate construction uses uniruledness for a specified exterior power of cyclic covers of orders three, four and six.
+
+The surface addresses the first missing representation in M0077 for this family. It does not give a surface for every unitary variation of signature $(2,4)$ or an explicit rational function for the determinant. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.
+
+[M0079 record and build](preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/README.md) · [LaTeX](preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/build/main.tex) · Related [M0077](#m0077) · [M0044](#m0044) · [M0047](#m0047) · [M0078](#m0078)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [exterior_cube.py](checks/exterior_cube.py)
 
 ## Chow motives
 
