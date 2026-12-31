@@ -21,6 +21,7 @@ The density proof uses M0064. The explicit prime-distribution error uses the ext
 
 - [M0064 · A rank bound for the conjugate filtration on abelian varieties](../../preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md)
 - [M0047 · Divisor support and hypergeometric diagonals](../../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md)
+- [M0069 · Integral horizontal germs at a semistable limit of abelian type](../../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md)
 
 ## Manuscript files
 

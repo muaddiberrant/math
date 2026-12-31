@@ -1,11 +1,11 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-ccc7fd52d634290a0762e6540c6ef87ec0a89c123f2958aaa2f7acdceab86f47  CONTENTS.md
-95b5f12191b7490126f992ccc28ea364f51bc0cb49e6fba4a2d470bceeb6f0f3  HISTORY.md
+6baba20a0d690e76de90172cf8c412b7fbfb25be40cbabd8ce8935fae91e55f4  CONTENTS.md
+e4d300b0c33bee5a9e0daf2b53a40e2eaeb944265139458cf31e3bc70bccc58e  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-f0226c9fd75ec7c226b8212590878720760d16a0c3171c7439440cb1fe073d7d  README.md
-952c9bba02de7d69c90fa738dae072e391c305a0e6dd0e501641971edadfbf27  catalogue.json
-3ed396745378f5b38eeb69281fae926dd1ba596f6b17a0b3447b061b2b57784c  checks/README.md
+3337b7d05115535d320d25e0abd9f04e86345ef9f699d4e0afc4be3950fb29ab  README.md
+3d4b034266fec6c090e686e6eb83e776bc9ff9e9f9057c772bab1a31aa6ed776  catalogue.json
+1ca74d3d3ad3286686b048c6691aac18faa4cdcdd76d5467cc7e247f8b9a721d  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 1af7616683786192f231c4002fbb0f402fc0004076687f711420425c7ecd11f0  checks/chow_parity.py
 e6ce3988538bcd1ad75acc455072516440e42fe50555b32839f930ce5e106888  checks/chow_spectral.py
@@ -41,6 +41,7 @@ c2cf5b4b522cfa4b2ba9f657ce7e9e2e3b4f4a3657f87209b7991ad7c379f62f  checks/parity.
 bc5a2b360c0a391641048d18515c4282660765eb65066af1921ae771e73a3031  checks/ramified_jets.py
 78e0a0437638d7b83862e3b0f91fca69fd562a0de0834c9a21ecadcf51865d47  checks/recurrence_roots.py
 09544a8b16abb6f27b7ef6bc80401a0311b6aa9c9a43a8e9bae3fdd79f4f5ff4  checks/schur_checks.py
+1bd2d87d013deacebcf8805b68314f60b3679fbfa316812106195e7226220a66  checks/semistable_jets.py
 04728bc919a739569e48d6248726401385f362b9ff9ca224fd2ef0ebf7c3c409  checks/separated_translates.py
 cbea5418ab608af06262bb73e1a34ab14e56f2dfaf58d2099982bc4792f7d16d  checks/shift_checks.py
 1fff8ee538a16a58dedd8b8ff67a453f96032ef7a61a52c378b5b2f458ac5f16  checks/square_checks.py
@@ -102,7 +103,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-bf8e8ec1e93a64ef82db237f79c46e0c97fd78b0e7c387558649b437a6587d3c  preprints/README.md
+262253142537be80332ae84a1fd46763b7e72da046674e66cc22c40617b91994  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -120,7 +121,7 @@ fc17de0b5b1ed775a938598721d419886ff044c271f3909e4cc266768f26c03a  preprints/a-ge
 1aeb2c512d95707aa1e966b8bda1b8f33e741d7176860542c51c1f9cd9c756ea  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/archive/source.md
 fc0c52e0328bd571cb4c0905ce2c0b31496f465bbb2e9eebbe0506858ece54c2  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/build/main.tex
 451c64d7b0d32b177631dab7190471f159dd7dc11e75662f400c93a27a3b2029  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/paper.pdf
-ddcbe249cb9d6b0903eca496d9c696ca888c01d448ece1809075ccccb7c93ec2  preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md
+27567e8415c6cc3262d0f15a8e863017a4c6f400953b336361b15d8e910585ec  preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md
 54b26265c4d3570d03a0f1d0605997f3c8e21b39215ef71cddcc85990becec6e  preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/build/main.tex
 712dc962d5ca012be0d9031172d5ebae1340260e7a9f5e3db6407d17dfd50e48  preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/paper.pdf
 dd7ad1b963ccd5194352849d848f14e77c8cacfef4d2aea1a3be91f4c02f7ded  preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/README.md
@@ -212,7 +213,10 @@ e90e74f7a86b47c5f380da2ff845f597eb2bd2aa2cd00a846df84582bb30f391  preprints/hype
 4555e5d779337365989daaef49d70dc9679e818c8dc1afe7ea20a6a6a573f70e  preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/README.md
 f4dd405679a168d0c7305e1b107c95adc078e07ecaac200addc0e0de16e4dbfc  preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/build/main.tex
 332f4ea38496530641a2947e9865d1bda044bc6683e6fb6b6d9d9d5df99b9c28  preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/paper.pdf
-2b91bbb792cdee14e3e1e89cb8165f2ae50edcc4d24102e89aeb801ba942d0bc  preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md
+e23a9fb628f0ec8fae20eb4bdc72c63b6a51df17e1034b8d44ca43ba849bac6b  preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md
+df8d2e2122258aa3497fe6ce16553dedaaaf170386a15bb1500d2751672ec9c4  preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/build/main.tex
+78d94db0b8c65d95083d787ba78e06f19108c959575442c707843783776e797c  preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf
+2601e9b6c07e3a40bc552775a5f6f2334cc3da096c95affa741144e749ee1840  preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md
 4a7347ed1c7daf46b2be569fcffa27d30ccd07b31f2df06a723c55cab67791e2  preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/build/main.tex
 872ff68058f01f861d3f0a0864fe340e3033d5ada78f569a4ecdbfa9ed2b4204  preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/extracts/README.md
 7491fdca166000f010429b964c109f1f44b97341a6f0dcbb1ff2331ad2a558f9  preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/extracts/series/build/main.tex
@@ -310,7 +314,7 @@ ebbfa799e1b7a73af35818c126abe1b6df812492304dda6274c683384a147e86  preprints/squa
 95f55b9416dd50b10f0583f913f59c9beeca78d29207d4b7fee1329e79fb5d86  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md
 0aae0307b67aa18cab1abec3373ebdeab4d932db46a7751d9757a7d4a01e3c57  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/build/main.tex
 f08332dd9047647c8b2798489c260662ac57b922a4603a3e97dc2933f5491527  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/paper.pdf
-56a753dc0bf96f65f2ff645ef181d3d8cc37aebaa821f124319c9d3cf03d2600  preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md
+717d415fb86c46737d68481b2315183eec55380ddb7df7a360694da2c58d6328  preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md
 5986de84ceadf5db184128a0096ae0a44231bd5664fdeef37697a83111c5f1e8  preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/build/main.tex
 bde8d25f611b67dd477ccb976e8d22b40e7404e90e30eaad65ca51dcd9fd2980  preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/paper.pdf
 bac3083a2890b1852a4fb467f9a7957de3d691f9e2ea621820b7ff7cdca2422b  preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md

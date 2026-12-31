@@ -21,6 +21,7 @@ The result on André’s conjecture covers globally bounded D-finite series in t
 
 - [M0045 · Minimal rational diagonals for symmetric powers and the four-puncture recurrence](../../preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/README.md)
 - [M0042 · Spectral words and bounded Frobenius matrices for a Heun equation](../../preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/README.md)
+- [M0069 · Integral horizontal germs at a semistable limit of abelian type](../../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md)
 
 ## Manuscript files
 

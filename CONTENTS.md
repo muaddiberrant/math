@@ -24,7 +24,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
 - [Chow motives](#chow-motives) (13)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
-- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (2)
+- [Arithmetic of flat sections](#arithmetic-of-flat-sections) (3)
 
 ## Logarithmic connections
 
@@ -705,7 +705,7 @@ A diagonal of a rational function is algebraic if its minimal linear differentia
 
 The result on André’s conjecture covers globally bounded D-finite series in towers of algebraic extensions and primitives over the differential field of Taylor diagonals. The unrestricted case remains open here. Section 15 assumes rational descent and a period bound for joint values on different elliptic curves. The individual result in Theorem 12.1 uses Chudnovsky’s theorem. Short extracts cover [functions and reductions](https://github.com/muaddiberrant/math/blob/main/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/extracts/series/paper.pdf) and [values and derivatives](https://github.com/muaddiberrant/math/blob/main/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/extracts/values/paper.pdf). ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
 
-[M0044 record and build](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) · [LaTeX](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/build/main.tex) · Related [M0045](#m0045) · [M0042](#m0042)
+[M0044 record and build](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) · [LaTeX](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/build/main.tex) · Related [M0045](#m0045) · [M0042](#m0042) · [M0069](#m0069)
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [diagonal_examples.py](checks/diagonal_examples.py), [parity_diagonal.py](checks/parity_diagonal.py), [green_series.py](checks/green_series.py), [green_degrees.py](checks/green_degrees.py), [green_values.py](checks/green_values.py)
@@ -1039,7 +1039,7 @@ Let $D$ be a fixed subspace of first de Rham cohomology of an abelian variety ov
 
 The argument uses jet interpolation on an additive extension and estimates from arithmetic geometry. It leaves the middle-index algebraicity problem open. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
 
-[M0064 record and build](preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md) · [LaTeX](preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/build/main.tex) · Related [M0065](#m0065) · [M0040](#m0040)
+[M0064 record and build](preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md) · [LaTeX](preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/build/main.tex) · Related [M0065](#m0065) · [M0040](#m0040) · [M0069](#m0069)
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [conjugate_rank.py](checks/conjugate_rank.py)
@@ -1054,7 +1054,22 @@ At a smooth point of a smooth projective family, suppose the marked fibre cohomo
 
 The density proof uses M0064. The explicit prime-distribution error uses the extended Riemann hypothesis separately. The theorem makes no assertion for arbitrary singular points or for nongeometric equations. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
 
-[M0065 record and build](preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) · [LaTeX](preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/build/main.tex) · Related [M0064](#m0064) · [M0047](#m0047)
+[M0065 record and build](preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) · [LaTeX](preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/build/main.tex) · Related [M0064](#m0064) · [M0047](#m0047) · [M0069](#m0069)
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [legendre_jets.py](checks/legendre_jets.py)
+
+### M0069
+
+**[Integral horizontal germs at a semistable limit of abelian type](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+Consider a tensor subquotient of smooth projective Gauss–Manin cohomology over a number field. At a strictly semistable boundary, assume the weight-graded limit motives are of abelian type. The proposed algebraicity criterion uses the tensor estimate of M0064 and finite local monodromy on the entire solution system. It needs no diagonal presentation. For a nonalgebraic horizontal germ in this setting, a denominator appears by order $Cp$ at places of positive lower weighted density. For irreducible systems with connected monodromy the paper also gives a criterion in the presence of logarithms. In the split Tate case, bounded initial vectors are exactly the image of the highest nonzero power of the monodromy logarithm, without using M0064.
+
+The paper includes applications to curves and polarized K3 families and an exact denominator calculation for a product of two elliptic systems. The diagonal conclusion requires a projective realization in the specified middle degree. The general conjectures of André and Christol remain open here. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0069 record and build](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md) · [LaTeX](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/build/main.tex) · Related [M0065](#m0065) · [M0064](#m0064) · [M0044](#m0044) · [M0059](#m0059)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [semistable_jets.py](checks/semistable_jets.py)

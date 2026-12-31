@@ -6,6 +6,12 @@ Run the Python scripts from this directory with assertions enabled, using Python
 
 Run `python3 -B volume_orbits.py` for [M0066](../CONTENTS.md#m0066). The script enumerates the nonzero orbits on binary vectors modulo complementation for the cyclic group on three letters and the symmetric group on six letters. It checks that the least odd orbit size in the six-letter example is 15. Realization by a K3 surface remains open.
 
+## Semistable limits
+
+Run `python3 -B semistable_jets.py` for [M0069, Section 8.3](../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=11). The standard-library program generates the Legendre period and its logarithmic companion from the differential equations and compares the coefficients with the binomial and harmonic formulas through degree 257.
+
+For each dilation $c$ in $2,3,-1,4,5$ and each of the 54 odd primes $p$ through 257, the program checks integrality below degree $p$ and the residue of $p[t^p]Q$ in equation (9). It finds the first denominator divisible by $p$ at degree $p$ in 269 cases. The residue vanishes for $p=3$, $c=4$, where the coefficient is still integral. The finite checks do not establish the comparison theorems, M0064’s tensor estimate or the general algebraicity criterion.
+
 ## Frobenius and Taylor denominators
 
 ~~~sh
@@ -207,3 +213,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0058 · The least degree of a support on a very general cubic threefold complement](../preprints/the-least-degree-of-a-support-on-a-very-general-cubic-threefold-complement-2026-12-30/README.md) — cubic_support.py
 - [M0064 · A rank bound for the conjugate filtration on abelian varieties](../preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/README.md) — conjugate_rank.py
 - [M0065 · Taylor denominators for Gauss–Manin connections with a fibre of abelian type](../preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/README.md) — legendre_jets.py
+- [M0069 · Integral horizontal germs at a semistable limit of abelian type](../preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/README.md) — semistable_jets.py

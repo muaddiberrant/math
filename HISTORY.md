@@ -2,6 +2,8 @@
 
 ## 30 December 2026
 
+- Added [M0069](CONTENTS.md#m0069) on integral horizontal germs at a semistable limit. It extends the smooth-point argument of M0065 under the weight-graded abelian-type hypothesis and M0064’s tensor estimate. The [split Tate criterion](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=10) is independent of that estimate. The [elliptic product check](checks/README.md#semistable-limits) tests the first appearance of denominators.
+
 - Added [M0068](CONTENTS.md#m0068) on Lefschetz inverses for resolved fibre powers, families through prescribed K3 surfaces and the determinant cover.
 
 - [M0044](CONTENTS.md#m0044), revision 2. The abstract now states the algebraicity corollary. Section 5.3 answers the question about equations (90) and (91) in the published paper of Hassani, Maillard and Zenine and gives a direct proof of minimality. Section 6 credits [Tony Newton’s earlier preprint](https://doi.org/10.5281/zenodo.24543947) for the quaternionic counterexamples to the parity prediction and the odd-multiplicity criterion. The [previous revision](https://github.com/muaddiberrant/math/blob/eef06887d2b38ba2a397d552622bcd321afa2a02/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf) and both extracts remain available.

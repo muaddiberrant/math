@@ -1,0 +1,957 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Integral horizontal germs at a semistable limit of abelian type}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathbb G}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\DR}{\mathrm{dR}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Qa}{\overline{\mathbb Q}}
+\newcommand{\II}{\mathcal I}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cris}{\mathrm{cris}}
+\title[Integral germs at a semistable limit]{Integral horizontal germs at a semistable limit of abelian type}
+\date{30 December 2026}
+\thanks{ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No independent human peer review or priority claim. The arithmetic tensor estimate of M0064 is an explicit input.}
+\begin{document}
+\begin{abstract}
+We propose an algebraicity criterion for globally bounded solutions
+in tensor constructions on smooth projective Gauss--Manin systems.
+At a strictly semistable limit, finite local monodromy on the full
+solution system implies algebraicity under two hypotheses. The pure
+graded limit motives are of abelian type and the tensor estimate of
+M0064 holds. The smooth fibres need not be of abelian type.
+Global invariant cycles give a Frobenius-stable space of flat tensors.
+An injection into the middle weight of the limit then identifies the
+required Hodge projectors.
+
+For irreducible systems with connected monodromy, we give a criterion
+for bounded denominators in the presence of logarithms. At a split
+Tate limit it selects precisely the bottom vectors of the longest
+Jordan blocks without using M0064. A projective realization in the
+corresponding middle degree gives a diagonal.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The geometric statement}
+Let $S$ be a smooth geometrically connected curve over a number
+field $K$ with a specified complex embedding. Fix a rational point
+$a$ on its smooth completion. Allow shrinking away from $a$,
+a finite extension of $K$ and a finite cover, possibly ramified
+over $a$. Assume a smooth projective family $f:Y\to S$ of relative
+dimension $h$ has a projective strictly semistable model near $a$
+on such a cover. Locally the new parameter is a product of
+distinct coordinates. Split the components and strata over $K$.
+Use the point of the cover specifying the germ.
+
+Write $\HH=R^d f_*\Omega^\bullet_{Y/S}$ with Gauss--Manin
+connection, for fixed $d$. A tensor construction on $\HH$ allows
+finite sums, duals, tensor products and flat subquotients. We use
+the local system of horizontal vectors and a regular frame of
+the canonical extension with nilpotent residue. Denote the residue
+by $N$, also writing $N$ for the Betti logarithm up to nonzero scalar.
+Use $M$ for the centered monodromy filtration, so that
+$N^j:\Gr^M_j\longrightarrow\Gr^M_{-j}$ is an isomorphism for
+$j\ge0$, ignoring twists. On $\HH$ degree $k$ has actual
+limit weight $d+k$. On endomorphism tensors the center is zero.
+
+\subsection{Precise limit hypothesis}
+For each $k$, take the degree $(-k,d+k)$ term at $E_2$ in the
+Steenbrink weight spectral sequence of this model. Its $E_1$ terms
+are pure cohomologies of projective strata with twists, and the
+differentials are signed restrictions and Gysin maps.
+Take the same kernels modulo images in Andr\'e's semisimple
+category of motivated pure motives \cite{Andre}. We require each
+of these $E_2$ objects to be of abelian type, namely a summand
+of sums of tensors of $H^1$ of abelian varieties with Tate twists
+after finite extension. It suffices that the contributing stratum
+motives be of this type. Section~\ref{graded} specifies the required
+realizations. A statement about Hodge numbers alone would not
+give these data.
+
+\begin{thm}[No logarithms]\label{nolog}
+Assume the limit hypothesis and the tensor estimate
+\eqref{rank} below. Let $\VV$ be a tensor construction on $\HH$
+over a number field, with finite local monodromy at $a$ on its
+full solution system. A horizontal germ with algebraic initial
+vector after killing that monodromy is algebraic if its Taylor
+coefficients are integral away from a fixed finite set of places.
+Indeed, for a nonalgebraic such germ a coefficient of order at most
+$Cp$ is nonintegral at a set of places of positive lower weighted
+density, for some fixed $C$.
+\end{thm}
+
+\begin{cor}[Scalar version]\label{scalar}
+Let $f(t)\in\Q[[t]]$ be globally bounded and $D$-finite. Assume the
+solution system of its minimal homogeneous operator has the preceding
+smooth projective tensor realization and limit hypothesis on an open
+of the line after a finite cover. If a full fundamental system at zero
+is logarithm-free, then $f$ is algebraic, subject to \eqref{rank}.
+\end{cor}
+
+This is a proposed case of Andr\'e's conjecture
+\cite[Conjecture 10(3)]{BSS} and Lam--Litt \cite[Conjecture 5.1.2]{LL}.
+It requires no starting diagonal presentation. We do not treat
+arbitrary extensions of unrelated systems or general mixed open
+cohomology. Good reduction of the family does not follow merely
+from the hypothesis on $\VV$.
+
+\begin{proof}[Reduction of Corollary~\ref{scalar} to Theorem~\ref{nolog}]
+By global boundedness and $D$-finiteness, $f$ is a $G$-function.
+The Andr\'e--Chudnovsky--Katz theorem gives regular singularity of
+its minimal equation \cite[\S2.5]{BSS}. This is essential when
+only a realization of its solution local system is specified.
+Geometric monodromy is quasi-unipotent. A full log-free system
+therefore has finite local monodromy. Take the given cover, writing
+the original parameter as $t^e$ in a local \'etale chart after
+extracting a root of a unit. The companion column of derivatives
+has coefficients integral at all but finitely many places.
+The identification with the geometric connection and the
+change of frame are meromorphic algebraic maps. Regular singular
+Riemann--Hilbert gives the identification from a local-system
+isomorphism. For data over $\Qa$ choose an algebraic one by
+base change on horizontal Hom spaces and the nonvanishing determinant
+condition. If only a subquotient was specified, the semisimple
+splitting and existence of maps with composite the identity descend
+by the same finite system of equations.
+A fixed pole costs a fixed shift of coefficients. The new column
+is holomorphic in the canonical frame by trivial local monodromy,
+with algebraic coefficients integral outside a finite set by
+Eisenstein's theorem. Apply Theorem~\ref{nolog} and descend through
+the finite function field extension. Rational Taylor coefficients
+give descent to $\Q(t)$ by linear algebra on a polynomial relation.
+\end{proof}
+
+\subsection{Arithmetic input}
+For an abelian variety $A/K$, let $D=H^1_{\DR}(A/K)$ and
+$U_v\subset D_v$ be the image of one absolute Frobenius modulo a
+good unramified place $v$ of residue characteristic $p$.
+For fixed nonzero $z\in D^{\otimes l}$ let $u_v(z)$ be the largest
+$u$ such that its reduction lies in the sum of the subspaces with
+$U_v$ in $u$ prescribed positions and $D_v$ elsewhere, over all
+choices of positions. For $l=0$ put $u_v=0$. Use
+\[
+  \omega_v=\frac{[K_v:\Q_p]}{[K:\Q]}\frac{\log p}{p-1}.
+\]
+Our input is M0064 \cite[Theorem 1.3]{Rank},
+\begin{equation}\label{rank}
+       \sum_{p(v)\le X}\omega_v(2u_v(z)-l)
+                \le l\log\log X+O_{A,K,z}(1).
+\end{equation}
+Total weight is $\log X+O(1)$, and lower weighted density uses
+division by $\log X$ and the limit inferior. The tensor will be
+fixed before the place varies. Only an upper bound $o(\log X)$
+is needed. If the pieces are sums of Tate lines after extension,
+we use $l=0$ and need no arithmetic estimate from M0064.
+
+\section{The common Frobenius chart}\label{chart}
+Pass to connected Zariski monodromy $G$ for $\HH$ by killing the
+finite component group. This cover is unramified over the selected
+semistable point since unipotent inertia lies in the identity
+component. Strict semistability persists there.
+$G$ is semisimple by Deligne \cite[Corollary 4.2.9]{Del}.
+Take a rational smooth point $q$ on the open after finite extension.
+On one geometrically connected affine curve containing $a,q$, choose
+an \'etale coordinate $t$ with $t(a)=0$, $t(q)=1$ by prescribing
+two first jets and shrinking. Remove other points above 0 and 1.
+The formal change of parameter and its inverse preserve integrality
+of truncations outside a single finite set.
+
+Spread the family, normal crossings charts and curve over a
+localization of the integers, with smooth geometrically integral
+base reductions. Use the log structure of $a$ on the curve and
+of the special divisor upstairs. In characteristic zero the relative
+log de Rham bundle with its filtration is the canonical extension
+with extended Hodge filtration \cite{St,PS}. All cohomology groups,
+filtrations and base changes used here are locally free and strict
+after localization and shrinking away from the marked points.
+One can first use coherent base change on the bundles of log forms,
+then spread the characteristic-zero degeneration and rank conditions.
+
+At an unramified place let $W=\OO_{K_v}$ and let $B$ be the
+$p$-adic completion of the affine chart over $W$. Lift absolute
+Frobenius by Witt Frobenius on $W$ and $t\mapsto t^p$, using
+formal \'etaleness. This gives a log lift $\sigma$ restricting to
+Witt Frobenius on both sections. There is an integral horizontal map
+\[
+             \Phi:\sigma^*\HH_B\longrightarrow\HH_B .
+\]
+Indeed modulo $p^n$ the immersion of the family modulo $p$ into
+its log smooth lift over $B/p^n$ is exact with the canonical divided
+powers of $(p)$. The log crystalline Poincar\'e lemma
+\cite[\S5.9 and Theorem 6.4]{Kato} computes relative crystalline cohomology
+by the lifted relative log de Rham complex. Base change for this
+lift identifies the pullback by $\sigma$ with the cohomology of
+the pulled-back lift. Relative Frobenius on the special reduction
+thus gives the map, compatibly in $n$. Base change can be computed
+on an affine \v Cech cover of the lift using the locally free
+cohomology above. This construction specializes to both sections,
+including the log point $a$. The relative Frobenius followed by the
+projection of the Frobenius twist to the original log fibre is
+absolute log Frobenius. Thus the specialized map at $a$ is the
+linearization of a single semilinear absolute Frobenius. We
+do not require a normal crossings presentation for the twist.
+On the smooth open it is the usual
+horizontal crystalline map. Horizontality extends because the log
+differential bundle is locally free and restriction to $t\ne0$ on
+the completed chart is injective modulo every $p^n$, by induction
+from the integral special fibre. In particular
+\begin{equation}\label{Nphi}
+ N\Phi_a=p\Phi_a\,\sigma^*N .
+\end{equation}
+
+\begin{lem}\label{div}
+In a basis adapted to the Hodge filtration near $a$, dividing the
+Frobenius column of index $i$ by $p^i$ gives an integral basis over
+$W[[t]]$ for all sufficiently large good places. The analogous
+factorization holds on duals and tensor products.
+\end{lem}
+\begin{proof}
+Use relative strong divisibility on the smooth locus
+\cite[Theorem 3.2.1 and Remark 3.2.2]{LL} for $p>d+1$.
+Column divisibility extends by injectivity modulo $p^i$.
+To see that no determinant vanishes at the boundary, take a
+flat polarization with weight-$d$ Tate target from cup product,
+a relative ample class and Lefschetz decomposition. It extends
+perfectly in the canonical lattice in characteristic zero by
+unipotence and duality, then over the localized model. Its
+Frobenius similitude identity with multiplier $p^d$ extends from
+the smooth locus. For rank $r$ the sum of Hodge indices is $rd/2$
+by symmetry. The squared determinant of the divided matrix is
+therefore a unit, the ratio of the two polarization determinants.
+On a dual use inverse transpose with negated indices. On tensor
+products add indices.
+\end{proof}
+
+\section{The limit in three realizations}\label{graded}
+
+Let $Z$ be the central fibre and $Z^{[r]}$ the disjoint union of
+$r$-fold intersections of distinct components, with one fixed ordering.
+\begin{prop}\label{spec}
+For the given lift, the centered filtration on $\HH_a$ is recovered
+from the weight spectral sequence
+\begin{equation}\label{E1}
+ E_1^{-k,d+k}=
+ \bigoplus_{j\ge\max(0,-k)}
+ H^{d-k-2j}(Z^{[2j+k+1]})(-j-k)
+ \ \Longrightarrow\ H^d_{\lim}.
+\end{equation}
+Here $d_1$ is the signed sum of restrictions and Gysin maps. In
+characteristic zero, $E_2^{-k,d+k}=\Gr^M_k\HH_a$ compatibly with
+rational Betti and algebraic de Rham comparison. At every sufficiently
+large good place, under this same algebraic de Rham identification
+extended to $K_v$, $\Phi_a$ induces the map on $E_2$ coming from
+$p^{j+k}$ times the absolute crystalline Frobenius of each stratum
+on $E_1$.
+\end{prop}
+\begin{proof}
+The characteristic-zero assertion is the projective semistable
+limit theorem of Steenbrink, with the weight--monodromy identification
+\cite{St,PS,Schmid}. Recall the particular filtered model to avoid
+comparing two abstract spaces of the same dimension.
+Write $\widetilde\omega$ for the absolute log forms on the total
+space restricted to $Z$, $\theta=d\log t$, and $P_b$ for the image of
+forms with at most $b$ logarithmic factors. Use the double complex
+\[
+ A^{i,j}=\widetilde\omega^{i+j+1}/P_j,\qquad
+ P_k A^{i,j}=(P_{2j+k+1}+P_j)/P_j,\qquad i,j\ge0.
+\]
+The differentials are $-d$ and $\theta\wedge$.
+Wedging by $\theta$ identifies the relative complex with the
+total complex up to quasi-isomorphism. Residues of the indicated
+logarithmic factors give \eqref{E1}, with the usual orientation
+lines trivialized by the ordering. The comparison includes the
+Tate twists on residues. This description uses algebraic maps
+over $K$, including the augmentation and the filtration by images.
+After extension to $\C$ the degeneration at $E_2$ and identification
+of the induced filtration with $M$ therefore descend to $K$.
+
+At $v$ take the log point of the residue field and its lift
+$T=\operatorname{Spf}(W)^0$ with $1\mapsto0$ and standard divided
+powers on $(p)$. We use Nakkajima \cite[\S\S1.3--1.5]{Nak} with
+trivial coefficients and simplicial truncation zero. In his notation
+$S=T_0$ is the log point and $S(T)^\natural=T$. The central immersion
+into the chosen log smooth lift has only the ideal $(p)$ after
+specializing the base to the log point. This last qualification
+matters for the ambient log line and for graph embeddings.
+In (1.4.0.1)--(1.4.0.4) the filtered complex is exactly the one
+above on this lift, with the filtration taken by images.
+See also (1.3.12.1), Proposition 1.3.14, Remark 1.4.8(1) and
+Proposition 1.4.7 for the residue comparison. Proposition 1.4.3
+and Theorem 1.4.4 identify the augmentation and give independence
+of the embedding system. For a nonaffine lift one uses its affine
+cover and intersections, with comparison to product embeddings by
+the diagonal. On the graded terms this is the usual crystalline
+comparison on each smooth intersection. Proper formal functions
+applied to the coherent terms and the bounded hypercohomology
+spectral sequences compares to the completed algebraic complex.
+This argument avoids treating the de Rham differential as linear
+over the structure sheaf.
+
+For clarity, absolute Frobenius on the log point uses Witt
+Frobenius and multiplication by $p$ on the characteristic monoid.
+Use \cite[Theorem 1.5.6, diagram (1.5.6.2), Proposition 1.5.8,
+Definition 1.5.17 and Corollary 1.5.20]{Nak}. The ideal is $pW$,
+the base is unramified, and the labelled components pull back with
+multiplicity $p$. The diagram identifies the action with crystalline
+pullback via the augmentation. In bidegree $(i,j)$ the normalized
+pullback is $p^{-j-1}F^*$ in an embedding computing Frobenius.
+Indeed $F^*\theta=p\theta$ accounts for one division in the
+augmentation and one more for each vertical step. In an exactified
+graph chart the target coordinates satisfy $y_i=u_i x_i^p$ with
+$\prod u_i=1$. The extra divided-power directions include $u_i-1$
+with one relation and the differences of the smooth coordinates
+from their $p$th powers. The formula
+\[
+             d\log y_i=p\,d\log x_i+d\log u_i
+\]
+shows the divisibility modulo $P_j$, since each surviving term has
+at least $j+1$ logarithmic factors. On the residue with $2j+k+1$
+logarithmic factors the surviving scalar is
+$p^{2j+k+1}/p^{j+1}=p^{j+k}$. The remaining pullback is ordinary
+crystalline pullback on the stratum. This computes the action without
+assuming a global scheme lift of Frobenius. After inverting $p$,
+flat base change for the fixed algebraic filtered complex gives
+the asserted action on $E_2$. No integral degeneration or
+Frobenius-equivariant splitting is required.
+\end{proof}
+
+Consequently every graded piece of a weight-zero tensor construction
+$\EE$ on $\HH$ formed with endomorphisms and tensor products admits
+a fixed split injection
+\begin{equation}\label{embed}
+ \Gr^M_w\EE_a\ \lhook\joinrel\longrightarrow\
+       \bigoplus_\alpha H^1_{\DR}(A_\alpha)^{\otimes l_\alpha}(r_\alpha),
+             \qquad l_\alpha-2r_\alpha=w
+\end{equation}
+under the limit hypothesis. We use the tensor rule for centered
+monodromy filtrations, obtained by tensoring nilpotent strings.
+The maps intertwine one semilinear absolute Frobenius for almost
+all places. Indeed the $E_1$ arrows are motivated. On a fixed
+number-field model, algebraic correspondences, polarizations and
+Lefschetz inverses with their twists commute with these Frobenii
+by functoriality and inversion over $K_v$, as in \cite[\S7]{Rank}.
+Choose all splittings and retractions in the motivated category
+before varying $v$. Their fixed algebraic matrices are integral
+outside finitely many places.
+
+Moreover every rational Hodge tensor of type $(0,0)$ in
+$\Gr^M_0\EE_a$ has algebraic de Rham coordinates and is fixed by
+one absolute Frobenius almost everywhere after a finite extension.
+Send it by \eqref{embed} to a product of abelian varieties,
+apply Deligne--Ogus--Blasius \cite[Theorem 2.1.6]{Tang}, and retract.
+One may replace the motivated hypothesis by these two realization
+properties for the finitely many tensors needed below.
+
+\section{Recovering projectors without a smooth abelian-type fibre}
+Put $\EE=\End(\HH)^{\otimes m}$ and $\mathcal T=\End(\EE)$ for fixed
+$m\ge1$. In this section $I$ denotes the full monodromy-invariant
+space of $\mathcal T$, with associated constant subconnection $\II$.
+The notation $I_{\DR}$ denotes its horizontal de Rham sections over
+$K$. Their complexification is the full space by regular singular
+Riemann--Hilbert and base change on horizontal Hom spaces.
+
+\begin{lem}\label{projector}
+Under the limit hypothesis, a rational invariant tensor $T$ in
+$\mathcal T$ of Hodge type $(0,0)$ in the fixed part is an algebraic
+horizontal section in de Rham coordinates over a finite extension.
+On the common chart of Section~\ref{chart}, outside a finite set,
+\[
+               \Phi_{\EE}\,\sigma^*T=T\Phi_{\EE}.
+\]
+\end{lem}
+\begin{proof}
+\emph{Preserving the space.}
+At the smooth point $q$, identify $\mathcal T$ with
+$\End(\HH)^{\otimes 2m}$ by the trace pairing. Poincar\'e duality
+$\HH^\vee=R^{2h-d}f_*\Q(h)$ in Betti notation puts this tensor
+space in a specified K\"unneth summand of
+$H^{4mh}(Y_q^{4m})(2mh)$. Take a smooth projective compactification
+of the total space of the $4m$-fold fibre product over the smooth
+open of the connected cover. By the global invariant cycle theorem
+\cite[Theorem 4.1.1 and Corollary 4.1.2]{Del}, restriction from the
+compactification followed by projection to this summand has image
+exactly $I_q$. Projection commutes with monodromy, and an invariant
+in the summand is already invariant in the whole space. Comparison
+gives the same image equality over $K$ on de Rham cohomology.
+The compactification, the fibre and the inclusion spread with
+good reduction almost everywhere. Restriction, K\"unneth projection
+and duality intertwine absolute crystalline Frobenius. Thus
+$\Phi_{\mathcal T,q}$ preserves this space semilinearly.
+
+Over $B[1/p]$ the composite
+$\sigma^*\II\to\mathcal T\to\mathcal T/\II$
+using $\Phi_{\mathcal T}$ is horizontal and zero at $q$.
+It vanishes in $K_v[[t-1]]$ by ordinary differential uniqueness.
+The map from $B$ to $W[[t-1]]$ is injective. Modulo $p$ this
+follows by localization on the integral special fibre and completion
+at the smooth point, and then by successive division by $p$.
+The assertion passes to finite projectives and after inverting $p$.
+Thus the composite vanishes on the whole chart and at $a$.
+Using two unrelated formal discs would not justify this inference.
+
+\emph{Recovering an individual tensor.}
+The map
+\begin{equation}\label{inj}
+           I_{\DR}\longrightarrow \Gr^M_0\mathcal T_a
+\end{equation}
+obtained by evaluating and passing to the graded piece is defined
+over $K$. It is injective. In fact $I$ is a constant subvariation
+of weight zero by the fixed part theorem. The inclusion is strict
+on the limiting mixed Hodge structures, and the source has only
+weight zero. Thus its image misses $M_{-1}$. This proves injectivity
+after complexification, hence over $K$. It is important that we use
+the entire fixed part on the left.
+
+The image of $T$ is a rational Hodge class in the degree-zero
+piece. Section~\ref{graded} gives its algebraic coordinates and
+absolute Frobenius invariance. Solving the injective linear system
+\eqref{inj} gives algebraic coordinates for the original flat section.
+By \eqref{Nphi} the Frobenius isomorphism preserves the centered
+filtration after scalar extension. Both $\Phi_{\mathcal T,a}\sigma^*T$
+and $T$ are in the left space at $a$ by the first part, and their
+images agree. Injectivity proves equality. On the fixed part the
+horizontal Frobenius matrix is constant in a horizontal basis, as
+one sees on the formal disc at $q$ and hence on the chart. Equivalently,
+a horizontal map of canonical log extensions over $K_v[[t]]$ is
+determined by its value at zero because its residue on the Hom
+bundle is nilpotent. We obtain the claimed equality of endomorphisms.
+\end{proof}
+
+\subsection{The adjoint choice}
+We recall the construction of \cite[\S2]{Taylor} to distinguish
+arbitrary flat maps from the specific projectors to which
+Lemma~\ref{projector} applies. In Betti coordinates let
+$\g=\Lie G\subset\End(\HH)$. At every smooth point the Hodge
+action normalizes $G$. Indeed Chevalley's stabilizer line in a
+tensor construction is fixed since $G$ is connected semisimple.
+The entire invariant space, whose pointwise stabilizer is $G$,
+is a Hodge substructure by the fixed part theorem. Thus $\g$ is
+a rational subvariation. Its tensor powers are orthogonally split
+using polarizations. The connected Hodge action on $\g$ is inner,
+as the outer automorphism group is finite. Consequently every
+$G$-equivariant endomorphism of $\g^{\otimes m}$ commutes with
+this action. Extend by zero on the orthogonal complement in $\EE$.
+
+The isotypic projectors $P_i$ for $\g^{\otimes m}$ over $\Qa$
+are linear combinations of rational invariant Hodge tensors in
+$\mathcal T$ with algebraic coefficients, since formation of the
+commutant commutes with extension of scalars. Make a single normal
+extension $K/\Q$ containing the coefficients and the de Rham data
+of Lemma~\ref{projector}. Let $J$ be an orbit of these projectors
+under conjugation of the coefficients in the rational Betti basis.
+Put $\WW_i=\im P_i$. For arithmetic Frobenius $\sigma_v$ of an
+unramified place,
+\begin{equation}\label{perm}
+     \Phi_{\EE}\sigma^*P_i=P_{\sigma_v i}\Phi_{\EE}.
+\end{equation}
+Here $\sigma_v$ acts on the algebraic coefficients of the rational
+flat Hodge tensors. No claim that every flat splitting is fixed
+by Frobenius has been used.
+
+Let $b_i,c_i$ be the least and greatest Hodge indices of $\WW_i$.
+Every nonzero flat subsystem of $\WW_i$ attains the bottom index.
+Indeed the Hodge cocharacter acts through $G_{\ad}$ and thus
+acts identically on the representation factor of each copy and
+trivially on the multiplicities. The determinant on each copy
+is one. Thus $b_i\le0\le c_i$. Complex conjugation in Betti
+coordinates carries $b_i$ to $-c_{\bar i}$ in weight zero.
+If $J$ consists of nontrivial representations, then
+\begin{equation}\label{mean}
+ d_i=-b_i,\qquad 2\bar d=\frac{1}{|J|}\sum_{i\in J}(c_i-b_i)>0,
+ \qquad \bar d=\frac{1}{|J|}\sum_{i\in J}d_i .
+\end{equation}
+Otherwise the rational sum over the orbit would have type $(0,0)$,
+hence definite polarization and finite integral monodromy. This is
+incompatible with nontrivial connected action.
+
+\section{The boundary jet inequality}
+For $x\in\ker N$ defined over a number field let $u_x(t)$ denote the unique horizontal Taylor
+section in the canonical lattice with this initial value. The
+recursion at degree $r>0$ uses $r+N$, which is invertible.
+Write $\mathcal B_C(x)$ for the places where a coefficient
+through order $Cp$ is nonintegral.
+
+\begin{lem}\label{short}
+Let $y(t)$ be such a section of $\WW_j$, $j\in J$.
+For a fixed sufficiently large $C$, at almost every place outside
+$\mathcal B_C(y(0))$, writing $i=i(v)=\sigma_v^{-1}j$, one has
+\[
+               y(0)=p^{-b_i}\Phi_{\EE,a}(w_v)
+            \quad\text{with } w_v\in(\ker N\mid\WW_{i,a})_{\OO_{K_v}} .
+\]
+We write the map on the right semilinearly.
+\end{lem}
+\begin{proof}
+By Lemma~\ref{div} and \eqref{perm}, the normalized map
+$\Phi'=p^{-b_i}\Phi_{\EE}:\sigma^*\WW_i\to\WW_j$
+is integral, with reduction factoring through a split injection
+of $\sigma^*(\WW_i/F^{b_i+1})$. Indeed the source is contained
+in $F^{b_i}\EE$. After normalization precisely its bottom columns
+survive, and its graded quotient is a direct summand of the
+corresponding ambient quotient because the fixed projector
+preserves the filtration. These statements spread from
+characteristic zero outside a finite set, also at the boundary.
+
+For each possible source take the linear map on $\ker N$ of
+initial vectors to the first $C$ Taylor orders of the projection
+of $u_x$ to $\WW_i/F^{b_i+1}$. For some common $C$ it is injective.
+Otherwise a nonzero germ would remain in the higher filtration
+to all orders by finite dimension. Analytic continuation of the
+vanishing projection would put its entire orbit in the higher
+filtration, impossible by the bottom-index property. These fixed
+jet maps and their injections spread by nonzero minors. Their
+coefficients are integral for large $p$ since $r+N$ need be
+inverted only through $C$.
+
+Solve the displayed equation over $K_v$. Equation \eqref{Nphi}
+gives $Nw_v=0$. Horizontality and uniqueness give
+\[
+               y(t)=\Phi'(t)(\sigma u_{w_v})(t^p),
+\]
+where $\sigma$ on the right acts on coefficients. If $w_v$ is
+nonintegral, multiply by $p^e$ for $e>0$ making $p^e w_v$ integral
+and primitive. The left vanishes modulo $p$ through $Cp$.
+The right uses only the integral jets through $C$ of the scaled
+source section. The split injection survives truncation. Since
+$t\mapsto t^p$ sends distinct monomials to distinct monomials,
+the projected $C$-jet of that source vanishes on reduction,
+contradicting the injection.
+\end{proof}
+
+\begin{prop}\label{estimate}
+Suppose $y(0)\in M_w\WW_{j,a}\setminus M_{w-1}\WW_{j,a}$ is a
+fixed nonzero algebraic initial vector in $\ker N$. Then
+$w\le0$. If
+\[
+                \epsilon=w+2\bar d>0 ,
+\]
+the set $\mathcal B_C(y(0))$ has lower weighted density at least
+$\epsilon/(l+w+2d_*)$, where $d_*=\max_i d_i$ and $l$ is the
+length of any fixed nonzero component in \eqref{embed} for the
+leading graded vector. This uses \eqref{rank} only for that tensor.
+\end{prop}
+\begin{proof}
+The bound on $w$ follows from Jordan strings. All summands of
+a split representation inherit its centered filtration.
+Frobenius preserves that filtration as an isomorphism over $K_v$
+by \eqref{Nphi}. Hence $w_v$ of Lemma~\ref{short} lies in $M_w$
+over the fraction field and integrally by saturated intersection.
+Take the quotient in degree $w$ and then one fixed component
+in \eqref{embed} whose value $z$ on the initial class is nonzero.
+It is primitive at almost every place. For a good jet, with
+$r=(l-w)/2$,
+\[
+               \Phi_A^{\otimes l}(\widetilde w_v)
+                           =p^{r+b_i}z ,
+             \qquad\widetilde w_v\ \text{integral}.
+\]
+A negative exponent is already impossible. Otherwise choose an
+integral basis beginning with lifts of a basis of the mod-$p$
+Frobenius image in $H^1$. Each output coordinate outside these
+directions costs a factor of $p$. Thus only words having at most
+$r+b_i$ such positions can survive after division and reduction.
+This gives
+\begin{equation}\label{gain}
+           2u_v(z)-l\ \ge\ l-2r-2b_i=w+2d_i .
+\end{equation}
+There is no need to split the monodromy filtration under Frobenius.
+
+On other places use the bound $-l$. Therefore
+\[
+ (l+w+2d_*)\sum_{\substack{p(v)\le X\\v\in\mathcal B_C(y(0))}}\omega_v
+ \ \ge\ \sum_{p(v)\le X}\omega_v(w+2d_{i(v)})
+               -l\log\log X-O(1).
+\]
+At an unramified prime the Frobenii at all places over it distribute
+uniformly over a conjugacy class, with the indicated local weights.
+Ordinary Chebotarev and partial summation give the main term
+$\epsilon\log X+o(\log X)$. All local degrees over a place sum to
+the extension degree, so the lower density also descends for the
+original germ when bad places upstairs lie above bad places downstairs.
+\end{proof}
+
+\section{Application to the given solution}
+\subsection{An arithmetic Cartan map}
+Decompose $\VV$ into simple flat systems after the connected cover
+and a finite constant extension. Indeed the regular singular
+horizontal endomorphism algebra commutes with extension of constants
+and is semisimple after extension to $\C$. Split it with primitive
+idempotents over a finite extension. These maps extend to the
+canonical lattices because all local residues are nilpotent.
+
+Let $V$ be a nontrivial simple summand of highest weight $\lambda$.
+Choose $e>0$ killing the central character. The Cartan constituent
+of $\Sym^e V$ of highest weight $e\lambda$ factors through
+$G_{\ad}$ and occurs in some $\g^{\otimes m}$, since the adjoint
+representation of $G_{\ad}$ is faithful and self-dual. Take the
+isotype $\WW_j$ of this constituent. Over $\C$ there is a nonzero
+flat map $\Sym^e V\to\WW_j$. By Lemma~\ref{projector} applied to
+a rational basis of the commutant, the target is defined over a
+number field. Base change on horizontal Hom spaces therefore
+gives a nonzero such map $B$ over a number field. The Hom spaces
+here refer to connections on the open curve. One sees base change
+by imposing horizontality and gluing on a finite affine cover.
+
+Every such map has $B(v^e)\ne0$ and injective differential of
+$v\mapsto B(v^e)$ at every $v\ne0$. The Cartan constituent has
+multiplicity one. The translates of a highest weight covector
+$\ell$ span the dual and their $e$th powers lie in the dual
+Cartan constituent. For $v,u\ne0$, the two open conditions that
+a translate evaluate nontrivially on $v$ and $u$ meet since $G$
+is connected. The derivative evaluated on that covector power
+is $e\ell(v)^{e-1}\ell(u)$ with the translated $\ell$. This proves
+both assertions. They hold in the limiting fibre because for
+unipotent monodromy the canonical extension is tensor compatible,
+and in the untwisted frame a flat map is the same linear map.
+We need no assertion about Frobenius preserving $B$.
+
+\begin{proof}[Proof of Theorem~\ref{nolog}]
+A germ fixed by connected monodromy is algebraic by regular
+singularity and finite descent. Otherwise there is a nontrivial
+simple summand $V$ with nonzero projection $x$ of the given vector.
+Let $y=B(u_x^e)$. It is a horizontal Taylor germ and $y(0)\ne0$.
+Local monodromy acts trivially on $V$ after the cover by the
+finite-order assumption. Consequently $N$ is zero on its
+Cartan constituent and the entire target isotype. In particular
+$w=0$ for $y(0)$ in the ambient tensor. By \eqref{mean} the
+orbit has $2\bar d>0$. Proposition~\ref{estimate} applies.
+All fixed maps used to pass to $y$ are regular at $a$ in canonical
+frames and integral at almost all places. Thus every bad jet
+of $y$ forces a bad jet of the given germ through the same order
+outside a finite set. Changes of parameter and finite ramification
+increase the required bound by at most a fixed factor. This proves
+the assertion.
+\end{proof}
+
+\section{When there are logarithms}\label{positive}
+
+Work on the connected cover and take one nontrivial absolutely
+irreducible summand $V$ as above. Fix the Cartan map, $e$, its target
+isotype and the orbit $J$. For $0\ne x\in\ker N$ defined over a number
+field, write
+\[
+ n=\max\{r:N^r V\ne0\},\qquad
+ k(x)=\max\{r:x\in\im(N^r:V\to V)\}.
+\]
+These numbers may be computed in the canonical extension at $a$.
+They need not be obtained from a logarithm in the holomorphic
+solution itself. The following formulation retains the Hodge
+indices on the adjoint representation used in the proof.
+
+\begin{thm}\label{positivecriterion}
+Under the same limit hypothesis and \eqref{rank}, the following
+are equivalent.
+\begin{enumerate}
+\item $u_x(t)$ is integral outside a fixed finite set of places.
+\item For every sufficiently large $p$, it is integral at every
+place above $p$ through order $b(p)$, where $b(p)/p\to\infty$.
+\item $x\in\im N^n$ and $c_i-b_i=en$ for every $i\in J$.
+\end{enumerate}
+More precisely, if (3) fails the density bound of
+Proposition~\ref{estimate} applies with
+\[
+          \epsilon=\frac1{|J|}\sum_{i\in J}(c_i-b_i)-e k(x)>0 .
+\]
+For (2) the function $b$ may be any one with the stated growth.
+\end{thm}
+
+\begin{proof}
+Take a Jacobson--Morozov triple for the local logarithm in $\Lie G$
+with $N$ lowering degrees by two. Its grading splits the centered
+monodromy filtration on every representation. For $N=0$ take the
+zero grading. In each Jordan string the bottom vector of a block
+of length $l+1$ has degree $-l$. The largest degree occurring in
+$x$ is therefore $-k(x)$. Its top component survives the Cartan
+power by the nonvanishing established above, so the largest
+degree of $B(x^e)$ is $-e k(x)$. The highest degree on the Cartan
+constituent is $en$, by applying the same observation to a highest
+degree vector. The reverse bound follows from the tensor power.
+Thus $N$ has nilpotent index $en$ in the convention of the
+display defining $n$, on the entire isotype. The same holds on
+every $i\in J$ since the Betti logarithm is rational.
+
+The Hodge range on each $\WW_i$ at the limit is still
+$[b_i,c_i]$. The logarithm lowers the first Hodge index by one
+in the Deligne splitting, so $c_i-b_i\ge en$. Consequently
+\[
+     \epsilon=e(n-k(x))+
+          |J|^{-1}\sum_{i\in J}(c_i-b_i-en).
+\]
+Both terms are nonnegative and their simultaneous vanishing is
+exactly (3). In every other case Proposition~\ref{estimate} on the
+Cartan image proves failure of (2). Clearly (1) implies (2).
+
+Assume (3). Each $P_i$ preserves the limit Deligne splitting as
+a complex linear combination of rational limit mixed Hodge
+endomorphisms. In each isotype let $B_i^0=\im N^{en}$. The limit
+morphism $N^{en}$ has type $(-en,-en)$, so this image lies entirely
+in first Hodge index $b_i$. In particular its intersection with
+$F^{b_i+1}$ is zero. This assertion is a rank condition on fixed
+algebraic spaces at $a$ and persists on reduction. Use the
+saturated lattices in $B_i^0$. For $j'=\sigma_v i$, the normalized
+matrix $p^{-b_i}\Phi_{\EE}$ sends the lattice in $B_i^0$ at $a$
+into that of $B_{j'}^0$ by \eqref{perm} and \eqref{Nphi}.
+It is injective modulo $p$ by the bottom-column calculation of
+Lemma~\ref{short}. The ranks are equal by conjugacy, so it is a
+semilinear lattice isomorphism. No such isomorphism on the entire
+isotype is required.
+
+Since $B(x^e)$ has degree $-en$, it belongs to the bottom image
+$B_j^0$. Its coordinates are integral almost everywhere. Pull it
+back successively through these lattice isomorphisms at a fixed
+good place. After $r$ steps, the horizontal section of the resulting
+integral initial vector is evaluated at $t^{p^r}$ and multiplied by
+the product of the corresponding integral normalized Frobenius
+matrices with their successive pullbacks. Uniqueness of the
+horizontal Taylor germ gives the original Cartan image. Below
+degree $p^r$ only the last constant term matters. This proves
+integrality of every coefficient as $r$ varies. Finally in degree
+$k>0$ the new unknown coefficient of $u_x$ enters its Cartan image
+by the differential at $x$ of the degree-$e$ polynomial at $a$.
+A fixed maximal minor is a unit at almost all places. All other
+terms use earlier coefficients and the integral map of canonical
+bundles. Induct on $k$ to recover (1).
+\end{proof}
+
+For number-field regular singular systems, condition (1) of Theorem~\ref{positivecriterion} also gives the
+usual dilation condition. At a fixed exceptional finite place
+coefficients of the algebraic connection matrix in the local
+parameter have at most exponential growth, by Eisenstein. In the
+recursion for a horizontal series the inverse of $j+N$ costs at
+most $\max(1,|j|_v^{-s})$ up to a fixed constant, with $N^s=0$.
+Induction gives an exponential times $|j!|_v^{-s}$, again exponential.
+A finite dilation and constant clear the denominators. Regular
+singularity gives positive complex radius for the Taylor solutions.
+
+\section{Consequences and limits}
+
+\subsection{Curves, elliptic families and K3 surfaces}
+For a semistable curve in degree one the three graded pieces,
+from bottom to top, are graph cohomology, the sum of the $H^1$ of
+the normalizations, and the dual graph term twisted by $(-1)$.
+This follows already from \eqref{E1}. The middle pieces come from
+Jacobians. Thus the limit hypothesis holds for every such curve.
+
+This includes tensor constructions on abelian schemes on a curve.
+Over the generic point take a smooth complete intersection curve
+in the abelian variety, after finite extension if necessary.
+Weak Lefschetz gives an injection on $H^1$ after shrinking. For
+dimension one use the original family. Semistable reduction of
+curves supplies the required model. A finite number of abelian
+schemes can first be replaced by their product.
+
+For polarized K3 families mark a smooth fibre over the complex
+open. The relative Kuga--Satake construction embeds primitive
+$R^2(1)$ into $\End(R^1)$ of an abelian scheme after finite
+\'etale cover \cite[Theorem 5.2, (5.3)]{Fu}. Smooth families
+meet the local triviality condition of their Definition 2.8,
+which is local on the total space. See also \cite{KS,Charles}.
+Only the complex local-system embedding over the open is used.
+Regular singular comparison makes the maps
+algebraic as connections. If the abelian scheme, cover or maps are
+initially given only over $\C$, spread them over a finite-type
+$\Qa$-algebra and specialize at a closed point after shrinking.
+One spreads the inclusion and a horizontal retraction with composite
+the identity, the abelian scheme, finite covering of the open and
+the given number-field source pulled back to it. The defining
+equalities and the rank conditions persist. Keep a marked point
+above the original puncture by spreading the smooth completed
+covering curve, the finite map and the point. Only the new abelian
+scheme on the open is needed, since one next takes semistable
+reduction for curves. The polarization line is constant.
+This yields the no-logarithm implication for these systems
+subject to \eqref{rank}.
+
+There is a direct check in a genuinely degenerating K3 model
+with nonzero $N$ on degree two. In \eqref{E1} the outside pieces
+are Tate or are supplied by curves with twists. The first Hodge
+index 2 has total dimension one. A nonzero graded piece above
+weight 2 uses it, since the indices lie between 0 and 2 and
+complex conjugation interchanges the indices. Thus the pure
+weight-two piece is entirely of type $(1,1)$. Its motivated
+splitting into cohomology of strata embeds it into degree two
+of surfaces plus Tate terms. By Lefschetz $(1,1)$ all its rational
+vectors there are divisor classes up to the Tate terms. These
+are defined after finite extension by spreading or the Picard
+scheme. Hence this graded piece is of Tate type. This verifies
+the limit hypothesis here directly.
+
+\subsection{Split Tate degenerations}
+
+\begin{cor}[Split Tate criterion]\label{tate}
+If after a finite extension every graded piece in the limit
+hypothesis is a sum of Tate objects, then in the setting of
+Theorem~\ref{positivecriterion} the bounded initial vectors are
+precisely $\im N^n$. This assertion does not use M0064. Every
+algebraic $x\in\ker N$ outside this image has a nonintegral
+coefficient through $Cp$ at \emph{every} sufficiently large place.
+\end{cor}
+\begin{proof}
+On each $\WW_i$ the extreme centered grades are $\pm en$.
+Every nonzero ambient grade $w$ is of type $(w/2,w/2)$.
+The projectors are complex linear combinations of rational
+endomorphisms of the limit mixed Hodge structure. They preserve
+the Deligne splitting. Thus the extreme first Hodge indices on
+each isotype are $-en/2,en/2$. The sufficiency proof in
+Theorem~\ref{positivecriterion} needs no moving-tensor estimate.
+If $k(x)<n$, the right side of \eqref{gain} equals $e(n-k(x))>0$
+at every place, while its left side is zero for $l=0$. This is
+impossible even at one sufficiently large place with a good jet.
+\end{proof}
+
+For a finite-local-monodromy summand there is even a geometric
+argument. The adjoint target isotype and all its conjugates have
+trivial local logarithm and hence occur entirely in centered grade
+zero. This forces Hodge type $(0,0)$, contradicting \eqref{mean}
+for any nontrivial connected summand. Thus in this Tate case
+finite local monodromy on a subquotient forces finite global
+monodromy without a denominator assumption.
+
+\subsection{Two Taylor solutions of the same elliptic product}
+In the normalized Legendre equation
+$\theta^2y=t(\theta+1/2)^2y$, $\theta=t\,d/dt$, take
+\[
+ A(t)=\sum_{m\ge0}a_m t^m,\qquad
+ a_m=16^{-m}\binom{2m}{m}^2,\qquad
+ B(t)=4\sum_{m\ge1}a_m(H_{2m}-H_m)t^m ,
+ \qquad H_j=\sum_{r=1}^j\frac1r .
+\]
+Substitution gives the logarithmic companion $A(t)\log t+B(t)$.
+Take the tensor product of the Legendre systems at $t$ and $ct$,
+where $c$ is an integer different from $0,1$. Both degenerations
+are of split Tate type after extension. The monodromy closure
+is $\mathrm{SL}_2\times\mathrm{SL}_2$. Each projection is dense
+by its two nonidentity unipotents with distinct fixed lines.
+Indeed replacing $t$ by $1-t$ gives the solution regular at 1,
+and $a_m\sim1/(\pi m)$ shows the other solution diverges there.
+The separate loops at $1$ and $1/c$ act nontrivially on only
+one factor each. Their normal closures contain the corresponding
+simple groups. Multiplication into scalar germs is equivariant
+and nonzero, hence injective by irreducibility.
+
+The local blocks have sizes 3 and 1 by tensoring two size-two
+blocks. The Taylor solutions are spanned by
+\[
+       P=A(t)A(ct),\qquad Q=A(t)B(ct)-B(t)A(ct).
+\]
+Indeed using $\log t$ for both companions makes the logarithms
+cancel, and $Q'(0)=(c-1)/2$. Applying $N^2$ to the product of
+the two companions gives a nonzero multiple of $P$.
+Corollary~\ref{tate} selects exactly this line.
+
+There is a direct sharper test. For every odd prime $p$ the
+coefficients of $Q$ below $p$ are $p$-integral and
+\begin{equation}\label{example}
+             p[t^p]Q\equiv(c-1)/2\pmod p .
+\end{equation}
+For $m<p$ a denominator $p$ in the harmonic difference requires
+$2m\ge p$, in which case the central binomial square supplies
+$p^2$. At $m=p$ the only contributing harmonic term is
+$1/(2p)$ and $a_p\equiv1/4$ by Lucas. The two products give
+$(c^p-1)/2$ modulo $p$. Thus every fixed algebraic combination
+with nonzero $Q$ coefficient fails first at degree $p$ for
+all sufficiently large places. In particular being a Taylor
+solution fixed by the local loop is strictly weaker than lying
+in the deepest image. The accompanying program
+\texttt{semistable\_jets.py} checks the recurrences and
+\eqref{example} for five dilations through degree 257.
+
+\subsection{Dimension and the torus step}
+Suppose the simple solution system is also realized as a subquotient
+of middle homology of a projective smooth family of relative
+dimension $n$, where $N^n\ne0$, $N^{n+1}=0$. Theorem~\ref{positivecriterion}
+puts a bounded germ in $\im N^n$. Lift a preimage of this vector
+through the subquotient, then apply $N^n$ to that lift. The result
+is in the actual lowest possible limit weight $-2n$ in homology.
+Regular singular Riemann--Hilbert extends scalar evaluation to an
+algebraic functional on the ambient generic bundle by extending
+linearly from the preimage subbundle. It is a de Rham period.
+The proper torus and period lemmas of \cite[Lemmas 3.1 and 3.3]{Diag}
+give a Laurent shift of a diagonal of an algebraic power series
+in $n+1$ variables after base change. The tail and section operations
+of \cite[\S4]{Diag} descend a Taylor series to the original parameter,
+and the rational lift gives $n+2$ rational variables. This implication
+uses only those geometric steps of M0044.
+
+For a larger ambient family the same inference is unavailable.
+For instance take a nodal elliptic degeneration times a constant
+projective plane. The summand $H^1(E)\otimes H^2(\PP^2)$ in middle
+degree three has $n=1$ and bottom limit weight $3-1=2$, although
+the lowest weight allowed in degree three is zero. A normalized
+elliptic Taylor period times a constant algebraic period factor
+can be globally bounded. The missing operation is to realize the
+summand, up to twist, in degree one. Here projection to the elliptic
+factor supplies that operation. Nothing in the arithmetic estimate
+supplies it in general. In particular no surface realization for
+the height-three rank-four example of \cite{MC} is obtained.
+
+\subsection{Context}
+The argument extends the adjoint construction of M0065 to a
+semistable limit, using the tensor estimate of M0064. The key
+distinction is between preserving the space of invariant tensors
+at the smooth point $q$ and fixing the required Hodge tensors at
+the boundary. Lemma~\ref{projector} permits the smooth fibre at $q$
+to be arbitrary. The existence of a suitable realization for a
+general globally bounded $D$-finite series remains open.
+
+\begin{thebibliography}{99}
+\bibitem{Andre} Y. Andr\'e, \emph{Pour une th\'eorie inconditionnelle des motifs},
+Publ. Math. IH\'ES 83 (1996), 5--49.
+\bibitem{KS} Y. Andr\'e,
+\href{https://doi.org/10.1007/BF01444219}{On the Shafarevich and Tate conjectures for hyperk\"ahler varieties}, Math. Ann. 305 (1996).
+\bibitem{BSS} A. Bostan, B. Salvy and M. F. Singer,
+\href{https://arxiv.org/pdf/2504.16697v2#page=15}{On deciding transcendence of power series}, v2.
+\bibitem{Charles} F. Charles,
+\href{https://www.math.ens.psl.eu/~charles/Tate_K3.pdf#page=9}{The Tate conjecture for K3 surfaces over finite fields}, \S\S3.3--3.4, especially Proposition 10 and its references.
+\bibitem{Del} P. Deligne,
+\href{https://www.numdam.org/article/PMIHES_1971__40__5_0.pdf#page=39}{Th\'eorie de Hodge II}, Publ. Math. IH\'ES 40 (1971), 5--57.
+\bibitem{Fu} L. Fu, Z. Li, T. Takamatsu and H. Zou,
+\href{https://irma.math.unistra.fr/~lfu/articles/Pointed_Shafarevich_Conjecture.pdf#page=23}{Finiteness of pointed families of symplectic varieties: a geometric Shafarevich conjecture}, Theorem 5.2.
+\bibitem{Kato} K. Kato,
+\href{https://math.uchicago.edu/~drinfeld/p-adic_periods/Kato_log-structures.pdf#page=28}{Logarithmic structures of Fontaine--Illusie}, especially \S\S5.9, 6.2, 6.4--6.6.
+\bibitem{LL} Y. H. J. Lam and D. Litt,
+\href{https://arxiv.org/pdf/2501.13175v1}{Algebraicity and integrality of solutions to differential equations}.
+\bibitem{Nak} Y. Nakkajima,
+\href{https://arxiv.org/pdf/1902.00182v4}{Limits of weight filtrations and limits of slope filtrations on infinitesimal cohomologies in mixed characteristics I}, v4, Chapter 1, especially \S\S1.3--1.5.
+\bibitem{PS} C. Peters and J. Steenbrink, \emph{Mixed Hodge Structures},
+Springer, 2008, Chapter 11.
+\bibitem{Schmid} W. Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping},
+Invent. Math. 22 (1973), 211--319.
+\bibitem{St} J. Steenbrink, \emph{Limits of Hodge structures},
+Invent. Math. 31 (1976), 229--257.
+\bibitem{Tang} Y. Tang,
+\href{https://arxiv.org/pdf/1510.01357#page=4}{Cycles in the de Rham cohomology of abelian varieties over number fields}, \S2.1.
+\bibitem{Diag} M0044, \href{https://github.com/muaddiberrant/math/blob/df74da1bc186374467dd70cd825841348f6c3976/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf}{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, revision 2.
+\bibitem{MC} M0059, \href{https://github.com/muaddiberrant/math/blob/df74da1bc186374467dd70cd825841348f6c3976/preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/paper.pdf}{One middle convolution and a binomial factor of a hypergeometric series}.
+\bibitem{Rank} M0064, \href{https://github.com/muaddiberrant/math/blob/c14bbeda290754fd7ac4eb92a0b8bc96c71d06bf/preprints/a-rank-bound-for-the-conjugate-filtration-on-abelian-varieties-2026-12-30/paper.pdf}{A rank bound for the conjugate filtration on abelian varieties}, Theorem 1.3.
+\bibitem{Taylor} M0065, \href{https://github.com/muaddiberrant/math/blob/c14bbeda290754fd7ac4eb92a0b8bc96c71d06bf/preprints/taylor-denominators-for-gauss-manin-connections-with-a-fibre-of-abelian-type-2026-12-30/paper.pdf}{Taylor denominators for Gauss--Manin connections with a fibre of abelian type}.
+\end{thebibliography}
+\end{document}
