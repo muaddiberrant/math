@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (5)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (7)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
@@ -769,6 +769,36 @@ The obstruction concerns a single convolution with the stated twists. Diagonalit
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [convolution_walks.py](checks/convolution_walks.py)
+
+### M0076
+
+**[Surface realizations of a rank-four hypergeometric series](preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For the rank-four series of M0059, the paper studies restrictions on families of surfaces whose second cohomology contains the dual solution system. In the original parameter, on a smooth total space the fibre at infinity has proposed log canonical threshold at most $1/15$. For degree-$d$ hypersurfaces in projective three-space this forces $d\ge45$ under the stated smoothness hypotheses. Separate tests concern four-variable rational denominators and cyclic algebraic integrals with coupled variables.
+
+The genus bound also appears in M0069. The explicit CM curve in the final section gives the Hodge shifts on the degree-four summand, leaving its divisor support and the rational diagonal open. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.
+
+[M0076 record and build](preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/README.md) · [LaTeX](preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/build/main.tex) · Related [M0047](#m0047) · [M0059](#m0059) · [M0069](#m0069) · [M0077](#m0077)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [rank_four_surfaces.py](checks/rank_four_surfaces.py)
+
+### M0077
+
+**[Rational diagonals for tensor constructions on abelian schemes](preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+Assume that the solution system of a globally bounded series occurs in tensor constructions on first cohomology of abelian schemes over a curve after finite base change. Using the arithmetic criterion of M0069, the paper derives the rational diagonal conclusion for differential order at most 19, ambient abelian dimension at most five or toric rank at most three. It also treats unrestricted orders under the stated endomorphism or representation hypotheses, including the families of M0071.
+
+The conclusions depend on preprint inputs, including M0064 through M0069. The rank-four system of M0059 does not admit this abelian tensor realization. The paper gives a separate degree-two application under the limit hypothesis of M0069. ChatGPT generated the arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.
+
+[M0077 record and build](preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/README.md) · [LaTeX](preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/build/main.tex) · Related [M0069](#m0069) · [M0071](#m0071) · [M0044](#m0044) · [M0076](#m0076)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [abelian_widths.py](checks/abelian_widths.py)
 
 ## Chow motives
 

@@ -1,0 +1,465 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1in,vmargin=1.04in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Surface realizations of a rank-four hypergeometric series}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lct}{\operatorname{lct}}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{2em}
+\title[Surface realizations in rank four]{Surface realizations of a rank-four\\ hypergeometric series}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+We study the globally bounded hypergeometric series with upper parameters $(2,6,8,9)/15$ and lower parameters $1/3,1,1$. Starting from the genus-six bound on projective surface realizations, we study the obstruction from the individual monodromy eigenvalues. In the original parameter the fibre at infinity of a proper realization with smooth total space has log canonical threshold at most $1/15$. For a family of degree-$d$ surfaces in projective three-space with smooth total space there, this forces $d\ge45$, with a cone in the equality case. We also constrain four-variable rational diagonals with arbitrary singular denominators and exclude constructions from periods of curves by field operations and quadratures. We describe the explicit CM curve for a higher-dimensional model. The existence of an unrestricted rational diagonal is left open.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statements}\label{statements}
+Let $K(z)=\sum_{j\ge0}u_jz^j$, where
+\begin{equation}\label{series}
+ u_j=\frac{(2/15)_j(6/15)_j(8/15)_j(9/15)_j}
+               {(1/3)_j(1)_j^3},\qquad
+ (a)_j=\prod_{i=0}^{j-1}(a+i).
+\end{equation}
+The third factor $(1)_j$ accounts for the factorial. A rational diagonal means $\sum_{j\ge0}[x_1^j\cdots x_m^j]R\,z^j$ for a rational function regular at the origin. The goal is a rational diagonal for $K$ over $\Q$. We give restrictions over $\C$.
+
+Put $A=(2,6,8,9)$, $\theta=z\,\dd/\dd z$ and
+\begin{equation}\label{L}
+ L=\theta^3(\theta-2/3)-z\prod_{a\in A}(\theta+a/15),
+ \qquad V=\Sol(L)^\vee .
+\end{equation}
+Occurrence means as a simple complex local system subquotient on some Zariski open of the base. A surface realization means occurrence of $V$ in ordinary $H^2$ of a smooth algebraic family of surfaces. One can ask for occurrence after a nonconstant algebraic change of parameter, by pulling $V$ to the new base. In the statements with a specified special fibre we use the original parameter unless otherwise indicated.
+
+
+\begin{thm}\label{surface}
+Let $V$ occur on a smooth projective family of surfaces, possibly after an algebraic change of parameter. On the smooth fibres
+\[
+             p_g=h^{2,0}\ge6,\qquad h^{1,1}\ge5,\qquad b_2\ge17 .
+\]
+At a point over $z=0$ the logarithm $N$ of a unipotent power of monodromy satisfies $\rk N^2\ge4$. The bounds also apply to a smooth projective compactification of the general fibre of an open realization. After a finite cover one may select a single geometric component carrying the system.
+\end{thm}
+
+\begin{thm}\label{thresholds}
+Suppose a proper family has projective smooth general surfaces realizing $V$ and has smooth total space near the fibre over $a$. Write $t$ for a local base coordinate vanishing at $a$. The local integrability threshold of $|t|^{-2c}$ on the total space along this fibre, equivalently its log canonical threshold, satisfies
+\[
+ \lct_X(X_a)\le
+ \begin{cases} 2/3 & a=0,1,\\ 1/15 & a=\infty. \end{cases}
+\]
+In fact the following numbers in $(0,1)$ must occur as thresholds of holomorphic three-forms, counting the indicated independent leading classes.
+\[
+\begin{array}{c|c}
+a & \text{thresholds}\\ \hline
+0&2/3,\ 2/3\\
+1&2/3\\
+\infty&(1,2,3,6,6,11)/15.
+\end{array}
+\]
+The threshold of a form $\eta$ on a neighbourhood of the fibre is the supremum of $c$ for which $|t|^{-2c}|\eta|^2$ is locally integrable along the whole fibre. Here $|\eta|^2$ denotes the positive volume form given by the wedge with the conjugate, with the usual constant. For each repeated threshold the indicated forms can be chosen so that every nonzero linear combination of them has this same threshold.
+\end{thm}
+
+\begin{cor}\label{degree}
+Consider an algebraic family in $\PP^3$ given near infinity by a degree-$d$ homogeneous equation with coefficients regular in $1/z$, specializing to a nonzero polynomial. Suppose it has smooth general fibre, carries $V$, and its total hypersurface is smooth along the fibre at infinity. Then $d\ge45$. If $d=45$, that fibre is a projective cone over a smooth plane curve of degree $45$.
+\end{cor}
+
+The hypotheses include ordinary pencils with smooth total space over infinity. Resolving the total space may change the multiplicities in the special fibre and its degree description. The corollary makes no assertion for an equation with singular total space. A ramified base change can change all the nonunit eigenvalues used in Theorem~\ref{thresholds}.
+
+\begin{thm}\label{newton}
+If $K$ is the diagonal of $P/Q$ in four variables, with $Q(0)\ne0$, take the Newton polytope $\Delta$ of $Q$ projected to $\Z^4/\Z(1,1,1,1)$. It must have at least six interior lattice points in the three-dimensional ambient space. In particular $Q$ cannot be multiaffine or of total degree at most two. More generally, if all four partial degrees $d_i$ are positive one needs
+\[
+                  \prod_i d_i-\prod_i(d_i-1)\ \ge\ 6 .
+\]
+\end{thm}
+
+These conditions apply to a chosen four-variable input. The variable-count theorem proposed in \cite{M44} would permit reduction to four variables from an existing rational diagonal in any dimension, since here $N^2\ne0$ and $N^3=0$. That theorem supplies no initial diagonal and is not used in our proof.
+
+The test does not require smoothness or nondegeneracy, and places no upper bound on the denominator degree. Section~\ref{adjoint} gives a different obstruction using connected monodromy. Section~\ref{cm} treats a concrete attempt to realize the prescribed Hodge structure.
+
+\section{Coefficient conjugates and the Hodge filtration}\label{data}
+The quotient $u_j/u_{j-1}$ gives $LK=0$ and determines the sole holomorphic solution with $K(0)=1$. Its first coefficients are
+\[
+  1,\quad \frac{32}{625},\quad \frac{21896}{1171875},\quad
+                \frac{197789696}{19775390625}.
+\]
+The scalar exponents, using the local coordinate $1/z$ at infinity, are
+\[
+\begin{array}{c|c}
+0&0,0,0,2/3\\
+1&0,1,2,2/3\\
+\infty&2/15,6/15,8/15,9/15 .
+\end{array}
+\]
+Indeed the first and last rows follow from the two Euler polynomials, and the indicial equation at 1 has the first three integral roots and the balance $7/3-25/15=2/3$.
+
+For the dual system $V$ record eigenvalues as $\exp(-2\pi i a)$ with exponents $a$ modulo one. Disjointness of the upper and the full lower lists modulo one gives irreducibility and the companion matrices \cite[Propositions 3.2--3.3 and Theorem 3.5]{BH}. At zero there is one unipotent block of length three and a single nonunit eigenvalue. At 1 there is a reflection. Thus $K$ spans $\im N^2$ in the solution space at zero. Replacing this length-three block by a mere multiplicity of the exponent zero would lose information.
+
+For a unit $k$ modulo 15 let $V_k$ be the coefficient conjugate obtained by applying $\zeta_{15}\mapsto\zeta_{15}^k$ to the companion matrices. The eight orderings are as follows. In the walk, rise at each upper and fall at the nonintegral lower $b$ in increasing order. Positions in this table are multiplied by 15. The three further lower entries are all 15.
+\[
+\begin{array}{c|c|c|c|c}
+ k &\text{sorted uppers}& b&\text{heights before the final falls}
+      &\text{indices at infinity}\\ \hline
+ 1,4& 2,6,8,9&5&1,0,1,2,3&2,2,1,0\\
+ 7,13&3,11,12,14&5&1,0,1,2,3&2,2,1,0\\
+ 14,11&6,7,9,13&10&1,2,3,2,3&2,1,0,0\\
+ 8,2&1,3,4,12&10&1,2,3,2,3&2,1,0,0
+\end{array}
+\]
+Nonnegativity proves global boundedness by Christol's criterion for reduced lists \cite[Proposition 1 bis]{Christol}. The coefficient conjugation is on Betti matrices. At each embedding we use the polarizable complex variation carried by the conjugated system.
+
+
+\begin{lem}\label{mono}
+The connected algebraic monodromy of $V_k$ is $\SL_4$. The systems in different rows stay simple and pairwise distinct after pullback along any nonconstant morphism of algebraic curves.
+\end{lem}
+\begin{proof}
+Any system of imprimitivity would have blocks of size at most two, since the action is irreducible and transitive on the blocks. A power of local monodromy at zero preserving all blocks still has a length-three string, which is impossible. A scalar shift of a finite group is excluded by the same string. The reciprocal case of \cite[Theorem 6.5]{BH} would require the lower spectrum, after a scalar shift, to be stable under inversion. The two distinct eigenvalues of multiplicities three and one would have to be self-inverse. Their ratio has order three. Consequently the closure contains $\SL_4$, and the determinant has finite image by the local spectra.
+
+After shrinking, a nonconstant pullback is finite \'etale over an open. The induced fundamental group has finite index, so the connected group is unchanged. If two restrictions were isomorphic, take the normal core of that subgroup. On this core the representations are still irreducible. The one-dimensional space of intertwiners is preserved by the full group, giving a character twist between the two original representations. The triple eigenvalue at each of 0 and 1 forces this character to be trivial there, and each extra puncture acts trivially on both. Thus the character is trivial, contradicting the distinct infinity rows. Equal rows give isomorphic representations by the companion description.
+\end{proof}
+
+\begin{lem}\label{hodge}
+Normalize the first Hodge indices to start at zero. They run from 0 to 2, with their labels at infinity as in the table. On the nonunit lines at 0 and 1 the pairs (exponent, index) in the four rows are
+\[
+\begin{array}{c|cc}
+ k&0&1\\ \hline
+ 1,4&(2/3,2)&(2/3,1)\\
+ 7,13&(2/3,2)&(2/3,2)\\
+ 14,11&(1/3,0)&(1/3,1)\\
+ 8,2&(1/3,0)&(1/3,0).
+\end{array}
+\]
+\end{lem}
+\begin{proof}
+In Fedorov's convention \cite[Propositions 2.1, 2.6 and Theorems 1, 3]{Fed} the zero eigenvalues have a positive sign in the exponential. Take his first list $(0,0,0,b/15)$ and second list the sorted uppers $\beta_j$ divided by 15, using the table's integer $b$. The infinity indices are
+\[
+           \#\{i:\alpha_i<\beta_j\}-j,
+              \qquad \alpha=(0,0,0,b/15),
+\]
+after one common shift. The long block at zero accounts for one position at each level. This leaves the claimed degree for its isolated line.
+
+For completeness take the first two rows, with fibre polynomial $H(T)=1+T+2T^2$. The sum of the drops at the three punctures is $3+1+4=8$. Parabolic cohomology therefore vanishes. Let $\delta(T)$ record the graded degrees in the canonical lattice with residues in $[0,1)$ and $p$ the index of the exceptional line at 1. The polynomial of primitive tops at eigenvalue one is $T^2$ at zero and $H(T)-T^p$ at one. The parabolic formula of \cite[(2.2.5*) and Proposition 2.3.3]{DS} gives
+\[
+                  0=(T-1)(\delta+H)-T^3+T^{p+1}.
+\]
+Differentiation at 1 gives $\delta(1)=-2-p$, whereas the negative trace of all residues is $-3,-4$ in the two rows. This proves the entries for 1. The last two rows are the conjugate variations with the two indices interchanged, by uniqueness up to shift.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{surface}]
+On a projective family the variation of $H^2$ is rational. Occurrence of one of these systems implies occurrence of all four by conjugating the representation, also after a common finite pullback. In the polarizable isotypic decomposition \cite[Proposition 1.13]{Del}, also \cite[Proposition 2.4.2]{DS}, an irreducible carries its grading uniquely up to shift. Each multiplicity space contributes copies shifted by the degrees of its constant Hodge structure. The ambient range $[0,2]$ and the intrinsic width two leave exactly the shift in Lemma~\ref{hodge}. A pullback keeps that grading since the pulled-back local system is irreducible. Thus the four pieces contribute at least
+\[
+               (h^{2,0},h^{1,1},h^{0,2})=(6,4,6).
+\]
+The relative polarization contributes a further independent $(1,1)$ line. Each constituent contributes rank one to $N^2$ after unipotent base change. This proves the bounds.
+
+For an open family compactify and resolve with normal crossings boundary after shrinking the base. The boundary contributions to $H^2$ are subquotients of first cohomology of curves and degree zero of their intersections, up to twists. This follows either from the weight sequence or by removing smooth components successively and applying Gysin also on the resulting open curves. Their widths are at most one. Equivalently the nilpotent on each such pure constituent has square zero. Thus the required simple system already occurs in the projective compactification. Over a finite cover splitting the components its irreducible restriction must occur on some one component, and the same argument on that component gives all four copies. Birational smooth projective models have the same geometric genus. For the other bounds one can run the open argument for any smooth projective model by restricting to a common open, since the kernel of restriction in degree two is generated by divisors, with finite monodromy after spreading.
+\end{proof}
+
+
+\section{Thresholds from the top Hodge level}\label{jump}
+Here is the general local argument behind the degree obstruction. It only uses the top Hodge level. In particular a mere eigenvalue of monodromy would be insufficient.
+
+\begin{lem}\label{forms}
+Let $f:X\to\Delta$ be proper with $X$ smooth, over a complex disc with coordinate $t$. Assume smooth projective fibres of dimension $d$ off the origin, and a polarized degree-$d$ variation there. In a polarized subvariation of primitive cohomology take an eigenvalue $\lambda=\exp(-2\pi i a)$, $0<a<1$ rational, of local cohomological monodromy. Suppose on this summand the $\lambda$-space consists of strings of length one and its limiting $F^d$ has dimension $r$ at $\lambda$. There is an $r$-dimensional space of holomorphic $(d+1)$-forms near the fibre, each nonzero member having threshold $a$ along $X_0$.
+\end{lem}
+\begin{proof}
+Use the base change $t=s^e$ killing the finite part of monodromy. In flat coordinates on a sector the untwisted Hodge flag is holomorphic at $s=0$, and its limit is preserved by the semisimple part of monodromy \cite[(4.9), (6.16)]{Sch}. Given a top eigenvector $v$ in that limit, choose an extending section of the untwisted top bundle equal to $v$ at zero. Retwist it by the exponential of a logarithm times the nilpotent. The result in flat coordinates is
+\[
+               v+ O\bigl(|s|(1+|\log |s||)^M\bigr)
+\]
+for some $M$, because the nilpotent kills $v$. Choose these sections linearly in $v$.
+
+Multiply by $s^{e(a-1)}$ and descend by averaging over the deck group of the punctured base change. More explicitly, in a flat multivalued frame the leading vector gains the factor $\lambda$ on continuation around a positive $t$-loop, while the scalar gains $\exp(2\pi i(a-1))=\lambda^{-1}$. Thus all the leading terms coincide under the natural identification of the fibres over $t$ and survive averaging. The error bound is uniform over the finitely many sectors. We obtain a single-valued holomorphic section $\alpha_v(t)$ of $F^d$ with expansion
+\[
+     \alpha_v(t)=t^{a-1}\left(v+
+            O\bigl(|t|^{1/e}(1+|\log |t||)^M\bigr)\right).
+\]
+
+On the top level the fibre integral of a form times its conjugate is, up to the usual sign and constant, the flat intersection pairing with the conjugate. One may use the primitive summand since a top holomorphic form is primitive. On these length-one eigenspaces the limiting top pairing is positive definite with that convention, by the polarization on the middle weight primitive part in the limit. Equivalently take the subvariation together with its complex conjugate and use the real polarized limit. In the nontrivial irreducible summands used here we are in primitive cohomology. Consequently, for $v\ne0$,
+\begin{equation}\label{size}
+    \int_{X_t}|\alpha_v(t)|^2=(c_v+o(1))\,|t|^{2a-2},
+                    \qquad c_v>0 .
+\end{equation}
+This uses the pairing on the varying top form, so no bound on the norm of an arbitrary moving flat basis is required.
+
+Over the punctured disc the top Hodge bundle is the direct image of the relative canonical bundle. The section gives a holomorphic $(d+1)$-form $\eta_v=\alpha_v\wedge\dd t$ there. Fubini and \eqref{size} show that the integral of $|t|^{-2c}|\eta_v|^2$ near the fibre is finite exactly for $c<a$. In particular the form is square integrable at $c=0$. It extends holomorphically across $X_0$, by the Laurent expansion across the smooth locus of the reduced divisor, followed by extension in codimension at least two. Its threshold is unchanged. The construction is linear and the positive leading coefficient proves injectivity.
+\end{proof}
+
+In using the lemma one can take the flat polarization induced from the intersection form on primitive cohomology. If a multiplicity space is present, choose an orthogonal homogeneous basis there. The argument on the direct sum gives the simultaneous assertion for repeated thresholds.
+
+\begin{proof}[Proof of Theorem~\ref{thresholds}]
+Apply the lemma with $d=2$ to the summands in Lemma~\ref{hodge}. They are primitive by irreducibility, since the nonprimitive line has finite monodromy. At 0 and 1 take the nonunit lines of index two. At infinity all the eigenvalues are simple in each summand. The index-two exponents, in units of $1/15$, are respectively $(2,6),(3,11),(6),(1)$. All have strings of length one. The existence of a holomorphic top form of threshold $\alpha$ at the fibre $X_a$ forces $\lct_X(X_a)\le \alpha$, since its coefficient in a local holomorphic frame is bounded on compact subsets. This gives the stated list and bounds.
+\end{proof}
+
+The thresholds also give conditions on any log resolution of the fibre in the smooth total space. If the pullback of $t$ has multiplicity $m_E$ on a component $E$, the threshold of $\eta$ is
+\[
+             \min_{E:m_E>0}
+                    \frac{1+\operatorname{ord}_E(\pi^*\eta)}{m_E}.
+\]
+This follows by integrating a monomial in normal crossings coordinates. Thus some component above infinity has multiplicity divisible by 15. The same threshold restrictions exclude a reduced Du Bois fibre at each of the three points under the smooth total space hypothesis, by \cite[Proposition 1.4]{KLS}. The assertion about nonunit monodromy on the frontier Hodge levels also agrees with \cite[Theorem 2.6]{KLS} in its stated setting.
+
+\begin{proof}[Proof of Corollary~\ref{degree}]
+Write the family as $F_0+tF_1+\cdots=0$, with homogeneous polynomials of degree $d$ and $t=1/z$. At any singular point of $Y=(F_0=0)$, smoothness of the total space forces $F_1$ to be nonzero. A positive-dimensional projective singular locus would intersect this section of an ample bundle. Thus $Y$ is reduced with at most isolated singularities. At its singular points one can solve for $t$ as $F_0$ times a unit in local coordinates on $\PP^3$. At its smooth points both thresholds are one. Hence
+\[
+             \lct_{\PP^3}(Y)=\lct_X(X_\infty)\le1/15.
+\]
+For the affine cone over $Y$, the singular locus has dimension at most one. Ein--Musta\c t\u a \cite[Theorems 1.1--1.2, Remark 1.3]{EM} with $n=4$ give the lower bound $\min(1,3/d)$. Thus $d\ge45$. At equality the singular locus of the affine cone has dimension one and $45\ge4-1+1$, so their equality criterion gives exactly the cone asserted.
+\end{proof}
+
+\subsection{A local control for the sign}
+The family $x^d+y^d+w^d=t u^d$ in $\PP^3$ has smooth total space over $t=0$ and a cone as special fibre. For $d>3$, scale the affine coordinates by $t^{1/d}$ over the punctured disc. The residue of $\dd x\wedge\dd y\wedge\dd w/(x^d+y^d+w^d-t)$ on $u=1$ scales by $t^{3/d-1}$. It is the affine expression of a holomorphic residue with numerator $u^{d-4}$. Its exponent under our cohomological convention is $3/d$, agreeing with the threshold by blowing up the vertex. This verifies the direction of the inequality and the sign on a model. It gives no occurrence of $V$ in this isotrivial example.
+
+
+\section{Newton polytopes and coupled integrals}\label{poly}
+We work over the general parameter, allowing a finite extension to separate components. For a Laurent polynomial $Q$ write $\Delta(Q)$ for the convex hull of its exponent vectors. Interior will always refer to the ambient real lattice space. We first give the details needed for possibly singular and reducible denominators.
+
+\begin{lem}\label{genus}
+A smooth projective model of an irreducible hypersurface in $(\C^\times)^3$ with defining Laurent polynomial $q$ has geometric genus at most
+\[
+                         \#\big(\operatorname{int}\Delta(q)\cap\Z^3\big).
+\]
+\end{lem}
+\begin{proof}
+Use an irreducible factor defining the hypersurface. Its polytope translates by a lattice vector into that of the full equation, since the polytope of a product is the Minkowski sum. If the dimension is less than three, a monomial change and a monomial factor make the equation independent of one variable, and the surface is ruled.
+
+Otherwise take a smooth projective toric refinement of the normal fan. The closure $D$ in this smooth threefold $B$ is Cartier with the line bundle of the polytope. No boundary divisor is a fixed component of its defining section, since the leading face polynomial on a torus divisor is nonzero. On normalizing $D$, the structure sheaf quotient is supported in dimension at most one, so $H^2(D,\OO_D)$ surjects onto the corresponding group for the normalization. Resolve the normal surface. Its singular set is finite, higher direct images of the structure sheaf are supported there, and those in degree two or higher vanish since the fibres have dimension at most one. Leray thus gives another surjection in degree two, this time onto the group of the smooth resolution. Its dimension is the geometric genus. The hypersurface sequence and $H^2(B,\OO_B)=H^3(B,\OO_B)=0$ by rationality give
+\[
+                  h^2(D,\OO_D)=h^3(B,\OO_B(-D))
+                                      =h^0(B,\omega_B(D)).
+\]
+The last equality is Serre duality on the smooth threefold. Its monomial sections have exponents strictly above the minimum on every ray of the fan, exactly the interior lattice points. This argument needs only the inequality. Compare the nondegenerate genus formula of \cite{Kh}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{newton}]
+Substitute $x_4=z/(x_1x_2x_3)$ and integrate $P/Q$ times the three logarithmic differentials over a small three-torus. This extracts the diagonal, with the constant $(2\pi i)^{-3}$. Its continued periods are a subquotient of third homology of the complement of the specialized denominator in the three-torus. Thus $V$ occurs in its third cohomology.
+
+Here is a direct reduction that avoids contributions from exceptional divisors over singularities. In the three-torus first delete the singular set of the reduced hypersurface and the pairwise intersections. This amounts to removing a set of dimension at most one. Stratify by points and smooth curves, after shrinking the base. By Gysin the only possible new contributions to $H^3$ at this step are subquotients of $H^0$ of the codimension-two strata, up to twists. The original torus cohomology is constant. Next remove the remaining disjoint smooth hypersurfaces. Gysin now puts $V$ in $H^2$ of one of these surfaces, since it has infinite monodromy. These operations on generic fibres spread to families over an open set. For geometric components use a finite cover and Lemma~\ref{mono}. By Theorem~\ref{surface} that component has $p_g\ge6$.
+
+The exponents under the substitution are sent to
+\[
+              (i_1-i_4,i_2-i_4,i_3-i_4).
+\]
+Distinct monomials with the same image have distinct powers of $z$, so there is no cancellation at the generic parameter. Lemma~\ref{genus} proves the polytope assertion.
+
+For the box bound, represent a lattice class by the unique integral vector $v$ with minimum zero. It belongs to the interior of the projected box exactly when $v_i<d_i$ for every $i$, since a common positive real translation must put all entries strictly between $0$ and $d_i$. Counting these vectors gives the claimed difference of products. For a total degree bound $d$ one similarly needs $\sum v_i<d$. At $d=2$ only zero and the four coordinate vectors remain. In a multiaffine box only zero remains.
+\end{proof}
+
+\subsection{An obstruction for rational powers with arbitrary coupling}
+A full diagonal of an algebraic power series in three variables can be written as a two-variable algebraic integral on substituting $x_3=z/(x_1x_2)$. The relevant characters can give stronger information than the total geometric genus. For a trivariate polynomial $P$ put
+\[
+ D(P)=\operatorname{conv}\{(i_1-i_3,i_2-i_3):
+                                [x^i]P\ne0\}.
+\]
+For a rational $\gamma$ write $\{\gamma\}\in[0,1)$ for its fractional part.
+
+\begin{thm}\label{cyclic}
+Suppose $K$ belongs to the differential $\C(z)$-linear span of finitely many diagonals of the form
+\begin{equation}\label{radical}
+       R(x_1,x_2,x_3)\prod_{j=1}^l P_j(x_1,x_2,x_3)^{\gamma_j}
+\end{equation}
+with $R$ rational regular at zero, $P_j$ polynomials nonzero at zero, and $\gamma_j$ rational. For at least one of these terms the following simultaneous tests must hold. Factor the $P_j$ into distinct irreducibles first and combine the exponents, absorbing integer powers into $R$. For every unit $k$ modulo a common denominator of the exponents and $15$ one needs
+\begin{equation}\label{eigcount}
+     \#\left(\Z^2\cap\operatorname{int}
+             \sum_j\{-k\gamma_j\}D(P_j)\right)
+                         \ \ge\ h_k,\qquad
+          h_k=\begin{cases}2&k\equiv1\pmod3,\\
+                            1&k\equiv2\pmod3 .
+                \end{cases}
+\end{equation}
+For a fixed tuple $(\{k\gamma_j\})_j$ sum the right sides for the distinct rows of the table in Section~\ref{data} that give this same tuple. This strengthened inequality holds as well.
+
+In particular no such expression is possible if in each term the reduced product of the branch polynomials is multiaffine. The factors can mix all three variables.
+\end{thm}
+
+
+\begin{proof}
+Choose a common denominator $b$ and take the full cover on the two-torus given by $w_j^b=P_j(x_1,x_2,z/(x_1x_2))=:f_j$, deleting all zeros and poles needed. The group $\mu_b^l$ acts by multiplying the $w_j$. The cover may be disconnected. It is a torsor on the indicated open, and the argument uses the whole covering space. Small radii with product $|z|$ lift on the chosen branches since all the input series are holomorphic on a common polydisc. Coefficient extraction gives a period against the corresponding two-form. This form transforms under the $j$th deck generator by $\exp(2\pi i\gamma_j)$. Integration on a pushed-forward cycle therefore multiplies the period by that same scalar.
+
+Continuation commutes with rational multiplication and differentiation. By irreducibility a nonzero expression for $K$ puts the solution system in the homology subquotients of at least one term. Dualizing puts $V$ in the specified pullback eigenspace of $H^2$. For example, on the dual of a period quotient, evaluation on a pushed-forward cycle is the pullback of the evaluating functional, explaining the character sign. As in Theorem~\ref{surface}, $V$ must occur in smooth projective cohomology. The action can be kept by equivariant compactification and resolution, or by using the image of compact supports in degree two and the birational invariance of holomorphic two-forms. Shrinking and passing to a finite cover of the parameter is harmless here. Deck operators on rational cohomology are rational, so simultaneous scalar conjugation gives every $V_k$ with tuple $(\{k\gamma_j\})$. Distinct rows remain distinct on this cover. Each contributes $h_k$ to the top level of that character.
+
+To bound the top level, set $c_j=\{-k\gamma_j\}$. Every holomorphic eigenform on the projective model is generically of the form
+\begin{equation}\label{eigform}
+     r(x_1,x_2)\prod_j f_j^{-c_j}
+           \frac{\dd x_1}{x_1}\wedge\frac{\dd x_2}{x_2}.
+\end{equation}
+Indeed division by the displayed character factor makes the coefficient invariant. On the full torsor the invariant functions are those of the base, including in the disconnected case.
+
+On a general two-torus fibre the nonconstant $f_j$ have reduced and pairwise disjoint sets of prime divisors, in the sense of having no common irreducible component. To see this, the change of Laurent variables $(x_1,x_2,x_3)\leftrightarrow(x_1,x_2,z)$ is an isomorphism. Localizing at the generic parameter preserves distinct primes unless they become units. Passing to an algebraic closure preserves reducedness and the absence of common components in characteristic zero. Thus $r$ has no poles on the torus. For a pole along a component of $f_j$ the downstairs order before ramification is at most $-1-c_j$ relative to a regular volume form. After ramification of order $e$, it is at most $-e(1+c_j)+e-1<0$. At all other torus divisors the same argument applies with $c_j=0$. Hence $r$ is Laurent polynomial.
+
+Take a smooth complete toric refinement for the polytopes $D(P_j)$. At a boundary ray $\nu$ with primitive integral generator also denoted $\nu$, regularity upstairs forces
+\[
+         \min_{m\in\operatorname{supp}r}\langle\nu,m\rangle
+                 >\sum_j c_j\min_{m\in D(P_j)}\langle\nu,m\rangle .
+\]
+In fact the base logarithmic volume has a simple pole, and the order on the normalization above the ray is the ramification index times the difference of these two sides, minus one. This calculation can be made at the generic point of each divisor on a resolution dominating the toric model. Holomorphic top forms pull back to holomorphic forms there. There is no assumption about smooth intersections between different branch curves. By linearity of the minima on each common cone, the inequalities put the entire support of $r$ in the interior in \eqref{eigcount}. This proves the upper bound.
+
+Finally all $D(P_j)$ contain zero, so the weighted sum is contained in the polytope of the product. The projection of a three-dimensional unit box along $(1,1,1)$ has just one interior lattice point, by the same minimum-zero count as above. Taking $k=1$ contradicts $h_1=2$.
+\end{proof}
+
+\begin{cor}\label{single}
+Let $P$ be a polynomial of total degree $d$ with $P(0)\ne0$ and let $a/b$ be in lowest terms with $b>1$. If $K$ is the diagonal of $R P^{a/b}$ with the rational prefactor as above, and $P$ has no repeated irreducible factor, the following necessary conditions hold:
+\[
+\begin{array}{c|c}
+ \gcd(b,15)&\text{necessary degree}\\ \hline
+ 1&d>2b\\
+ 3\ \text{or}\ 5&d>b .
+\end{array}
+\]
+When $15\mid b$ the full test \eqref{eigcount} still applies.
+\end{cor}
+\begin{proof}
+Choose a unit $k$ with $-ka=1\bmod b$ and lift to units modulo $\operatorname{lcm}(15,b)$. The relevant polytope lies in the projection of the three-variable simplex of radius $d/b$. Interior lattice points have minimum-zero representatives with sum strictly below $d/b$. For $d/b\le1$ there is just one, and for $d/b\le2$ at most four. If $b$ is prime to 15, all four rows occur with the same tuple, requiring six. If only 3 divides $b$ among 3 and 5, both rows of one sign occur, requiring at least two. If only 5 divides $b$, varying modulo 3 gives two different rows, again requiring at least two.
+\end{proof}
+
+
+\section{A restriction on constructions from curves}\label{adjoint}
+The following is independent of the Hodge-number and threshold arguments. It distinguishes the target from regular singular equations obtained by tensor constructions from families of curves. It also rules out substantially more general field operations on their periods.
+
+Work on any connected finite algebraic cover of an open of the parameter line and fix one point above zero in the compactification. Take a field $E$ generated over the algebraic functions by entries of fundamental matrices of any collection of systems with analytic continuation on Zariski opens of the curve. Require that each have quasi-unipotent local monodromy at the specified point and all its local blocks there have length at most two. Allow derivatives of the entries. We work with compatible germs, so each finite relation can be continued on a common open, possibly on a further finite cover. Equivalently, first fix a finite collection and then take unions. We use $\dd/\dd z$ on the coefficient field.
+
+\begin{thm}\label{trans}
+Over $E$, a fundamental matrix $Y$ for the four scalar solutions of \eqref{L} with rows of derivatives of orders $0,1,2,3$ has only its determinant relation. More precisely $\det Y$ is an algebraic function and the ideal of relations on the sixteen entries is generated by $\det X-\det Y$. In particular $K,K',K'',K'''$ are algebraically independent over $E$. These conclusions persist after any tower of algebraic adjunctions, primitives and exponentials of primitives, in a common differential overfield with constant field $\C$.
+\end{thm}
+
+\begin{proof}
+By Lemma~\ref{mono} the connected monodromy of the four-dimensional solution representation is $\SL_4$. The determinant is algebraic, either by the Wronskian equation or by finite determinant monodromy and regular singularity. It suffices initially to take a finite number of auxiliary systems and to make all the algebraic coefficients in a proposed relation single-valued on a finite cover.
+
+Let $G$ be the joint Zariski closure of monodromy of the target and the direct sum $U$ of these auxiliary systems. Its Lie algebra $\g$ projects onto $\sll_4$. For a common unipotent local power write $(N,M)\in\g$ for the logarithm. Membership follows also by taking the Zariski closure of the integral powers, which contains the full one-parameter unipotent subgroup. We have
+\[
+                      N^3=0,\quad N^2\ne0,\qquad M^2=0 .
+\]
+If the projection of $\g$ to $\End U$ were injective, $(\ad(N,M))^3$ would vanish on $\g$, since $(\ad M)^3=0$ on $\End U$. This is impossible on its quotient $\sll_4$. Indeed
+\[
+                     (\ad N)^4 X=6N^2XN^2
+\]
+is nonzero for a suitable trace-zero $X$, for instance the elementary map from the bottom to the top of the three-string. The kernel therefore projects to a nonzero ideal of $\sll_4$ and hence equals $\sll_4\oplus0$. Thus $G$ contains $\SL_4\times1$. The same argument works if the coefficient field uses additional algebraic functions, by finite-index restriction.
+
+Continue a putative relation after clearing denominators. At every ordinary point it vanishes under the whole joint monodromy orbit and hence on its Zariski closure, since continuation of a derivative uses the same constant right matrices. In particular it vanishes on $Y\SL_4$ with the auxiliary entries fixed. This is the entire hypersurface of fixed nonzero determinant. More formally use the Zariski-dense constant points of $\SL_4$ over the field of germs and translate by $Y$. Contracting the principal ideal back to $E$ gives the claimed ideal. A column can be any nonzero vector, proving the fourfold independence.
+
+For the last assertion write $F$ for the current coefficient field and assume the fixed-determinant conclusion over $F$. Then $F(Y)$ is purely transcendental of degree 15 over $F$ by solving for one entry on a nonvanishing minor. Hence algebraic extensions cause no new relation. Right multiplication by $\SL_4(\C)$ acts by differential automorphisms and its invariant field is $F$, by the same transitivity. Suppose $b$ is transcendental over $F$ and algebraic of degree $m$ over $F(Y)$. If $b'\in F$, the normalized trace $u$ of $b$ has $u'=b'$. If $b'/b\in F$, the norm $u$ has $u'/u=m b'/b$. Derivation commutes with trace and logarithmic differentiation of the norm in characteristic zero. In the first case $g(u)-u$ and in the second $g(u)/u$ give homomorphisms to the additive or multiplicative constants. They vanish or are trivial since $\SL_4(\C)$ is perfect, as follows directly from elementary matrix commutators. Thus $u\in F$. This makes $b$ a constant translate of $u$ or $b^m$ a constant multiple of $u$, contradictions. Therefore adjoining either kind of transcendental preserves the algebraic independence of the 15 free entries. Induction proves the result.
+\end{proof}
+
+\begin{cor}\label{curves}
+Even after arbitrary algebraic reparametrization the target is outside the tensor category generated by degree-one systems of families of curves or abelian varieties. No surface realization can have its general fibre dominated by a product of two curves over the algebraic closure of the function field. Moreover $K$ cannot be obtained by the field operations and towers of Theorem~\ref{trans} from the corresponding periods.
+\end{cor}
+\begin{proof}
+Local monodromy on smooth projective $H^1$ has blocks of length at most two by the monodromy theorem \cite{Sch}. Open curves add only finite boundary pieces up to twist and can be treated separately for constituents. If the target were a subquotient of tensor constructions on the projective systems, then in the joint monodromy group the subgroup acting trivially on the inputs would act trivially on it as well. The proof of Theorem~\ref{trans} contradicts this. Curve periods and their derivatives are covered by the theorem since on a smooth projective curve family their continuation is controlled by $H^1$.
+
+For the dominance assertion spread the curves and the map after finite extension. After resolving the indeterminacies on the surface, pullback on $H^2$ is injective by degree and trace. The exceptional divisors add only finite systems up to twist. The K\"unneth formula on the product gives the contradiction.
+\end{proof}
+
+The commutator argument extends to a target with connected group $\SL_n$ and a local block of length $h>1$ against arbitrary auxiliary systems with blocks of length at most $h-1$. Indeed $(\ad N)^{2h-2}$ on $\sll_n$ is nonzero by the same bottom-to-top map, whereas it vanishes on the controlling endomorphism algebras. This explains why local block length on the \emph{generators} matters, even when their tensor products admit long strings.
+
+
+\section{An explicit half twist and the remaining support problem}\label{cm}
+We now take a different approach. The following calculation makes the constant CM factor in \cite[\S5]{M47} explicit for one fixed assignment of the parameters. We use the degree-three realization of that preprint as an input to this section, with the given branch convention. No generalized Hodge assertion is used to identify the shifts.
+
+On $xyqw=z$ take $x,y,q,w$ paired with upper numerators $2,8,6,9$ respectively, and pair $x$ with the distinguished lower $5/15$. Up to fifteenth powers the cyclic model is
+\begin{equation}\label{three}
+           h^{15}=x^{-5}(1-x)^3(1-y)^{-8}
+                                    (1-q)^{-6}(1-w)^{-9}.
+\end{equation}
+Indeed the multivalued coefficient in the product construction is $\prod x_i^{1-b_i}(1-x_i)^{b_i-a_i}$ for the corresponding upper and lower fractions. The eigenspace for $h\mapsto\zeta_{15} h$ with eigenvalue $\zeta_{15}^k$ uses its $k$th power up to rational factors. For the rest of this section $a_i,b_i$ denote the reduced fractions in $(0,1]$ after multiplying by $k$.
+
+\begin{prop}\label{shift}
+For a unit $k$ the actual bottom first index $p_k$ on the rank-four piece of \eqref{three} in degree three is $[a_1<b_1]$. Let $D$ be the smooth projective model of
+\begin{equation}\label{curve}
+                    j^{15}=\frac{v^5}{(1-v)^3}.
+\end{equation}
+It has genus four. The $k$th eigenspace in its first cohomology is a line of type $(1-p_k,p_k)$. Thus tensoring equal characters gives a rational summand of degree four with both indices at least one and with the prescribed underlying local systems.
+\end{prop}
+\begin{proof}
+By width two in degree three, $p_k$ is zero or one, and $p_k+p_{-k}=1$. When $a_1<b_1$ all four $b_i>a_i$. The top form
+\[
+              \prod_i x_i^{1-b_i}(1-x_i)^{b_i-a_i-1}
+                \frac{\dd x}{x}\wedge\frac{\dd y}{y}\wedge
+                       \frac{\dd q}{q}
+\]
+is holomorphic on a smooth projective resolution. Indeed its exponent relative to a logarithmic basis at $x_i=1$ is $b_i-a_i>0$. At a boundary ray $e_i-e_j$ in the compactification of \cite[\S5]{M47}, it is $1-b_i+a_j>0$. These give all boundary checks on that model. Recall that its fan triangulates each sign chamber of $\sum v_i=0$ by the order of the positive and negative partial sums. The rays in a maximal cone are the edges of a spanning tree between positive and negative indices, hence form a lattice basis. Only unused indices can give $x_i=1$ on its orbits, and their characters are independent there. In the torus the simultaneous four conditions are excluded by $z\ne1$. Thus the indicated boundary has normal crossings. The form is square integrable locally in logarithmic coordinates, remains so under a finite cover, and extends over a resolution as in Lemma~\ref{forms}. It gives a nonzero class in the open character piece since the kernel of restriction is supported on a divisor and has no $(3,0)$ part. This forces $p_k=1$. Complex conjugation settles all remaining units.
+
+The three branch labels of \eqref{curve} are $5,-3,-2$ modulo 15. They generate the full group, and Riemann--Hurwitz gives $2g-2=15-5-3-1=6$. For any unit $k$ the sum of their three fractional parts after multiplication by $k/15$ is one or two. For sum one,
+\[
+            v^{\{5k/15\}}(1-v)^{\{-3k/15\}}\,
+                              \frac{\dd v}{v(1-v)}
+\]
+is a holomorphic differential in character $k$. Its logarithmic exponent at infinity is $1-\{5k/15\}-\{-3k/15\}>0$. There is one such unit per conjugate pair, exhausting the genus. The sum equals one precisely when $\{2k/15\}>\{5k/15\}$. This proves the asserted types. The primitive character projector followed by invariants of the anti-diagonal cyclic action on the two covers takes exactly the sum over equal unit characters. It is defined over $\Q$. The resulting summand has Hodge indices $1,2,3$.
+\end{proof}
+
+For instance $p_1=1$ and $p_4=0$, although these embeddings agree on the cube roots of unity. This distinction concerns the specific degree-three model, since the two local systems are isomorphic. A shift chosen just from the residue modulo three would be incorrect here.
+
+\subsection{A coupled equation}
+The product $hj$ generates the function field of the anti-diagonal quotient over the rational base. Separating its cubic and quintic parts, one obtains
+\[
+ s^3=\frac{v}{x(1-y)},\qquad
+ r^5=\frac{(1-x)(1-w)^2}{(1-v)(1-y)(1-q)^2}.
+\]
+Indeed the exponent vectors on the right agree with twice that of $(hj)^{15}$ modulo 3 and 5 respectively. Taking these two coprime radicals recovers the degree-fifteen extension. Put $H=z/(qw)$, $B=x-H$ and $d=r^5(1-q)^2/(1-w)^2$. Then $v=Bs^3$, $1-y=B/x$ and
+\[
+          dB(1-Bs^3)=(B+H)(1-B-H).
+\]
+Solving this quadratic in $B$ gives the birational chart
+\begin{equation}\label{double}
+                  Y^2=(1-d)^2+4Hd-4dH(1-H)s^3.
+\end{equation}
+With $q,w,r$ fixed generically the last curve has genus one and $j$-invariant zero. It does not provide a rational ruling by this projection. Treating $H$ and $d$ as free rational coordinates in a conic construction would have to respect both their defining equations.
+
+The missing step is an algebraic support in codimension one for the indicated degree-four summand, or an independent geometric construction. If one supplies such a divisor, its resolved components contribute degree two with twist $(-1)$ by Gysin. Twisting the target by $(1)$ gives weight two with indices $0,1,2$. One can then use the spreading, cutting and maximal-monodromy period argument of \cite[\S\S3,5]{M47}. Proposition~\ref{shift} and the birational calculation produce no such divisor. No implication from Hodge indices to coniveau is assumed here.
+
+
+\section{Sources and scope}
+The arithmetic test and the example occur in \cite{M47,M59}. Revision 1 of \cite[\S10]{M69} already records the genus-six obstruction and also a bound on the genera of central components. The tests here use that same sum of four conjugate widths. The one-step middle convolution in \cite{M59} concerns a different construction. Our Newton and threshold tests allow interactions between all variables. They restrict the support, the geometry of the parameter, or the source of the functions. None applies to every diagonal with unrestricted denominator. The exponent-to-integrability argument is compatible with the general relation between the $V$-filtration and multiplier ideals in \cite{BS}. No assertion of priority is made for that mechanism. The commutator test uses the local string in the adjoint representation and the full connected monodromy group. It is independent of the above-middle arithmetic tensor estimates for abelian varieties.
+
+The companion program \texttt{rank\_four\_surfaces.py} checks the four spectra, the top indices and the eight character shifts of the constant curve. It compares the Pochhammer formula with the recurrence through degree 40, enumerates the projected lattice-point counts for 256 boxes, tests the cyclic multiplicity inequalities through order 150 and evaluates the quadratic discriminant identity at 385 rational specializations. These are finite controls on the formulas. The geometric implications use the proofs above.
+
+\begin{thebibliography}{99}
+\bibitem{BH} F.~Beukers and G.~Heckman,
+\href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function $\,{}_nF_{n-1}$}, Invent.\ Math.\ 95 (1989), 325--354.
+\bibitem{BS} N.~Budur and M.~Saito,
+\href{https://arxiv.org/pdf/math/0305118}{Multiplier ideals, $V$-filtration, and spectrum}, Theorems 0.1 and 0.3.
+\bibitem{Christol} G.~Christol,
+\href{https://www.numdam.org/item/GAU_1986-1987__14__A4_0.pdf}{Fonctions hyperg\'eom\'etriques born\'ees}, Groupe de travail d'analyse ultram\'etrique 14 (1986--87), Expos\'e 8.
+\bibitem{Del} P.~Deligne,
+\href{https://publications.ias.edu/sites/default/files/56_Untheoremede.pdf}{Un th\'eor\`eme de finitude pour la monodromie}, \S\S1.11--1.13.
+\bibitem{DS} M.~Dettweiler and C.~Sabbah,
+\href{https://ems.press/content/serial-article-files/41214?nt=1}{Hodge theory of the middle convolution}, Publ.\ RIMS 49 (2013), 761--800. Their \href{https://ems.press/content/serial-article-files/41321?nt=1}{erratum} addresses Theorem 3.2.3.
+\bibitem{EM} L.~Ein and M.~Musta\c t\u a,
+\href{https://arxiv.org/pdf/math/0105113}{The log canonical threshold of homogeneous affine hypersurfaces}, Theorems 1.1--1.2 and Remark 1.3.
+\bibitem{Fed} R.~Fedorov,
+\href{https://arxiv.org/pdf/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}.
+\bibitem{KLS} M.~Kerr, R.~Laza and M.~Saito,
+\href{https://content.algebraicgeometry.nl/2022-4/2022-4-014.pdf}{Deformation of rational singularities and Hodge structure}, Algebraic Geometry 9 (2022), 476--501.
+\bibitem{Kh} A.~G.~Khovanskii,
+\href{https://www.math.utoronto.ca/askold/1978-Faa-1-english.pdf}{Newton polyhedra and the genus of complete intersections}.
+\bibitem{Sch} W.~Schmid,
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf}{Variation of Hodge structure, the singularities of the period mapping}, Invent.\ Math.\ 22 (1973), 211--319.
+\bibitem{M44} \emph{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, M0044, revision 2.
+\bibitem{M47} \emph{Divisor support and hypergeometric diagonals}. M0047, \S\S3,5.
+\bibitem{M59} \emph{One middle convolution and a binomial factor of a hypergeometric series}. M0059. These two manuscripts are at \href{https://github.com/muaddiberrant/math/blob/430610883cf54d57ee55bf55b2e4949f48e1339b/CONTENTS.md}{the M0073 release}.
+\bibitem{M69} \href{https://github.com/muaddiberrant/math/blob/ed66d79ad7a89dc8d45f1f032c374803d66ebeb4/preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/build/main.tex}{Integral horizontal germs at a semistable limit of abelian type}, M0069, revision 1.
+\end{thebibliography}
+\end{document}

@@ -1,11 +1,12 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-1567c14ae71474b1083f79f53fe1512367e7e22383481c01daf1b3a1a54b608d  CONTENTS.md
-0ae88da9c802f0bb4803978201c6f9be4a9d8066641c355867945edfe56a349d  HISTORY.md
+6cf53633972253be7a168a25ef487bdf26b8eba7edc4e616298d2a225fba80d9  CONTENTS.md
+ae235ef992aee7e776a880bc6924db57682a926a4faf5e4449bcedd2183ead4b  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-4605222cdfee8b42b7dc6caa14c651a27f11efdcf6a45f305717b8f011d06de1  README.md
-5f563862a1d3145d9c7488f710ad1866fa24838fb8214f3dcbf3e9c91b6a5727  catalogue.json
-9b330405df7678ea7a817ef3d5ecafe554a53f32b291b24dedd3e70e5f1cccf5  checks/README.md
+b6c23027bad6078d7573b8e10cdd0c823889e1d2614a8c2bd57cbaf33ad43f5c  README.md
+356452ada91a0efbc959e7f246712bcfbf822435905a40bead9489824c2cce81  catalogue.json
+2693915caa73dc3f550c7676e800935ea2a0190d6e67718fd6e1fd01ba15d969  checks/README.md
+bd626d8d5050008152e3fc71d8b9b33fce72ea9de67e085e6649df972f80b319  checks/abelian_widths.py
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 1af7616683786192f231c4002fbb0f402fc0004076687f711420425c7ecd11f0  checks/chow_parity.py
 e6ce3988538bcd1ad75acc455072516440e42fe50555b32839f930ce5e106888  checks/chow_spectral.py
@@ -46,6 +47,7 @@ c2cf5b4b522cfa4b2ba9f657ce7e9e2e3b4f4a3657f87209b7991ad7c379f62f  checks/parity.
 6cbc38edd163c9bfb69b06f94d28bc96b7ca8bea7bfcaf202ad60999fa130868  checks/permutation_checks.py
 338a96df0dbb5205e28dc285fc65fa11a8c77470981d44496d2ceff1353f601e  checks/primitive.py
 bc5a2b360c0a391641048d18515c4282660765eb65066af1921ae771e73a3031  checks/ramified_jets.py
+aef3cbfd1defb65cd9bd179fd0aaf402f4633fb780b3c2a92b12ccdeafac7b72  checks/rank_four_surfaces.py
 78e0a0437638d7b83862e3b0f91fca69fd562a0de0834c9a21ecadcf51865d47  checks/recurrence_roots.py
 09544a8b16abb6f27b7ef6bc80401a0311b6aa9c9a43a8e9bae3fdd79f4f5ff4  checks/schur_checks.py
 1bd2d87d013deacebcf8805b68314f60b3679fbfa316812106195e7226220a66  checks/semistable_jets.py
@@ -111,7 +113,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-5efcd8c6a38bb6090bf051a3b282b6b05bc916231315d6418c2b0f85c2dda227  preprints/README.md
+6d832ea46e0eca2dc2e6bc527685397c794514e65f96aba32449300c6a21a46d  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -287,6 +289,9 @@ d07b6229e0c2dc318d3ec7b451342719013556b7816ed9dfe576f8ca5b2a82d5  preprints/prim
 fd9b0d47d2086d2cb2f6be3c8c92b6fb8e292cf04d2b8a74c90cf33933e42773  preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/archive/source.typ
 de27e370beca2fda21f1396841fbeee36b1b2005caee49ed32250c75c312caf5  preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/build/main.tex
 3e68df17aea6105b598466041766586dfe96e1271112bace1372a57f4c1650cf  preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/paper.pdf
+a293285a4834643b16bab6c03a027e651dce6a4407946ff74f9afd1efd6929b7  preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/README.md
+146b54276b2cdcded542ecb7358d63e11b368f95a3fbe8034b847fa2a324aadd  preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/build/main.tex
+3f30b5038746e61f874d2e4425233e883ffd1780ecea58d22aa1735031e7ce80  preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/paper.pdf
 bba668897de84e1e3860cd6c035bd6fed7f113684deb35e271dbcec856385cb1  preprints/rational-translations-on-products-of-prime-digit-sets-2026-12-28/README.md
 4cbfead94cf6acfca229c27c336fda50762344432cdc733fa65a13f814ed4900  preprints/rational-translations-on-products-of-prime-digit-sets-2026-12-28/archive/source.md
 70504a3cd1f853ac3460fbe4e419de2bd9989dbdd12fb15d1a99f0629ca54772  preprints/rational-translations-on-products-of-prime-digit-sets-2026-12-28/build/main.tex
@@ -337,6 +342,9 @@ f61eb82992f0e2b708feeeeca36a3438670baeb4d2a2eb1f22e6159519da3d78  preprints/spec
 ebbfa799e1b7a73af35818c126abe1b6df812492304dda6274c683384a147e86  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/README.md
 6d9dfcad944a73bf6d75a37abbe2fed1abf34bcbe367f5c5080c0d283dc7776a  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/build/main.tex
 472c5598457f4d983d85ae8ff58abe1432a1de25cfe258b50b174d6d342c580f  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/paper.pdf
+1f12b1ed83e09b74d3b8c05eb61fd3300a41b116b642a56e965bc97e56b0d0a1  preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/README.md
+cbb0cb77743455b11625a2f7edfba4989d8e23f7b2fc8ee16a70800b2a3235c8  preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/build/main.tex
+f741b0e7b2148ed7fabafbd04d9d91057c8ca18ebb28e284f68c38375829636d  preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/paper.pdf
 95f55b9416dd50b10f0583f913f59c9beeca78d29207d4b7fee1329e79fb5d86  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/README.md
 0aae0307b67aa18cab1abec3373ebdeab4d932db46a7751d9757a7d4a01e3c57  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/build/main.tex
 f08332dd9047647c8b2798489c260662ac57b922a4603a3e97dc2933f5491527  preprints/symmetry-of-zero-cycles-on-k3-surfaces-with-cyclotomic-action-2026-12-30/paper.pdf

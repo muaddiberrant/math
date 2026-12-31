@@ -140,6 +140,10 @@
 
 [M0059](../preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md) · [One middle convolution and a binomial factor of a hypergeometric series](../preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/paper.pdf)
 
+[M0076](../preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/README.md) · [Surface realizations of a rank-four hypergeometric series](../preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/paper.pdf)
+
+[M0077](../preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/README.md) · [Rational diagonals for tensor constructions on abelian schemes](../preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/paper.pdf)
+
 ## Chow motives
 
 [M0049](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)

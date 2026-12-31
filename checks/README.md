@@ -2,6 +2,15 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Geometry of rational diagonals
+
+~~~sh
+python3 -B rank_four_surfaces.py
+python3 -B abelian_widths.py
+~~~
+
+For [M0076](../CONTENTS.md#m0076), the first program checks the four spectra and top Hodge slots, eight cyclic character shifts, 41 exact Taylor coefficients, 256 projected boxes, root orders through 150 and 385 specializations of the discriminant identity. For [M0077](../CONTENTS.md#m0077), the second counts 506 exterior-power cases in type A and 22 spin markings in type D, and computes the two exceptional width tables. The finite tests do not certify the geometric constructions or the arithmetic inputs of M0069.
+
 ## Hypergeometric Frobenius graphs
 
 ~~~sh
@@ -255,6 +264,8 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0047 · Divisor support and hypergeometric diagonals](../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md) — primitive.py
 - [M0048 · Hypergeometric diagonals from the Morris identity and an obstruction to factorization in height three](../preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/README.md) — morris.py
 - [M0059 · One middle convolution and a binomial factor of a hypergeometric series](../preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md) — convolution_walks.py
+- [M0076 · Surface realizations of a rank-four hypergeometric series](../preprints/surface-realizations-of-a-rank-four-hypergeometric-series-2026-12-30/README.md) — rank_four_surfaces.py
+- [M0077 · Rational diagonals for tensor constructions on abelian schemes](../preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/README.md) — abelian_widths.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py
