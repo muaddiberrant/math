@@ -22,7 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (5)
-- [Chow motives](#chow-motives) (13)
+- [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (4)
 
@@ -961,6 +961,20 @@ Let $A$ be a smooth complex projective variety satisfying the Lefschetz standard
 On the determinant cover the unconditional range is through the twentieth power. With a Picard-number-20 reference fibre, the next case is equivalent to numerical nonvanishing of a specified class on a 43-fold. Universal $B$ remains open. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
 
 [M0068 record and build](preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/README.md) · [LaTeX](preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/build/main.tex) · Related [M0060](#m0060) · [M0062](#m0062) · [M0066](#m0066) · [M0067](#m0067)
+
+- No associated Lean proof.
+
+### M0071
+
+**[Odd toric rank and the standard conjectures on abelian families](preprints/odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+Consider a finite list of abelian schemes on a common open complex curve with geometrically simple generic fibres, each admitting a semistable degeneration of odd toric rank. The paper gives a coroot parity argument for full symplectic type over the endomorphism field. One finite cover suffices to construct smooth projective models satisfying the Lefschetz standard conjecture for all mixed fibre powers. The arithmetic theorem gives Hodge and geometric Tate generation by divisors on mixed powers over number fields.
+
+For a totally real geometric endomorphism field, oddness after dividing the toric rank by its degree suffices. The geometric Hodge assertion concerns very general fibres. The argument uses M0068 and does not prove the universal standard conjectures. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0071 record and build](preprints/odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30/README.md) · [LaTeX](preprints/odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30/build/main.tex) · Related [M0068](#m0068) · [M0062](#m0062) · [M0064](#m0064)
 
 - No associated Lean proof.
 

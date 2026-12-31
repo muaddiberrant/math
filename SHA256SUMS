@@ -1,10 +1,10 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-394aaad37896f3d12d09d64e4115b11cc7f7d3642e31dca53536d1946db78445  CONTENTS.md
-c5e1118d0ea4c4409250f3c3b28901d0065a208efcfe02240e94072f55356bef  HISTORY.md
+448300e71f935ab999dc0e1423f69de03b6db5340d434a4108251eab36dea383  CONTENTS.md
+54bdc16cd2fdb2aa8386a0785027e028d7e813a7fc00ce4ac55ab5673fc18d30  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-a1d94ec2ce912f9dbc0c1c9b96dfeb48f86f00b66b27a4831b79a4647b50aca1  README.md
-0c9aaaa80450919ebcc70a6d65927f5898e8e0661be613cd935344b22c39b742  catalogue.json
+4a77869c02cd42c8c3e4cae0a9c273201d6a4114b24e0a14c7f4fd055fd26289  README.md
+6d2716e29a6a0d9889285d0e8d56706be83c86090d8974f1b3ba3bd726acddc3  catalogue.json
 0531b7d8a682997b9c3d72f8487c5e77158445be4856ae7e58035b95088c3383  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 1af7616683786192f231c4002fbb0f402fc0004076687f711420425c7ecd11f0  checks/chow_parity.py
@@ -105,7 +105,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-118d796583ac70e62a7f6eaa5b381e9e1610e0a03525ffd2463350e0b70c2dc0  preprints/README.md
+12468ca942acaa43aca583904604e0069dc5b912642196d4ef77fd80559ea475  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -242,6 +242,9 @@ bc92a024d811b7765eba665bddd98ca7cdb837325e6f977866882aae23e7522c  preprints/mixe
 2403b87894fc01595f2008a32bbc916370050edc80a90b1af8f56cae1bdf59c3  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/README.md
 aa4b5b7b50ce5ab06b92e37a7c7d9707608eca4eabe68ea7af538107e485cefe  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/build/main.tex
 2b0c7816245a5472068f049e371f1e72b4e2e544ba5b1d1c5f3623216ce94f01  preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/paper.pdf
+9ddea6b854f5210ce546e12f96fe4a587ad92aac315d5ef67077b9f5fade9f59  preprints/odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30/README.md
+03bb8722320a25f74e1281e1a2f4b41673fa9ec7b2a267c64743e286d7ea818c  preprints/odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30/build/main.tex
+01334d9b0179b3e36c716918b45a3d05be5d5a395529facd45030222b9de0118  preprints/odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30/paper.pdf
 f1c98968a37e0bc2490e114f9e0ea3f0ab070208048af2a87c2b1dd9845259cd  preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/README.md
 a9c9a20d54cfc4cc2b4b4ad1043f96e42d2b2679d734ae829472e5d9f4b156e4  preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/build/main.tex
 9ba2226b61c78615a48da32250bdaaee418fede9fbc11152e6cbe187d11d15d0  preprints/one-middle-convolution-and-a-binomial-factor-of-a-hypergeometric-series-2026-12-30/paper.pdf

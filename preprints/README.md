@@ -168,6 +168,8 @@
 
 [M0068](../preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/README.md) · [The Lefschetz standard conjecture for fibre powers of pencils](../preprints/the-lefschetz-standard-conjecture-for-fibre-powers-of-pencils-2026-12-30/paper.pdf)
 
+[M0071](../preprints/odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30/README.md) · [Odd toric rank and the standard conjectures on abelian families](../preprints/odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30/paper.pdf)
+
 ## Hodge classes and algebraic support
 
 [M0052](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md) · [Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf)

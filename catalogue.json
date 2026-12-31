@@ -1529,6 +1529,25 @@
       ],
       "report": false,
       "versions": []
+    },
+    "M0071": {
+      "family": "Chow motives",
+      "directory": "odd-toric-rank-and-the-standard-conjectures-on-abelian-families-2026-12-30",
+      "title": "Odd toric rank and the standard conjectures on abelian families",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "Consider a finite list of abelian schemes on a common open complex curve with geometrically simple generic fibres, each admitting a semistable degeneration of odd toric rank.",
+      "result": "The paper gives a coroot parity argument for full symplectic type over the endomorphism field. One finite cover suffices to construct smooth projective models satisfying the Lefschetz standard conjecture for all mixed fibre powers. The arithmetic theorem gives Hodge and geometric Tate generation by divisors on mixed powers over number fields.",
+      "note": "For a totally real geometric endomorphism field, oddness after dividing the toric rank by its degree suffices. The geometric Hodge assertion concerns very general fibres. The argument uses M0068 and does not prove the universal standard conjectures. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.",
+      "related": [
+        "M0068",
+        "M0062",
+        "M0064"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
     }
   }
 }
