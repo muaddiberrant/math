@@ -2,6 +2,15 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Frobenius and unitary tensors
+
+~~~sh
+python3 -B unitary_schur.py
+python3 -B unitary_curve_jets.py
+~~~
+
+For [M0080](../CONTENTS.md#m0080), the first program checks 664 synthetic inverse steps on Schur lattices, including both exterior cubes. The second performs coefficient recursion from the actual triple-cover family at 11 through degree 1330. For twelve more cases at each of 17 and 23 run `python3 -B unitary_curve_jets.py --primes 17 23 --depth 2`. The tests give no uniform threshold on the good primes and do not certify the geometric or comparison theorems.
+
 ## Height three and exterior cubes
 
 ~~~sh
@@ -280,6 +289,7 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0077 · Rational diagonals for tensor constructions on abelian schemes](../preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/README.md) — abelian_widths.py, ninths_covers.py
 - [M0078 · A rank-four family of rational diagonals of height three](../preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/README.md) — height_three.py
 - [M0079 · A surface for the exterior cube of a cyclic triple cover](../preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/README.md) — exterior_cube.py
+- [M0080 · Frobenius jumps and diagonals in unitary tensor systems](../preprints/frobenius-jumps-and-diagonals-in-unitary-tensor-systems-2026-12-31/README.md) — unitary_schur.py, unitary_curve_jets.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py

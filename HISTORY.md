@@ -2,6 +2,8 @@
 
 ## 31 December 2026
 
+- Added [M0080](CONTENTS.md#m0080) on inert-prime denominator jumps and cases of Christol’s conjecture in arbitrary tensor order, with M0079 as geometric input.
+
 - Added [M0078](CONTENTS.md#m0078) on a four-variable existence proof for the rank-four series from M0059 and a nonresonant family of height three.
 - Added [M0079](CONTENTS.md#m0079) on an explicit surface for an exterior cube and a four-variable diagonal result for a differential equation of order twenty.
 

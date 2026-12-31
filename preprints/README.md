@@ -148,6 +148,8 @@
 
 [M0079](../preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/README.md) · [A surface for the exterior cube of a cyclic triple cover](../preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/paper.pdf)
 
+[M0080](../preprints/frobenius-jumps-and-diagonals-in-unitary-tensor-systems-2026-12-31/README.md) · [Frobenius jumps and diagonals in unitary tensor systems](../preprints/frobenius-jumps-and-diagonals-in-unitary-tensor-systems-2026-12-31/paper.pdf)
+
 ## Chow motives
 
 [M0049](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)
