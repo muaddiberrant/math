@@ -42,7 +42,7 @@ def evidence(p, prefix):
 
 
 contents = ["# Research catalogue",
-            "[Archive](README.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md) · [Path index](MIGRATION.md)",
+            "[Archive](README.md) · [Title index](preprints/README.md) · [Prints](prints/README.md) · [Revision history](HISTORY.md) · [Path index](MIGRATION.md)",
             "Titles open the published PDF. Each permanent identifier links to a record with build instructions and edition history. Dates refer to first publication here and revisions stated in the source.",
             "Lean labels describe the [recorded checks](lean/README.md) for individual statements. Finite calculations cover only the indicated cases. The Agoh–Giuga conjecture remains open."]
 index = ["# Manuscripts", "[Full catalogue with abstracts](../CONTENTS.md) · [Earlier filenames](../MIGRATION.md)"]
@@ -83,6 +83,7 @@ for family, intro in families.items():
         contents.extend([f"### {pid}", f"**[{title}]({path}paper.pdf)**",
                          edition, p["abstract"] + " " + p["result"], p["note"],
                          f"[{pid} record and build]({record}) · [LaTeX]({path}build/main.tex) · Related {related}",
+                         f"**Print** · [Self-contained edition]({p['print']}README.md)" if p.get("print") else "",
                          evidence(p, "")])
         for key in back:
             if p[key]:
@@ -111,7 +112,9 @@ for family, intro in families.items():
         save(record, [f"# [{title}](paper.pdf)",
                       f"[{pid}](../../CONTENTS.md#{pid.lower()}) · {edition}",
                       f"**{family}** · {intro}", "## Abstract", p["abstract"],
-                      p["result"], p["note"], "## Verification", evidence(p, "../../"),
+                      p["result"], p["note"],
+                      f"A self-contained edition is available as a [print](../../{p['print']}README.md)." if p.get("print") else "",
+                      "## Verification", evidence(p, "../../"),
                       "## Related work", companions,
                       "## Manuscript files",
                       "[PDF](paper.pdf) · [LaTeX](build/main.tex) · [Attribution and citation](../../PUBLICATION.md)",

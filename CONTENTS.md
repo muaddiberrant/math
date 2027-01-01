@@ -1,6 +1,6 @@
 # Research catalogue
 
-[Archive](README.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md) · [Path index](MIGRATION.md)
+[Archive](README.md) · [Title index](preprints/README.md) · [Prints](prints/README.md) · [Revision history](HISTORY.md) · [Path index](MIGRATION.md)
 
 Titles open the published PDF. Each permanent identifier links to a record with build instructions and edition history. Dates refer to first publication here and revisions stated in the source.
 
@@ -856,6 +856,8 @@ The paper gives a rational function over $\mathbb Q$ whose full Taylor diagonal 
 Jordan previously established existence for the ninths. The program expands the explicit quotient. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.
 
 [M0081 record and build](preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/README.md) · [LaTeX](preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/build/main.tex) · Related [M0077](#m0077) · [M0078](#m0078) · [M0073](#m0073) · [M0075](#m0075)
+
+**Print** · [Self-contained edition](prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/README.md)
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [christol_ninths.py](checks/christol_ninths.py)

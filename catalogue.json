@@ -1778,7 +1778,8 @@
         "christol_ninths.py"
       ],
       "report": false,
-      "versions": []
+      "versions": [],
+      "print": "prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/"
     },
     "M0082": {
       "family": "Diagonals and monodromy",

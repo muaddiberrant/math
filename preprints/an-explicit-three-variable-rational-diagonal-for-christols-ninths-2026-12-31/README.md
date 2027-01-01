@@ -12,6 +12,8 @@ Theorem 1.1 gives the function by a trace of size six. A cubic map and a change 
 
 Jordan previously established existence for the ninths. The program expands the explicit quotient. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.
 
+A self-contained edition is available as a [print](../../prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/README.md).
+
 ## Verification
 
 - No associated Lean proof.

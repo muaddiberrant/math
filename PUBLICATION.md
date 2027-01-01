@@ -22,6 +22,10 @@ git diff --cached --check
 
 Before publication, check links, replay affected proofs and programs, review attribution and privacy, and verify the complete staged inventory. Keep build products and private review material outside the release.
 
+## Prints
+
+A print is a self-contained paper prepared from one or more manuscripts. Place it at `prints/<title-slug>-<YYYY-MM-DD>/` with `paper.pdf`, `build/main.tex`, a README and any program it needs. It must prove its results without citing other archive manuscripts as inputs. State the source identifiers, what changed in the mathematics, and the extent of review. Add it to the [index](prints/README.md), set the `print` field of each source record in [catalogue.json](catalogue.json), and record it in [HISTORY.md](HISTORY.md). A print receives no new M number. Cite its title, edition date and Git commit together with the source identifiers. The rules on credits, bylines, revisions and withdrawals apply unchanged.
+
 ## Revisions and withdrawals
 
 Record substantive changes and corrections in [HISTORY.md](HISTORY.md). Add the previous full commit hash to the record’s `versions` array before replacing a canonical PDF. Update the printed revision and explain changes in scope. Keep only manuscript directories and the title index in `preprints/`. Put earlier source formats in each manuscript’s `archive/` directory. Pin companion citations to a published Git commit. A typesetting rebuild alone does not create a mathematical revision.

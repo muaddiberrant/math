@@ -1,8 +1,14 @@
 # Number theory
 
-[Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
+[Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Prints](prints/README.md) · [Revision history](HISTORY.md)
 
 This archive collects 87 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga, Collatz and Christol conjectures remain open in this work.
+
+## Prints
+
+[Prints](prints/README.md) are self-contained papers prepared from these manuscripts for specialist review.
+
+- [An explicit rational diagonal for Christol’s series](prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/paper.pdf) gives an explicit three-variable rational function for ${}_3F_2(1/9,4/9,5/9;1/3,1;t)$ with a short telescoping proof. [Record and checks](prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/README.md)
 
 ## Reading paths
 
@@ -13,7 +19,7 @@ This archive collects 87 preprints and two computational reports on arithmetic, 
 | Height three across all ranks | [Short coset expansions](CONTENTS.md#m0086) · [Geometric input](CONTENTS.md#m0083) |
 | Moving lower parameters | [Three denominator-24 certificates](CONTENTS.md#m0085) |
 | All heights | [Torus deformations and diagonal dimension](CONTENTS.md#m0084) |
-| Explicit rational diagonals | [Christol’s ninths](CONTENTS.md#m0081) · [The rank-four formula](CONTENTS.md#m0082) |
+| Explicit rational diagonals | [Christol’s ninths](CONTENTS.md#m0081) ([print](prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/README.md)) · [The rank-four formula](CONTENTS.md#m0082) |
 | Hypergeometric deformations | [Two Kummer twists](CONTENTS.md#m0083) |
 | Frobenius and unitary tensors | [Unitary tensor diagonals](CONTENTS.md#m0080) |
 | Height three and exterior cubes | [Height-three family](CONTENTS.md#m0078) · [Exterior-cube surface](CONTENTS.md#m0079) |

@@ -43,6 +43,8 @@ python3 -B degree_seven.py --evaluate 2 -1 1 1/2
 
 [M0081](../CONTENTS.md#m0081) checks the first thirteen terms and a changed numerator. To write a fresh copy use `python3 -B christol_ninths.py --output ninths-copy.json`. The [coefficient table](../preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/christol.json) has integer rows [i,j,k,c] for the monomial with coefficient c and exponents i,j,k. The SHA-256 of the JSON is 8edd42ac6c41be3da442ee3c12968023a44a93b81b2d7097169b1b9c3a7983fe.
 
+The [print](../prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/README.md) prepared from M0081 has its own program, [verify.py](../prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/verify.py). It expands the polynomial identity used in that proof and can compare the trace with the coefficient table.
+
 [M0082](../CONTENTS.md#m0082) tests finite Taylor expansions on the local branches. The last command evaluates the rank-four trace at a particular rational point. These tests do not establish the all-index identities.
 
 ## Frobenius and unitary tensors
