@@ -1919,6 +1919,29 @@
       "checks": [],
       "report": false,
       "versions": []
+    },
+    "M0089": {
+      "family": "Diagonals and monodromy",
+      "directory": "rational-diagonals-and-the-periods-of-pointed-curves-at-a-split-degeneration-2027-01-01",
+      "title": "Rational diagonals and the periods of pointed curves at a split degeneration",
+      "published": "2027-01-01",
+      "edition": "1 January 2027",
+      "abstract": "We study D-finite series over a number field that are algebraic over fields of absolute and relative periods of curves, allowing punctures and moving algebraic endpoints. If the coefficients are integral at infinitely many finite places, the series is a rational diagonal under the geometric hypotheses below.",
+      "result": "The smooth projective curve must have full symplectic monodromy and admit a split semistable limit with rational normalization components after finite base change. We identify the subfield integral away from finitely many of the specified places. Its D-finite elements are polynomial in normalized integrals around nodes and their pairings with paths, with algebraic coefficients. For positive degree $d$ in the resulting graded algebra the least number of rational diagonal variables is $d+2$. Independent mixed coordinates remain algebraically independent over semisimple period fields. Examples include families with arbitrarily many independent paths in every positive genus and a pencil of plane quartics.",
+      "note": "The result requires a presentation over the specified period field. The general Christol conjecture remains open here. ChatGPT generated the mathematical arguments, manuscript and finite checks. Internal AI review only. No independent human peer review, formal verification or priority claim.",
+      "related": [
+        "M0077",
+        "M0044",
+        "M0047"
+      ],
+      "lean": [],
+      "checks": [
+        "quartic_pencil.py",
+        "curve_period_orders.py",
+        "nodal_character.py"
+      ],
+      "report": false,
+      "versions": []
     }
   }
 }

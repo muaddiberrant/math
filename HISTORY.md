@@ -1,5 +1,9 @@
 # Revision history
 
+## 1 January 2027
+
+- Added [M0089](CONTENTS.md#m0089) on rational diagonals in period fields of pointed curves at split semistable degenerations, with a quartic certificate and two finite tests.
+
 ## 31 December 2026
 
 - Added [M0086](CONTENTS.md#m0086) on a finite reduction across all ranks at height three, using M0083. The possible exceptions remain unresolved.

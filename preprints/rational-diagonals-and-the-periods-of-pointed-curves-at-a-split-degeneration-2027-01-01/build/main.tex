@@ -1,0 +1,854 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[hmargin=1.04in,vmargin=1.04in]{geometry}
+\usepackage[pdfauthor={},pdftitle={Rational diagonals and the periods of pointed curves at a split degeneration},hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\usepackage{mathrsfs}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Pui}{\mathscr P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\diag}{\operatorname{Diag}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\kb}{\overline{\Q}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\pv}{\mathrm{PV}}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\frsp}{\mathfrak{sp}}
+\title[Diagonals and periods of pointed curves]{Rational diagonals and the periods of pointed curves at a split degeneration}
+\date{1 January 2027}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review, formal verification or claim of priority.}
+\begin{document}
+\begin{abstract}
+Consider a smooth projective family of curves with full symplectic monodromy and a split semistable limit whose components have rational normalizations. We identify the arithmetic part of the field of periods of open fibres relative to algebraic sections. A D-finite Taylor series over a number field, algebraic over that period field and integral at infinitely many finite places, is a rational diagonal. We identify a graded algebra of normalized small periods containing the series after finite algebraic base change. For positive degree $d$ in this algebra the least number of variables in a rational diagonal is $d+2$. The proof lifts characters of a formal torus, calculates their residues on the special fibre, and separates logarithms from integral series. An orbit calculation removes rational denominators. The mixed generators are jointly algebraically independent over semisimple period fields. We give examples with independent paths in every genus and an explicit pencil of plane quartics.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{intro}
+
+A complete diagonal of a rational Taylor function in $m$ variables is the series
+\[
+           \diag R(t)=\sum_{n\ge0}
+                       [x_1^n\cdots x_m^n]R(x_1,\ldots,x_m)t^n,
+\]
+where $R$ is rational and regular at the origin. Christol's conjecture \cite{Christol} asks for such a representation for every globally bounded D-finite series over $\Q$. Here globally bounded means a positive radius of convergence and integrality of $a f(bt)$ for some positive integers $a,b$. A series is D-finite if it satisfies a nonzero linear differential equation with rational function coefficients.
+
+This paper treats a class specified by a geometric presentation. Its input can be an algebraic relation over a field of periods. The series need not itself be specified as the integral of a given form over a given cycle. The distinction matters even on curves. A primitive along a moving path can introduce denominators at every odd prime, while a determinant involving that primitive and a complete period can be a diagonal. For example, consider the elliptic integrals
+\[
+ \omega=\binom{1}{u}\frac{\dd u}{\sqrt{(1-u^2)(1-tu)}},
+ \qquad P=\frac1\pi\int_{-1}^1\omega,\qquad B=\int_0^t\omega .
+\]
+The coefficient of $t^p$ in $B_0$ has valuation $-1$ at every odd prime $p$. In the double binomial expansion of $B_0$, only the term of degree $p-1$ in $(1-u^2)^{-1/2}$ integrated against the constant term of $(1-tu)^{-1/2}$ supplies a factor $p$ in the denominator at this index. With $\Lambda=z^2 x(1+x)^2(1+y)^4/64$,
+\[
+                  \det(P,B)=\diag\frac{4(1-y)\Lambda}{(1-\Lambda)^2}.
+\]
+We will see why a pairing of this type gives the right coordinates in higher genus.
+
+Indeed put $h=(1-u^2)/\sqrt{(1-u^2)(1-tu)}$. Differentiating the column differential gives
+\[
+ \partial_t\omega=
+ \frac{1}{2t(1-t^2)}\begin{pmatrix}t^2&-t\\ t&t^2-2\end{pmatrix}\omega
+              -\frac{1}{t(1-t^2)}\binom{t}1\dd_u h.
+\]
+The exact differential integrates to zero on each interval. The moving endpoint contributes $(1,t)^{\TT}/(1-t^2)$. Thus $(t\det(P,B))'=2tP_0'$, where the entries here are numbered $0,1$. The normalized arcsine moments give $[t^{2j}]P_0=\binom{4j}{2j}\binom{2j}j/64^j$, with zero odd coefficients. The ratio $4j/(2j+1)$ for the determinant is implemented by $4j(1-y)$ in the coefficient extraction from $\Lambda^j$, proving the formula.
+
+\subsection{Geometric hypotheses}
+Fix the field $F$ of algebraic Puiseux germs at $t=0$ over $\kb(t)$ in a common Puiseux expansion field, with compatible choices of roots. It is algebraically closed. Write $F_\C$ for its analogue over $\C(t)$. The family is algebraic over $F$. Equivalently all finite data can be taken over a smooth base curve over a number field, finite over the parameter line on an open, with a chosen point over zero. We may replace the curve by a finite cover and use $t=s^m$ in a local coordinate at that point. Work on a sector for analytic germs and fix the branch of $\log t$.
+
+Assume the following conditions on a smooth projective geometrically connected curve $X/F$ of genus $g\ge1$.
+\begin{enumerate}
+\item At the given point, after a finite base change, it has a projective flat algebraic semistable model over the local base with connected reduced split nodal special fibre. Every component of the normalization of the special fibre is a projective line.
+\item On an algebraic good open the Zariski closure of the complex monodromy on $H_1$ is the full symplectic group $\Sp_{2g}$. This is unchanged by further finite connected covers, since the group is connected.
+\end{enumerate}
+By a split node we mean that the point and its two branches are defined over the coefficient field after a fixed finite extension. Different branches may lie on the same component. We allow any finite set $S$ of algebraic marked points, passing to one finite cover to make them sections.
+
+\subsection{The period field}
+Take a de Rham basis on $X$. Form the field over $F_\C$ generated by its periods over a basis of all absolute cycles. Include the relative periods on the pair $(X,S)$ in any algebraic de Rham basis, integrated on a basis of the relative homology. Denote this field by $\E_\C$. All integrations use the same continuation of the base parameter. For a formal Taylor target, read algebraic dependence in the common field of complex Puiseux series with the logarithm adjoined. The convergent expansions of the generators will follow from the proof. Equivalently, choose a distinguished point of $S$, and integrate second-kind representatives for the absolute basis, regular at the markings, along paths from that point to the other marked points. Include all absolute periods. Differences of representatives add algebraic endpoint values, and differences of paths add ordinary closed periods. The equivalence follows also from the relative period matrix in Section~\ref{paired}. When $S$ is empty only absolute periods are used.
+
+\begin{thm}\label{theorem}
+Let $k$ be a number field, $f\in k[[t]]$ D-finite and algebraic over $\E_\C$. Suppose there are infinitely many finite places of $k$ at each of which all coefficients of $f$ are integral. Then $f$ is a complete diagonal of a rational Taylor function over $k$.
+
+More precisely $f$ belongs to the algebra $F[A,D]$ defined below. With the grading there, if $f$ has degree $d>0$, the least possible number of rational diagonal variables is $d+2$, even allowing complex presentations. For degree zero the minimum is one for a rational function and two for a nonrational algebraic germ. The zero germ has a one-variable presentation.
+\end{thm}
+
+\subsection{Coordinates for the conclusion}
+Let $\kappa=2\pi\ii$. Choose small cycles $a_i$, $1\le i\le g$, around a basis of the necks of the degeneration and complementary cycles $b_i$ so that the intersection matrix of $(a,b)$ is
+\[
+                     \Omega=\begin{pmatrix}0&I_g\\-I_g&0\end{pmatrix}.
+\]
+These choices are described in Section~\ref{model}. Choose meromorphic differentials of the second kind $\omega=(\omega_1,\ldots,\omega_{2g})^{\TT}$ representing a basis of $H^1_{\dR}(X/F)$, with the first $g$ holomorphic. The columns and their pairings are
+\[
+          A_i=\kappa^{-1}\int_{a_i}\omega,\qquad
+          Q_i=\int_{b_i}\omega,\qquad
+          B_j=\int_{\gamma_j}\omega,\qquad D=A^{\TT}J B,
+\]
+where $\gamma_j$ are the paths just specified. The matrix $J$ is the algebraic alternating pairing in Section~\ref{paired}, normalized by
+\[
+             [A,Q]^{\TT}J[A,Q]=-2\Omega.
+\]
+The entries of $A$ and $D$ are normalized integrals about small circles, up to elementary algebraic operations. In particular no free analytic integration constants occur in these generators.
+
+After removing dependent path columns as in Section~\ref{group}, all polynomial relations over $F$ among $A,D$ are generated by
+\[
+                             A^{\TT}JA=0 .
+\]
+Each entry of $A$ and each retained entry of $D$ has degree one. Thus degree means the least total degree of a polynomial representative over $F$. The relations are homogeneous. Removing the redundant columns changes the generators only by affine-linear expressions over $F$. The variable count will also show that positive degree is intrinsic.
+
+\subsection{Relation to earlier work}
+Christol \cite[Sections 4.1--4.2, Corollary 30]{Christol15} explains how periods of minimum weight can yield diagonals. Harder and Kramer-Miller \cite{HK} relate diagonal dimension to monodromy and use the rational lift of Denef and Lipshitz \cite{DL}. Jordan \cite[Sections 6--7, in particular Propositions 7.1 and 7.3]{Jordan} passes from nodal cycles to diagonals for nonresonant hypergeometric series of height two. The question of determining the least number of variables from logarithms was raised by Hassani, Maillard and Zenine \cite{HMZ}. In this archive \cite{M44,M77} concern logarithms of rational diagonals and tensor constructions on abelian schemes. The arguments here use neither of those two preprints as a premise.
+
+Normalized abelian differentials and multiplicative periods at split degenerations are classical objects. See Ichikawa \cite[Theorems 4.5, 5.1 and 5.2]{Ich} for universal differential and multiplicative period constructions on Mumford curves. On relative monodromy of abelian logarithms see Andr\'e \cite{And,AndRecent} and Dolce and Tropeano \cite{DT}. Our use of formal tori gives a direct arithmetic normalization for the periods and the additional open paths in one chosen algebraic parameter. The elementary splitting argument below is related to the cohomological vanishing for groups of multiplicative type in \cite[Expos\'e IX]{SGA3}.
+
+Our aim is to classify the D-finite elements satisfying the arithmetic hypothesis in a field where a presentation may use arbitrary periods, quotients and algebraic extensions. Theorem~\ref{openmain} includes periods of open curves with relative endpoints and identifies the entire intersection with the field of series integral at the prescribed places, up to finitely many exceptions. The mixed coordinates in that theorem are jointly algebraically independent over semisimple period fields after redundant columns are removed, by Theorem~\ref{sep-pure}. Section~\ref{examples} supplies arbitrarily many such coordinates. Thus allowing arbitrary smooth projective tensor factors alone cannot account for these examples. The degree calculation also implies the alternative in Lam and Litt \cite[Conjecture 5.1.2]{LL} in the present class. A nonalgebraic output has a continuation with nonzero first difference under every sufficiently divisible local power, so a linear equation for it cannot have finite local monodromy there.
+
+\subsection{Outline of the argument}
+The proof has four steps.
+\begin{enumerate}
+\item Relative--punctured duality turns each mixed determinant into a small integral of a third-kind differential with an intersection correction. It gives algebraic constant-term expressions for $A,D$ using one contour per factor.
+\item Normalize a basis of holomorphic differentials by the $a$-periods. Their integrals on all remaining paths and cycles are combinations of constants, the parameter logarithm and logarithms of power series integral away from finitely many places. To prove this we lift the characters of the split torus in the special fibre of the Picard group. We then identify the lifted differentials by a residue calculation and continue their exponentials across the annuli of the degeneration.
+\item A coefficient lemma separates these logarithms from the field of series integral at the indicated places. Differential Galois theory removes algebraic extensions. The affine orbit of the surviving coordinates omits a locus of codimension at least two in a normal variety. This forces regularity of the D-finite functions in the remaining field.
+\item Continuing around the degeneration detects the top degree of any such polynomial. The resulting lower bound on the number of variables agrees with the one-contour construction.
+\end{enumerate}
+The argument does not require an arithmetic conjecture on periods. It leaves open the problem of finding a geometric representation for a general globally bounded series.
+
+\section{The model and its cycles}\label{model}
+
+\subsection{A common model}
+Fix a finite number field for all algebraic data, enlarging it and the covering curve finitely many times as needed. An algebraic Puiseux germ of nonnegative order belongs to the local ring at the selected point of a finite extension of the function field. Finite lists therefore descend to a common algebraic base. In a uniformizer $u$ there write $t=u^m b(u)$ with $b$ a unit, extract an $m$th root of that unit in an \'etale neighbourhood and take $s=u b(u)^{1/m}$. Thus $t=s^m$. In particular a finite list of algebraic expansions uses one finite coefficient field. Periods will also be computed after this change of parameter.
+
+After passage to a common base the marked points extend by properness. By \cite[Tag 0CBY]{Stacks}, at a node we have an algebraic \'etale local chart of the form
+\begin{equation}\label{node}
+                  xy=q_e(s)=s^{n_e}\epsilon_e(s),\qquad
+                    n_e\ge1,\quad\epsilon_e(0)\ne0 .
+\end{equation}
+One can ensure that all sections meet the smooth locus. Absorb the unit and blow up a point of thickness $n_e>1$. On the $s$-chart the equation is $XY=s^{n_e-2}$, and the two other charts have the base parameter equal to a product of two regular coordinates. Repeating gives a reduced nodal fibre with only rational components added. A section cannot pass through a node of thickness one since the orders of its two coordinates would both be positive. Further blowups of smooth collisions separate any finite list of distinct sections, decreasing their contact orders. We retain the notation \eqref{node} since later finite base changes can multiply thicknesses.
+
+\subsection{Cycles and orientations}
+Let $\Gamma$ be the connected dual graph. Orient its edges, assigning $x$ in \eqref{node} to the head branch and $y$ to the tail. Include loops for self-nodes. The normalization sequence for the structure sheaf on the special curve gives
+\[
+           g=|E(\Gamma)|-|V(\Gamma)|+1.
+\]
+Indeed on every projective line only constants contribute, so $H^1(\OO)$ is the cokernel of the vertex-to-edge difference map. The arithmetic genus is constant by flatness. Choose a spanning tree, and let $n_{i,e}$ be the coefficients of the fundamental cycles for the $g$ remaining edges $e_i$, oriented so $n_{i,e_j}=\delta_{ij}$. On the smooth fibre take $a_e$ to be the circle of positive $x$-orientation in the node annulus, with the $a_i$ those at $e_i$. At either end it is homologous, up to the orientation sign, to a boundary circle of the corresponding punctured sphere. Cutting the surface along all the necks gives these punctured spheres. The map from their boundary circles to absolute homology therefore imposes the vertex relations.
+
+For precision, complementary cycles projecting to the negatives of the fundamental graph cycles can be chosen by lifting an edge crossing to a transverse arc and joining successive crossings in each punctured sphere. A crossing from head to tail has intersection $+1$ with $a_e$ when the tangent to $a_e$ is ordered first. These lifts pair with the $a_i$ by the identity, so the latter are independent. The vertex relations have rank $|V|-1$ and hence account for all relations on the necks. In particular
+\[
+                 a_e=\sum_i n_{i,e}a_i .
+\]
+Adjust the complementary cycles by integral combinations of $a_i$ to kill their mutual intersections. This is possible by choosing the upper triangular part of their skew intersection matrix as the correction, with the sign cancelling it. Denote the result by $b_i$.
+
+Local monodromy about $s=0$ gives $n_e$ twists in the annulus \eqref{node}. This follows by tracking $x$ from a fixed outer point to $q_e(s)/y$ with the other end fixed in $y$. In the complementary cycles the resulting additive shift has matrix
+\begin{equation}\label{gram}
+                L_{ij}=\sum_e n_{i,e}n_{j,e}n_e .
+\end{equation}
+It is positive definite since the fundamental cycles are independent and every $n_e>0$. In particular the rank of the local logarithm is $g$. The normalized period columns transform by $Q\mapsto Q+\kappa A L$. For relative paths joining smooth sections the same crossing argument gives $B\mapsto B+\kappa A b$ for a fixed integral matrix $b$, since on the complements of the annuli the family with sections is topologically trivial over the disc. A further local power multiplies both shifts by that integer.
+
+\subsection{Relative differentials}
+Choose the first $g$ forms of $\omega$ as a basis of the relative dualizing forms over the local base. We will also use a finite set $P$ of auxiliary puncture sections, disjoint and smooth after the modifications above. Write $p=|P|$ temporarily and $l=\max(p-1,0)$. For $P\ne\varnothing$ use $p_0,\ldots,p_l$ for its points. Complete the holomorphic list to a basis of $\omega_{\CC}(P)$ on global sections by $l$ forms $\lambda_j$ having residues $+1,-1$ at $p_j,p_0$ and no others. Here $\omega_\CC$ is the relative dualizing sheaf. We use an empty list if $l=0$.
+
+We explain existence over the integral base used later. The relative dualizing sheaf is invertible for a nodal family and compatible with base change \cite{Stacks}. On the chart it has local generator $\dd x/x=-\dd y/y$. This follows from hypersurface adjunction or by extension from the smooth part of the normal hypersurface through codimension two. Its central sections are the meromorphic differentials on the normalization having at most simple poles at branch preimages and opposite residues on the two sides. Indeed the two local coefficients of the generator agree at the node precisely under this condition. Allow also simple poles at $P$ for the twisted sheaf. On a rational component, a list of residues occurs uniquely if its sum is zero.
+
+The residue choices consist of a graph flow with opposite values at a node and the specified puncture residues, balanced at every vertex. The edge values on the $g$ chords and the residues at $p_1,\ldots,p_l$ are free. The incidence equations on the tree then uniquely determine the other edges, with the total puncture residue zero. This also follows by adding an extra vertex and one edge from it to the component of each puncture, adjoining just the $p_0$ edge to the tree. It follows that the central dimensions are $g$ and $g+l$, respectively, as on the smooth generic curve by Riemann--Roch. Proper cohomology and base change give bases on the local algebraic base and allow the indicated residue choice. The residue prescription at the punctures is a split surjection after shrinking, by the central calculation. One may spread these finite data together with the family after inverting finitely many integers. The cohomology identities can also be seen from the two-open calculation in Section~\ref{formal}.
+
+The top $g$ rows of $A$ form a matrix $R$ with $R(0)$ invertible. The central entries are precisely the residues at the chord heads. Indeed the fixed circles $|x|=\rho$ lie in the analytic family after choosing $\rho$ small and then the parameter much smaller, and the dualizing forms on them have holomorphic coefficients across $s=0$. The augmented matrix for the first $g$ forms and the $\lambda_j$ on the chord circles and the puncture circles, normalized by $\kappa$, is
+\begin{equation}\label{aug}
+                  \mathcal R=\begin{pmatrix}R&0\\ C&I_l\end{pmatrix}.
+\end{equation}
+Its inverse therefore exists in the Taylor ring. The normalized forms will be the entries of
+$\mathcal R^{-1}(\omega_{\rm top},\lambda)^{\TT}$, where the notation means a vertical concatenation before multiplication.
+
+\section{Pairing the paths with the small cycles}\label{paired}
+
+Take $S=\{p_0,\ldots,p_l\}$ as the whole set of relative markings in this section. Omit the corresponding rows and paths when no such data are needed. Choose a point $q$ off $S$ after a finite extension. The absolute forms $\omega$ can be taken with poles confined to $q$. Indeed on $X-\{q\}$ regular differentials modulo exact regular differentials compute the de Rham group in degree one. Removing this one point preserves absolute first homology and the relative group with markings $S$. All the forms have zero residue at $q$. The relative rows can be represented by the same forms and the endpoint classes. With $U=[\kappa A,Q]$, the period matrix is
+\[
+              \Pi_1=\begin{pmatrix}U&B\\0&I_l\end{pmatrix}.
+\]
+Our sign convention evaluates an endpoint function $c$ on a path as $c(\mathrm{end})-c(\mathrm{start})$. Thus $(\dd f,-f|_S)$ is exact.
+
+Choose local meromorphic primitives $F_i$ at $q$ for the $\omega_i$ and put
+\[
+                  M_{ij}=\Res_q(F_i\omega_j),\qquad J=2 M^{-1}.
+\]
+The matrix $M$ is algebraic and skew by the residue of a total derivative. It has zero upper-left $g\times g$ block. Its invertibility follows from the cup calculation below on the proper curve. In particular $J$ has zero lower-right block and invertible off-diagonal blocks.
+
+Take simple-pole forms $\lambda_j$ at the marked points with residues as in the preceding section. Put $c_{ij}=\Res_q(F_i\lambda_j)$ and let $\eta_j=\lambda_j-\sum_i(M^{-1}c)_{ij}\omega_i$. Then $\Res_q(F_i\eta_j)=0$. These are valid representatives on the punctured curve up to the auxiliary second-kind pole at $q$. If desired subtract the differential of a rational function with the prescribed polar primitive at $q$ and other poles allowed at $S$, by Riemann--Roch. The closed periods do not change. In the basis of the lifted absolute cycles off the markings, followed by the small positive circles about $p_1,\ldots,p_l$, the period matrix for $X-S$ is
+\[
+                   \Pi_2=\begin{pmatrix}U&0\\ H&\kappa I_l\end{pmatrix},
+                   \qquad H_{jh}=\int_h\eta_j .
+\]
+
+\begin{prop}\label{dual}
+With intersection numbers given by the ordered tangents in the complex orientation, one has
+\begin{equation}\label{D}
+            [A,Q]^{\TT}J[A,Q]=-2\Omega,\qquad
+            D_{ij}=2\left(\kappa^{-1}\int_{a_i}\eta_j+
+                                           \gamma_j\cdot a_i\right).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For the cup pairing of relative and punctured classes, use compactly supported representatives on $X-S$ for the former. Subtract $\dd(\chi_q F_i)$ from $\omega_i$ near $q$, where the cutoff is one near the point, and do the same at every $p\in S$ using a regular primitive vanishing at $p$. This does not affect the relative periods. Use $\dd\chi_{p_j}$ for the extra relative rows. Integrate the relative representative wedged with the punctured form in that order. Off their poles the meromorphic forms have zero wedge product. By Stokes each subtracted derivative contributes $\kappa$ times the residue of the local primitive times the punctured form. The inner boundary has negative orientation. At $S$ the contribution is zero by the vanishing primitive value. At $q$ the result is $\kappa M$ on the absolute forms and zero on the adjusted ones. The endpoint rows have the opposite cutoff sign and give $-\kappa I_l$ on $\eta$. This also computes $\kappa M$ for the proper curve independently of the choice of $\eta$, so $M$ is invertible by Poincar\'e duality.
+
+Put $\mathcal M=\mathrm{diag}(M,-I_l)$ and let $\mathcal I$ be the intersection matrix with relative cycles first, punctured cycles second. We have
+\begin{equation}\label{cup}
+                   \Pi_1^{\TT}\mathcal M^{-\TT}\Pi_2=\kappa\mathcal I .
+\end{equation}
+For a sign check, the compactly supported dual of an oriented cycle along the $x$-direction in an oriented tube $(x,y)$ is $-\lambda(y)\dd y$ with transverse integral of $\lambda$ equal to one. It integrates on relative cycles to their intersection with that cycle and its wedge with a closed form integrates to the period of that form. Hence its relative coordinate column is $\Pi_1^{-\TT}$ times the intersection column. Pairing by $\kappa\mathcal M$ gives \eqref{cup}. Linearity handles sums of embedded cycles. The absolute block of $\mathcal I$ is $\Omega$, and the lower-right block is $-I_l$ since an entering path followed by a positive circle gives negative orientation.
+
+Use $M^{-\TT}=-M^{-1}$ in the absolute block to obtain the first identity of \eqref{D}. The entry for $(\gamma_j,a_i)$ in \eqref{cup} reads $\kappa B_j^{\TT}M^{-\TT}A_i-H_{j,a_i}=\kappa\gamma_j\cdot a_i$, giving the second. The intersection term changes with the lift of $a_i$ to the punctured curve and precisely compensates the corresponding change in the normalized period.
+\end{proof}
+
+In an algebraic frame the absolute and relative Gauss--Manin systems therefore give, writing a prime for $\partial_t$,
+\begin{equation}\label{systems}
+ A'=T A,\qquad Q'=T Q,\qquad B'=T B+E_0,\qquad
+                  J'+T^{\TT}J+JT=0
+\end{equation}
+for matrices $T,E_0$ over $F$. Indeed in the relative de Rham exact sequence the endpoint classes are constant and the absolute quotient uses the chosen connection. The last equation follows by differentiating \eqref{D} with an invertible period frame. The same systems apply after integration constants times columns of $A$ are subtracted.
+
+\section{Small periods give diagonals}\label{contour}
+
+We count one auxiliary contour variable per small integral. The precise statement will also be used for products of the generators.
+
+\begin{lem}\label{small}
+For a meromorphic algebraic relative differential $\eta$ over a common finite cover carrying all the data, and a fixed sufficiently small circle in a branch coordinate $x$ in \eqref{node}, its period divided by $\kappa$ is a Laurent series in the local parameter with algebraic coefficients. After a fixed shift it is a diagonal of an algebraic Taylor series in two variables. A sum of products of at most $d$ such expressions with algebraic Puiseux coefficients is, after a common ramification and shift, an algebraic Taylor diagonal in $d+1$ variables.
+\end{lem}
+\begin{proof}
+The period is the coefficient of $x^0$ in the coefficient of $\dd x/x$, taking the expansion in $s$ on the fixed small circle first. Absorb $\epsilon_e$ into $y$. Put $s=r x^2$, $y=r^{n_e}x^{2n_e-1}$. The pullback of that coefficient is a quotient of algebraic Taylor series in $r,x$. This follows by the \'etale local chart and the substitution, which maps the origin to the node. The relative differential is expressed before substitution, keeping $s$ fixed. The quotient is defined because the substitution is dominant on the local surface. Write the denominator as $r^a G(r,x)$ with $G(0,x)$ of finite order $b$ in $x$. After $r=u x^{b+1}$ the new denominator is a monomial times a unit. Multiplication by a large enough fixed power of $s=u x^{b+3}$ makes the resulting expression a Taylor series. This calculation agrees with Laurent expansion on a fixed circle for small $s$. Indeed the algebraic chart germs converge and the first nonzero parameter coefficient of the denominator has no zeros on a sufficiently small punctured $x$-disc. In particular the circle can be chosen to avoid every pole for all sufficiently small nonzero parameters.
+
+The coefficient of $s^n$ in the shifted period is the coefficient of $u^n x^{(b+3)n}$ in this Taylor series. Equivalently, the unshifted period is a constant term with parameter coefficients whose $x$-orders are bounded below by $-C(n+1)$ for nonnegative $n$ and with a fixed finite Laurent tail in $s$. To combine products choose $d$ independent contour variables $x_i$ and a common sufficiently large integer $L$. Use $s=u\prod_i x_i^L$ and clear a single Laurent shift in $s$ for all terms. Since the substitution only increases the available $x_i$-orders, we obtain an algebraic Taylor series. For unused variables the coefficient of $x_i^0$ in the original expression is the expression itself. The desired coefficient is at indices $(n,Ln,\ldots,Ln)$. Select powers divisible by $L$ by root-of-unity averaging in the $x_i$ and replace $x_i^L$ by $x_i$, preserving algebraicity. This proves the lemma.
+\end{proof}
+
+We spell out the conversion without losing the variable count. If the output is a Taylor series, remove the common Laurent shift by removing the initial coordinate slices separately in all variables and dividing out by the corresponding monomial. These operations preserve algebraicity by differentiation and specialization. Undo $t=s^m$ by selecting multiples of $m$ in every variable. An algebraic Taylor series in $b$ variables over a number field has the weighted rational lift of Denef--Lipshitz \cite[Theorem 6.2 and Remark 6.3]{DL}, with the coefficient at multi-index $\beta$ recorded at $(\beta,|\beta|)$. Keep powers divisible by $b$ in the last coordinate and replace its $b$th power by a single variable. The result is rational and regular at the origin, because invariants under scaling that variable by $b$th roots of unity are rational in the $b$th power, and a conjugate product clears the unit denominators. The complete diagonal is the required one. Finally take a finite Galois extension of $k$ supporting the presentation, and average all conjugates over $k$ when the coefficients of the output are in $k$. We have proved the upper bound $d+2$ for each output in $F[A,D]$ of total degree $d$.
+
+The same construction shows that the coefficients of the entries of $A,D$ and of $\mathcal R$ are integral outside a finite set in a fixed coefficient number field, after finite ramification. Indeed this is true for a rational Taylor function with denominator nonzero at the origin. Algebraic Laurent coefficients and fixed Laurent shifts have the same integrality. The matrix $\mathcal R(0)$ remains invertible at all sufficiently good places by its nonzero determinant.
+
+\section{Lifting the torus at the special fibre}\label{formal}
+
+The next sections prove the analytic and arithmetic input for the rest of the theorem.
+\begin{prop}\label{logprop}
+Include all the finitely many algebraic endpoints in the choice of the model and the bases in Section~\ref{model}. For any relative path joining such endpoints away from $P$, or any integral closed cycle on $X-P$, each integral of the forms normalized by \eqref{aug} can be written on the chosen sector as
+\begin{equation}\label{logform}
+            c+\nu\log t+\log V(s),\qquad
+     c\in\C,\quad \nu\in\Q,\quad V(0)=1 .
+\end{equation}
+Here $V$ is a convergent Taylor series over a number field integral at every place outside a fixed finite set. We may use a common parameter $t=s^m$ and coefficient field for any fixed finite list.
+\end{prop}
+
+The constants may depend on the paths, including the choices of branches. We will subtract these constants only in the normalized holomorphic coordinates of the period columns. No assertion of their algebraicity is needed.
+
+\subsection{Integral geometry and formal coordinates}
+Spread the algebraic model, charts, sections and frames over a localization of the ring of integers of a number field. This step only uses fixed finite data. The normalization and gluing sequence on the special fibre spreads after the same kind of localization. We invert the finitely many primes needed to keep distinct points of the normalization disjoint, and to preserve smoothness, the specified \'etale charts and the leading units of the smoothing parameters. At an unramified remaining place over $p$ use its complete valuation ring $O$ and the base $L=O[[s]]$. The arithmetic base chart maps to this parameter ring by formal \'etaleness at the chosen section. Denote the resulting projective curve by $\CC/L$.
+
+Put $\mathcal I=\OO_\CC(-P)$, interpreted as $\OO_\CC$ when $P$ is empty. We give the cohomology facts needed to construct a formal group. Take two affine opens covering $\CC$ by choosing two ample hyperplane sections disjoint on the closed fibre. Indeed, after choosing a projective embedding and a hyperplane on the central curve containing no component, take another avoiding its finite intersection with the curve. Make these choices in characteristic zero, spread and use properness over the local base to remove any common zero. Complements and their intersection are affine. The two-term \v Cech complex of $\mathcal I$ has flat terms over $L$ and computes cohomology after tensoring with any $L$-module. Its cokernel
+\[
+                         V=H^1(\CC,\mathcal I)
+\]
+is finite by properness, has rank $g+l$ and has closed fibre of that dimension. The latter facts follow from the normalization sequence and the exact sequence for the disjoint sections, or from the generic dimension and the central graph calculation. Right exactness gives base change for the cokernel. Nakayama gives a surjection from a free module of this rank, whose kernel is zero by torsion-freeness. The kernel of the \v Cech differential is $L$ when $P$ is empty, by the connected generic fibre and evaluation on a section, and is zero otherwise. The image of the differential is flat since the cokernel is free and the terms are flat. Hence these cohomology statements persist with arbitrary coefficients, and cohomology vanishes in higher degrees. Relative duality gives the dual basis module $H^0(\CC,\omega_{\CC/L}(P))$ with the same base change \cite{Stacks}.
+
+Use the formal group of line bundles near the trivial class on $\CC$, with a trivialization on $P$ when $P$ is nonempty. More explicitly, for an $L$-algebra $D_0$ with nilpotent ideal $I$ take the classes reducing to the trivial, correspondingly rigidified class modulo $I$. For a square-zero step with ideal $J_0$, the kernel is $V\otimes_L J_0$, and there is no lifting obstruction. In fact the exact sequence of units across the step has kernel $\mathcal I\otimes_L J_0$ additively when units are required to be one on $P$. Rigidified bundles are classified by first cohomology of these units, by local trivializations. The degree-zero units lift, since they are constants or just one by the cohomology computation, and the possible obstruction in degree two vanishes.
+
+Choose cocycles $f_1,\ldots,f_{g+l}$ in the two-open complex representing a basis of $V$. The transition unit $1+\sum u_i f_i$ for a tuple $u_i\in I$ supplies formal coordinates. Indeed the assertion is the basis isomorphism for a square-zero ideal. Induct through powers of $I$. On the last square-zero step a change of parameters by a tuple in the last power changes the transition class by the corresponding linear combination of the basis, since this power is killed by $I$. This proves bijectivity by induction. Applying the functor to truncated universal polynomial rings shows that tensor product of the line bundles defines a commutative formal group law in these coordinates.
+
+At $s=0$ the group is the split formal torus of dimension $g+l$. To check this over $O$, trivialize a bundle reducing to the identity on each normalization line. There is no infinitesimal ambiguity except constant changes of frame, by $H^1(\PP^1,\OO)=0$. The gluing at a node is a unit carrying the tail frame to a scalar times the head frame. Conversely any such identifications glue the bundles, by the equal-value local description of functions at the node. For a rigidification include an edge from a new vertex $*$ with fixed frame to the component of each puncture, recording the inverse image of $1$ by the rigidification. Trivialize the gluing on a spanning tree by changing component frames, rooted at $*$ when present. For the enlarged graph use the old tree and the first puncture edge. Products of the edge scalars with exponents given by the fundamental graph cycles give the coordinate characters of the algebraic graph torus. We use their restrictions to the formal torus. Other formal characters with $p$-adic exponents are immaterial. In the absence of $P$ the common constant change of frame acts trivially.
+
+\subsection{A splitting lemma}
+Here is the integrality point needed for the deformed group. It works at the fixed place with uniform control over all orders in $s$.
+\begin{lem}\label{split}
+A commutative formal group law over $O[[s]]$ with a specified isomorphism to a split formal torus at $s=0$ has a unique lift of this isomorphism to the split formal torus over $O[[s]]$.
+\end{lem}
+\begin{proof}
+Use notation $XY$ for the torus law in multiplicative coordinates near the identity. First split an additive normalized cocycle with integral power-series coefficients on the formal torus over $O$, satisfying
+\[
+        c(X,Y)+c(XY,Z)=c(Y,Z)+c(X,YZ).
+\]
+Modulo $p$, restrict to the finite group scheme $\mu_{p^n}^{\,g+l}$ in every variable. It is cut out by the $p^n$th powers of the identity parameters. The monomials in the multiplicative coordinates, with exponents reduced modulo $p^n$, are a basis of characters even though the ring is nonreduced. Projection onto the coefficient of the trivial character is translation invariant. Apply it in $Z$. If $a(X)$ is this average of $c(X,Z)$ we get
+\[
+                      c(X,Y)=a(X)+a(Y)-a(XY).
+\]
+There is no nonzero additive character on the finite group scheme, by comparison of monomials under comultiplication. Hence these normalized splittings are unique and compatible in $n$. Their limit is a splitting on the formal torus modulo $p$.
+
+Lift this splitting coefficientwise to $O$, subtract its coboundary and divide the resulting cocycle by $p$. Repetition gives an integral splitting by completeness. An additive character over $O$ vanishes by reducing and dividing repeatedly, so uniqueness persists.
+
+Now lift the multiplicative coordinates from $s=0$ by induction modulo $s^j$. For a prospective coordinate $T$ that is multiplicative modulo $s^j$ and sends the identity to one, write
+\[
+             T(F_s(X,Y))/(T(X)T(Y))\equiv 1+s^j c(X,Y)
+                                                     \pmod{s^{j+1}}
+\]
+for the group law $F_s$. Here all lower coordinates in $c$ are read on the central torus. Associativity gives the displayed cocycle equation. Correct the candidate coordinate by the factor $1+s^j a(X)$, which subtracts the displayed coboundary from the error. The coordinate at the identity stays one by normalization. Do this for every coordinate. Passing to the $s$-adic limit yields a homomorphism with invertible linear term, hence an isomorphism by formal inversion. A first discrepancy of two lifts would give an additive character on the central torus, proving uniqueness.
+\end{proof}
+
+\subsection{The differential of the Abel map}
+Apply Lemma~\ref{split} with the graph characters just described. On each component choose a smooth anchor section $o$ away from the punctures and nodes. On its formal neighbourhood map $z$ to the line bundle $\OO(z-o)$, using the canonical trivialization away from the two points for the rigidification. The pulled-back characters are integral units of value one at the anchor. We verify that the pullbacks of their logarithmic differentials are one common invertible $O[[s]]$-linear combination of the relative forms in \eqref{aug}, independently of the anchor.
+
+For a point $z$ of the relative smooth locus away from $P$ and a first-order displacement $z_\varepsilon$, the class of $\OO(z_\varepsilon-z)$ over the dual numbers lies in the tangent space $V\varepsilon$, compatibly with any base algebra. In local coordinates it is given by the principal part $\varepsilon\,\dot z/(u-z)$ in a transition function with constant term one. Tensor product of divisor bundles shows that differentiation of the formal Abel map translated back to the identity gives exactly this class. In the rigidified case the same derivative extends as a homomorphism
+\[
+                      T_{\CC^{\rm sm}/L}(-P)\longrightarrow
+                                V\otimes_L\OO_{\CC^{\rm sm}} .
+\]
+Indeed on the product with the smooth locus use the exact sequence for adding the diagonal to the pullback of $\OO(-P)$ from the curve factor. Its quotient on the diagonal is the normal line twisted by $-P$, and the connecting map to $H^1(\OO(-P))$ is the principal-part map above. This verifies regularity after multiplication by a local equation of $P$ and allows at most simple poles in the dual differential. The augmentation without punctures is the same calculation with $\OO$.
+
+On the generic curve the resulting differential therefore lies in $V\otimes H^0(\omega_\CC(P))$ over the fraction field. Its coefficients lie in $L$. For example choose finitely many smooth sections avoiding $P$ on which evaluation of the central basis has a square minor that is a unit. Such points exist on the normalization away from any finite set, since the forms are determined by restriction to those opens. Choose them in characteristic zero and spread. The entries of the tangent map at these sections are integral, so inversion of the minor gives the assertion. Equality of the resulting sections extends on the whole smooth locus by flatness. This proves the common-matrix assertion up to invertibility, which can be read on the central fibre.
+
+On a component take a rational coordinate $u$ with anchor zero and with all relevant branch preimages and punctures at distinct finite nonzero points $\alpha_b$. For the central Abel bundle of a moving point $z$ near zero, divide the canonical meromorphic section on that component by $(u-z)/u$ and use the unchanged section on all other components. At a head branch the factor in the gluing scalar is $1-z/\alpha_b$, and at a tail branch its inverse. A puncture edge contributes the head factor, as follows by applying the inverse rigidification to one. Thus the pullback of graph character $i$ is
+\begin{equation}\label{centralW}
+             W_{i,0}(z)=\prod_b (1-z/\alpha_b)^{h_{i,b}},
+\end{equation}
+where $h_{i,b}$ is the signed flow on the incident branch for the augmented fundamental cycle $i$, equal to the cycle coefficient at a head and its negative at a tail. At a self-node both factors occur. The logarithmic derivatives have precisely these residues. This is a basis of the central dualizing forms with the allowed puncture poles. The common coefficient matrix $M_v(s)$ over $L$ of the lifted logarithmic differentials is therefore invertible. Its subscript denotes the finite place. A priori the matrix at positive degrees in $s$ could vary with that place.
+
+\section{Determining the lift from its residues}\label{residues}
+
+\subsection{Rational component expansions}
+For each normalized component choose a smooth anchor section and lift a rational coordinate $z$ vanishing there to the local ring of the total family at that point. This is possible by reduction modulo the parameter. Subtract its value on the section so it remains zero there. On a cofinite smooth open of the component it is a relative \'etale coordinate by its reduction. Shrink further to remove the markings and take the anchor over $z=0$, lifting by \'etaleness. We can use a finite cover of this component open by standard \'etale charts. The formal inverse on the selected sheet exists uniquely through each power of $s$. In particular the relative forms of \eqref{aug}, in that coordinate, have coefficients in
+\[
+                         O[z,1/\Delta(z)][[s]]
+\]
+for one fixed $\Delta$ with $\Delta(0)$ a unit. To see this, use the section on the cofinite open in the special normalization and lift it through each nilpotent parameter thickening. The inverse exists on the whole chosen open by uniqueness and gluing. A finite presentation of this open and section spreads over the arithmetic localization. We include the omitted finite points in the zero set of $\Delta$. All these points can be split and made distinct modulo the remaining places by one extension and localization.
+
+The same inverse is analytic on a neighbourhood of any fixed compact subset of the chosen complex open for sufficiently small $s$. Apply the implicit function theorem on a finite cover of the compact and shrink using the chosen central section. On overlaps the nearby branches coincide, since the Taylor series in $s$ agree by formal uniqueness. On a punctured disc of a branch preimage the coordinate need not take the same limiting value as on the other branch of a self-node. All inversions are made away from the node itself.
+
+\begin{lem}\label{identify}
+The coefficient matrix of the logarithmic differentials on the component opens is $M_v(s)=\mathcal R(s)^{-1}$ at every sufficiently good place.
+\end{lem}
+\begin{proof}
+Use one row of the pullback and one anchor, and let $W(s,z)\in O[[s,z]]$ denote the corresponding integral character near the anchor. The differential $\dd_z\log W$ is a series in $s$ of rational differentials in $z$, with coefficients now over the local field by $M_v$. Fix $N>0$. The Taylor coefficients at $z=0$ of
+\[
+                   [s^N]\log(W/W_{0})
+\]
+are bounded in the local absolute value. Indeed the logarithm at this parameter degree involves only the denominators $1,\ldots,N$ and integral series. Thus a primitive at $z=0$ of the rational differential $[s^N]\dd_z\log W$ has bounded coefficients in $z$.
+
+Write a primitive by partial fractions as the sum of a rational function and $\sum_j c_j\log(1-z/\alpha_j)$ at distinct finite nonzero poles. The rational part has bounded Taylor coefficients at zero since all these poles are units, with any finite pole orders allowed at the fixed parameter degree. The coefficients $c_j$ must vanish. Otherwise scale them together to be integral with one unit. For any $a\ge1$, the matrix
+\[
+                         \left(\alpha_j^{-p^a n}\right)_{n,j},
+                   \qquad 1\le n\le\#\{j\},
+\]
+has determinant a unit by the Vandermonde formula since the reduced poles remain distinct under Frobenius. Thus the logarithmic sum has a coefficient of index $p^a n$ of absolute value at least $p^a$, a contradiction. This also excludes a nonzero residue at infinity by the residue theorem. No uniform bound in $N$ was required.
+
+Consequently the higher parameter coefficients of these rational differentials have zero residues on each component. A small fixed circle around a preimage of a node may be taken in a smooth coordinate open, and is homologous to the indicated circle of the annulus on the nearby fibre, up to the branch orientation. The same holds around a puncture. For the original algebraic basis, taking the residue of each parameter coefficient therefore gives the corresponding normalized circle integral coefficientwise. This follows on the complex side from uniform convergence on the fixed circle, and is a coefficient identity in the number field. Multiplication by $M_v$ uses only finite sums in each parameter degree. Using \eqref{centralW} in degree zero and the higher vanishing just proved gives
+\[
+                            M_v\mathcal R=I .
+\]
+This proves the claim with the actual marking and the prescribed signs.
+\end{proof}
+
+We can now return to the number field. In one row of the normalized differential the central form is $\dd\log W_0$ by \eqref{centralW}. Each higher coefficient in $s$ has a rational primitive vanishing at $z=0$ by the residue calculation. Thus the anchored exponential has the form
+\[
+                  W=W_0\exp H,\qquad
+                  H\in s\,k'[z,1/\Delta(z)][[s]],\qquad H(s,0)=0
+\]
+over a fixed number field $k'$. Its formal Taylor series at zero agrees with the lifted integral character by uniqueness from its differential and value. Hence both $W,W^{-1}$ belong to $O[z,1/\Delta(z)][[s]]$ at every sufficiently good place. In fact at each fixed parameter degree clear a sufficient power of $\Delta$ in the rational coefficient. The resulting polynomial has integral Taylor series at zero, so is integral. No further exceptional places depend on the power.
+
+Analytically $W$ converges on compact subsets of the component open for sufficiently small $s$. The normalized differential minus its central differential has zero periods on the component open in the following sense. On any compact sphere with small discs about the excluded points removed, the loops around those discs generate first homology. At each such loop the parameter coefficients have zero integral by the residue calculation, and the series converges uniformly there. The difference therefore has a single-valued analytic primitive on that region, vanishing at the anchor, with the computed Taylor coefficients. Exponentiating gives $W$. At a smooth endpoint in the open, substitute its algebraic coordinate. The result is a convergent power series, integral up to the fixed exceptions and with nonzero algebraic leading constant. Its logarithm has the form \eqref{logform}.
+
+If the chosen coordinate open omits a required smooth point, use another lifted coordinate near that point. The component is rational, so one can choose the central coordinate regular and \'etale there. Lift it in the local ring of the smooth total family at the point and shrink to an open containing that point and an anchor. Apply the preceding argument to this chart. The two anchor conventions differ by the values at a common algebraic smooth section in the intersection. The ratio contributes exactly the same kind of normalized unit and a constant. This uses only finitely many auxiliary charts for the given data.
+
+\section{Crossing an annulus}\label{glue}
+
+Fix an oriented edge $e$. On its chart write $xy=q(s)$, $q(0)=0$, and choose one normalized differential
+\[
+                       \xi=G(s,x,y)\frac{\dd x}{x}
+                           =-G(s,x,y)\frac{\dd y}{y}
+\]
+at fixed $s$. The punctures are away from the node. The coefficient is an analytic germ, represented by a convergent series in the three variables, integral in formal coordinates outside a fixed finite set of places. This follows by using the relative dualizing frame, the \'etale chart and \eqref{aug}. The normalization matrix entries are convergent at the origin and integral away from the fixed exceptions. The following argument does not need a symmetry interchanging the branches.
+
+\subsection{Outer expansions}
+Let $W_x$ be the exponential just constructed on the head component, expressed on a fixed outer annulus in $x$ with $y=q/x$. Likewise write $W_y$ for the tail chart. We need
+\[
+ W_x\in O((x))[[s]]^\times,\qquad W_y\in O((y))[[s]]^\times
+\]
+with the Laurent series at each $s$-degree agreeing with the analytic expansion on a common sufficiently small punctured disc in the indicated variable. In particular this assertion does not mean that one can substitute $y=q/x$ into an arbitrary two-sided formal series.
+
+Here is a verification for the head. Write the chosen lifted rational coordinate locally as a quotient $U/V$ of regular germs in the node chart. On substituting $y=q/x$, each $s$-coefficient of a regular germ is in $O((x))$ and converges on a common small punctured disc. Indeed only finitely many powers of $y$ occur at that degree. The substituted denominator is nonzero, since otherwise it would vanish on an analytic open set of the nearby surface. At the generic point of the head component the coordinate is regular and reduces to a nonconstant coordinate $z_0$ on the normalization. If the substituted denominator starts in degree $j$ in $s$, the numerator has no earlier terms, and the quotient of the degree-$j$ terms is $z_0(x)$. This follows on the annular overlap with the smooth chart and hence as Laurent expansions. The first denominator coefficient is a unit of $O((x))$ at all good places after excluding those of its leading Laurent coefficient. Dividing after the common $s^j$ gives a series integral in $O((x))[[s]]$ with constant term $z_0(x)=\alpha+\lambda x+O(x^2)$, $\lambda\ne0$. Thus $\Delta(z)$ too is invertible there, after finitely many fixed exclusions. The denominators of these divisions have first coefficients with no zeros on a sufficiently small punctured disc. The same disc works at every parameter degree since the recursion only increases powers of the fixed denominators. This proves the assertion by the rational description of $W$ in the preceding section. The two sides are treated separately even at a self-node.
+
+\subsection{Integral factors}
+Let $h$ be the signed residue on the head at $s=0$. In particular $h\in\Z$, and $W_x(0,x)$ is $x^h$ times a power-series unit. There is a unique factorization
+\begin{equation}\label{bh}
+          W_x=x^h C_x(s) U_x(s,x) V_x(s,x^{-1}),
+\end{equation}
+where $C_x$ is a unit of $O[[s]]$, $U_x\in1+x O[[s,x]]$ and $V_x\in1+s x^{-1}O[x^{-1}][[s]]$. At $s=0$ extract the scalar and positive unit. At degree $j\ge1$ divide by the products already obtained. The $s^j$ discrepancy of the ratio is one Laurent series. Its constant, strictly positive and strictly negative parts prescribe multiplicative corrections to the three factors. This gives existence and uniqueness integrally. The tail factorization uses $y^{-h}$ and factors $C_y,U_y,V_y$. These procedures are algebraic in the number-field coefficients and define the same series at all good places.
+
+Expand the analytic function $G(s,x,q/x)$ on a fixed outer annulus. Its positive part has the form $\sum_{n>0}a_n(s)x^n$. Its negative part has the form $\sum_{n>0}b_n(s)(q/x)^n$, with $b_n$ obtained from the positive part in $y$ on the other side. To see this, group $x^i y^j$ by $i-j$ and replace $xy$ by $q$. The constant Laurent coefficient is $h$, since the relevant neck period is the graph combination of the normalized periods, including the puncture circles. Alternatively take the logarithmic derivative of \eqref{bh} in $x$. It has constant term $h$.
+
+Taking strictly positive parts of the same derivative on the two sides gives
+\[
+ \log U_x=\sum_{n>0}a_n(s)x^n/n,\qquad
+ \log U_y=-\sum_{n>0}b_n(s)y^n/n .
+\]
+By the negative parts, $V_x=U_y(s,q/x)$ and $V_y=U_x(s,q/y)$. These substitutions are valid $s$-adically because $q$ has positive order. Thus the continuation formulas are
+\begin{equation}\label{ann}
+        W_x=x^h C_x U_x U_y,\qquad
+        W_y=y^{-h} C_y U_y U_x,\qquad
+        W_x/W_y=q^h C_x/C_y .
+\end{equation}
+In particular the factor relating the two anchors is a monomial times a unit integral away from finitely many primes. The sign in $\xi=-G\,\dd y/y$ explains why both positive factors occur with the same exponent.
+
+\subsection{Analytic agreement}
+On fixed small circles in $x$ and $y$, respectively, the analytic coefficient $G$ is uniformly bounded for small $s$. Cauchy estimates on these circles give $|a_n(s)|,|b_n(s)|\le C\rho^{-n}$ for some fixed $\rho>0$. The displayed logarithms therefore converge on smaller bidiscs. Their exponentials are nonvanishing and have the computed formal Taylor coefficients. On a fixed annulus $0<\rho_2<|x|<\rho_3<\rho$, shrink $s$ so $|q/x|<\rho$. The expression
+\[
+              W_x(s,x)x^{-h}U_x(s,x)^{-1} U_y(s,q/x)^{-1}
+\]
+is analytic there including at $s=0$. Its Taylor coefficients in $s$ are independent of $x$, by the coefficientwise Laurent calculation with convergent series. Evaluation at one such $x$ gives convergence of $C_x$. The same holds for $C_y$. Formula \eqref{ann} now gives the genuine analytic continuation on $|x|,|y|<\rho$ after shrinking, since it matches on the overlaps and has the required logarithmic differential.
+
+A segment entering this annulus on the head and exiting on the tail changes the anchored primitives by $\log(q^h C_x/C_y)$ modulo a constant. In the other direction use its negative. Since $q=s^{n_e}\epsilon_e(s)$ this has precisely the form \eqref{logform}, after removing the leading scalar of the unit. We may join the finitely many relevant smooth sections and chart anchors by paths within the components and by these crossings along the graph. For each smooth component, a sphere with finitely many discs or points removed, a single-valued exponential suffices on the fixed compact portions used in the paths, and differing logarithm branches add only constants. Such paths, together with the neck circles, graph cycles and puncture circles, generate the required relative homology. Indeed the closed cycles $a,b$ above form a basis on the compact fibre, and deleting the punctures adds their circles modulo one sum. Thus the same assertion holds on arbitrary continued paths with these endpoints. Passing to finitely many further coverings to realize the paths and sections just changes the rational coefficients of $\log t$. This proves Proposition~\ref{logprop}. \hfill$\square$
+
+\section{Logarithms and the arithmetic frame}\label{arithmetic}
+
+Let $\Pui=\bigcup_{k',m} k'((t^{1/m}))$ where $k'$ runs through number fields in $\kb$. It contains $F$. Let $\ell=\log t$ viewed as a formal symbol with $\partial_t\ell=1/t$. It is transcendental over $\Pui$, since otherwise normalized trace of a primitive would give a Puiseux primitive of $1/t$, impossible by its residue. On the convergent data, identities in this symbol agree with analytic ones. Clear denominators and wind a common ramification order around zero. This preserves the Puiseux coefficients while translating the symbol by infinitely many distinct constants. The only constants of $\Pui(\ell)$ are $\kb$. Indeed in a Laurent expansion at $\ell=\infty$ the highest coefficient of a constant is a constant of $\Pui$. If its exponent were nonzero, the next coefficient would be a primitive of a nonzero multiple of $1/t$. If the exponent is zero, subtract that scalar and apply the same argument.
+
+Fix the infinite set $\Sigma$ of places of $k$ in Theorem~\ref{theorem}. Write $\B$ for those elements of $\Pui$ whose coefficients are integral at all places above all but finitely many members of $\Sigma$, in a fixed number field supporting the expansion and containing $k$. This is independent of enlarging the number field or changing the common ramification order. The set $\B$ is a differential field. Inversion requires deleting at most the further primes of the leading nonzero coefficient, and differentiation costs at most primes dividing the ramification index. We have $F\subset\B$ by Eisenstein's theorem.
+
+\begin{lem}\label{strip}
+Let $z_i$ be finitely many logarithms of convergent Taylor units of constant term one over a common number field in one Puiseux parameter, integral away from finitely many places. Take their logarithms with zero constant term. Every constant linear combination of the $z_i$ belonging to $\B$ is zero. A $\kb$-basis of their span is algebraically independent over $\B$, also after adjoining $\ell$ to that basis.
+\end{lem}
+\begin{proof}
+At a good place of residue cardinality $p^a$ choose the common parameter $s$ and factor any such unit $U=\prod_{m\ge1}(1-b_m s^m)$ successively by coefficient order, with integral $b_m$. Then
+\[
+       c_n=[s^n]s\partial_s\log U=-\sum_{m\mid n}m b_m^{n/m},
+             \qquad c_{pn}\equiv c_n^p,\qquad
+                          c_{p^a n}\equiv c_n
+\]
+in the residue field. The last congruence is linear under combinations with integral constants. For a combination of logarithms in $\B$, its Euler derivative has zero coefficient modulo the place at index $p^a n$. Thus every fixed positive coefficient vanishes at infinitely many places and must be zero. This proves the first assertion.
+
+For the second assertion take a constant-linearly independent list and note that its derivatives belong to $\B$. If it satisfies a nonzero polynomial relation over $\B$, choose a monic one with smallest leading monomial for graded lexicographic order. Differentiate, using $X_i'=z_i'$ on the polynomial variables. The result is still a relation and has smaller leading monomial unless it vanishes as a polynomial. Hence the original top homogeneous part has constant coefficients. One degree below the top, equating coefficients gives a nontrivial constant linear combination of the $z_i'$ equal to the derivative of a coefficient up to sign, using a nonzero monomial coefficient of the gradient of the top part. This puts a nontrivial combination of the $z_i$ in $\B$, a contradiction. Finally $\ell$ is transcendental over the full Puiseux field.
+\end{proof}
+
+\subsection{Reconstruction}
+Put $\K=F(A,D)\subset\B$. For now use the proper curve with its relative markings. Apply Proposition~\ref{logprop} without punctures to $Q,B$. Subtract constant combinations of $A$ from their columns to obtain $Q^\circ,B^\circ$ for which
+\[
+          Z=R^{-1}Q^\circ_{\rm top},\qquad W=R^{-1}B^\circ_{\rm top}
+\]
+have entries in the $\kb$-span of $\ell$ and logarithms as in Lemma~\ref{strip}, each with zero coefficient of $t^0\ell^0$. The constants subtracted can be complex, and the pairings with $A$ are unchanged. Let $V$ denote the last $g$ columns of $A^{\TT}J$. This is the product of $R^{\TT}$ with the upper-right block of $J$, so is invertible. Thus
+\begin{equation}\label{recon}
+     Q^\circ=A Z+\binom{0}{-2 V^{-1}},\qquad
+     B^\circ=A W+\binom{0}{V^{-1}D}.
+\end{equation}
+These equations follow by comparing the top blocks and the pairings with $A$. In particular every corrected entry is arithmetic, meaning that it belongs to $\Pui[\ell]$. The matrix $(Q^\circ)^{\TT}JQ^\circ=2(Z-Z^{\TT})$ is constant by \eqref{systems}, so is zero by the normalization of $Z$. For $Y=[A,Q^\circ]$ we have
+\[
+                      Y^{\TT}JY=-2\Omega,\qquad Y'=T Y.
+\]
+The corrected field $\E=F(Y,B^\circ)$ therefore equals $\K(Z,W)$. A constant basis of the entries of $Z,W$ is algebraically independent over $\B$ by Lemma~\ref{strip}, using a linear change of variables in a basis extended by $\ell$. It follows that
+\begin{equation}\label{intersect}
+                      \E\cap\B=\K .
+\end{equation}
+In fact $\E$ is purely transcendental over $\K$ in these variables and is linearly disjoint from $\B$ over $\K$.
+
+\subsection{Algebraic dependence with arbitrary complex constants}
+The original analytic solution field $\E_\C$ is the compositum of $F_\C$ and the corrected field $\E$. Suppose the arithmetic $f$ of the theorem is algebraic over this field. The field $\E_\C$ is algebraic over $\C(t)(Y,B^\circ)$ since $F_\C$ is algebraic over $\C(t)$. Hence $f$ is algebraic over $\C(t)(Y,B^\circ)$. Clearing denominators gives a polynomial relation with complex constants and finite support. Read this as a homogeneous system on the scalar coefficients with entries in $\kb$, comparing Puiseux coefficients and powers of $\ell$. It is enough to use finitely many equations, since the space of unknowns is finite dimensional. Require additionally that one specified Puiseux-log coefficient of one evaluated coefficient of the polynomial in the target variable remain nonzero. This is possible by choosing it from the original nonzero equation. Linear algebra now gives the same kind of relation over $\kb$, with the nonzero condition. Thus $f$ is algebraic over $\E$. This argument also descends a D-finite equation over $\C(t)$ for a series over $k$ to one over $k(t)$.
+
+By \eqref{intersect} and the algebraic independence used in its proof, $f\in\B$ must be algebraic over $\K$. Explicitly, clear denominators in its relation and equate monomials of the independent variables. At least one of the resulting equations in $f$ has nonzero coefficients over $\K$. This part did not need D-finiteness. We will use that hypothesis to rule out the algebraic extension and the denominators of a rational expression.
+
+\section{The relative solution group}\label{group}
+
+We use Picard--Vessiot theory over the algebraically closed field $F$ with algebraically closed constants $\kb$ \cite[Chapter 1]{PV}. The relevant systems are obtained by adjoining a constant coordinate to \eqref{systems}, so the field $\E$ is Picard--Vessiot. More explicitly the block matrix
+\[
+                        \begin{pmatrix}Y&B^\circ\\0&I_l\end{pmatrix}
+\]
+is a fundamental matrix and we verified that its field has no new constants. The action on the absolute matrix is by right multiplication by a symplectic matrix.
+
+We justify that the absolute differential group over these constants is the full symplectic group. For any polynomial relation on $Y$ over $F$ take a connected cover carrying all its coefficients. The subgroup of analytic continuations fixing them still acts with Zariski dense image in $\Sp_{2g}(\C)$. Here $Y$ differs from the ordinary symplectic period basis by an invertible constant change taking the intersection form to a scalar multiple of itself, by \eqref{D} and the computation for $Z$. Hence density holds in this basis. The polynomial relation holds after all right multiplications by the complex symplectic group, by continuation and density. In particular right multiplication by any element over $\kb$ preserves every algebraic relation over $F$, and gives a differential automorphism using its inverse for the reverse inclusion. This proves the claim without requiring a single cover for infinitely many coefficient relations.
+
+\subsection{Discarding redundant paths}
+Retain a maximal sublist of the columns of $B^\circ$ independent over $\kb$ modulo $F^{2g}+Y\kb^{2g}$. Write $r$ for its length, and use $B^\circ,D$ for the shortened lists. Every discarded column is a constant linear combination of the retained columns plus an algebraic vector and a constant linear combination of absolute solutions. Pairing with $A$ expresses its $D$-column as a constant linear combination of the retained $D$-columns, a linear form in $A$ over $F$, and a constant vector, by \eqref{D}. Neither $\E$ nor $\K$ nor the filtered algebra $F[A,D]$ changes.
+
+\begin{prop}\label{fullgroup}
+In the retained coordinates the differential Galois group of $\E/F$ is
+\[
+        G=\Sp_{2g}\ltimes\operatorname{Mat}_{2g\times r},
+       \quad (Y,B^\circ)\longmapsto(Yh,B^\circ+Yc)
+                         \quad ((h,c)\in G).
+\]
+\end{prop}
+\begin{proof}
+The equations give containment, and the projection onto $\Sp_{2g}$ is surjective by Picard--Vessiot theory. Its kernel $U$ is a vector subgroup of the matrix space since the integer multiples of a point are Zariski dense in its line. It is stable under the standard symplectic action on each column. The standard representation is absolutely irreducible. By complete reducibility and Schur's lemma \cite{Milne} an invariant subspace of this direct sum is the tensor of the standard representation with a subspace of the row space $\kb^r$. In particular if $U$ is proper then $cv=0$ on the kernel for some nonzero $v\in\kb^r$.
+
+Choose a lift $(-I,c_*)$ of the central negative identity. Comparing its two products with $(h,c)$ gives
+\[
+                          2cv+(h-I)c_*v=0 ,
+\]
+since the difference of translations over the same homogeneous block lies in $U$. Thus $B^\circ v+Yc_*v/2$ is fixed, and belongs to $F^{2g}$. This contradicts the choice of the list. Hence $U$ is the whole vector subgroup, proving the proposition.
+\end{proof}
+
+\begin{lem}\label{extension}
+A D-finite $f$ in $\Pui(\ell)$, algebraic over $\E$, already belongs to $\E$.
+\end{lem}
+\begin{proof}
+The extension $\E(f)$ is a differential field by separability, with no new constants. Over it take a Picard--Vessiot field for a linear equation over $F$ for $f$. The resulting field $L$ is Picard--Vessiot over $F$ as well, because $f$ is a constant linear combination of the new fundamental solutions. Its group is connected since the differential base is algebraically closed. Restriction gives a surjection of this connected algebraic group onto $G$. Its kernel is connected. Indeed, quotient by the identity component of the kernel to obtain a finite isogeny onto $G$. After extending constants to $\C$ this is a connected finite \'etale cover of the product of the symplectic group and an affine space, hence trivial. The complex symplectic group is simply connected by its deformation retraction onto the compact symplectic group and the fibrations of the latter with successive sphere quotients $S^{4j-1}$. Thus the original kernel acts trivially on the finite orbit of $f$ over $\E$, proving the lemma by the fixed-field theorem.
+\end{proof}
+
+\section{From the field to a graded algebra}\label{variety}
+
+\begin{lem}\label{normality}
+Over an algebraically closed field of characteristic zero let $J$ be a nondegenerate alternating form on a $2g$-space. The affine scheme
+\[
+                 \mathcal V_J=\{X\in\operatorname{Mat}_{2g\times g}:
+                                           X^{\TT}JX=0\}
+\]
+is a normal integral complete intersection. The complement of the full-rank locus has codimension two.
+\end{lem}
+\begin{proof}
+The full-rank locus is homogeneous under the connected symplectic group by completion to a symplectic basis, hence irreducible. Every lower-rank matrix is in its closure: extend the image to a Lagrangian subspace and approximate a map into that subspace by isomorphisms. For rank $a$ the dimension is
+\[
+                   a(2g-a)-\binom a2+ag .
+\]
+Indeed the space of independent ordered isotropic $a$-tuples has dimension $2ga-\binom a2$, by imposing the independent pairings with the preceding vectors at each step. Passing to the span subtracts $a^2$, and a surjection onto that span adds $ag$. The dimension increases up to $a=g$, with difference two between $g-1$ and $g$. Thus the defining $\binom g2$ equations have the expected codimension. They form a complete intersection in the polynomial ring. The full-rank locus is smooth since $X^{\TT}J\,\delta X$ can be prescribed arbitrarily there, and its skew part is the differential of the equations. The complete intersection has no embedded components and is generically reduced, hence is integral. It is regular in codimension one and Cohen--Macaulay, so is normal by Serre's criterion \cite{Stacks}.
+\end{proof}
+
+\begin{prop}\label{polynomial}
+The algebra of the retained $A,D$ over $F$ is the coordinate ring of
+$\mathcal V_J\times\A^{g r}$, with the second coordinate an arbitrary $g\times r$ matrix. Every D-finite element of $\K$ lies in this algebra.
+\end{prop}
+\begin{proof}
+Let $R_{\pv}$ be the Picard--Vessiot ring of $\E$, and $E$ the $2g\times g$ inclusion of the first $g$ coordinates. By the torsor identity
+\[
+                     \E\otimes_F R_{\pv}=\E[G],
+\]
+and $1\otimes A,1\otimes D$ are the functions
+\begin{equation}\label{map}
+      X=Y h E,\qquad Z=X^{\TT}J(B^\circ+Yc),\qquad (h,c)\in G.
+\end{equation}
+The map onto the full-rank open of the asserted variety is surjective and has local regular sections after extension to $\E$. To see this, given $X$ choose a matrix $V$ with $X^{\TT}JV=-2I$ by an invertible minor. Make $V^{\TT}JV$ zero by replacing $V$ with $V-X(V^{\TT}JV)/4$. Then $h=Y^{-1}[X,V]$ is symplectic. A desired $Z$ can be obtained by solving $X^{\TT}J b=Z$ using the same minor and setting $c=Y^{-1}(b-B^\circ)$. These operations are regular on minor charts. By density and Lemma~\ref{normality} this proves the assertion on relations.
+
+If $a\in\E$ is D-finite over $F$, then $a\in R_{\pv}$. In fact the torsor identity embeds $\E\otimes_F\E$ in $\E(G)$ by localization, since $G$ is geometrically integral. The right translates by $G(\kb)$ of the rational function corresponding to $1\otimes a$ span a finite-dimensional space. The conjugates of $a$ solve one fixed scalar equation over $F$, so span a finite-dimensional space over the constants. Take a basis of translates. All poles of all translates lie in the union of their finitely many polar divisors, after extending scalars to an algebraic closure of $\E$. This union is stable under right translation by the constant points, which are Zariski dense. No such proper closed union can be nonempty since the orbit of any point under right translation by constant points is dense. Thus $1\otimes a$ is regular by smoothness of $G$, and $a\in R_{\pv}$ by descent for vector spaces.
+
+Apply this to an element of $\K$. Its expression as a rational function in $X,Z$ pulls back to a regular function on the group. The local sections of \eqref{map} give regularity on the full-rank locus. Its complement has codimension two and the whole variety is normal. The function therefore belongs to its coordinate ring. Descending membership from $\E$ to $F$ gives $a\in F[A,D]$.
+\end{proof}
+
+We have now proved polynomiality in Theorem~\ref{theorem}. Indeed the target is algebraic over $\K\subset\E$, hence in $\E$ by Lemma~\ref{extension}, then in $\K$ by \eqref{intersect}, and finally polynomial by Proposition~\ref{polynomial}. Conversely all polynomial expressions in the entries of $A,D$ over $F$ are D-finite, by the finite systems and the algebraic coefficients. For the coefficients of $D$ one can also use the formula $D'=A^{\TT}J E_0$ from \eqref{systems}. The degree in the graded ring is independent of the chosen reduction of the path list. A redundant generator is affine-linear in an independent sublist and the reverse inclusion of filtered algebras holds since the retained list was a sublist.
+
+\section{The least number of variables}\label{minimum}
+
+\subsection{The lower bound from continuation}
+We recall the torus argument, in the spirit of the monodromy bound in \cite{HK}. Let $f$ be a diagonal in $m'\ge2$ variables, and put $a=m'-1$. With $X=\prod_{i=1}^a x_i$ and $R_*$ the rational function, a small fixed real torus gives
+\begin{equation}\label{torus}
+          f(t)=\kappa^{-a}\int_{|x_i|=\rho_i}
+               R_*(x_1,\ldots,x_a,t/X)
+                         \prod_{i=1}^a\frac{\dd x_i}{x_i}.
+\end{equation}
+Take the radii small, then $|t|$ small for uniform Taylor convergence. This is a period in degree $a$ of a smooth open $U$ in the $a$-dimensional torus. After shrinking the good open in the base, the class of the form is single-valued and continuation transports the cycle. We may compactify the generic fibre smoothly with normal crossing boundary, using a finite extension of the base function field as needed.
+
+By the open local monodromy theorem \cite[Sections 12.6--12.7 and Theorem 14.3]{Katz}, the unipotent block size after a local power on $H^a(U)$ is bounded by the number of nonzero groups
+\[
+          H^{a-j}(\bar U,\Omega^j_{\bar U}(\log(\bar U-U))),
+                         \qquad 0\le j\le a .
+\]
+The $j=0$ group vanishes, since $\bar U$ is rational. Indeed regular top forms pull back along a birational map from $(\PP^1)^a$ outside codimension two and extend there, so vanish. Apply Serre duality. The block size is therefore at most $a$. The same holds on homology. For every continued branch of \eqref{torus}, with $\tau$ a loop about the marked point, we obtain
+\begin{equation}\label{diff}
+                       (\tau^b-1)^a f_{\rm cont}=0
+\end{equation}
+for some positive integer $b$, also after any further finite cover. This uses genuine local continuation. Taking the residue of an arbitrary resonant lattice would not by itself give this assertion.
+
+\subsection{Detecting the top homogeneous part}
+Suppose $f=P(A,D)$ has positive degree $d$ in the graded ring of Proposition~\ref{polynomial}, with nonzero top class $P_d$. Use a finite cover fixing the coefficients of $P$ and all algebraic data. The algebraic relations on $A,D$ do not increase on enlarging constants from $\kb$ to $\C$. Indeed a finite list of monomials evaluated on $A,D$ has arithmetic Puiseux coefficients. Independence over $F$ persists over $F_\C$. Select a basis of the list over $F_\C$. Each remaining monomial is expressed uniquely in it. The coefficientwise action of $\operatorname{Aut}(\C/\kb)$ fixes the given monomials and preserves $F_\C$, so fixes every coefficient of each of these expressions. Thus those coefficients have algebraic-number Puiseux coefficients. They are algebraic over $\kb(t)$ by the finite coefficient rank argument of Section~\ref{arithmetic}, and hence lie in $F$.
+
+On this cover use a marked local power whose action has the form
+\[
+       Y\longmapsto Y(I+nN),\quad B^\circ\longmapsto B^\circ+n A b_0,
+       \qquad N=\begin{pmatrix}0&S_0\\0&0\end{pmatrix}
+\]
+on its $n$th iteration. Here $S_0$ is an invertible symmetric constant matrix by \eqref{gram}, and $b_0$ is constant. The correction from $Q,B$ to $Q^\circ,B^\circ$ does not change this formula since it uses only the locally fixed columns $A$.
+
+First continue by a loop with action $(h,c)$ such that the lower-left block $T_1$ of $h$ is invertible. Such a loop exists by the full homogeneous monodromy hypothesis and the nonempty open condition in $\Sp_{2g}$. Additional punctures from a proposed diagonal representation can be avoided. On this branch the arguments of $P$ are
+\[
+                YhE,\qquad (YhE)^{\TT}JB^\circ-2(hE)^{\TT}\Omega c.
+\]
+Now apply the marked local power $n$ times. The second summand in the second argument is constant. Both arguments are affine-linear in $n$, since $A^{\TT}JA=0$. With $U_0=S_0 T_1$ their respective linear coefficients are
+\[
+                  A U_0,\qquad U_0^{\TT}D+2T_1^{\TT}b_0 .
+\]
+In particular the coefficient of $n^d$ after continuation is the germ
+\[
+                    P_d(A U_0,\, U_0^{\TT}D+2T_1^{\TT}b_0).
+\]
+It is nonzero. The affine substitution on these two sets of variables is invertible and preserves the ideal of the isotropy relations by congruence by $U_0$. It induces an automorphism of the coordinate ring also over $F_\C$. No nonzero class can vanish under it.
+
+For any nonzero step length, the $d$th finite difference on this branch is therefore nonzero. By \eqref{diff} a rational diagonal with $m'\ge2$ must satisfy $m'-1>d$, hence $m'\ge d+2$. One variable is already excluded by nontrivial monodromy. Together with Section~\ref{contour} this proves the positive-degree assertion. For degree zero use the algebraic-series diagonal theorem and the fact that a rational function over $\C$ with Taylor coefficients in $k$ is rational over $k$, by linear coefficient descent. This completes Theorem~\ref{theorem}. \hfill$\square$
+
+\section{Open curves and third-kind integrals}\label{open}
+
+We now permit poles along puncture sections, and show that the same conclusion applies to the full period fields of the resulting open pairs.
+
+\begin{thm}\label{openmain}
+Keep the two geometric hypotheses of Theorem~\ref{theorem}. On $X$ choose a nonempty finite list of pairs $(P_i,S_i)$ of finite sets of algebraic points with $P_i\cap S_i=\varnothing$ for each $i$. Take $\E_{\rm op}$ over $F_\C$ generated by the full period matrices in degree one of
+\[
+                            (X-P_i,S_i).
+\]
+For the absolute case take the single pair $(\varnothing,\varnothing)$. Use the same $A$ as before. Within each nonempty $P_i$ and each nonempty $S_i$, take paths on the proper curve from one chosen member to all other members of that set. Let $D_1$ denote the collection of paired columns $A^{\TT}J B_\gamma$ for just these paths. Then
+\[
+                    \E_{\rm op}\cap\B=F(A,D_1).
+\]
+If $f\in k[[t]]$ is D-finite, algebraic over $\E_{\rm op}$ and integral at the places of $\Sigma$, then $f\in F[A,D_1]$. The least number of variables is given by the same degree rule as in Theorem~\ref{theorem}, using this smaller list.
+\end{thm}
+
+The full period matrix includes ordinary absolute cycles, puncture circles and relative paths to the $S_i$. This permits integrals of rational differentials on $X$ regular away from the prescribed punctures. For a fixed list it suffices to add to the punctures any other poles away from the endpoints. The sets for different pairs may overlap. We do not integrate through a pole.
+
+\begin{proof}
+Include all markings before taking the model and bases. In any one pair denote the punctures by $P$ and endpoints by $S'$. The first cohomology of $X-P$ is spanned by the absolute forms and the simple-pole forms $\lambda_j$ with residue divisors $p_j-p_0$ from Section~\ref{model}. The assertion follows by the deletion sequence, or by their periods on an absolute basis and the puncture circles. For the relative system add endpoint functions. If $P$ is nonempty, remove the auxiliary second-kind poles of $\omega$ by subtracting differentials of rational functions with prescribed principal primitives there and other poles allowed at $P$. Riemann--Roch supplies these functions and changes the path values only by algebraic endpoint corrections. For $P$ empty use the proper relative description directly.
+
+Write $K_1=F(A,D_1)$. For the puncture paths apply \eqref{D} to the proper curve with relative set $P$. The adjusted forms $\eta_j$ there satisfy $\eta_j=\lambda_j-\sum_h \omega_h(M^{-1}c)_{hj}$. It follows that the normalized simple-pole period matrix $C$ of \eqref{aug} has entries
+\begin{equation}\label{normalizedC}
+                 C_{ji}=\tfrac12(D_{\gamma_j})_i-\gamma_j\cdot a_i+
+                                              (A^{\TT}M^{-1}c)_{ij}.
+\end{equation}
+In particular $C\in\operatorname{Mat}_{l\times g}(K_1)$. Conversely the absolute small cycles give $A$ and $C$ over the complex constants. Equation~\eqref{normalizedC} recovers the paired columns for the punctures, and the path values for the $S'$ recover the other paired columns up to the known algebraic corrections. Hence $K_1\subset\E_{\rm op}\cap\B$.
+
+By \eqref{aug} the final normalized forms are
+$\lambda^\circ=\lambda-C R^{-1}\omega_{\rm top}$. On every path or cycle $\gamma$ of the given open pair,
+\[
+           \int_\gamma\lambda=\int_\gamma\lambda^\circ+
+                                  C\,R^{-1}\int_\gamma\omega_{\rm top}.
+\]
+Both $\int_\gamma\lambda^\circ$ and the normalized holomorphic integrals have the form \eqref{logform}. Use the simple-pole forms before the auxiliary correction in \eqref{normalizedC}. The entire proper column of integrals on $\gamma$ is obtained from its normalized top coordinates and the corresponding paired column by \eqref{recon} without subtracting the constants. For a closed cycle the paired column is constant by \eqref{D}, and switching a path adds just such a column. Thus for a finite list $z$ of arithmetic logarithms as in Lemma~\ref{strip}, possibly including $\ell$, we have
+\[
+                    \E_{\rm op}\subset F_\C(A,D_1,z).
+\]
+Here products of integration constants with entries of $C$ are retained over the complex constants. The puncture normalization is applied separately for each pair. This avoids evaluating a normalized third-kind logarithm at its own puncture when an endpoint for one pair occurs in a different puncture set.
+
+If $f\in\B$ is algebraic over $\E_{\rm op}$, the finite coefficient argument of Section~\ref{arithmetic} shows it is algebraic over $K_1(z)$. The independence in Lemma~\ref{strip} after reduction to a constant basis then shows it is algebraic over $K_1$. For actual membership $f\in\E_{\rm op}\cap\B$ one can descend the rational expression too. Choose a maximal $F_\C$-independent sublist of the finitely many monomials in $A,D_1,z$ needed for numerator and denominator. Express both in this basis. A relation between these monomials and their products with $f$ exists over $F_\C$, with a nonzero coefficient on the denominator sublist. It exists over $F$ with the same nonvanishing, by the coefficientwise descent of Section~\ref{minimum}, applied also to polynomials in $\ell$. The denominator stays nonzero by independence. Thus $f\in K_1(z)\cap\B=K_1$, proving the equality of fields.
+
+Finally take a D-finite target algebraic over $K_1$. Include proper paths connecting the different marked sets to obtain a full proper relative system on their union. Every additional path is a difference of two paths from a fixed base point plus a closed cycle. Thus the enlarged list gives the same filtered algebra as the list based at one point. Reduce dependencies by starting with the independent columns from the original list and extending to a basis modulo algebraic columns and absolute solutions. By Theorem~\ref{theorem} the target belongs to $F[A,D_1,D_2]$ for the additional columns $D_2$. By Proposition~\ref{polynomial} these additional coordinates are free polynomial variables over $F[A,D_1]$. Any polynomial of positive degree in them would be transcendental over $K_1$. The target therefore belongs to $F[A,D_1]$ and adjoining $D_2$ cannot reduce its degree. The minimum follows from Section~\ref{minimum}.
+\end{proof}
+
+\section{Examples with independent paths in every genus}\label{examples}
+
+\subsection{An explicit family}
+For $g\ge1$ put $a_j=32^j$ for $1\le j\le g$, $a_0=0$, and in this section write
+\[
+ P(z)=\prod_{j=1}^g(1-a_j z),\qquad
+ y^2=G(t,z)=P(z)^2-t z^{2g+1}.
+\]
+In the reciprocal coordinates $u=1/z$, $v=y u^{g+1}$ this becomes
+\[
+            v^2=u(F_*(u)-t),\qquad F_*(u)=u\prod_{j=1}^g(u-a_j)^2.
+\]
+The central fibre consists of the two rational graphs $v=\pm u\prod_j(u-a_j)$ meeting in $g+1$ nodes. At infinity use the original $z$-chart with two smooth points at $z=0$. At a colliding pair the local model follows by completing the square in the two nearby roots and taking a square root of the remaining unit. At $u=0$ one root stays fixed and the moving one has linear displacement, giving thickness two. At $u=a_j$, $j>0$, the displacement has order $1/2$, giving thickness one.
+
+We verify full monodromy. There is one maximum $x_j$ of $F_*$ in each gap $(a_{j-1},a_j)$. The $g$ gap critical points and the $g$ double-root locations exhaust the critical points by Rolle's theorem and degree, so all are simple. Their nonzero heights $c_j=F_*(x_j)$ increase strictly. For $j\ge2$, on $[0,a_{j-1}]$ we have the upper bound
+\[
+                    a_{j-1}^{\,2j-1}\prod_{k\ge j}a_k^2 .
+\]
+At $u=a_j/2=16a_{j-1}$, all $u-a_i$ for $1\le i<j$ exceed $a_{j-1}$ and $\prod_{k\ge j}(1-u/a_k)\ge 1-\sum_{k\ge j}u/a_k>1/3$. The value there is greater than $16/9$ times the preceding bound. In particular the family is smooth on the complement of $0,c_1,\ldots,c_g$ in the finite line.
+
+Take $0<t_*<c_1$. There are $2g+2$ real branch points $0=r_0<r_1<\cdots<r_{2g+1}$. Write $\delta_i$ for the lift of the segment $[r_i,r_{i+1}]$ returning on the other sheet. Consecutive arcs have intersection of absolute value one by the square-root coordinate at the shared endpoint. Nonconsecutive ones have intersection zero. Put $e_i=\delta_{2i}$ for $0\le i\le g$ and $b_j=\delta_{2j-1}$ for $1\le j\le g$. Here $b_j$ are the gap cycles, without requiring the complementary normalization of Section~\ref{model}.
+
+The loop about $c_j$ gives a transvection in $b_j$ by the simple node calculation. To reach that loop, follow the real axis detouring in small semicircles around earlier critical values. Throughout each regular segment up to $c_j$ the two real points in this gap are adjacent and the interval between them avoids every other branch point. At an earlier collision this interval belongs to the smooth part away from the colliding pair, so its lift transports unchanged through the detour. The loop about zero is $I+N$ with $N$ the sum, up to a common sign, of the rank-one shears in the disjoint $e_i$ with weights $2,1,\ldots,1$.
+
+Consequently the monodromy closure contains the one-parameter transvections in the directions $b_j$ and $d_j=b_j+Nb_j$. Indeed the powers of one nontrivial transvection are Zariski dense in its one-parameter subgroup, and conjugation transports its direction. The intersection matrix $(\langle b_j,d_k\rangle)$ is up to sign $C\,\mathrm{diag}(2,1,\ldots,1)C^{\TT}$ for $C_{ji}=\langle b_j,e_i\rangle$. Each row of $C$ is supported and nonzero in columns $j-1,j$, so the matrix is invertible with nonzero diagonal and neighboring entries. The $2g$ directions thus span the symplectic space and their graph of nonzero intersections is connected. This gives the whole symplectic Lie algebra. In detail put $N_v(x)=\langle x,v\rangle v$ and $S_{u,v}(x)=\langle x,u\rangle v+\langle x,v\rangle u$. The brackets of $N_v,N_w$ give nonzero multiples of $S_{v,w}$ on adjacent directions. Along a path use
+\[
+      [S_{u,v},N_w]=\langle w,v\rangle S_{u,w}
+                               +\langle w,u\rangle S_{v,w}.
+\]
+Induction gives all mixed symmetric tensors on a spanning set, which span $\frsp_{2g}$. Connectedness proves the assertion.
+
+\subsection{As many independent columns as desired}
+For any fixed $r\ge1$ take the paths from the moving branchpoint $R_*(t)$ near $u=0$ with $F_*(R_*)=t$, to $u=1/i$ for $1\le i\le r$, on the positive real sheet for sufficiently small $t>0$. Use the forms $\omega_j=z^j\dd z/y$ for $0\le j<2g$. These form a second-kind basis with the first $g$ holomorphic. One can see independence directly from the pole orders at the unique infinity in $z$. The last $g$ forms have distinct even pole orders $2,\ldots,2g$. Any primitive of a combination, if rational, would be regular on the affine curve and have odd pole order at most $2g-1$, impossible since $k(t)[z,y]/(y^2-G)$ has odd pole orders at least $2g+1$. A holomorphic exact combination must vanish.
+
+Independence modulo the entire absolute solution space can be tested here by loops at smooth fibres. For $0<u\le1$,
+\[
+          \frac{F_*'(u)}{F_*(u)}=\frac1u-2\sum_{j=1}^g
+                                       \frac1{a_j-u}>0,
+\]
+since the subtracted sum is bounded by $64/31^2$. Thus $\tau_i=F_*(1/i)$ are distinct, positive and below $c_1$. At $t=\tau_i$ the endpoint meets $R_*(t)$ on a smooth fibre. The path can be continued to shrink there, following the real interval with small detours about the other endpoint collisions. Those detours do not affect this integral since the other sections are no poles of its forms. In the local coordinate $\xi=\sqrt{u-R_*}$ the forms are regular even functions of $\xi$ times $\dd\xi$, by factoring $F_*(u)-t=(u-R_*)h(u,R_*)$ with $h$ a unit. Each integral from the branchpoint is odd in the coordinate of the endpoint. A based loop about $\tau_i$ therefore negates that column, fixes all the others and fixes the entire absolute matrix.
+
+The column itself cannot be algebraic. Its row $j=g-1$ is, up to sign, the integral of $\dd u/v$. Near zero along this real path it has size
+\[
+                 F_*'(0)^{-1/2}\log(1/t)+O(1).
+\]
+Indeed the integral of $\dd u/\sqrt{u(u-R_*)}$ from $R_*$ to a small fixed positive value is $\log(1/R_*)+O(1)$. The factor $h(u,R_*)^{-1/2}$ differs from $F_*'(0)^{-1/2}$ by $O(u)$ there, giving a bounded error, and $R_*$ has order one in $t$. Such growth excludes a Puiseux germ. Now subtract a proposed constant linear dependence modulo algebraic columns and all absolute columns from its continuation at $\tau_i$. The absolute terms cancel and the difference of the algebraic terms is algebraic. This would make the $i$th column algebraic whenever its coefficient is nonzero. Thus all $r$ columns survive. This reasoning uses the uncorrected paths and arbitrary complex absolute corrections, so applies also to the arithmetic normalization of Section~\ref{arithmetic}.
+
+\subsection{An explicit formula with rational coefficients}
+Use the small circles about $\alpha_j=1/a_j$, $1\le j\le g$, on the sheet limiting to $P$, inside $|z|<1$. They give the chord circles with the remaining node in the reciprocal chart assigned to the tree. The top $g$ forms used here have an invertible central period matrix, with entries $\alpha_j^i/P'(\alpha_j)$ for $0\le i<g$. They also extend as dualizing forms. At a finite node this follows from the local model of the double cover, where $\dd z/y$ is a unit times a logarithmic generator. At the reciprocal node they are $-u^{g-1-i}\dd u/v$, regular multiples of a logarithmic generator, possibly vanishing there.
+
+For this paragraph use $u$ temporarily as a second copy of the $z$ coordinate. Put
+\[
+    K(z,u)=\frac{G(u)-G(z)+(z-u)(G_z(z)+G_z(u))/2}{(z-u)^2}.
+\]
+It is a polynomial with coefficient of $z^i u^j$ equal to $(i-j)[z^{i+j+2}]G/2$ for $0\le i,j<2g$, by evaluation on monomials. Its coefficient matrix is $J$. To see this, differentiate directly to get
+\begin{equation}\label{kernel}
+    y(u)\partial_u\left(\frac{y(u)}{z-u}\frac{\dd z}{y(z)}\right)
+       +\dd_z\left(\frac{y(z)}{z-u}\right)
+       =K(z,u)\frac{\dd z}{y(z)} .
+\end{equation}
+Multiply by a local primitive $F_i$ of $\omega_i$ with zero constant term in $z^{-1/2}$ at the unique infinity and take the residue there. In the coordinate $z^{-1/2}$ the first term has zero residue, since $F_i$ has order $2g-1-2i$ and $F_i\dd z/((z-u)y(z))$ has order at least one. Integration by parts in the second term gives $-\Res_\infty z^i\dd z/(z-u)=2u^i$. Hence $M$ times the coefficient matrix is $2I$, as asserted.
+
+The path to $u=1/i$ in reciprocal coordinates projects in $z$ to the real interval from $1/R_*$ to $i$. It never crosses the chosen circles. Integrate \eqref{kernel} around such a circle and then along the path. At the initial branchpoint the kernel numerator vanishes. At the final point the ordinate is $(-1)^g P(i)\sqrt{1-t/\tau_i}$. Thus with $Z=\alpha_j+w$ and $P_j(w)=P(Z)/w$ we have
+\begin{equation}\label{explicit}
+       D_{ji}=\CT_w
+       \frac{(-1)^gP(i)}{(Z-i)P_j(w)}
+       \sqrt{\frac{1-t/\tau_i}{1-tZ^{2g+1}/(w^2P_j(w)^2)}} .
+\end{equation}
+Expand the units with square-root constant one in $t$ before extracting the Laurent coefficient. Each coefficient is rational. The corresponding assertion for $A$ follows from the same circles. All these Taylor series are integral away from a fixed finite set by Section~\ref{contour}. In particular, for any $g,r,d\ge1$, the series
+\begin{equation}\label{family}
+                      f_{g,r,d}=\left(\sum_{i=1}^r i\,D_{1i}\right)^d
+\end{equation}
+has least rational diagonal dimension $d+2$ over $\Q$ and over $\C$, since the paired entries are free variables.
+
+\section{Separation from semisimple period fields}\label{separation}
+
+The determinant coordinates surviving the reduction of the path list are essential. They cannot be supplied even by adjoining arbitrarily many semisimple solution fields.
+
+\begin{thm}\label{sep-pure}
+Over $F_\C$ take the compositum of Picard--Vessiot fields of any collection of semisimple differential modules, in a common differential overfield of the marked period field with constants $\C$. The $gr$ entries of the retained $D$ are jointly algebraically independent over this compositum and therefore also over its algebraic closure in that overfield. In particular one may use full period matrices of smooth projective families over algebraic base curves, with periods in compatible germs at the same parameter.
+\end{thm}
+\begin{proof}
+First, the mixed differential group in Proposition~\ref{fullgroup} is unchanged except for constants on passing to $F_\C$. The coefficientwise descent in Section~\ref{minimum} applies to finite lists of monomials in the full corrected frame, now polynomial in $\ell$. Hence all the algebraic relations between the entries over $F_\C$ are generated by the original relations. The group described there acts on the extended field by its complex points. Indeed preservation of each original relation by its algebraic-number points extends by density. The constant field after this base change is $\C$ by the same Laurent argument. This proves the claimed group description.
+
+It suffices to take finitely many comparison fields at a time. Their groups over the algebraically closed differential base are connected reductive groups. The joint Picard--Vessiot group $H$ including our field is connected and projects onto every individual group, including the full mixed group $G$. Its unipotent radical has trivial image in each reductive comparison quotient, by normality and surjectivity, and maps onto the whole unipotent radical of $G$. To see the latter, its image $U$ is a normal unipotent subgroup of $G$, and $G/U$ is a quotient of the reductive group $H/R_u(H)$, hence reductive. Thus every pure translation $Y\mapsto Y$, $B^\circ\mapsto B^\circ+Yc$ lifts fixing all comparison fields. On $D$ it induces
+\[
+                    D\longmapsto D-2E^{\TT}\Omega c ,
+\]
+where $E$ includes the first $g$ coordinates. The shifts here range over all constant $g\times r$ matrices. A polynomial relation over the comparison fields would vanish on these arbitrary translates and must be the zero polynomial. Independence persists over algebraic extensions by invariance of transcendence degree.
+
+For the last assertion use the semisimplicity theorem for polarizable pure variations \cite[Theorem 4.2.6 and Corollary 4.2.9]{Deligne} and regular singular comparison \cite{RS}. A finite collection is first pulled back to a common finite cover. Under further finite covers semisimplicity persists, since for the Zariski closure the identity component is unchanged. Equivalently use semisimplicity on each covering curve. Every differential submodule over $F_\C$ descends to a finite cover, where semisimplicity gives a complement, which base-changes back. Thus this assertion uses ordinary semisimple Gauss--Manin systems, and makes no assertion that general relative period systems are semisimple.
+\end{proof}
+
+\subsection{Differential order after finite base change}
+Here is a second indication of the mixed nature of the examples. In the family of Section~\ref{examples} fix $\alpha=0$ or $1$ and put
+\[
+              f^{(\alpha)}=\left(\alpha A_{11}
+                                     +\sum_{i=1}^r i D_{1i}\right)^d .
+\]
+Thus $f^{(0)}$ is \eqref{family}. Its least homogeneous differential order over $F$ or $F_\C$, and likewise that of $f^{(1)}$, is
+\begin{equation}\label{alg-order}
+                               \binom{2g+d}d .
+\end{equation}
+The corresponding module has nontrivial unipotent action, so cannot become semisimple on a finite cover.
+
+Indeed let $e_1$ be the first coordinate column and put
+\[
+            u=\alpha Y^{\TT}e_1+
+                     \sum_{i=1}^r i\,Y^{\TT}J B_i^\circ .
+\]
+Its first entry raised to $d$ is the given series, since the correction of $B_i$ by $A$ does not change $D_{1i}$. Its orbit under the differential Galois group is given by
+\[
+                 u\longmapsto h^{\TT}
+                        \left(u-2\Omega\sum_{i=1}^r i c_i\right).
+\]
+The translations give algebraic independence of its $2g$ entries, and the symplectic group acts transitively on nonzero vectors. The linear span over constants of the orbit of $f^{(\alpha)}$ is therefore the space of all polynomials of degree at most $d$ in the entries of $u$. Varying the scalar shift first isolates every lower power of a linear form by interpolation, and polarization gives their full homogeneous spans.
+
+The dimension of this orbit span equals the least differential order. It is a lower bound since any equation over the base is satisfied by the whole orbit. For the reverse inequality take the monic Wronskian equation of a basis of this span. Its Wronskian does not vanish by linear independence over constants in characteristic zero. Its coefficients are fixed by the differential group since any change of this basis leaves the equation unchanged. Thus they belong to the base. This proves \eqref{alg-order}. The normal vector subgroup of translations acts nontrivially on that solution space for $d>0$. On each simple representation it would have to act trivially, since the invariant space of a unipotent group is nonzero and is stable under the whole group by normality. This proves nonsemisimplicity over the algebraically closed function field.
+
+\subsection{Order over the original variable}
+The order over the rational function field can be larger. For $\alpha=0,1$, $g,r,d\ge1$, the exact order of $f^{(\alpha)}$ over $\Q(t)$ or $\C(t)$ is
+\begin{equation}\label{rational-order}
+ \sum_{a=0}^d \binom{2g+a-1}{a}
+       \sum_{\substack{0\le j\le\min(a,r)\\
+                 \alpha=1\ {\rm or}\ j\equiv a\ (\mathrm{mod}\ 2)}}
+                          \binom rj .
+\end{equation}
+For instance when $g=1,r=2,d=2$ the orders are $11$ and $19$, respectively, compared with $6$ over the field of algebraic functions.
+
+To prove this, use the original uncorrected absolute frame $Y=[A,Q]$ and the uncorrected paths $B_i$ in this subsection. Work over complex constants. These changes add constant combinations of absolute solutions and do not change the full affine group over $F_\C$. Put
+\[
+                 W=Y^{\TT}e_1,\qquad H_i=Y^{\TT}J B_i .
+\]
+These vectors have jointly independent entries over $F_\C$, since the group can translate the $H_i$ independently while fixing $W$, and acts transitively on nonzero vectors for $W$. Here $J$ is rational in the original variable by \eqref{kernel}. The loops at the $\tau_i$ negate individual $H_i$ while fixing the other vectors. Every other continuation acts by a common homogeneous symplectic matrix, individual signs and constant translations in the $H_i$. Indeed the endpoint at $u=1/i$ continues to itself or to its opposite sheet. The new initial point is another branchpoint. A path joining two branchpoints has period equal to half a closed period by returning on the opposite sheet, since the differentials are odd under the involution. This also accounts for the permutation of the initial branchpoint. Thus $B_i$ continues to $\pm B_i$ plus a constant combination of the absolute columns, giving the asserted form of the action.
+
+Consider the space over $\C$ spanned by
+\begin{equation}\label{span-sign}
+         \left(v^{\TT}\left(\alpha W+\sum_{i=1}^r i\varepsilon_i H_i\right)\right)^a,
+  \qquad 0\le a\le d,\quad v\in\C^{2g},\quad\varepsilon_i\in\{1,-1\}.
+\end{equation}
+Any equation over $\C(t)$ for the target annihilates this space. First continue along the individual sign loops. Then apply the full differential group over $F_\C$ and use translations and interpolation as for \eqref{alg-order}. Conversely the space is stable under this differential group and all base loops by the description of continuation above. The monic Wronskian operator of a basis consequently has coefficients in $F_\C$ by group invariance. Those algebraic coefficients are single-valued by invariance under every base loop, hence rational over $\C$. One can remove further finitely many points from the open without changing these monodromy conclusions. Descent of a scalar equation of this order to $\Q(t)$ follows by the finite coefficient rank argument, using the rational Taylor coefficients. Thus the dimension of \eqref{span-sign} gives precisely the required order.
+
+Separate total degrees by algebraic independence and decompose each degree by the characters $\prod_{i\in I}\varepsilon_i$ of the sign group. A character survives exactly when $|I|\le a$ and either $\alpha=1$ or $a-|I|$ is even. In fact its projection selects exactly the monomials whose exponents in the indicated vector blocks are odd, with all other $H$ exponents even. In the absence of $W$, any surplus even degree can be assigned to the first block since $r\ge1$. For each allowed character the span in $v$ has dimension at most $\binom{2g+a-1}a$ by homogeneity. To see equality, first regard $W,H_1,\ldots,H_r$ as polynomial indeterminates and then set them all equal to a single vector variable $x$. The character projection becomes a positive integer multiple of $(v^{\TT}x)^a$, since the surviving multinomial terms have positive coefficients. Those powers span the full symmetric power. The different degrees and characters are independent, proving \eqref{rational-order}.
+
+\section{A nonhyperelliptic pencil}\label{plane}
+We give an example where the proof via formal tori applies without a double-cover description. For homogeneous coordinates $X,Y,Z$ put
+\begin{equation}\label{quartic}
+       F_t=F_0+tG,\quad F_0=XYZ(X+Y+Z),\quad
+       G=X^4+Y^4+Z^4+X^3Y-Y^3Z .
+\end{equation}
+The four lines are in general position. The values of $G$ at the three coordinate vertices and at $(0,1,-1),(1,0,-1),(1,-1,0)$ are $1,1,1,3,2,1$. Thus the six nodes are smoothed to first order. The dual graph is the complete graph on four vertices, of first Betti number three. Every smooth plane quartic is nonhyperelliptic since its canonical embedding is the plane embedding by adjunction.
+
+\subsection{Certifying a direction of projection}
+The locus of singular quartics is an irreducible reduced hypersurface $\Delta$ in $\PP^{14}$. Indeed the incidence of a quartic with a singular point is a projective bundle over $\PP^2$ by independence of the three gradient conditions. It has dimension thirteen and the fibre over $F_0$ is finite. Near $[F_0]$ the reduced equation is the product of six smooth branch equations up to a unit. Locally solve the two critical point equations by the invertible Hessian at each node and impose vanishing of the critical value. The derivative in any direction is the evaluation at the node. The branches are distinct since quartics separate points, and properness excludes other singularities nearby. The order along our line at its centre is therefore six.
+
+Here is a reproducible small certificate that every other intersection with the discriminant is simple. Form the $45\times36$ matrix $L_F$ with rows the three partial derivatives of $F$, each multiplied by every monomial of degree four, in the basis of monomials of degree seven. Use derivative order $X,Y,Z$ and increasing lexicographic order of exponent triples in both monomial lists. At a projective singular point the vector of degree-seven monomials gives a nonzero right kernel vector. Thus every determinant of $36$ linear combinations of the rows, as a polynomial in the quartic coefficients, is divisible by the equation of $\Delta$ in characteristic zero.
+
+For the $36\times45$ matrix $W$ take entry $(j,i)$ to be the least nonnegative residue of $(i+1)^j$ modulo $1009$, with both indices starting at zero. Put $D_*(t)=\det(WL_{F_t})$, of degree at most $36$. Evaluating the determinants modulo $1009$ at $0,\ldots,36$ and interpolating gives the following coefficients of $D_*(t)/t^6$, in ascending order:
+\[
+\begin{gathered}
+422,\ 979,\ 863,\ 542,\ 497,\ 860,\ 113,\ 283,\ 285,\ 526,\ 428,\\
+88,\ 698,\ 969,\ 21,\ 848,\ 392,\ 29,\ 371,\ 489,\ 0,\\
+238,\ 210,\ 952,\ 862,\ 101,\ 807,\ 870,\ 543,\ 19,\ 695 .
+\end{gathered}
+\]
+For example if $v_i=D_*(i)$, the interpolation polynomial is
+$\sum_{j=0}^{36}(\Delta_{\rm fwd}^{\,j}v)_0\binom{t}{j}$, with the usual forward difference. The monic gcd of the displayed polynomial with its derivative is one modulo $1009$. Since both end coefficients are nonzero, $G$ is smooth, and the quotient by $t^6$ is squarefree over $\Q$. The discriminant restriction divides the determinant. Extraneous factors in the determinant do not affect the conclusion.
+
+\subsection{Full monodromy}
+Project the smooth quartic locus from $[F_0]$ to the space of directions. Over the nonempty open of directions transverse to all six branches at $[F_0]$ and with simple remaining intersections, the punctured lines form a locally trivial topological bundle. Indeed in the projective line bundle of directions the deleted points are the central section and a finite set of distinct moving points, locally continuous after labeling. The conditions are open by dividing the binary discriminant restriction by the central order-six factor. Our certified direction belongs to this open.
+
+The total space of the bundle is a nonempty Zariski open in the smooth quartic locus, since each member determines its direction uniquely. Its inclusion induces a surjection of fundamental groups by general position. The image of the fibre fundamental group is normal by the homotopy exact sequence, and remains normal after this surjection. Beauville's theorem \cite[Theorem 4(i)]{Beauville} gives full symplectic homological monodromy for smooth plane quartics. Thus the pencil closure is normal in $\Sp_6$. It contains the infinite unipotent monodromy at zero by \eqref{gram}. Its Lie algebra is therefore a nonzero ideal in $\mathfrak{sp}_6$ and hence the whole Lie algebra. By connectedness the closure is $\Sp_6$. This proves both geometric hypotheses for \eqref{quartic}.
+
+\section*{Computational checks}
+The accompanying standard-library Python programs verify the displayed quartic determinant by interpolation over $\mathbb F_p$ for $p=1009$, compare both order formulas with Taylor calculations at selected ordinary fibres, and test the normalized exponentials on a one-node cubic with two punctures. The last two calculations are finite checks of examples. The proofs of the general results do not use them.
+
+\section*{Limits of the result}
+The geometric hypotheses are substantive. The proof uses rationality of the components in the residue normalization, and the full symplectic group in recovering the polynomial algebra. It uses neither a characterization of all D-finite equations of geometric origin nor a procedure to construct the required curve from an arbitrary globally bounded germ. In particular the unrestricted conjecture remains open here.
+
+\begin{thebibliography}{99}
+\bibitem{And}
+Y.~Andr\'e, \href{https://www.numdam.org/article/CM_1992__82_1_1_0.pdf}{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, Compositio Math.\ \textbf{82} (1992), 1--24.
+\bibitem{AndRecent}
+Y.~Andr\'e, \href{https://arxiv.org/abs/2501.07691}{On relative integral monodromy of abelian logarithms and normal functions}, arXiv:2501.07691.
+\bibitem{Beauville}
+A.~Beauville, \href{https://math.univ-cotedazur.fr/u/beauvill/pubs/mono.pdf}{Le groupe de monodromie des familles universelles d'hypersurfaces et d'intersections compl\`etes}, Lecture Notes in Mathematics \textbf{1194}, Springer, 1986, Theorem~4(i). See also \href{https://arxiv.org/pdf/1610.04920v1}{N.~Salter, On the monodromy group of the family of smooth plane curves}, p.~1.
+\bibitem{Christol}
+G.~Christol, \href{https://doi.org/10.1007/BFb0097124}{Globally bounded solutions of differential equations}, in \emph{Analytic Number Theory}, Lecture Notes in Mathematics \textbf{1434}, Springer, 1990, 45--64.
+\bibitem{Christol15}
+G.~Christol, \href{https://ems.press/content/serial-issue-files/13732}{Diagonals of rational fractions}, EMS Newsletter, September 2015, Sections~4.1--4.2.
+\bibitem{RS}
+P.~Deligne, \href{https://doi.org/10.1007/BFb0061194}{\'Equations diff\'erentielles \`a points singuliers r\'eguliers}, Lecture Notes in Mathematics \textbf{163}, Springer, 1970.
+\bibitem{Deligne}
+P.~Deligne, \href{https://www.numdam.org/article/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II}, Publ.\ Math.\ IH\'ES \textbf{40} (1971), 5--57.
+\bibitem{DL}
+J.~Denef and L.~Lipshitz, \href{https://doi.org/10.1016/0022-314X(87)90095-3}{Algebraic power series and diagonals}, J.~Number Theory \textbf{26} (1987), 46--67.
+\bibitem{DT}
+P.~Dolce and F.~Tropeano, \href{https://arxiv.org/abs/2407.19476v4}{Relative monodromy of ramified sections on abelian schemes}, arXiv:2407.19476v4.
+\bibitem{SGA3}
+M.~Demazure and A.~Grothendieck (eds.), \href{https://wstein.org/sga/SGA3/Exp9-8nov09.pdf}{Sch\'emas en groupes, SGA~3, Expos\'e IX}, especially Theorem~3.1 and Corollary~3.4.
+\bibitem{HK}
+A.~Harder and J.~Kramer-Miller, \href{https://doi.org/10.1093/imrn/rnag040}{The diagonal and Hadamard grade of hypergeometric functions}. See also \href{https://arxiv.org/pdf/2504.10354v1}{arXiv:2504.10354v1}, Theorem~2.5 and Lemma~3.2.
+\bibitem{HMZ}
+S.~Hassani, J.-M.~Maillard and N.~Zenine, \href{https://doi.org/10.1088/1751-8121/adde02}{On the diagonals of rational functions: the minimal number of variables}, J.~Phys.\ A \textbf{58} (2025), 255202.
+\bibitem{Ich}
+T.~Ichikawa, \href{https://arxiv.org/pdf/2010.11517v3}{The universal Mumford curve, and its abelian differentials and periods in arithmetic formal geometry}, arXiv:2010.11517v3.
+\bibitem{Jordan}
+D.~Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, Hexagon 2611.00628v2.
+\bibitem{Katz}
+N.~M.~Katz, \href{https://www.numdam.org/item/PMIHES_1970__39__175_0.pdf}{Nilpotent connections and the monodromy theorem}, Publ.\ Math.\ IH\'ES \textbf{39} (1970), 175--232.
+\bibitem{LL}
+Y.~H.~J.~Lam and D.~Litt, \href{https://arxiv.org/pdf/2501.13175v1}{Algebraicity and integrality of solutions to differential equations}, arXiv:2501.13175v1.
+\bibitem{Milne}
+J.~S.~Milne, \href{https://www.jmilne.org/math/Books/iAG2017.pdf}{Algebraic Groups}, Cambridge University Press, 2017.
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project}. See in particular
+\href{https://stacks.math.columbia.edu/tag/0CBY}{0CBY},
+\href{https://stacks.math.columbia.edu/tag/0C5F}{0C5F},
+\href{https://stacks.math.columbia.edu/tag/0E6N}{0E6N},
+\href{https://stacks.math.columbia.edu/tag/0AU3}{0AU3} and
+\href{https://stacks.math.columbia.edu/tag/031O}{031O}.
+\bibitem{PV}
+M.~van der Put and M.~F.~Singer, \emph{Galois Theory of Linear Differential Equations}, Grundlehren der mathematischen Wissenschaften \textbf{328}, Springer, 2003.
+\bibitem{M44}
+\href{https://github.com/muaddiberrant/math/blob/f71f247f83489c92c3ecfa7a052b0736ee8c0fe6/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf}{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, archive M0044, revision~2, 2026.
+\bibitem{M77}
+\href{https://github.com/muaddiberrant/math/blob/f71f247f83489c92c3ecfa7a052b0736ee8c0fe6/preprints/rational-diagonals-for-tensor-constructions-on-abelian-schemes-2026-12-30/paper.pdf}{Rational diagonals for tensor constructions on abelian schemes}, archive M0077, revision~2, 2026.
+\end{thebibliography}
+\end{document}

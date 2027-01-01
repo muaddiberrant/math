@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (18)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (19)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
@@ -960,6 +960,21 @@ The full Christol conjecture remains open in this work. ChatGPT generated the ar
 [M0088 record and build](preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/README.md) · [LaTeX](preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/build/main.tex) · Related [M0084](#m0084) · [M0086](#m0086) · [M0083](#m0083)
 
 - No associated Lean proof.
+
+### M0089
+
+**[Rational diagonals and the periods of pointed curves at a split degeneration](preprints/rational-diagonals-and-the-periods-of-pointed-curves-at-a-split-degeneration-2027-01-01/paper.pdf)**
+
+Preprint · 1 January 2027
+
+We study D-finite series over a number field that are algebraic over fields of absolute and relative periods of curves, allowing punctures and moving algebraic endpoints. If the coefficients are integral at infinitely many finite places, the series is a rational diagonal under the geometric hypotheses below. The smooth projective curve must have full symplectic monodromy and admit a split semistable limit with rational normalization components after finite base change. We identify the subfield integral away from finitely many of the specified places. Its D-finite elements are polynomial in normalized integrals around nodes and their pairings with paths, with algebraic coefficients. For positive degree $d$ in the resulting graded algebra the least number of rational diagonal variables is $d+2$. Independent mixed coordinates remain algebraically independent over semisimple period fields. Examples include families with arbitrarily many independent paths in every positive genus and a pencil of plane quartics.
+
+The result requires a presentation over the specified period field. The general Christol conjecture remains open here. ChatGPT generated the mathematical arguments, manuscript and finite checks. Internal AI review only. No independent human peer review, formal verification or priority claim.
+
+[M0089 record and build](preprints/rational-diagonals-and-the-periods-of-pointed-curves-at-a-split-degeneration-2027-01-01/README.md) · [LaTeX](preprints/rational-diagonals-and-the-periods-of-pointed-curves-at-a-split-degeneration-2027-01-01/build/main.tex) · Related [M0077](#m0077) · [M0044](#m0044) · [M0047](#m0047)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [quartic_pencil.py](checks/quartic_pencil.py), [curve_period_orders.py](checks/curve_period_orders.py), [nodal_character.py](checks/nodal_character.py)
 
 ## Chow motives
 

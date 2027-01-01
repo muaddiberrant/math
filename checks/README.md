@@ -2,6 +2,20 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Pointed curves at a split degeneration
+
+These three programs accompany [M0089](../CONTENTS.md#m0089). They use only the Python standard library. Run them from this directory.
+
+~~~sh
+python3 -B quartic_pencil.py
+python3 -B curve_period_orders.py
+python3 -B nodal_character.py 24
+~~~
+
+- The quartic certificate in Section 15 uses the gradient cubics of the pencil. The first program interpolates the weighted determinant modulo 1009. It checks all 31 coefficients after removing the central factor of order six, the nonzero leading coefficient 695 and the unit gcd with the derivative. A second minor checks a common residual factor of degree 21. The geometric conclusion also uses the monodromy argument in the paper.
+- The second program computes Taylor series for the Gauss–Manin system in Section 13 at regular parameter values modulo 1000003. It compares the ranks for one sign choice and for the full set of signs with the two order formulas of Section 14 in 14 cases. With genus 1, two paths and degree 2 the covered rank is 6 and the signed ranks are 11 and 19.
+- The third program tests the normalized exponential construction of Sections 5–7 on $y^2=(x^2-s)(1+x)$, with $z=y/x$ on the sheet specializing to $x=z^2-1$. It uses punctures at $z=2,-2$ and an endpoint approaching one puncture. Through order 24 it checks 3,524 rational coefficients of two exponential series. It compares the two node expansions with a Wronskian identity and a reciprocity identity. The finite calculations do not verify the general classification or the order formulas.
+
 ## Signed coset expansions
 
 ~~~sh
@@ -323,6 +337,7 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0082 · A degree-seven map and an explicit rational diagonal in four variables](../preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/README.md) — degree_seven.py
 - [M0085 · Moving integer slots in hypergeometric systems and three diagonal certificates](../preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/README.md) — short_certificates.py
 - [M0086 · Short coset expansions and hypergeometric diagonals of height three](../preprints/short-coset-expansions-and-hypergeometric-diagonals-of-height-three-2026-12-31/README.md) — coset_identities.py, coset_example.py, coset_example.json
+- [M0089 · Rational diagonals and the periods of pointed curves at a split degeneration](../preprints/rational-diagonals-and-the-periods-of-pointed-curves-at-a-split-degeneration-2027-01-01/README.md) — quartic_pencil.py, curve_period_orders.py, nodal_character.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py
