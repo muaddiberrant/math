@@ -2,6 +2,8 @@
 
 ## 31 December 2026
 
+- Added [M0086](CONTENTS.md#m0086) on a finite reduction across all ranks at height three, using M0083. The possible exceptions remain unresolved.
+
 - Added [M0085](CONTENTS.md#m0085) on moving integral slots and three exact denominator-24 examples.
 
 - Added [M0084](CONTENTS.md#m0084) on simultaneous deformations and a sufficient condition for diagonality at every hypergeometric height.

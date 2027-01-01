@@ -2,6 +2,15 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Signed coset expansions
+
+~~~sh
+python3 -B coset_identities.py
+python3 -B coset_example.py
+~~~
+
+The first program tests the quadratic kernel, tree identities, small examples and coefficient shifts in [M0086](../CONTENTS.md#m0086). The second reads [coset_example.json](coset_example.json), checks a dilation with matched pairs in 304,128 cells and rejects a change to the auxiliary data. The example tests the transfer construction. It does not enumerate the exceptional set.
+
 ## Moving integer slots
 
 ~~~sh
@@ -313,6 +322,7 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0081 · An explicit three-variable rational diagonal for Christol's ninths](../preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/README.md) — christol_ninths.py
 - [M0082 · A degree-seven map and an explicit rational diagonal in four variables](../preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/README.md) — degree_seven.py
 - [M0085 · Moving integer slots in hypergeometric systems and three diagonal certificates](../preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/README.md) — short_certificates.py
+- [M0086 · Short coset expansions and hypergeometric diagonals of height three](../preprints/short-coset-expansions-and-hypergeometric-diagonals-of-height-three-2026-12-31/README.md) — coset_identities.py, coset_example.py, coset_example.json
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py

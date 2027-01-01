@@ -2,12 +2,13 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 83 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga, Collatz and Christol conjectures remain open in this work.
+This archive collects 84 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga, Collatz and Christol conjectures remain open in this work.
 
 ## Reading paths
 
 | Subject | Starting points |
 |---|---|
+| Height three across all ranks | [Short coset expansions](CONTENTS.md#m0086) · [Geometric input](CONTENTS.md#m0083) |
 | Moving lower parameters | [Three denominator-24 certificates](CONTENTS.md#m0085) |
 | All heights | [Torus deformations and diagonal dimension](CONTENTS.md#m0084) |
 | Explicit rational diagonals | [Christol’s ninths](CONTENTS.md#m0081) · [The rank-four formula](CONTENTS.md#m0082) |

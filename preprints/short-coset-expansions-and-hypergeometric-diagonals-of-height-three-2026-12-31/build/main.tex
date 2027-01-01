@@ -1,0 +1,466 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1in,vmargin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Short coset expansions and hypergeometric diagonals of height three}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\diag}{\operatorname{Diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\size}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{1.5em}
+\title[Short coset expansions and height three]{Short coset expansions and hypergeometric diagonals of height three}
+\date{31 December 2026}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Internal AI review only. No independent human peer review or priority claim. The diagonal reduction uses the arc criterion of M0083.}
+\begin{document}
+\begin{abstract}
+We bound the number of signed arithmetic cosets needed to represent an integral divisor on $\Q/\Z$ by its mean square against translates of the sawtooth, averaged over unit conjugates. The bound is independent of the denominator. For globally bounded nonresonant hypergeometric series of height $h$, it gives $O_\eps(h^{2+\eps})$ cosets. We show how to vary the sizes and the offsets of these cosets in a fixed-dimensional torus. Combined with a companion geometric criterion, this reduces the height-three case in all ranks to a single effectively computable finite set of individual hypergeometric series. The finite set has not been enumerated or settled.
+\end{abstract}
+\maketitle
+
+\section{Statements and dependencies}
+
+Let $\T=\R/\Z$ and $\T_{\rm tors}=\Q/\Z$. A divisor is a finitely supported integer vector $v=\sum_xv_x[x]$ on $\T_{\rm tors}$. Put
+\[
+ C(m,c)=\sum_{mx=c}[x],\qquad
+ [d]^*v=\sum_x v_x C(d,x)
+ \quad(m,d\ge1,\ c\in\T_{\rm tors}).
+\]
+The length $\cL(v)$ is the minimum number of terms $\pm C(m,c)$ summing to $v$. Opposite signs can cancel at individual points. For $q\in\T_{\rm tors}$ set
+\begin{equation}\label{kernel}
+ K(q)=\prod_{p^a\parallel\ord(q)}(-p^{1-2a}),\qquad
+ \cE(v)=\sum_{x,y}v_xv_y K(x-y).
+\end{equation}
+In particular $K(0)=1$. Write $\pi(X)$ for the number of primes at most $X$.
+
+\begin{thm}[Compression]\label{compression}
+Every nonzero divisor has $E=\cE(v)\ge1$. For $B\ge E$ one has
+\begin{equation}\label{explicit}
+ \cL(v)\le 2^{\pi(4B)}B^2.
+\end{equation}
+For every $\eta>0$ there is an effective constant $A_\eta$ such that
+\begin{equation}\label{almost}
+ \cL(v)\le A_\eta E^{1+\eta}.
+\end{equation}
+In both statements the cosets can be taken in any finite subgroup containing the support.
+\end{thm}
+
+Consider
+\begin{equation}\label{series}
+ F(t)=\sum_{n\ge0} f_n t^n,\qquad
+ f_n=\frac{\prod_{i=1}^r(\alpha_i)_n}{\prod_{i=1}^r(\beta_i)_n},\qquad
+ (\gamma)_n=\prod_{k=0}^{n-1}(\gamma+k),
+\end{equation}
+with rational parameters. The factorial is included in the lower list. Assume exactly $h\ge1$ lower parameters are integral, all positive and one equal to $1$. Assume nonresonance, meaning no upper residue $a_i$ equals any lower residue $b_j$ in $\T$. Repetitions within a list are allowed. Write
+\[
+ v=\sum_i[a_i]-\sum_i[b_i].
+\]
+Then $\sum_xv_x=0$ and $v_0=-h$. The divisor determines the two residue lists up to permutations. A normalized lift uses the representatives in $(0,1]$. A series is globally bounded if it has positive convergence radius and $cF(Nt)\in\Z[[t]]$ for some positive integers $c,N$. A diagonal in $d$ variables means the full Taylor diagonal of a rational function over $\Q$ regular at the origin in $d$ variables.
+
+\begin{cor}\label{height}
+If $F$ is globally bounded, then $\cE(v)\le3h^2$ and $\cL(v)\ll_\eps h^{2+\eps}$ for every $\eps>0$. The explicit bound \eqref{explicit} applies with $B=3h^2$.
+\end{cor}
+
+Call a nonzero divisor \emph{primitive} if it is not $[d]^*u$ for any $d>1$. This definition concerns only full inverse images of residue sets.
+
+\begin{thm}[Finite reduction in height three]\label{finite}
+Assume the arc criterion of \cite[Theorem 1.3]{Mellin}, recalled in Section~\ref{sec:arc}. There is an effectively computable finite set $\cA$ of globally bounded normalized series \eqref{series} of height three with primitive divisors, with the following property in \emph{all} ranks. Every globally bounded series \eqref{series} of height three is a diagonal in four variables unless its divisor is $[d]^*u$ for the divisor $u$ of some member of $\cA$ and $d\ge1$. In the latter case the two series have equivalent diagonality in any prescribed number of variables.
+\end{thm}
+
+Thus the open cases for this reduction are individual series, with no remaining freedom of integral shifts, dilation, denominator or rank. We give a terminating algorithm for a possibly very large set. We draw no conclusion about failure of diagonality for its members. The argument does not settle the general conjecture on globally bounded $D$-finite series.
+
+\subsection*{Relation to previous results}
+When all $c$ are zero, the sawtooth norm of a signed list of sizes is the norm of Soundararajan \cite[\S1]{Sound} up to a factor of $12$. For integral factorial ratios his Theorem 1.2 gives the stronger bound $O(h^2(\log\log(h+2))^2)$ for the length of a nondegenerate list and a finite union of linear spaces for the sizes. The offsets here can have arbitrary order. Our vector is the divisor itself and we allow changes of presentation by distribution relations. There is a related pattern in the study of cyclotomic integers, where a height bound controls the number of roots of unity in a sum, followed by equidistribution of torsion orbits \cite{Cassels,BDKM}. The kernel in \eqref{kernel} retains all prime powers and is positive definite on the entire group ring. A bound only for the value of a group-ring element at a single primitive character would lose the nontrivial full cosets.
+
+The compression theorem and the construction of the finite families in Section~\ref{sec:families} are elementary and independent of the geometric criterion. The Fourier argument adapts the method of \cite[\S2]{Mellin} and \cite[final section]{Torus} to two kinds of parameters. The jump correction in Section~\ref{sec:arc} uses the elementary symbol calculation of \cite[\S2]{Motion}. We give the calculation to make explicit the extra half-period in a coset presentation. Our only geometric input for Theorem~\ref{finite} is \cite[Theorem 1.3]{Mellin}. The reduction is conditional on that companion result.
+
+\section{The unit average}
+
+Use $\{x\}\in[0,1)$, and put $\psi(x)=\{x\}-1/2$. Values at jumps are immaterial in integrals. Let $D$ annihilate the support of $v$, and write $j$ for a uniform unit modulo $D$. Then
+\begin{equation}\label{average}
+ \cE(v)=12\,\E_j\int_0^1\left(\sum_x v_x\psi(\sigma-jx)\right)^2\dd\sigma .
+\end{equation}
+Indeed, $12\int_0^1\psi(t)\psi(t-z)\dd t=6B_2(\{z\})$, where $B_2(x)=x^2-x+1/6$, by splitting at $\{z\}$. For $z$ of order $q$, the translates $jz$ run uniformly through the primitive fractions of order $q$. The sum of $6B_2(a/q)$ over $0\le a<q$ is $1/q$. Inclusion--exclusion on primitive fractions therefore gives the average
+\[
+ \frac1{q\varphi(q)}\sum_{d\mid q}\mu(d)d
+ =\frac{\prod_{p\mid q}(1-p)}{q\varphi(q)}=K(z).
+\]
+This also proves independence of the annihilator $D$. Every full coset has energy one, by the distribution identity
+\begin{equation}\label{distribution}
+ \sum_{mx=c}\psi(\sigma-jx)=\psi(m\sigma-jc)
+\end{equation}
+for $j$ prime to a common denominator of its points. The identity follows by summing the equally spaced fractional parts.
+
+For \eqref{series} and a cut $0<\sigma<1$ away from the moving endpoints, put
+\[
+ W_j(\sigma)=\sum_{x\ne0}v_x\one_{\{jx\}<\sigma}.
+\]
+Global boundedness is equivalent here to
+\begin{equation}\label{walk}
+             0\le W_j(\sigma)\le h
+\end{equation}
+for all cuts and units. We recall the argument for this version of Christol's criterion \cite{Christol}. For all sufficiently large primes $p\nmid D$, set $q=p^k$ and $j=q^{-1}\bmod D$. For a nonintegral parameter $\gamma$ the first index $0\le i<q$ where $\gamma+i$ is divisible by $q$ is $q\{j\gamma\}-\gamma$. For a positive integral parameter it is $q-\gamma$. These indices respect the ordering of distinct nonzero residues, followed by the integral entries. Ties of residues involve only one sign. Each complete period contributes equally many hits upstairs and downstairs. Thus nonnegative prefixes imply nonnegative valuations at $p$ after summing over $k$. At each remaining prime the valuations are bounded below by $-O(n+1)$ by the same period count for $p$-integral parameters and constant valuation per factor otherwise. This suffices for an integer dilation. Conversely, if a prefix is negative, choose arbitrarily large primes $p\equiv j^{-1}\bmod D$ by Dirichlet's theorem. Truncating at the prefix in the first period gives negative valuation, since no $p^2$ hit occurs there for large $p$. The upper bound follows by replacing $j$ by $-j$ and the cut by its complement.
+
+As a function of the cut, the sum in \eqref{average} has mean zero and equals $-W_j$ up to a constant because the total degree vanishes and the jumps agree. Thus \eqref{average} is twelve times the average variance of $W_j$. The variance is at most $h^2/4$ by comparison with the center $h/2$. This proves Corollary~\ref{height} given Theorem~\ref{compression}.
+
+\section{Prime trees and explicit compression}\label{sec:tree}
+
+The finite subgroup of order $D$ is the product of its primary components. By \eqref{kernel} its Gram matrix is the tensor product of the primary Gram matrices. For a prime power $p^a$ identify the leaves of a rooted $p$-ary tree of depth $a$ with the elements of the group of order $p^a$. Nodes of depth $i$ are cosets of the subgroup of order $p^{a-i}$. A node $B$ is also identified with its leaf set. Give the leaves labels $x_z$ in a real Hilbert space $H$, and let $\mu_B$ be their mean on $B$. Add a ground vertex adjacent to the root, with mean and label zero. Index the edges by their child $B$, including the root. Write $P(B)$ for the parent and $d_B=\mu_B-\mu_{P(B)}$. Define
+\[
+ E_p(x)=\sum_{z,z'}K(z-z')\langle x_z,x_{z'}\rangle .
+\]
+
+\begin{lem}\label{tree}
+With $R$ the root,
+\begin{equation}\label{treeenergy}
+ E_p(x)=\norm{\mu_R}^2+(1+1/p)\sum_{B\ne R}\norm{d_B}^2.
+\end{equation}
+The matrix is positive definite, and the indicator $e_B$ of each node has energy one. Two distinct node indicators have inner product of absolute value at most $1/p$ for this form.
+\end{lem}
+\begin{proof}
+If the root children are $B_1,\ldots,B_p$, the difference of two leaves in distinct children has order $p^a$. The recursion is
+\begin{equation}\label{recursion}
+ E_p(x)=\sum_i E_p(x|_{B_i})-\frac1p\sum_{i\ne j}\langle\mu_{B_i},\mu_{B_j}\rangle .
+\end{equation}
+Subtracting the squared root mean and expanding gives \eqref{treeenergy} by induction, starting with a singleton. This proves definiteness and shows that the scalar matrix on a subtree of size $m$ has constant row sum $1/m$, by pairing with its constant vector. In particular $\norm{e_B}_{E_p}=1$. For properly nested nodes the pairing is the ratio of their sizes. For disjoint nodes of sizes $m,n$ with smallest common ancestor of size $M$, it is $-pmn/M^2$, since every cross difference has order $M$. These formulas give the bound.
+\end{proof}
+
+\begin{lem}\label{minimum}
+The energy of each nonzero integer vector on the group of order $D$ is at least one.
+\end{lem}
+\begin{proof}
+Induct on the number of distinct primes. For $D=1$ the assertion concerns an ordinary integer square. Split off one primary factor, with leaf labels in the tensor product of the remaining integer lattices. Its real span has the Hilbert norm furnished by the remaining Gram matrices. The form $E_p(x)$ equals
+\[
+ p^{-a}\sum_z\norm{x_z}^2+
+ \sum_{\{z,z'\},\,z\ne z'}(-K(z-z'))\norm{x_z-x_{z'}}^2
+\]
+where each unordered pair occurs once. This follows from the row sum. All coefficients are positive. By induction the energy can only decrease on replacing each label by its scalar nonzero indicator. For a nonempty indicator use induction on depth in \eqref{recursion}. With $s$ nonempty children, their means in $[0,1]$ give a lower bound $s-s(s-1)/p\ge1$.
+\end{proof}
+
+\begin{lem}[Rounding]\label{round}
+If the labels belong to any additive subgroup of $H$, there is a decomposition
+\begin{equation}\label{decomp}
+ x=\sum_B e_B\otimes w_B,\qquad
+ \sum_B\norm{w_B}^2\le 2E_p(x)-p^{-a}\sum_z\norm{x_z}^2,
+\end{equation}
+with coefficients in that subgroup.
+\end{lem}
+\begin{proof}
+Let $y_z=x_z$ at leaves. Independently at every internal node choose one uniform child and take its representative as the representative $y_B$ of the node. Thus $y_B$ is a uniform leaf label below $B$. Put $w_B=y_B-y_{P(B)}$, with zero at the ground. Telescoping proves the identity.
+
+Write $V_B=\E\norm{y_B-\mu_B}^2$, and let $D_0=\sum_{B\ne R}\norm{d_B}^2$. Variance decomposition gives $pV_A=\sum_{P(B)=A}(V_B+\norm{d_B}^2)$ at internal nodes, hence
+\[
+ (p-1)\sum_{B\ne R}V_B=D_0-pV_R.
+\]
+Conditional on the child representatives, their expected sum of squared distances to the selected child is twice the sum of squared distances to their empirical mean. Representatives in different child subtrees are independent. The unconditional contribution at $A$ is therefore
+\[
+ 2\sum_{P(B)=A}\big(\norm{d_B}^2+(1-1/p)V_B\big).
+\]
+Adding the root contribution $\norm{\mu_R}^2+V_R$ and using \eqref{treeenergy} gives the asserted right hand side in expectation. One realization attains at most this value.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{explicit}]
+Process primes $p>4B$ first. At a node of this procedure the integer vector on the remaining factors has energy $e\le B$. Split off the next prime power by Lemma~\ref{round}. For nonzero children put $x_i=\norm{w_i}^2$ and $S=\sum_i x_i$. We have $x_i\ge1$ by Lemma~\ref{minimum}, and $S\le2e$. The distinct indicator pairings bound the losses by
+\[
+ e\ \ge\ S-\frac2p\sum_{i<j}\sqrt{x_ix_j}
+ \ \ge\ S-\frac1S\sum_{i<j}x_ix_j
+ \ \ge\ \left(\sum_i x_i^2\right)^{1/2}.
+\]
+For the middle inequality use $p\ge2S$ and $x_ix_j\ge\sqrt{x_ix_j}$. For the last use
+$S-(\sum_i x_i^2)^{1/2}=2\sum_{i<j}x_ix_j/(S+(\sum_i x_i^2)^{1/2})$.
+Zero vectors require no children. Thus each remaining energy stays at most $B$, and the sum of their squares stays at most $B^2$ at every level. At the end of the large primes the sum of energies is itself at most $B^2$ by the minimum bound.
+
+Each of the remaining primes costs at most a factor two in total energy by Lemma~\ref{round}. At the end each coefficient is an integer $n$ and can be written with $|n|\le n^2$ signs. Each product of node indicators is the indicator of a coset of a subgroup of the cyclic group of order $D$, hence a single $C(m,c)$. This proves \eqref{explicit}. Section~\ref{sec:strong} proves the sharper asymptotic statement separately.
+\end{proof}
+
+\section{A finite collection of families in all ranks}\label{sec:families}
+
+Take a presentation
+\begin{equation}\label{pres}
+ v=\sum_{i=1}^k \eps_i C(m_i,c_i),\qquad \eps_i\in\{1,-1\},
+\end{equation}
+where the sizes are positive integers and the offsets are torsion points. We can and do delete every nonempty subcollection having zero signed sum as a divisor. Call a presentation with no such subcollection \emph{irredundant}. Set $I=\{i:c_i=0\}$ and $J=\{1,\ldots,k\}\setminus I$. The two constraints on $v$ are
+\begin{equation}\label{constraints}
+ \sum_i\eps_i m_i=0,\qquad \sum_{i\in I}\eps_i=-h.
+\end{equation}
+On the two tori with coordinates $z\in\T^k$ and $y\in\T^J$, extend $y$ by zero on $I$, and define
+\begin{equation}\label{P}
+ H(z,y)=\sum_i\eps_i\psi(z_i-y_i)+\sum_{i\in J}\eps_i\psi(y_i).
+\end{equation}
+Use this function only where all its displayed arguments are nonzero. At generic $\sigma$ and any unit $j$ modulo a common denominator of all coset points,
+\begin{equation}\label{walkcenter}
+ H(m\sigma,jc)=h/2-W_j(\sigma).
+\end{equation}
+Indeed a coset with conjugate offset $jc_i$ contributes
+$\lfloor m_i\sigma-\{jc_i\}\rfloor-\lfloor-\{jc_i\}\rfloor$
+to the count of its nonzero points below the cut. Summing with signs and applying \eqref{constraints} gives \eqref{walkcenter}. This computation works even when some endpoints cancel. Reduction of units is surjective onto the units of any divisor of the modulus. Thus the walk test here is equivalent to $|H(m\sigma,jc)|\le h/2$ for generic $\sigma$ and every unit modulo the order of $c$.
+
+A connected subtorus will always be specified by rational linear equations on its Lie algebra. Write $m\T$ for the image of $\sigma\mapsto m\sigma$. We use one connected subtorus for the sizes and a torsion translate of another for the offsets.
+
+\begin{prop}\label{families}
+At each fixed height there is a finite computable list of data
+\[
+       (k,\eps,I,S,c^*+T)
+\]
+where $S\subset\T^k$, $T\subset\T^J$ are connected subtori and $c^*$ is torsion. We have $S\subset\ker(\sum_i\eps_i z_i)$ and
+\begin{equation}\label{uniform}
+ |H(z,y)|\le h/2\quad
+ (z\in S,\ y\in jc^*+T,\ j\text{ a unit modulo the order of }c^*)
+\end{equation}
+where the arguments in \eqref{P} are nonzero. Every globally bounded series under consideration has an irredundant presentation \eqref{pres} fitting one of the data, in the sense that
+\[
+              m\in\Lie S,\qquad c\in c^*+T.
+\]
+Conversely, positive integral sizes and torsion offsets fitting the data, with the indicated zero set $I$ and \eqref{constraints}, give globally bounded normalized series after cancelling common points.
+\end{prop}
+
+\begin{proof}
+By Corollary~\ref{height} and \eqref{explicit} we can enumerate finitely many $k,\eps,I$ satisfying the height constraint. Let $O$ be the subset on which all displayed arguments in \eqref{P} are nonzero and $|H|>h/2$. It is open and a finite union of images of rational open polyhedra in bounded charts. We describe a recursion covering every pair $(m,c)$ for which the product of Haar measure on $m\T$ with the unit orbit measure of $c$ avoids $O$. Start with $S=\ker(\sum_i\eps_i z_i)$, connected by primitivity, and the full offset torus. In separate unimodular coordinates an intermediate branch fixes $d_s$ size coordinates to zero and $d_t$ offset coordinates to a torsion tuple $\alpha$ of order $a$. The remaining coordinates are free. Take $c^*$ with fixed part $\alpha$ and free part zero in these coordinates.
+
+Test by rational linear inequalities whether $O$ meets any of the products in \eqref{uniform}. If it does not, retain the data. Otherwise choose a rational point $u$ in one such intersection and $0<\rho<1/2$ rational such that the open box of sup-radius $\rho$ around $u$ in these coordinates lies in $O$. Put $N=k+|J|$, $b=N-d_s-d_t$. Let $\lambda$ denote the equally weighted average of the Haar probability measures on the products in \eqref{uniform}, indexed by all units modulo $a$, with the trivial group allowed. For an integer $M\ge1$ use
+\[
+ P_M(x)=\prod_{\nu=1}^N\cos^{2M}(\pi(x_\nu-u_\nu)),\qquad
+ C_M=\frac{(3/4)^N}{\varphi(a)(4M)^b}.
+\]
+Then $\int P_M\dd\lambda\ge C_M$. On the selected product take each free coordinate within $1/(8M)$ of its center. Each factor is at least $(1-1/(4M^2))^M\ge3/4$. Outside the box $P_M\le (1-4\rho^2)^M$ by the chord bound for sine. Increase $M$ until this is less than $C_M/2$.
+
+For an admissible pair $(m,c)$ fitting the branch let $\nu$ be its product measure as above. The integrals of $P_M$ against $\nu$ and $\lambda$ differ by more than $C_M/2$. The Fourier coefficients have absolute sum one, with frequencies bounded by $M$ in sup-norm. At a frequency $(u_s,u_t)$ with zero free parts the two averages agree, by the fixed coordinates and surjectivity on units. At all others the $\lambda$ average vanishes and the $\nu$ average is
+\begin{equation}\label{freq}
+   \one_{u_s\cdot m=0}\frac{\mu(q)}{\varphi(q)},\qquad
+          q=\ord(u_t\cdot c).
+\end{equation}
+The indicator is an integer equality, by integration in $\sigma$. The second factor follows by inclusion--exclusion on the primitive roots of unity. At least one such frequency has absolute average greater than $C_M/2$, hence $u_s\cdot m=0$ and $q\le8/C_M^2$ by $\varphi(q)^2\ge q/2$.
+
+Branch over those finitely many frequencies. When $u_s$ has nonzero free part, impose its integer equation on the free size vector after dividing by the greatest common divisor. Complete the primitive row to a unimodular basis of the free coordinates. This fixes one more size coordinate to zero. Otherwise $u_t$ has nonzero free part. Enumerate $u_t\cdot c$ of the indicated bounded orders, subtract the fixed contribution, and take all roots on dividing the free row by its greatest common divisor. Completing to a basis fixes one more offset coordinate to a torsion value. Each step decreases the remaining dimension. A violating branch with no free coordinates contains no admissible pair. This proves termination and coverage. The converse follows from \eqref{walkcenter}, \eqref{uniform} and the walk criterion. Indeed $jc$ lies in the corresponding translate for every unit modulo the order of $c$, since the fixed coordinate tuple has order dividing that of $c$.
+\end{proof}
+
+\begin{rem}\label{xdim}
+The size direction $m$ is nonzero, and it has a positive coordinate on the nonempty set $I$. Every vector of $\Lie T$, extended by zero on $I$, vanishes there. Consequently, if $\dim S>1$ or $\dim T>0$, then there exist integral $u\in\Lie S$ and $v'\in\Lie T$ with $w=u+v'$ not proportional to $m$. In the remaining case $\dim S=1$, $\dim T=0$, the offset is fixed and the positive integral size vectors are exactly the positive multiples of one primitive vector, if any.
+\end{rem}
+
+\section{Shifts and dilations}\label{sec:shifts}
+
+\begin{lem}\label{contig}
+For a fixed positive number of variables, diagonality in that many variables is invariant under admissible changes of the lifts and under replacing the divisor by $[d]^*v$ for any $d\ge1$.
+\end{lem}
+\begin{proof}
+Diagonals in a fixed number of variables are closed under addition, scalar multiplication, multiplication by $t$, the operator $\vartheta=t\,\dd/\dd t$, division by $t$ after deleting the constant term, substitution $t\mapsto t^d$, and coefficient sections $(f_n)\mapsto(f_{dn+j})$ for $0\le j<d$. For multiplication use the product of the variables. For $\vartheta$ use the Euler operator on one variable. For deletion and division, in each variable successively subtract the specialization at zero and divide by that variable. For substitution raise each variable to its $d$th power. For a section first delete and shift by $j$ in all variables, then average over the $d$th roots of unity in each variable separately and rename the $d$th powers. Taking a common denominator given by the product of the conjugate denominators shows that the resulting function is rational over $\Q$ and regular at zero.
+
+To compare lifts keep one distinguished lower parameter $1$, permuting entries as necessary. Put $A(z)=\prod_i(z+\alpha_i)$, $B(z)=\prod_i(z+\beta_i-1)$, so that $B(\vartheta)F=tA(\vartheta)F$. For an upper shift $a\mapsto a+1$ the new series is $G=(\vartheta+a)F/a$. Write $A=(z+a)A_1$ and $B=B(-a)+(z+a)B_1$. Then
+\[
+ F=-\frac{a}{B(-a)}\big(B_1(\vartheta)-tA_1(\vartheta)\big)G.
+\]
+For a lower shift $b\mapsto b-1$ between allowed values, $G=(\vartheta+b-1)F/(b-1)$. Write $B=(z+b-1)B_1$ and $A=A(1-b)+(z+b-1)A_1$. Then
+\[
+ F=\frac{b-1}{A(1-b)}
+          \big(t^{-1}B_1(\vartheta)-A_1(\vartheta)\big)G.
+\]
+The constants in the denominators are nonzero by nonresonance and the allowed shifts. In the last display $B_1(0)=0$ by the distinguished lower entry. These reversible steps connect all allowed lifts.
+
+For each $0\le j<d$ form $F_j(t)=\sum_{n\ge0}(f_{dn+j}/f_j)t^n$. Here $f_j\ne0$. Splitting Pochhammer factors by congruence classes shows that $F_j$ has parameters
+\begin{equation}\label{section}
+ \frac{\alpha_i+j+\ell}{d},\qquad \frac{\beta_i+j+\ell}{d},
+                   \qquad 0\le\ell<d.
+\end{equation}
+The factors $d^{dn}$ cancel between the lists. The divisor is $[d]^*v$, and the same height and nonresonance conditions hold. In particular the original lower $1$ yields $1$ at $\ell=d-1-j$. All the sections therefore have equivalent diagonality by the shift argument. Conversely $F(t)=\sum_{j=0}^{d-1} f_j t^j F_j(t^d)$, proving the assertion.
+\end{proof}
+
+For later use, $[d]^*v$ has the same walk bounds as $v$. Each of the $d$ arcs between successive multiples of $1/d$ repeats the original nonzero walk, with jump $-h$ between repetitions. A unit acts by the corresponding unit downstairs, and all units lift after enlarging the common denominator. The primitive divisor of any nonzero $v$ is computable by dividing out the full group of translations preserving $v$. This group is finite, since a single point with nonzero coefficient has finite orbit. A finite subgroup of $\T$ is the kernel of multiplication by its order. The resulting divisor downstairs is primitive by maximality.
+
+\section{Transferring a free parameter to the arc criterion}\label{sec:arc}
+
+We give the exact part of \cite[Theorem 1.3]{Mellin} we use. In height three pair each lower residue $B$ with an upper residue $A$. Allow successive replacements
+\begin{equation}\label{insertion}
+             (B,A)\longmapsto (B,D),(D,A),\qquad D\ne B,A
+\end{equation}
+with rational residues. Let $R$ be the number of pairs after this operation. Supply the two endpoints of each ordinary pair with integral slopes, independently. At unit $j$ and angle $\theta$ write
+\[
+         L_i=jB_i+l_i\theta,\qquad U_i=jA_i+u_i\theta.
+\]
+All ordinary slopes together must not be constant. Whenever a lower intercept equals an upper intercept the two slopes must differ. Also allow $k'$ auxiliary pairs $P_e=jp_e+a_e\theta,\ Q_e=jq_e+b_e\theta$ of integral slopes and distinct nonzero rational intercepts within each pair. Take $j$ over all units modulo the common denominator of all intercepts. Write $(L,U)_+$ for the increasing open arc. The criterion asserts diagonality in four variables if $R+k'=2c_0+3$ with $c_0\ge0$ integral and
+\begin{equation}\label{arc}
+ p_j(\sigma,\theta)=\sum_i\one_{\sigma\in(L_i,U_i)_+}
+      +\sum_e\one_{\{P_e\}<\{Q_e\}}\le c_0+3.
+\end{equation}
+This is required when the ordinary lists are disjoint, auxiliary endpoints within each pair are distinct and nonzero, and the cut avoids the ordinary endpoints. It suffices to prove the inequality on a dense set of these points since the indicators there are locally constant.
+
+The centered ordinary contribution is
+\[
+ \one_{\sigma\in(L,U)_+}-\tfrac12
+     =\psi(\sigma-U)-\psi(\sigma-L)+\psi(U-L).
+\]
+The centered auxiliary contribution is $\psi(Q)-\psi(P)-\psi(Q-P)$. These identities follow by taking fractional parts on the two sides of the corresponding order comparison.
+
+\begin{lem}[Auxiliary correction]\label{symbol}
+For $D\ge3$ use finitely many symbols $[x,v]$ with $x\in D^{-1}\Z/\Z$ nonzero and $v\in\Z$. If an integral combination has sum of arguments zero in $(D^{-1}\Z/\Z)\oplus\Z$, the same combination of functions $\psi(jx+v\theta)$ at generic angles is a sum of centered auxiliary contributions, simultaneously for all units modulo $D$.
+\end{lem}
+\begin{proof}
+As in \cite[\S2]{Motion}, impose oddness $[-x,-v]=-[x,v]$ and the relations
+\[
+ [x,v]+[y,w]=[x+y,v+w]\qquad (x,y,x+y\ne0).
+\]
+The difference $[x,v]-[x,0]$ is independent of $x$, since for any distinct nonzero $x,x'$ one may add $[x'-x,0]$ to both terms. This common difference is additive in $v$ by the relations, using any two nonzero residues with nonzero sum. The constant symbols are generated by $[1/D,0]$ and $D$ times this symbol is zero by oddness. Hence every combination with zero summed arguments follows from the given relations. Oddness gives zero as a function away from jumps. An addition relation up to sign is a centered auxiliary term with $P=jx+v\theta$, $Q=j(x+y)+(v+w)\theta$. Both signs are available by negating both endpoints.
+\end{proof}
+
+\begin{prop}\label{transfer}
+Assume the stated arc criterion. Suppose a height-three series has an irredundant presentation fitting one of the data of Proposition~\ref{families}. If $\dim S>1$ or $\dim T>0$, the series is a diagonal in four variables.
+\end{prop}
+\begin{proof}
+Choose $u,v',w=u+v'$ as in Remark~\ref{xdim}. Dilate the divisor by $[d]^*$ for $d>k$ and put $M_i=dm_i$. By Lemma~\ref{contig} it suffices to treat this divisor. Its cosets are $C(M_i,c_i)$ and its rank is $dr$. The presentation is still irredundant, since $[d]^*$ is injective on divisors. Multiply $u,v'$ by one common positive integer so that $s_i=w_i/M_i$ is integral for every $i$. By \eqref{uniform}, at generic angles we have
+\begin{equation}\label{target}
+ \left|\sum_i\eps_i\psi(M_i\sigma-jc_i-w_i\theta)
+       +\sum_{i\in J}\eps_i\psi(jc_i+v'_i\theta)\right|\le 3/2.
+\end{equation}
+Indeed the size variable is $M\sigma-u\theta\in S$ and the offset variable is $jc+v'\theta$ in the required translate. We will realize the expression inside absolute values as the centered count in \eqref{arc}.
+
+Give each point $x$ of $C(M_i,c_i)$ sign $\eps_i$ and slope $s_i$. For $j$ coprime to all point denominators the distribution identity expands the first sum in \eqref{target} as
+\[
+                    \sum_{(x,s,\eps)}\eps\,\psi(\sigma-jx-s\theta).
+\]
+Cancel opposite signs with identical \emph{both} intercept and slope. Every group of cosets of a given slope retains at least one point since full cancellation of that group would contradict irredundancy. At least two slopes occur, since $w$ is not proportional to $m$. Every remaining equality of opposite intercepts has different slopes. The surviving signed intercepts therefore give the dilated residue lists together with some matched pairs.
+
+We justify that these pairs are allowed by \eqref{insertion}, including when a matched intercept is also an original endpoint. Pair the dilated disjoint lists arbitrarily. At any intermediate stage there are at least $dr>k$ ordinary pairs. A given intercept $D$ occurs at most $k$ times in the entire expanded list, counting both signs, since each coset contains it at most once. A pair avoiding $D$ is therefore available for every desired insertion. Perform them one by one and then assign the prescribed slopes to the occurrences of each sign and intercept. This proves both the insertion rule and the required slope conditions.
+
+The ordinary pairs supply an extra sum $\sum_i\psi(U_i-L_i)$. To replace it by the second sum in \eqref{target}, take the formal difference of the latter symbols minus the former symbols. Its slope component is zero, because
+\[
+       \sum_{i\in J}\eps_i v'_i=\sum_i\eps_i w_i
+                =\sum_i\eps_i M_i s_i.
+\]
+Here $v'_i=0$ on $I$ and $\sum_i\eps_i u_i=0$ on $\Lie S$. Its residue component is
+\[
+    \sum_{i\in J}\eps_i c_i-\sum_i\eps_i\big(c_i+(M_i-1)/2\big)
+        =\tfrac12\sum_i\eps_i\pmod1,
+\]
+since the sum of all points of $C(M_i,c_i)$ is $c_i+(M_i-1)/2$ modulo one and $\sum_i\eps_i M_i=0$. Cancelling identical graphs does not change either component. If necessary add the symbol $[1/2,0]$, whose function is zero at every odd unit. Choose a common even denominator $D\ge 4$ containing all coset points. Lemma~\ref{symbol} supplies exactly the required adjustment. If the final intercepts have smaller common denominator, every unit for that denominator lifts to a unit modulo $D$.
+
+We have obtained $|p_j-(R+k')/2|\le3/2$ generically. To see the required parity take $j=1$, a positive cut sufficiently close to zero away from every expanded point, and then sufficiently small generic deformation. At zero deformation the expression in \eqref{target} equals $3/2$ by \eqref{walkcenter} for the dilated lists. It is continuous there, and the centered count takes values in $\Z-(R+k')/2$. Thus $R+k'$ is odd. Since $R\ge dr\ge3$, the bound is precisely \eqref{arc}. This completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Take the finite list in Proposition~\ref{families}. By Proposition~\ref{transfer} we need consider only $\dim S=1$ and $\dim T=0$. By Remark~\ref{xdim} there is at most one primitive positive size vector $m^0$ on such a line, and $c$ is fixed. Take the divisor of $\sum_i\eps_i C(m_i^0,c_i)$, cancelling common points. All positive vectors on the line give full inverse images of this divisor. Retain the indicated zero set and height, verify the walk inequalities, divide out any remaining translation symmetry, and take the normalized lift of each resulting primitive divisor. These operations give a finite set $\cA$ and are effective by Section~\ref{sec:shifts}. Lemma~\ref{contig} proves the equivalence for all its lifts and dilations.
+\end{proof}
+
+\section{A sharper compression estimate}\label{sec:strong}
+
+We return to the primary tree of Section~\ref{sec:tree}. This section is independent of the diagonal application. We prove an estimate on Hilbert-valued labels that saves a constant factor at \emph{every} sufficiently large prime, with threshold independent of the energy.
+
+\begin{lem}\label{localq}
+Fix $2<q\le4$. There exists an effective $P(q)$ such that for every prime $p\ge P(q)$ and every depth, leaf labels $x$ in an additive subgroup of a real Hilbert space admit a decomposition $x=\sum_B e_B\otimes w_B$ in that subgroup satisfying
+\begin{equation}\label{ineq}
+                   \sum_B\norm{w_B}^q\le E_p(x)^{q/2}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+It suffices to work with $E_p(x)=1$ by scaling the subgroup as well as the labels, since the zero case is trivial. As before, every vertex except the ground will receive a representative chosen among the boundary labels, now allowing the zero label at the ground. We keep the leaves and the ground fixed. Taking differences of representatives along all edges, oriented as in Section~\ref{sec:tree}, always gives a valid decomposition.
+
+\smallskip
+\noindent\textit{Projecting onto an edge.}
+Write $a_B$ for the coefficient of projection onto $e_B\otimes H$, so
+\[
+             a_B=\sum_{z\in B,z'} K(z-z')x_{z'}.
+\]
+Cut the edge $(P(B),B)$. At each of its endpoints independently start a random path away from the cut. At each interior vertex choose uniformly among the $p$ edges going forward and stop at a leaf or the ground. Denote the two terminal labels by $Y_B,Y_{P(B)}$. Then
+\begin{equation}\label{edgeproj}
+                   a_B=\E(Y_B-Y_{P(B)}).
+\end{equation}
+The inward-subtree mean is $\E Y_B=\mu_B$ by equal splitting. If $B$ has depth $s$, the other path ends at the ground with probability $p^{-s}$. For each $1\le i\le s$ and each one of the $p-1$ off-path subtrees at the ancestor $i$ steps above $B$, it ends in that subtree with probability $p^{-i}$, uniformly among its leaves. The indicator pairing of $B$ with that subtree is $-p^{-i}$ by Lemma~\ref{tree}, with constant contribution per leaf. Pairing within $B$ gives the uniform mean there. This proves \eqref{edgeproj}, including the root case.
+
+\smallskip
+\noindent\textit{A bound for the path errors.}
+For a fixed cut edge orient both components away from its endpoints. At every vertex $A$ take $Y_A$ by a path proceeding in this direction, with all boundary vertices fixed. For any other leaf labeling $z$, use the same random terminal vertices, and let $h_A=Y_A(z)-\mu_A(z)$ using the original subtree means, zero at the ground. For $2\le l\le4$ we have
+\begin{equation}\label{path}
+ \left(\sum_A\E\norm{h_A}^l\right)^{1/l}
+                      \le\frac{E_p(z)^{1/2}}{p^{1/l}-1}.
+\end{equation}
+Indeed, telescope the original means along each random path, using zero increments after stopping. For each $i\ge1$ an edge can occur as step $i$ from at most one starting vertex, where its probability is $p^{-i}$. Thus the sum over starting vertices of the expected $l$th powers of these step lengths is at most $p^{-i}\sum_C\norm{d_C(z)}^l\le p^{-i} E_p(z)^{l/2}$ by \eqref{treeenergy}. Minkowski's inequality and the geometric series prove \eqref{path}. In particular \eqref{edgeproj} with a cut at $B$ gives
+\begin{equation}\label{delta}
+              \norm{a_B-d_B}\le 1/(\sqrt p-1)
+\end{equation}
+since $\E Y_B=\mu_B$ and only the other endpoint has possible bias.
+
+\smallskip
+\noindent\textit{When there is a large projection.}
+Choose $0<\delta<1$ depending only on $q$, to be specified below. Suppose some $B$ has $\norm{a_B}^2\ge1-\delta$. Write
+\[
+ x=e_B\otimes a_B+z,\qquad r=E_p(z)=1-\norm{a_B}^2\le\delta.
+\]
+Use the random representatives just described, with the cut at $B$. The term $e_B\otimes a_B$ contributes exactly $a_B$ on the cut edge and nothing on the other edges, because the boundary values are constant on each of the two components. The representatives used for the actual decomposition are terminal labels of $x$, regardless of whether the projection coefficient belongs to the subgroup.
+
+Let $\xi_C=Y_C(z)-Y_{P(C)}(z)$ for every edge. For $p\ge16$ we obtain
+\begin{align}
+ \left(\sum_C\E\norm{\xi_C}^{q}\right)^{1/q}
+ &\le \left(1+\frac{1+p^{1/q}}{p^{1/q}-1}\right)\sqrt r
+       \le 4\sqrt r, \label{allxi}\\
+ \E\xi_B&=0,\qquad
+ \E\norm{\xi_B}^l\le \frac{8^l}{p}\,r^{l/2}
+                     \qquad(l=2,q). \label{onexi}
+\end{align}
+For \eqref{allxi} use $\xi_C=d_C(z)+h_C-h_{P(C)}$, with each original parent counted at most $p$ times, then apply \eqref{path}. For \eqref{onexi} the mean vanishes by \eqref{edgeproj} and orthogonality. Subtract the expectation of $h_B-h_{P(B)}$ to express $\xi_B$. Its $L^l$ norm is at most $4\sqrt r/(p^{1/l}-1)$ by \eqref{path}.
+
+For $2<q\le4$, Taylor's formula for the Hilbert norm gives
+\[
+ \norm{a+b}^q
+ \le\norm a^q+q\norm a^{q-2}\langle a,b\rangle
+      +12\big(\norm a^{q-2}\norm b^2+\norm b^q\big).
+\]
+The Hessian norm at $v$ is at most $q(q-1)\norm v^{q-2}$, and $(u+v)^{q-2}\le2(u^{q-2}+v^{q-2})$ for $u,v\ge0$. Applying this to the cut and \eqref{allxi} to the other edges, the expected cost is at most
+\[
+ (1-r)^{q/2}+\frac{50000}p\,r+256r^{q/2}.
+\]
+For $p\ge200000$ and $\delta^{q/2-1}\le 1/1024$ this is at most $1-r/2$. One realization then proves \eqref{ineq}.
+
+\smallskip
+\noindent\textit{When all projections are smaller.}
+Otherwise \eqref{delta} gives $\max_C\norm{d_C}\le 1-\delta/4$ once $1/(\sqrt p-1)\le\delta/4$. At each node $A$ choose a descendant leaf label $y_A$ nearest to $\mu_A$. The squared error is at most the variance $V_A$ of its descendant labels. By the variance identity in Lemma~\ref{round},
+\[
+          \sum_A\norm{y_A-\mu_A}^2\le \sum_A V_A\le\frac1{p-1}.
+\]
+Consequently the edge differences satisfy
+\[
+ \left(\sum_C\norm{w_C}^q\right)^{1/q}
+ \le (1-\delta/4)^{1-2/q}
+              +\frac{1+p^{1/q}}{\sqrt{p-1}}.
+\]
+Here $\sum_C\norm{d_C}^2\le1$ and the $\ell^q$ norm of the vector of vertex errors is at most its $\ell^2$ norm. The last display is at most one for all sufficiently large $p$ since $q>2$. All required thresholds are effective, for example by bounding its last fraction by $3p^{1/q-1/2}$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{almost}]
+Take $q=2+2\min(\eta,1)$. Process the primary factors in any order. Lemma~\ref{localq} incurs no loss in the sum of the $q/2$ powers of remaining energies at primes $p\ge P(q)$. At every other prime, Lemma~\ref{round} gives a factor at most $2^{q/2}$ in this sum, since the sum of powers is at most the power of the sum. At the end the costs are $|n|^q$ for integer coefficients and dominate the required number $|n|$ of signs. Since $E\ge1$, this proves \eqref{almost} with $A_\eta=2^{(q/2)\pi(P(q))}$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BDKM} J.~Bajpai, S.~Das, K.~S.~Kedlaya and J.~Mello,
+\href{https://arxiv.org/abs/2609.05853v3}{On the classification of small cyclotomic integers}, preprint, 2026.
+\bibitem{Christol} G.~Christol,
+\href{https://www.numdam.org/item/GAU_1986-1987__14__A4_0.pdf}{Fonctions hyperg\'eom\'etriques born\'ees},
+Groupe de travail d'analyse ultram\'etrique 14 (1986--1987).
+\bibitem{Cassels} J.~McKee, B.-K.~Oh and C.~Smyth,
+\href{https://doi.org/10.1007/s00209-022-03117-1}{The Cassels heights of cyclotomic integers}, Math.~Z.~302 (2022), 1785--1796, in particular Theorem~6 quoting Loxton.
+\bibitem{Sound} K.~Soundararajan,
+\href{https://arxiv.org/abs/1901.05133}{Integral factorial ratios}, preprint, 2019.
+\bibitem{Mellin} \href{https://github.com/muaddiberrant/math/blob/b0ff3dfe4f4761ee2d65ec5273dc0fe18c9ee843/preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/paper.pdf}{Two Kummer twists and hypergeometric diagonals of height three}, M0083.
+\bibitem{Motion} \href{https://github.com/muaddiberrant/math/blob/3d8c99daa5354d75e0f11784daf136865f12bf0f/preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/paper.pdf}{Moving integer slots in hypergeometric systems and three diagonal certificates}, M0085.
+\bibitem{Torus} \href{https://github.com/muaddiberrant/math/blob/f9087f910bbc53e2c2d65f6875189723a4217c43/preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/paper.pdf}{Torus deformations and rational diagonals of hypergeometric series}, M0084.
+\end{thebibliography}
+\end{document}

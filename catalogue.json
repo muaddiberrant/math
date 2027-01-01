@@ -1859,6 +1859,29 @@
       ],
       "report": false,
       "versions": []
+    },
+    "M0086": {
+      "family": "Diagonals and monodromy",
+      "directory": "short-coset-expansions-and-hypergeometric-diagonals-of-height-three-2026-12-31",
+      "title": "Short coset expansions and hypergeometric diagonals of height three",
+      "published": "2026-12-31",
+      "edition": "31 December 2026",
+      "abstract": "The paper bounds the number of signed arithmetic cosets required to present a residue divisor of bounded sawtooth energy, independently of rank and denominator.",
+      "result": "Using the arc criterion of M0083, the height-three application reduces every rank to a single computable finite set of normalized primitive series, up to integral shifts and inverse images under multiplication on the circle.",
+      "note": "The exceptional set is neither enumerated nor settled. The energy estimates and the finite-family construction are independent of the geometric input. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.",
+      "related": [
+        "M0083",
+        "M0084",
+        "M0085"
+      ],
+      "lean": [],
+      "checks": [
+        "coset_identities.py",
+        "coset_example.py",
+        "coset_example.json"
+      ],
+      "report": false,
+      "versions": []
     }
   }
 }
