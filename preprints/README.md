@@ -230,6 +230,8 @@
 
 [M0090](../preprints/computable-satisfiability-at-the-hall-bound-and-universality-on-one-cubic-graph-2027-01-01/README.md) · [Computable satisfiability at the Hall bound and universality on one cubic graph](../preprints/computable-satisfiability-at-the-hall-bound-and-universality-on-one-cubic-graph-2027-01-01/paper.pdf)
 
+[M0091](../preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md) · [Local universality and index sets of the Medvedev degrees of effectively closed sets](../preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

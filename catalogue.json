@@ -19,7 +19,7 @@
     "Chow motives": "Permutation projectors and the action of correspondences on cycles give criteria for Kimura finite-dimensionality.",
     "Hodge classes and algebraic support": "The geometric support of a rational class and its realization by an algebraic cycle can be tested separately on an open variety.",
     "Arithmetic of flat sections": "Reduction modulo primes tests integrality of differential equations and the position of fixed classes in filtered cohomology.",
-    "Computability and mathematical logic": "For countable Boolean formulas, existence of a satisfying assignment and the ability to compute one are distinct questions."
+    "Computability and mathematical logic": "These papers study when infinite problems have computable solutions and how algorithms convert solutions of one problem into solutions of another."
   },
   "papers": {
     "M0001": {
@@ -1962,6 +1962,23 @@
         "computable_sat.py",
         "cubic_sat.py"
       ],
+      "report": false,
+      "versions": []
+    },
+    "M0091": {
+      "family": "Computability and mathematical logic",
+      "directory": "local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01",
+      "title": "Local universality and index sets of the Medvedev degrees of effectively closed sets",
+      "published": "2027-01-01",
+      "edition": "1 January 2027",
+      "abstract": "The paper proposes a computable lattice embedding of every distributive lattice with computable operations and a $\\Sigma^0_3$ presentation of its order into every nontrivial open interval of the Medvedev degrees of nonempty effectively closed subsets of Cantor space.",
+      "result": "The construction preserves binary meets and joins. It places the countable atomless Boolean algebra, and hence every countable distributive lattice, in each such interval. A separate totalization argument gives index set results and independent control of the two comparisons with an interior degree. The paper addresses a conjecture of Binns and Simpson and three questions of Pallen, and discusses the connection with Selivanov’s precomplete numberings.",
+      "note": "ChatGPT generated the arguments and manuscript. The AI use declaration identifies the contributions by section. Internal AI review only. No independent human peer review, formal verification or priority claim.",
+      "related": [
+        "M0090"
+      ],
+      "lean": [],
+      "checks": [],
       "report": false,
       "versions": []
     }

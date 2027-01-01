@@ -25,7 +25,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
-- [Computability and mathematical logic](#computability-and-mathematical-logic) (1)
+- [Computability and mathematical logic](#computability-and-mathematical-logic) (2)
 
 ## Logarithmic connections
 
@@ -1374,7 +1374,7 @@ For balanced dual rows in height two the determinant is left unspecified. No eff
 
 ## Computability and mathematical logic
 
-For countable Boolean formulas, existence of a satisfying assignment and the ability to compute one are distinct questions.
+These papers study when infinite problems have computable solutions and how algorithms convert solutions of one problem into solutions of another.
 
 ### M0090
 
@@ -1391,3 +1391,17 @@ The classification concerns computability on infinite inputs. ChatGPT generated 
 - **Lean** · Selected statements · [Reproduction](lean/README.md)
 - Compiled · [SATThreshold](lean/STATEMENTS.md#satthreshold)
 - [Finite checks and commands](checks/README.md) · [computable_sat.py](checks/computable_sat.py), [cubic_sat.py](checks/cubic_sat.py)
+
+### M0091
+
+**[Local universality and index sets of the Medvedev degrees of effectively closed sets](preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/paper.pdf)**
+
+Preprint · 1 January 2027
+
+The paper proposes a computable lattice embedding of every distributive lattice with computable operations and a $\Sigma^0_3$ presentation of its order into every nontrivial open interval of the Medvedev degrees of nonempty effectively closed subsets of Cantor space. The construction preserves binary meets and joins. It places the countable atomless Boolean algebra, and hence every countable distributive lattice, in each such interval. A separate totalization argument gives index set results and independent control of the two comparisons with an interior degree. The paper addresses a conjecture of Binns and Simpson and three questions of Pallen, and discusses the connection with Selivanov’s precomplete numberings.
+
+ChatGPT generated the arguments and manuscript. The AI use declaration identifies the contributions by section. Internal AI review only. No independent human peer review, formal verification or priority claim.
+
+[M0091 record and build](preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md) · [LaTeX](preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/build/main.tex) · Related [M0090](#m0090)
+
+- No associated Lean proof.

@@ -2,7 +2,7 @@
 
 [M0090](../../CONTENTS.md#m0090) · Preprint · 1 January 2027
 
-**Computability and mathematical logic** · For countable Boolean formulas, existence of a satisfying assignment and the ability to compute one are distinct questions.
+**Computability and mathematical logic** · These papers study when infinite problems have computable solutions and how algorithms convert solutions of one problem into solutions of another.
 
 ## Abstract
 

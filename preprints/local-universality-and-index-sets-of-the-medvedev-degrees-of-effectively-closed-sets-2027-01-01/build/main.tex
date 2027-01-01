@@ -1,0 +1,749 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{144C55}
+\usepackage[colorlinks=true,allcolors=navy,pdfauthor={},pdftitle={Local universality and index sets of the Medvedev degrees of effectively closed sets}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cantor}{2^{\N}}
+\newcommand{\str}{2^{<\N}}
+\newcommand{\clop}{\operatorname{Clop}(\Cantor)}
+\newcommand{\Pa}{\mathcal P_s}
+\newcommand{\sig}{\Sigma^0_3}
+\newcommand{\suc}{\Pi^0_2}
+\newcommand{\leM}{\leq_s}
+\newcommand{\nleM}{\nleq_s}
+\newcommand{\eqM}{\equiv_s}
+\newcommand{\zz}{\mathbf 0}
+\newcommand{\oo}{\mathbf 1}
+\newcommand{\cof}{\mathrm{COF}}
+\newcommand{\pref}{\preceq}
+\newcommand{\restr}{\upharpoonright}
+\newcommand{\jump}{\emptyset^{\prime\prime}}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bits}{\{0,1\}}
+\DeclareMathOperator{\degM}{deg_s}
+\title[Local universality of the closed Medvedev degrees]{Local universality and index sets of the Medvedev degrees of effectively closed sets}
+\date{1 January 2027}
+\begin{document}
+\begin{abstract}
+We construct a computable lattice embedding of every distributive lattice
+with computable operations and a $\sig$ presentation of its order into
+every nontrivial open interval of the Medvedev degrees of nonempty
+effectively closed subsets of Cantor space. In particular every such
+interval contains the countable atomless Boolean algebra and hence every
+countable distributive lattice. We also show that a partial function
+computable in the second jump and taking values in indices of nonempty
+effectively closed sets has an ordinary computable totalization modulo
+Medvedev equivalence. This gives a completeness theorem for invariant
+index sets and independent control of the two comparisons with an
+interior degree. The proofs use finite restrictions on separate
+coordinates of a product. In the lattice embedding, two distinct Cantor
+parameters allow recovery of a common upper bound, with uniformity
+controlled by the first position at which the parameters differ.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For nonempty effectively closed sets $P,Q\subseteq\Cantor$, write
+$P\leM Q$ if one Turing functional maps every element of $Q$ to an
+element of $P$. Thus a single procedure must work for all inputs in
+$Q$. Let $\Pa$ be the lattice of the resulting equivalence classes.
+A representative of a join is a product, and a representative of a meet
+is a disjoint union with a distinguishing initial bit. We use these
+operations both on classes and on their degrees.
+
+Binns and Simpson \cite[p.~2 of the preprint]{BS} asked whether the
+free Boolean algebra on countably many generators embeds as a lattice
+into $\Pa$. They obtained the corresponding theorem for Muchnik
+degrees, where the procedure may depend on the input, and embedded
+the free distributive lattice into $\Pa$. Cole \cite[Theorem~1.1]{Cole}
+placed the free distributive lattice strictly between arbitrary
+comparable distinct degrees. Passing from free distributive generators
+to a Boolean algebra requires satisfying complement identities as well
+as preserving inequalities.
+
+\begin{theorem}[Local universality]\label{main}
+Let $\mathbf a<\mathbf b$ in $\Pa$. Suppose that a distributive
+lattice is presented on $\N$ by computable binary operations and a
+$\sig$ preorder. Two names represent the same element precisely when
+each lies below the other. There is a computable map
+from names to indices of nonempty effectively closed sets inducing
+a lattice embedding into $(\mathbf a,\mathbf b)$.
+\end{theorem}
+
+The index transformation is uniform given the presentation and
+representatives of the endpoints under these hypotheses. Embeddings
+preserve binary joins and meets. They need not send bounds to the bounds
+of the ambient lattice. It is essential to prove more than universality
+for preorders. Andrews and Sorbi \cite[Theorems~30 and 52 in the preprint]{AS}
+exhibit the distinction in the setting of effectively inseparable
+prelattices.
+
+\begin{corollary}\label{abstractcor}
+Every countable distributive lattice embeds into every nontrivial open
+interval of $\Pa$. There is also a computable map on indices inducing a lattice
+embedding of $\Pa$ itself into each such interval.
+\end{corollary}
+
+The first assertion uses the computable clopen algebra of Cantor space
+and the classical embedding of any countable distributive lattice into
+it \cite[Lemma~4.10]{BS}. No computable presentation of the given
+abstract lattice is assumed in this assertion. For the second, we apply
+Theorem~\ref{main} to a presentation of $\Pa$ described below.
+
+Our second question concerns the cost of recognizing degrees.
+Here $\jump$ denotes the second Turing jump of the empty set.
+A $\sig$ predicate has the form $\exists a\,\forall u\,\exists v\,
+R(a,u,v)$, with any free parameters understood and $R$ computable.
+We use ordinary computable many-one reductions throughout.
+Pallen \cite[Open Questions 1--3]{Pallen} asks for uniform changes of
+degree controlled by a cofinite domain test, and whether recognition of
+the largest nonempty degree is $\sig$-complete. We give a common
+construction. Write $X_i$ for the effectively closed set of index $i$
+in a standard enumeration, allowing empty sets.
+
+\begin{theorem}[Totalization]\label{tot}
+There is a total computable function $T$ such that $X_{T(e)}$ is always
+nonempty and
+\[
+  \varphi_e^{\jump}(e)\downarrow=i,\quad X_i\ne\varnothing
+  \quad\Longrightarrow\quad X_{T(e)}\eqM X_i .
+\]
+\end{theorem}
+
+In particular a partial $\jump$-computable choice of an index can be
+totalized up to degree by an algorithm without an oracle. In the
+terminology of Selivanov \cite[Sections 3 and 5]{Sel}, the natural
+numbering of nonempty degrees is $\jump$-precomplete. We give a direct
+proof and explain how the assertion also follows from Selivanov's
+earlier theorem on pairs of disjoint c.e.\ sets. We derive the following
+simultaneous comparison result in Section~\ref{sec:applications}.
+
+\begin{theorem}[Independent comparisons]\label{ind}
+Fix $\mathbf a<\mathbf d<\mathbf b$ in $\Pa$.
+For any two $\sig$ sets $U,V$ there is a uniformly computable sequence
+of indices representing degrees $\mathbf y_n\in[\mathbf a,\mathbf b]$
+such that
+\[
+ \mathbf y_n\le\mathbf d\ \Longleftrightarrow\ n\in U,\qquad
+ \mathbf d\le\mathbf y_n\ \Longleftrightarrow\ n\in V .
+\]
+\end{theorem}
+
+In particular there can be equality, either strict comparison, or
+incomparability, according to two independent tests. We also treat
+the endpoints. The central common device is a product of finite
+approximations. A column that receives unbounded information recovers
+a prescribed class. A column whose restrictions stop changing has
+a computable filler. The distinction between an individually computable
+filler and a uniform sequence of fillers drives the proofs.
+
+\section{Computable presentations and finite tests}\label{basics}
+
+For $\sigma\in\str$, write $[\sigma]=\{p:\sigma\pref p\}$.
+We present an effectively closed set by enumerating basic cylinders
+in its complement. Equivalently it is the path set of a computable
+binary tree. Indeed, keep a string of length $s$ if no cylinder
+enumerated in the first $s$ steps has a defining prefix of that string.
+Use the convention that the empty string is initially kept. For any
+such set $D$ we may therefore fix decreasing clopen approximations
+$D[n]$ determined by the first $n$ bits, starting with the full space.
+All clopens are specified by finite codes. The constructions of indices
+below are uniform manipulations of such codes.
+
+A sequence of nonempty classes listing all nonempty effectively
+closed sets, with repetitions, is obtained by freezing the last
+nonempty approximation whenever the next approximation is empty.
+If a class is empty, some approximation is empty by compactness.
+Call the resulting enumeration $(P_i)$. It agrees with $(X_i)$ on
+nonempty indices. It is useful when an attempted description of a
+class might fail. Products of finitely or countably many Cantor spaces
+are coded by computable pairing bijections. All tuple codes are taken
+at least as large as each component. For columns indexed by strings
+we take the code at least as large as the length of the string.
+
+\paragraph{The finite test.}
+Fix a functional $\Ph_e$ and a desired output prefix of length $n$,
+required to belong to a given clopen test on $n$ bits. At stage $s$
+the successful inputs are those producing the required bits within $s$
+steps per bit and querying only positions less than $s$. This is a
+computable clopen set, increasing in $s$ for fixed test. We will
+sometimes apply it to a projection of the output. We explicitly request
+all $n$ bits even if fewer suffice to decide membership.
+
+If $K_s$ are decreasing computable clopens with intersection $K$,
+and every input in $K$ eventually passes the test, then for some $s$
+every input in $K_s$ passes at stage $s$. Indeed, otherwise the
+nonempty compact sets of failures decrease to a nonempty intersection.
+Each stage's universal check over $K_s$ is finite. Consequently
+\[
+ X_i\leM X_j\quad\Longleftrightarrow\quad
+ \exists e\ \forall n\ \exists s\
+ \bigl(\text{all inputs in }X_j[s]\text{ pass the test for }X_i[n]
+       \text{ via }\Ph_e\text{ at }s\bigr).
+\]
+This gives the $\sig$ preorder on the enumeration $(P_i)$. The operations
+on names for tagged unions and products are computable. Distributivity
+follows by moving a tag in or out of a product. This proves the
+presentation assertion used in Corollary~\ref{abstractcor}.
+
+We denote the least and greatest nonempty degrees by $\zz$ and $\oo$.
+The former consists of classes with a computable member. For the latter
+one can use the effectively closed class of binary functions disagreeing
+with every defined diagonal binary output. To compute a path through a
+given infinite computable binary tree, at each extendible prefix use an
+index of a program that ignores its argument and searches for a child
+with no descendants at some finite level. If found, it outputs that
+child's bit. The disagreeing function chooses an extendible child.
+This works uniformly in the tree and the function. The diagonal class has no computable member, by applying a proposed member to its own index.
+
+\section{A product with one missing branch}\label{product}
+The use of tags relates to constructions for unrestricted mass problems
+in Sorbi \cite{Sorbi}. Here the classes must be effectively closed and
+the finite tests recognizing different tags must remain uniform.
+Fix representatives $A,B$ of $\mathbf a<\mathbf b$. We first build a
+nonempty effectively closed class $C$ and a family $Q_p$, $p\in\Cantor$,
+whose joint membership relation is effectively closed. They will satisfy
+\begin{align}
+ A\leM Q_p\leM C\leM B,\quad &C\nleM Q_p
+       \quad\text{for every eventually zero }p, \label{omit}\\
+ C\leM (\{p\}\times Q_p)\times(\{p'\}\times Q_{p'})\quad &\text{if }p\ne p'. \label{merge}
+\end{align}
+In the first chain only the nonreduction needs the restriction on $p$.
+In \eqref{merge} the tags are part of the input, and reducibility
+has the same definition for arbitrary sets of reals. More precisely, for every $k$ there
+is a single algorithm on tagged pairs $(p,x),(p',x')$ recovering $C$
+whenever $p\restr k\ne p'\restr k$, $x\in Q_p$, $x'\in Q_{p'}$.
+We will use exactly this tagged assertion.
+
+Use one column of bits for each string $\tau\in\str$. A nondecreasing
+computable approximation $h_s(\tau)$ starting at zero will have finite
+limit $h(\tau)$ at every string. Set
+\[
+ C=A\times\prod_{\tau\in\str}B[h(\tau)],\qquad
+ Q_p=A\times\prod_{\tau\in\str}
+ \begin{cases}
+  \Cantor&\text{if }\tau\pref p,\\
+  B[h(\tau)]&\text{otherwise}.
+ \end{cases}
+\]
+At each finite stage only finitely many heights are positive. The stage
+classes use $A[s]$ in place of $A$. All are nonempty. The desired upper
+bound follows by copying one member of $B$ into every column and using
+$A\leM B$ on the first coordinate.
+
+To combine two tagged inputs, retain the first $A$-coordinate and take
+each column from an input on which it is required. Only common prefixes
+of the two tags lack both requirements. If they differ before $k$,
+all these strings have length less than $k$. For the finitely many such
+strings hardcode computable members of their respective nonempty clopens
+$B[h(\tau)]$. No algorithm obtaining this finite information uniformly in
+$k$ is claimed.
+
+\subsection*{The nonreductions}
+List the eventually zero tags effectively. For every such $p$ and every
+functional $\Ph_e$ impose a requirement that $\Ph_e$ not map $Q_p$ into
+$C$. Put the requirements in a computable priority order of type $\omega$.
+At stage $s\ge1$ visit the first $s$ in order, using all height changes
+already made at this stage.
+
+Upon initialization choose a never previously used prefix $\tau$ of $p$
+of length at least $s$. Retain this choice until an injury. With current
+height $n$ at $\tau$, test whether on every input in the current clopen
+approximation to $Q_p$ the first $n$ bits of output column $\tau$ pass
+$B[n]$ by stage $s$. Upon success raise $h(\tau)$ by one in the
+approximation and cancel the current choices of all lower priorities.
+All canceled columns retain their imposed restrictions permanently.
+A new choice for a canceled requirement always uses a fresh string.
+
+\begin{lemma}\label{pres}
+Each requirement raises heights finitely often and is met.
+\end{lemma}
+\begin{proof}
+Induct on priority. After the last higher action, consider the final
+choice $\tau$ of this requirement. If it raises the height infinitely
+often, we compute a member of $B$ uniformly from any $a\in A$. At a
+success use as input $a$ together with the coordinatewise least points
+of the current clopen column factors of $Q_p$. These auxiliary bits are
+computable from the stage and the fixed computable tag. Every bit used
+at this success stays unchanged in subsequent such inputs. Indeed the
+requirement's own column is omitted, higher priorities have finished,
+and lower priorities must now use columns of length at least $s$,
+beyond the strict use bound. Old restrictions do not disappear.
+
+Hardcode the final choice and a stage after the last injury. For bit
+$i$, simulate to a subsequent success with $n>i$ and read the corresponding
+output. Preservation makes the prefixes consistent, and the unbounded
+tests put the output in $B$. This contradicts $B\nleM A$.
+
+Thus the height stabilizes at some $n$. If $\Ph_e$ mapped $Q_p$ to $C$,
+its output on that column would satisfy $B[n]$ on all of $Q_p$.
+The finite test of Section~\ref{basics} would eventually succeed and raise
+the height again. This contradiction proves the claim.
+\end{proof}
+
+\section{Making a prescribed ideal visible}\label{ideal}
+Let $I$ be a $\sig$ ideal of the Boolean algebra $\clop$ of clopen
+subsets of Cantor space. We use effective finite codes. The purpose of
+the next construction is to obtain a family $K_p$ with effectively
+closed joint graph such that for every clopen $U$,
+\begin{equation}\label{equiv}
+ C\leM \{(p,x,z):p\in U,\ x\in Q_p,\ z\in K_p\}
+       \quad\Longleftrightarrow\quad U\in I .
+\end{equation}
+Here and below a reduction on an empty input class is vacuous.
+For $I=\{\varnothing\}$ one can simply take $K_p=\Cantor$, by
+Lemma~\ref{pres} and the density of the eventually zero tags.
+
+List clopens $E_k$ with associated $\suc$ tests so that membership in
+$I$ is equivalent to being covered by finitely many $E_k$ whose tests
+are true. To do this write $U\in I$ as $\exists w\,\forall i\,\exists j\,
+R(U,w,i,j)$ with decidable $R$. Use one entry for every $(U,w)$, with
+$E_k=U$. The stated equivalence follows from the ideal laws. Say that
+row $k$ expands when the largest $l\le s$ for which all $i<l$ have
+witnesses $j\le s$ increases. Start monitoring row $k$ at stage $k$,
+with previous value zero. Expansion is infinite exactly for true rows.
+
+\paragraph{Restrictions.}
+The bits of $z$ form columns indexed by $(k,r)\in\N^2$, coded so that
+each position is at least $\max(k,r)$. For each $p$ and row $k$ keep an
+active number $r_k(p)$, initially zero. On an expansion at stage $s$,
+for all $p\in E_k$ require that column $(k,r_k(p))$ belong to $C[s]$.
+Here $C[n]$ denotes the canonical clopen approximation of Section~\ref{basics}
+to the final effectively closed class $C$. A change of active number never
+removes a restriction. Each column factor is a nonempty clopen at every
+finite stage, as all its restrictions are nested. The limiting product
+$K_p$ is nonempty, and a member of $C$ copied to all columns always works.
+
+\paragraph{Tests.}
+List pairs $(\sigma,\Ph_e)$ as requirements numbered $q$, each asking
+that $\Ph_e$ fail to compute $C$ on the entire class on the left of
+\eqref{equiv} for $U=[\sigma]$, unless that cylinder belongs to $I$.
+At stage $s\ge1$ perform the expansions first and then visit the first
+$s$ requirements. Each keeps its own counter $n$, initially zero.
+Use the finite test of Section~\ref{basics} for output in $C[n]$ on
+\[
+ p\in[\sigma],\qquad x\in Q_{p,s},\qquad z\in K_{p,s},
+\]
+where the latter two factors use all restrictions imposed through
+stage $s$. If the test passes, increment the counter. For every
+$q<k\le s$, change $r_k(p)$ on $[\sigma]$ only to a number larger than
+$s$ and every active number used so far. For example use a global
+counter with fresh values. No restrictions are added by this change
+until a later expansion. All active numbers are finite clopen step
+functions of $p$ at every finite stage. This is a computable construction
+with decreasing clopen approximations of the joint graph.
+
+\begin{lemma}\label{pass}
+If requirement $q$ passes infinitely often, then
+\[
+ [\sigma]\subseteq\bigcup\{E_k:k\le q,\ k\text{ true}\}.
+\]
+\end{lemma}
+\begin{proof}
+Otherwise fix an eventually zero $p$ in the nonempty clopen difference.
+For $k\le q$ only finitely many restrictions ever reach this $p$,
+since a true row among them does not contain it. Thus the restrictions
+in those rows eventually stabilize, irrespective of active numbers.
+At a later pass use any fixed $x\in Q_p$ and the coordinatewise least
+point $z_s$ of the current clopen product $K_{p,s}$. Its bits are
+computable from the stage and $p$. Every queried bit of $z_s$ is now
+permanent in the corresponding later least points. Rows $k>s$ could
+not be queried. For $q<k\le s$ all future restrictions at $p$ go to
+columns beyond the use. Existing restrictions stay in place.
+
+As in Lemma~\ref{pres}, hardcode a stage of stabilization and simulate
+to passes of increasing length. On input $x$ the resulting compatible
+prefixes compute a point of $C$. This gives $C\leM Q_p$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{visibility}
+Equivalence \eqref{equiv} holds.
+\end{lemma}
+\begin{proof}
+If the reduction exists on a cylinder, the corresponding requirement
+passes at every finite length, by compactness of the decreasing stage
+classes. Lemma~\ref{pass} gives membership in $I$. A clopen is a finite
+union of cylinders, giving this direction in general.
+
+Conversely, fix a true row $k$. We prove by induction on $k$ that $C$
+can be recovered uniformly on $E_k$. On parts covered by earlier true
+rows, use their decoders, choosing by finitely many clopen tests. On the
+remaining clopen
+\[
+ W=E_k\setminus\bigcup\{E_l:l<k,\ l\text{ true}\}
+\]
+no requirement $q<k$ acting on a cylinder meeting $W$ can pass infinitely
+often, by Lemma~\ref{pass}. Only those finitely many requirements can
+move the active column of row $k$ on $W$. Hence on $W$ the final choice
+is a fixed finite clopen step function. Hardcode it. The infinitely many
+subsequent restrictions on that column yield a member of $C$. These
+decoders combine on any finite cover. No uniform recognition of the
+true rows or their stabilization stages is needed.
+\end{proof}
+
+\section{The lattice operations}\label{sec:embedding}
+For a clopen $U$ define
+\[
+ F(U)=\{(p,x,z): x\in Q_p,\ z\in K_p,\ %
+                    (p\in U\ \Longrightarrow\ x\in C)\}.
+\]
+All these classes are nonempty and effectively closed uniformly in $U$.
+They lie in the closed degree interval from $A$ to $B$. Indeed $x$
+contains an $A$-point, and from a $B$-point we can obtain a $C$-point,
+choose a fixed tag, and copy the $C$-point to all auxiliary columns.
+For clopens $U,V$ we have
+\begin{equation}\label{order}
+ F(U)\leM F(V)\quad\Longleftrightarrow\quad U\setminus V\in I .
+\end{equation}
+If the difference is in $I$, use Lemma~\ref{visibility} to replace $x$
+by a $C$-point exactly on the difference, keeping $p,z$. This works
+since $C\subseteq Q_p$ for every $p$.
+
+Conversely, apply a proposed reduction on $p\in U\setminus V$ with
+arbitrary $x\in Q_p$, $z\in K_p$. Write its output as $(p',x',z')$.
+If $p'\in U$, we have $x'\in C$. Otherwise $p,p'$ differ within
+the finite depth deciding $U$. Combine the two tagged inputs by
+\eqref{merge} to obtain a member of $C$. This works uniformly over
+the difference, proving \eqref{order} by \eqref{equiv}.
+
+\paragraph{Meet.}
+From a member of $F(U\cap V)$ with tag $p$, choose the $U$ summand if
+$p\notin U$, and the $V$ summand otherwise. The original triple works
+in the selected summand. Conversely each summand is contained in
+$F(U\cap V)$.
+
+\paragraph{Join.}
+A member of $F(U\cup V)$ works in both classes. Conversely take
+$(p,x,z)\in F(U)$ and $(p',x',z')\in F(V)$. Use the first triple if
+$p\notin V\setminus U$, or the second if $p'\notin U\setminus V$.
+In the remaining case the two tags differ within the common deciding
+depth of $U,V$. Use \eqref{merge} to obtain $c\in C$ and return
+$(p,c,z)$. All decisions are finite clopen tests. In particular the
+uniformity needed for joins does not require a uniform algorithm for
+the finite tables of Section~\ref{product} as the deciding depth varies.
+
+\paragraph{From a presentation to an ideal.}
+For a presented distributive lattice $L$, let $Z\subseteq\Cantor$ consist
+of binary sequences coding homomorphisms to the two-element lattice,
+one bit per name. Require preservation of both operations and of the
+preorder. No preservation of bounds is required. Every violation has
+a finite pattern, and the list of forbidden patterns is enumerable
+relative to $\jump$, since the preorder is $\sig$. Thus
+\[
+ I=\{U\in\clop:U\cap Z=\varnothing\}
+\]
+is $\sig$ by finite subcovers. For the clopen $U_i=\{p:p(i)=1\}$,
+the assignment $i\mapsto U_i\bmod I$ preserves both operations.
+It reflects order by the prime filter theorem. For completeness, if
+$u\not\le v$, extend the principal filter of $u$ to a filter maximal
+subject to avoiding the principal ideal of $v$. In a countable lattice
+one can successively consider every element and adjoin it whenever
+possible. If $x\vee y$ is in the filter but neither $x$ nor $y$ is,
+some filter elements $r,s$ satisfy $r\wedge x\le v$ and $s\wedge y\le v$.
+Then $r\wedge s\wedge(x\vee y)\le v$ by distributivity, a contradiction.
+The filter's characteristic function separates the two elements.
+
+To ensure strict inclusion in the interval, perform the construction with
+the ideal
+\[
+ I'=\{U:\{p:(01)^\frown p\in U\}\in I,\ %
+             U\cap([00]\cup[1])=\varnothing\}.
+\]
+Here $(01)^\frown p$ denotes concatenation with the word $01$.
+Replace each $U_i$ by $[00]\cup\{(01)^\frown p:p\in U_i\}$.
+Intersection and union are preserved modulo $I'$, and the order test
+is the same. Every image lies strictly above $F(\varnothing)$ and
+strictly below $F(\Cantor)$, witnessed respectively by $[00]$ and $[1]$.
+All output indices were obtained from effective operations on codes.
+This proves Theorem~\ref{main}.
+
+For the Boolean algebra conjecture only, take the zero ideal on the
+original clopens. The auxiliary construction is unnecessary for a
+closed-interval embedding. Precomposing with the same clopen substitution
+puts the image strictly inside. This gives a direct proof independent of
+the general presentation argument.
+
+\section{A totalization theorem for indices}\label{sectotal}
+We turn to Theorem~\ref{tot}. This construction uses fresh product
+columns again, but needs no priority argument.
+
+\begin{proof}[Proof of Theorem~\ref{tot}]
+Uniformly in $e$ we have rows $a$ with proposed outputs $i_a$ and
+a computable expansion process such that the rows expanding infinitely
+often are exactly the successful witnesses for
+$\varphi_e^{\jump}(e)\downarrow=i_a$. Indeed the graph of this partial
+computation is $\sig$. Write it in the form
+$\exists w\,\forall u\,\exists v\,R(e,i,w,u,v)$, index rows by
+$(i,w)$ and use the initial segment expansion test of Section~\ref{ideal}.
+Here we use only the standard normal form theorem for the arithmetical
+hierarchy \cite{Rogers}. Associate to the row the nonempty replacement
+$P_{i_a}$ of $X_{i_a}$ from Section~\ref{basics}.
+
+The output is a product of columns $(a,r)$ of bits. In every row the
+current column is initially zero. When row $a$ expands at stage $s$,
+require its current column to belong to $P_{i_a}[s]$. Then retire the
+current columns of rows $a<b\le s$ by advancing their current numbers
+by one. If several rows expand, process them in increasing order.
+All requirements on retired columns are permanent. We impose only
+finitely many clopen restrictions at each finite stage. All factors are
+nonempty by nestedness. This gives an ordinary computable index $T(e)$
+for a nonempty effectively closed product.
+
+Suppose the computation returns $i$ and $X_i$ is nonempty. Let $a$
+be the least infinitely expanding row. Its current number is changed
+only finitely often. Its final column therefore belongs to $P_i=X_i$,
+giving one reduction. For the converse:
+\begin{enumerate}
+\item Copy the supplied $X_i$-point into every column of row $a$.
+\item In the finitely many lower-numbered rows, only finitely many
+restrictions were imposed. Hardcode computable fillers for these
+finitely many clopens, using zeros elsewhere.
+\item In row $b>a$, to compute a bit of column $r$, simulate until
+the current number of row $b$ exceeds $r$. This happens because of
+row $a$. Use the least member of the now final clopen for column $r$.
+\end{enumerate}
+The reductions may depend on the least successful row and finitely
+many other constants. The product index itself does not. This proves
+the theorem.
+\end{proof}
+
+\begin{corollary}[Sharp oracle bound]\label{oracle}
+For an oracle $D$, every partial $D$-computable map to indices of
+nonempty effectively closed classes has a total ordinary computable
+representative modulo $\eqM$ on its domain if and only if
+$D\le_T\jump$.
+\end{corollary}
+\begin{proof}
+For sufficiency, parameterize programs ignoring their input and
+apply Theorem~\ref{tot}. Conversely take the total map choosing between
+two fixed distinct degrees according to membership in $D$. A computable
+representative makes both $D$ and its complement $\sig$, by the finite
+test for equivalence. Thus $D$ is computable in $\jump$.
+\end{proof}
+
+\paragraph{Relation to precomplete numberings.}
+There is a second derivation of Theorem~\ref{tot}. Selivanov
+\cite[Theorem~4.10, with $n=0$]{Sel} gives $\jump$-precompleteness for
+the numbering of disjoint pairs of nonempty c.e.\ sets modulo mutual
+componentwise reducibility. A reduction from $(U_0,U_1)$ to $(V_0,V_1)$
+here is a computable $g$ with $U_i\subseteq g^{-1}(V_i)$ for $i=0,1$.
+It pulls a binary separator of the latter pair back to a separator of
+the former. Mutual reducibility therefore gives Medvedev-equivalent
+separator classes. Pairs of distinct singletons and the two diagonal
+output sets for bits give separator classes of degrees $\zz$ and $\oo$,
+respectively.
+
+For each $k$ use the cited theorem twice, uniformly by parameterization,
+to produce separator classes $S_k,T_k$. If the partial computation
+returns $i$, require their degrees to be $(\oo,\zz)$ for $k=i$ and
+$(\zz,\oo)$ otherwise. Namely, the partial oracle programs wait for
+the computation and return indices of the corresponding fixed pairs.
+On divergence all the separator classes are still nonempty.
+
+Use the following recursion on classes, with $\wedge$ implemented by
+a tagged choice and $\vee$ by a product:
+\[
+ Y_k\eqM (S_k\wedge P_k)\vee (T_k\wedge Y_{k+1}).
+\]
+To realize it, supply an infinite array of levels starting at $k$.
+Each reached level has a tagged solution for the first choice and
+a second tag either supplying a $T_k$-point or continuing to the next
+level. Use the corresponding level index in place of $k$ at later levels.
+Unused coordinates are unrestricted. Reachability of a specified level
+depends on finitely many tags, so each violation is effectively open.
+The class is nonempty by stopping at the first level. Removing or
+adding the initial level, with zeros in unused positions when needed,
+gives the displayed equivalence. On convergence $Y_i\eqM P_i$, and
+$Y_k\eqM Y_{k+1}$ for $k<i$. Thus $Y_0$ suffices. Only finitely many
+degree identities are used in this last argument.
+
+\section{Index sets and comparisons}\label{sec:applications}
+By Section~\ref{basics} and Theorem~\ref{tot}, the numbering
+$i\mapsto\degM(P_i)$ makes $\Pa$ a special $\jump$-lattice in the
+sense of Selivanov \cite[Definition 5.1]{Sel}. The invariant property
+result below is the strongly relativized form of
+\cite[Corollary 3.4]{Sel}. The individual index classifications and
+the existence of a point avoiding a computable list also follow from
+that theory \cite[Corollary 5.2 and Theorems 5.3, 5.5, 5.7 and 5.8]{Sel}.
+We give the reductions to exhibit the independent choice of the two
+comparisons and the passage from a point to a whole subinterval.
+
+Fix an interval
+$[\mathbf a,\mathbf b]$ and representatives $A,B$. Every index $i$
+can be mapped effectively to a nonempty representative of
+\[
+        \mathbf a\vee(\mathbf b\wedge\degM(P_i)).
+\]
+This operation fixes the degrees inside the interval. Write $J(e)$
+for the index obtained by applying it to $T(e)$.
+
+\begin{lemma}[Choosing the first event]\label{race}
+Consider a finite or uniformly enumerable list of $\sig$ conditions
+on an input $n$ and an output index $y$. Each condition has a prescribed
+computable response index with degree in $[\mathbf a,\mathbf b]$.
+There is a computable $y=y(n)$ in the interval such that, if any
+condition holds at $(n,y)$, the degree of $X_y$ is that of the response
+to the first condition detected in a fixed dovetailed search relative
+to $\jump$.
+\end{lemma}
+\begin{proof}
+Compute an index $q(n)$ for a program which, on input $u$ with oracle
+$\jump$, runs the indicated search using $y=J(u)$ and outputs the first
+response index. Take $y(n)=J(q(n))$. If a condition holds, apply
+Theorem~\ref{tot} at $q(n)$ and use that the response degree is unchanged
+by the interval map. The outer computation of $y(n)$ does not run the
+search. Simultaneous detections are resolved by a fixed tie rule.
+\end{proof}
+
+\subsection*{Invariant properties}
+Suppose $S\subseteq\N$ is $\sig$ and, on indices for nonempty classes
+in the fixed interval, depends only on the degree. Assume that both
+answers occur there. Fix indices $i_+$ in $S$ and $i_-$ outside $S$
+representing such classes. For any $\sig$ set $U$, use Lemma~\ref{race}
+with the two events
+\[
+             n\in U\longmapsto i_+,\qquad
+             y\in S\longmapsto i_- .
+\]
+The second event cannot win, since its response would contradict degree
+invariance. Thus $y(n)\in S$ if and only if $n\in U$. This proves
+$\sig$-completeness under ordinary computable many-one reductions, with
+all outputs inside the interval. The same argument applies to a
+$\sig$ definition valid just on the promised indices.
+
+In particular equality to any fixed nonempty degree is $\sig$-complete.
+This includes $\oo$, addressing Open Question 3 in \cite{Pallen}.
+The upper bound follows by testing both comparisons. The lower cone
+of any degree below $\oo$ and the upper cone of any degree above $\zz$
+are also $\sig$-complete.
+
+\subsection*{Hops, drops and simultaneous control}
+For $\mathbf d<\mathbf b$ and any $\sig$ test $U$, work in
+$[\mathbf d,\mathbf b]$. Use the fixed representative of $\mathbf d$
+as response to $n\in U$, and that of $\mathbf b$ as response to
+$\degM(X_y)\le\mathbf d$. The latter cannot win. This yields a computable
+sequence $H_U(n)$ of indices with degree equal to $\mathbf d$ on $U$
+and strictly above it otherwise. Dually, on $[\mathbf a,\mathbf d]$
+for $\mathbf a<\mathbf d$, use responses $\mathbf d$ to $n\in V$
+and $\mathbf a$ to $\mathbf d\le\degM(X_y)$. We obtain $D_V(n)$ with
+degree equal to $\mathbf d$ on $V$ and strictly below it otherwise.
+
+Taking the test to be $\cof$, the set of indices of cofinite c.e.\ sets,
+gives the hop and drop operators of \cite[Definition~4.2]{Pallen}
+throughout their possible ranges. This answers Open Questions 1 and 2.
+The constructions are uniform on indices under the promises about the
+endpoints.
+
+\begin{proof}[Proof of Theorem~\ref{ind}]
+Apply Lemma~\ref{race} in $[\mathbf a,\mathbf b]$ with the following
+responses, using fixed endpoint indices in the last two rows.
+\[
+\begin{array}{ll}
+ \text{event}&\text{response}\\ \hline
+ n\in U & D_V(n)\\
+ n\in V & H_U(n)\\
+ \degM(X_y)\le\mathbf d & B\\
+ \mathbf d\le\degM(X_y)& A
+\end{array}
+\]
+Neither of the last two events can win. If both input tests hold,
+both of the first responses have degree $\mathbf d$. If just one holds,
+its response has the required strict comparison. If neither holds,
+any comparison would give an impossible winner. The resulting degree
+is therefore incomparable with $\mathbf d$ in the last case.
+\end{proof}
+
+With $U=V=\cof$ this gives the side-step operation discussed before
+Lemma~5.3 of \cite{Pallen}. Incomparability with an interior degree is
+$\Pi^0_3$-complete, recovering \cite[Theorem~5.1]{Pallen}. Each strict
+comparison with an interior degree is complete for differences of two
+$\sig$ sets, since those comparisons on the output are exactly
+$U\setminus V$ and $V\setminus U$. The upper bounds use the two cone
+tests.
+
+\subsection*{Avoiding prescribed degrees}
+\begin{corollary}\label{avoid}
+In every nontrivial open interval there is a nontrivial closed
+subinterval all of whose elements are incomparable with every member
+of a given uniformly indexed sequence of degrees strictly inside the
+original interval. The endpoints of the subinterval can be obtained
+uniformly under these hypotheses.
+\end{corollary}
+\begin{proof}
+Let the interval be $(\mathbf a,\mathbf b)$ and the sequence $(\mathbf d_i)_{i\in\N}$.
+First choose $\mathbf c$ by the lemma on $[\mathbf a,\mathbf b]$.
+Respond to $\degM(X_y)\le\mathbf d_i$ by $\mathbf b$ and to
+$\mathbf d_i\le\degM(X_y)$ by $\mathbf a$ for every $i$. No event can
+win. Thus $\mathbf c$ is incomparable with every $\mathbf d_i$ and
+is strictly interior. Now work in $[\mathbf c,\mathbf b]$. Respond
+to $\mathbf d_i\le\degM(X_y)$ by $\mathbf c$ for all $i$, and to
+$\degM(X_y)\le\mathbf c$ by $\mathbf b$. Again no event can win.
+The resulting $\mathbf e$ is strictly above $\mathbf c$ and below
+$\mathbf b$, with no $\mathbf d_i\le\mathbf e$. The whole interval
+$[\mathbf c,\mathbf e]$ has the stated property.
+\end{proof}
+
+Combining this corollary with Theorem~\ref{main} places a copy of
+$\Pa$ inside the original interval, incomparable pointwise with the
+entire given sequence. Uniform indexing is important here. The lattice
+itself is countable.
+
+\section*{AI use declaration}
+The research began with a human question about diagonalization and
+computational complexity. OpenAI's ChatGPT, including multiple AI agents,
+developed the mathematical arguments and prepared the manuscript.
+In Sections 3--5 this included the omitted columns, the construction on
+clopen parameters, and the proof for quotients. In Sections 6--7 it
+included the totalization construction, the alternative derivation from the theorem on disjoint pairs, and the comparison arguments.
+The system also searched the literature, drafted the references and
+performed internal proof checks. No AI system is listed as an author.
+This preprint has not been certified by a human author or independently
+peer reviewed. No claim of priority is made.
+
+\begin{thebibliography}{99}
+\bibitem{AS}
+U. Andrews and A. Sorbi,
+\href{https://doi.org/10.1017/S1755020319000273}{Effective inseparability,
+lattices, and preordering relations}, \emph{Rev. Symbolic Logic}
+\textbf{14} (2021), 838--865.
+\href{https://arxiv.org/abs/1901.06136v1}{Preprint arXiv:1901.06136v1}.
+\bibitem{BS}
+S. Binns and S. G. Simpson,
+\href{https://doi.org/10.1007/s00153-003-0195-x}{Embeddings into the
+Medvedev and Muchnik lattices of $\Pi^0_1$ classes},
+\emph{Arch. Math. Logic} \textbf{43} (2004), 399--414.
+\href{https://sgslogic.net/t20/papers/embed.pdf}{Preprint dated December 17, 2003}.
+\bibitem{Cole}
+J. A. Cole,
+\href{https://doi.org/10.1007/s00153-007-0062-2}{Embedding $FD(\omega)$
+into $\mathcal P_s$ densely},
+\emph{Arch. Math. Logic} \textbf{46} (2007), 649--664.
+\href{https://arxiv.org/abs/0708.4215v1}{Preprint arXiv:0708.4215v1}.
+\bibitem{Pallen}
+R. Pallen,
+\href{https://arxiv.org/abs/2610.32522v1}{On the complexity of Medvedev
+reducibility}, preprint, arXiv:2610.32522v1 (2026).
+\bibitem{Rogers}
+H. Rogers, Jr., \emph{Theory of Recursive Functions and Effective
+Computability}, MIT Press, Cambridge, MA, 1987.
+\bibitem{Sel}
+V. L. Selivanov,
+\href{https://doi.org/10.1007/s10958-021-05422-2}{Precomplete numberings},
+\emph{J. Math. Sci.} \textbf{256} (2021), 96--124.
+\bibitem{Sorbi}
+A. Sorbi, The Medvedev lattice of degrees of difficulty, in
+\emph{Computability, Enumerability, Unsolvability: Directions in Recursion
+Theory}, London Math. Soc. Lecture Note Ser. 224, Cambridge University
+Press, Cambridge, 1996, 289--312.
+\end{thebibliography}
+\end{document}
