@@ -12,6 +12,8 @@ The paper proposes joint algebraic independence of three families of normalized 
 
 The result on André’s conjecture covers globally bounded D-finite series in towers of algebraic extensions and primitives over the differential field of Taylor diagonals. The unrestricted case remains open here. Section 15 assumes rational descent and a period bound for joint values on different elliptic curves. The individual result in Theorem 12.1 uses Chudnovsky’s theorem. Short extracts cover [functions and reductions](https://github.com/muaddiberrant/math/blob/main/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/extracts/series/paper.pdf) and [values and derivatives](https://github.com/muaddiberrant/math/blob/main/preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/extracts/values/paper.pdf). ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
 
+A self-contained edition is available as a [print](../../prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/README.md).
+
 ## Verification
 
 - No associated Lean proof.

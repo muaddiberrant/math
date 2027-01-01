@@ -1,0 +1,832 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[hmargin=1.1in,vmargin=1.1in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Logarithms at the origin and the number of variables of a rational diagonal}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\dlog}{\operatorname{dlog}}
+\DeclareMathOperator{\Diag}{Diag}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Sol}{Sol}
+\DeclareMathOperator{\Per}{Per}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Span}{span}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+
+\title[Logarithms and the number of variables]{Logarithms at the origin and the number of\\ variables of a rational diagonal}
+\date{1 January 2027}
+\subjclass[2020]{Primary 14D07; Secondary 05A15, 13F25, 32S35, 34M35}
+\keywords{Diagonals of rational functions, local monodromy, limit mixed Hodge structures, relative weight filtration, vanishing cycles}
+
+\begin{document}
+\begin{abstract}
+Let $f$ be the diagonal of a rational function, and suppose that $f$ is not
+itself rational. We prove that the least number of variables of a rational
+function with diagonal $f$ is $n+2$, where $n$ is the largest exponent of a
+logarithm at the origin among the solutions of the minimal differential equation
+of $f$. This was conjectured by Hassani, Maillard and Zenine for equations
+homomorphic to their adjoint, an assumption that turns out not to be needed. The
+lower bound is a theorem of Harder and Kramer-Miller. For the upper bound we use
+the limit mixed Hodge structure of an open family. The cycle whose period is $f$
+has the lowest possible weight for the monodromy, and the number of logarithms
+bounds its weight on the fibre. We show that such classes are combinations of small
+tori around strata where at most $n+1$ branches of the special fibre meet.
+In particular, a diagonal is algebraic as soon as its minimal equation has finite
+local monodromy at the origin.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{Results}
+Let $K$ be a subfield of $\C$. For a power series
+$R=\sum r_{i_1\cdots i_d}x_1^{i_1}\cdots x_d^{i_d}$ over $K$ in $d\ge1$ variables, the
+\emph{diagonal} is $\Diag R=\sum_m r_{m\cdots m}t^m$. Here $R$ will be a
+rational function regular at the origin, or an algebraic power series, meaning
+one that is algebraic over $K(x_1,\dots,x_d)$. We count all the variables of
+$R$.
+
+The diagonal $f$ of a rational function satisfies a linear differential equation
+over $\C(t)$ \cite{Chr15,Lip}. Let $L$ be its minimal monic annihilator in
+$\C(t)[d/dt]$. It is regular singular and its local
+monodromies are quasi-unipotent, because $f$ is a period of a family of
+varieties (Section~\ref{sec:period}). Let $\nu(f)+1$ be the largest size of a Jordan block of the
+local monodromy of $L$ at $0$. Equivalently, $\nu(f)$ is the largest $j$ for
+which $(\log t)^j$ occurs in a solution of $L$ at $0$.
+
+\begin{thm}\label{main}
+Let $f\in K[[t]]$ be the diagonal of a rational function over $\C$ that is regular at the origin, and suppose
+that $f$ is not rational.
+\begin{enumerate}
+\item The least number of variables of a rational function over $K$, regular at
+the origin, with diagonal $f$ is $\nu(f)+2$.
+\item The least number of variables of an algebraic power series over $\C$ with
+diagonal $f$ is $\nu(f)+1$.
+\end{enumerate}
+\end{thm}
+
+A rational $f$ is its own diagonal, in one variable, and has $\nu(f)=0$. So the
+exception is real. For $\nu(f)=0$ part (2) says that $f$ is algebraic.
+
+\begin{cor}\label{finite}
+Let $f$ be the diagonal of a rational function over $\C$. If the minimal
+differential equation of $f$ has finite local monodromy at $0$, then $f$ is
+algebraic. In that case its whole monodromy group is finite.
+\end{cor}
+
+\begin{cor}\label{other}
+Let $f$ be the diagonal of a rational function over $\C$. At every
+point of $\PP^1$ the Jordan blocks of the local monodromy of $L$ have size
+at most $\nu(f)+1$.
+\end{cor}
+
+Thus no singular point can carry higher powers of logarithms than the origin.
+
+\subsection{Earlier work}
+Hassani, Maillard and Zenine \cite[\S1.2, formula (3)]{HMZ} conjectured that the
+minimal number of variables of a rational function with diagonal $f$ is $n+2$, with $n=\nu(f)$,
+and gave extensive evidence from lattice Green functions, the Ising model and
+Calabi--Yau operators. They assumed that the minimal operator is homomorphic to
+its adjoint, and considered this assumption necessary because of an apparent
+exception. Theorem~\ref{main}
+does not need it. Their example obeys the
+formula, as the explicit functions in Example~\ref{hmzex} confirm. They also asked whether
+$n+1$ is the right number for algebraic functions. Part (2) says that it is. Their discussion also allows
+functions with roots of the variables. We only use rational functions regular at the origin.
+
+The lower bound in Theorem~\ref{main} is due to Harder and Kramer-Miller
+\cite[Theorem 2.5, Corollary 2.6]{HK}, who remark that the other direction ``is
+likely to be much more difficult''. In their language, $\nu(f)+1$ is the nilpotence
+index of $f$, and Theorem~\ref{main} says that the diagonal grade of a
+nonrational diagonal equals its nilpotence index. They also point out
+the relation with a conjecture of Lam and Litt \cite[Conjecture 1.3.6]{LL}. It says that an integral formal flat
+section of a logarithmic flat bundle at a point $x$ is algebraic if the local monodromy at $x$ is finite. Applied to
+the differential equation $L$ and the point $0$, it predicts that a series $f$ with suitable integrality is algebraic if $L$ has
+finite local monodromy at $0$. Corollary~\ref{finite} proves this when $f$ is a diagonal.
+
+The idea that periods of vanishing cycles at normal crossings are diagonals is
+Christol's \cite{Chr90}. His survey \cite[\S4, Corollary 30]{Chr15} states that a
+solution of a Picard--Fuchs equation of minimal weight for the monodromy
+filtration is a diagonal. A recent preprint of Jordan \cite[\S\S6--7]{Jordan} uses nodes of
+degenerating curves in the same way, for a large class of
+hypergeometric series with one logarithm. In both cases the number of variables
+comes from the dimension of the family. The question here is how to lower that
+dimension to the number of logarithms. We found no earlier proof of the
+upper bound in the literature.
+
+Hassani, Maillard and Zenine made a second conjecture, relating the parity of the
+number of variables to the type of the differential Galois group. A preprint of Newton
+\cite{Newton} gives counterexamples to it. It plays no role here.
+
+\subsection{Outline}
+Write $f=\Diag R$ with $R$ rational in $k+1$ variables. Then
+$f(t)=(2\pi i)^{-k}\int_{\gamma_t}\omega$, where $\gamma_t$ is the torus $|x_i|=|t|^{1/(k+1)}$ in the
+hypersurface $x_0\cdots x_k=t$ minus the poles of $R$. This open variety
+$U_t$ varies in a family, and $H_k(U_t)$ has two weight filtrations. The
+filtration $W$ comes from the mixed Hodge structure of $U_t$. The filtration
+$M$ is the weight filtration of the limit at $t=0$. Both have weights at
+least $-2k$ on $H_k$.
+
+The class $\gamma$ lies in $M_{-2k}$. In Section~\ref{sec:lower} we show that
+without changing its period we can move it to $M_{-2k}\cap W_{-2k+n}$, with
+$n=\nu(f)$. This uses that the grading of the limit normalizes the
+monodromy group, an argument from Andr\'e's work on Mumford--Tate groups
+\cite{Andre}. In Section~\ref{sec:tori} we show that after semistable reduction
+$M_{-2k}\cap W_{-2k+n}$ is spanned by small tori at points where
+$a\le n+1$ components of the special fibre and $k+1-a$ components of the
+boundary meet. Near such a point the boundary variables can be integrated out, and
+the period is the diagonal of an algebraic series in $a$ variables. Section~\ref{sec:period}
+puts this together. Section~\ref{sec:ex} contains examples.
+
+\subsection{Conventions}
+Homology and cohomology have coefficients $\C$ unless stated otherwise. For a
+unipotent $T$ we write $N=\log T$. A nilpotent $N$ on $V$ and an integer $j$
+define the monodromy weight filtration $M(N,j)$ centred at $j$, the unique one
+with $NM_i\subset M_{i-2}$ and $N^i\colon\Gr^M_{j+i}V\cong\Gr^M_{j-i}V$. If $N$
+preserves a filtration $W$, the relative weight filtration
+$M=M(N,W)$ is the unique filtration, if it exists, with $NM_i\subset M_{i-2}$ that
+induces $M(N|_{\Gr^W_j},j)$ on $\Gr_j^W$ for every $j$
+\cite[1.6.13]{DelWeil}. Replacing $N$ by $eN$ with
+$e\ge1$ does not change it. We write $\dlog x=dx/x$. An \emph{snc} divisor has
+simple normal crossings.
+
+\section{Lowering the weight on the fibre}\label{sec:lower}
+
+\subsection{Limits}\label{sec:limits}
+Let $S$ be a smooth connected complex algebraic curve, $\bar S$ its smooth compactification, and
+$0\in\bar S\setminus S$. Let $g\colon\cU\to S$ be the complement of a relative
+snc divisor in a smooth projective family of relative dimension $k$. Suppose that
+the local monodromy at $0$ is unipotent on $H^m(U_h)$, where $U_h$ is the fibre
+at a base point $h$ near $0$. Fix a local parameter $s$ at $0$.
+
+The local systems of the $H^m(U_h)$ underlie graded polarizable variations of
+mixed Hodge structure with a lattice. By Steenbrink and Zucker \cite[\S5]{SZ} and El Zein \cite{EZ}
+they are admissible. Tensor constructions and duals of admissible variations are
+admissible \cite[Appendix]{SZ}. Every admissible variation $V$ has at $0$ a limit mixed Hodge
+structure on $V_h$, with weight filtration $M=M(N,W)$, such that each $W_jV_h$
+is a mixed Hodge substructure and $N$ is a morphism of type $(-1,-1)$. Taking the
+limit is functorial and compatible with tensor products and duals.
+
+Deligne's canonical splitting \cite[Lemma 1.2.8]{DelII}, \cite[2.13]{CKS} writes
+$V_h=\bigoplus I^{a,b}$ with $M_w=\bigoplus_{a+b\le w}I^{a,b}$. It is functorial
+for morphisms of mixed Hodge structures and compatible with tensor products and
+duals, and $NI^{a,b}\subset I^{a-1,b-1}$. Let $\tau(z)$, $z\in\C^*$,
+act on $I^{a,b}$ as $z^{a+b}$. Then $\tau$ preserves every mixed Hodge
+substructure, in particular the $W_j$, and
+\begin{equation}\label{tauN}
+ \tau(z)N\tau(z)^{-1}=z^{-2}N .
+\end{equation}
+We call the $w$-eigenspace of $\tau$ the part of \emph{degree} $w$.
+
+Now put $H=H_k(U_h)$, with the dual mixed Hodge structures, and let
+$G\subset\GL(H)$ be the Zariski closure of the image of $\pi_1(S,h)$. Assume
+that $G$ is connected, and identify $G$ with its group of complex points. All spaces are
+complexified. Replacing $S$ by a finite \'etale cover does not change $G$, because a subgroup of finite index in a
+group with connected Zariski closure has the same closure. So we may assume that the local monodromies at all punctures are unipotent. The local monodromy $T$ and $N=\log T$
+satisfy $\exp(\lambda N)\in G$ for $\lambda\in\Z$, hence for all $\lambda\in\C$,
+and $N\in\Lie G$.
+
+\begin{lem}\label{normal}
+The torus $\tau$ normalizes $G$.
+\end{lem}
+\begin{proof}
+This is Andr\'e's argument \cite[\S5]{Andre}. By Chevalley's theorem, $G$ is the
+stabilizer in $\GL(H)$ of a line in a representation of $\GL(H)$. As $\GL(H)$
+is reductive, the representation may be taken to be a finite sum $\mathbb T$ of tensor spaces
+$H^{\otimes p}\otimes (H^*)^{\otimes q}$. The group $G$ is defined over $\Q$, so the line can
+be chosen over $\Q$. Monodromy preserves a lattice in $\mathbb T$ and hence a lattice in the
+line, on which it acts by $\pm1$. As $G$ is connected, it fixes the line
+pointwise. So the line lies in the space $\mathbb T^G$ of invariants, and $G$ is exactly the
+pointwise stabilizer of $\mathbb T^G$.
+
+The space $\mathbb T^G$ consists of the global sections of an admissible variation. By the
+theorem of the fixed part \cite[4.19]{SZ} it is a constant subvariation.
+Therefore it is a mixed Hodge substructure of the limit of $\mathbb T$, and $\tau$ preserves it. The action of
+$\tau$ on the limit of $\mathbb T$ is the one induced from $H$. If $g\in G$ and $v\in \mathbb T^G$, then
+$\tau(z)g\tau(z)^{-1}v=v$. Hence $\tau(z)g\tau(z)^{-1}\in G$.
+\end{proof}
+
+\begin{prop}\label{lower}
+Let $b$ be an integer with $M_{b-1}H=0$, and let $\gamma\in M_bH$. Let $J\subset H$ be the span
+of $G\gamma$ and $\pi\colon J\to V$ a surjection of representations of $G$
+such that $N^{n+1}=0$ on $V$, where $n\ge0$. Then there is
+\[
+ \gamma'\in J\cap M_bH\cap W_{b+n}H\qquad\text{with}\qquad \pi(\gamma')=\pi(\gamma).
+\]
+\end{prop}
+\begin{proof}
+Since $M_{b-1}H=0$, the vector $\gamma$ has degree $b$. By Lemma~\ref{normal},
+$\tau(z)g\gamma=z^b\,(\tau(z)g\tau(z)^{-1})\gamma$ lies in $J$, so $J$ is stable under
+$\tau$. The kernel of $\pi$ need not be. We therefore pass to
+\[
+ Q=J/J',\qquad J'=\Span\{gN^{n+1}v:\ g\in G,\ v\in J\}.
+\]
+The subspace $J'$ is stable under $G$. It is stable under $\tau$ by \eqref{tauN} and
+Lemma~\ref{normal}. It is contained in $\ker\pi$ because $\pi$ is equivariant and
+$N^{n+1}=0$ on $V$. So $\pi$ factors through $Q$, on which $N^{n+1}=0$.
+
+Give $J$ and $Q$ the filtrations induced by $W$. They are stable under $G$ and $\tau$.
+Fix $j$ and put $E=\Gr^W_jQ$. Let $E_1$ and $E_2$ be the images of $J\cap W_jH$ and $J'\cap W_jH$ in
+$E_0=\Gr^W_jH$. Since $W_jQ$ is the image of $J\cap W_jH$, one finds $E=E_1/E_2$. Here
+$E_2\subset E_1\subset E_0$ are stable
+under $G$ and $\tau$. The representation $E_0$ is semisimple, because it comes from a polarizable
+variation of pure Hodge structure \cite[4.2.6]{DelII}, \cite[\S7]{Sch}. So there are
+decompositions $E_1=E_2\oplus E_3$ and $E_0=E_1\oplus E_4$ as representations of $G$, hence
+for $N$. The filtration $M(N,j)$ is additive in direct sums. It follows that $M(N,j)$ on $E_0$ induces $M(N,j)$ on
+$E_1$ and then on $E$. On the other hand $M(N,j)$ on $E_0$ is the filtration
+induced by $M$, which is the filtration by degree for $\tau$. As $E_1$ and $E_2$ are
+$\tau$-stable, the filtration induced on $E$ is again the filtration by degree. Thus the
+filtration of $E$ by degree is the monodromy weight filtration of $N|_E$ centred at $j$. Since
+$N^{n+1}=0$ on $E$, all degrees of $E$ lie in $[j-n,j+n]$.
+
+Hence $\Gr^W_jQ$ has no part of degree $b$ when $j>b+n$, and the part of $Q$ of
+degree $b$ lies in $W_{b+n}Q$. This applies to the image of $\gamma$. Now $W_{b+n}Q$ is the image of $J\cap W_{b+n}H$, and
+$\tau$ acts compatibly. So the image of $\gamma$ lifts to a vector $\gamma'$ of degree
+$b$ in $J\cap W_{b+n}H$. It has the same image in $Q$ as $\gamma$, hence in $V$.
+\end{proof}
+
+\begin{rem}
+The quotient $V$ will be a space of period functions. It carries no Hodge
+structure in general, and $\ker\pi$ need not respect the weights. This is the reason for
+introducing $Q$.
+\end{rem}
+
+\section{Tori at the deepest points}\label{sec:tori}
+
+\subsection{Semistable models}\label{sec:models}
+Let $C$ be a smooth projective curve and $0\in C$. Let $\bar X\to C$ be
+projective with $\bar X$ smooth of dimension $k+1$, $Y$ the reduced fibre
+over $0$, and $D$ a divisor without components in $Y$. Assume that $Y\cup D$ is snc near $Y$.
+
+\begin{prop}\label{semistable}
+There are $e\ge1$ and a finite map $C'\to C$ of smooth curves, totally
+ramified of index $e$ at a point $0'$ over $0$, and a projective modification
+$X'\to\bar X\times_CC'$ near $0'$ that is an isomorphism away from the fibre over $0'$,
+with the following property. The space $X'$ is smooth, its fibre $Y'$ over
+$0'$ is reduced, and $Y'\cup D'$ is snc near $Y'$, where $D'$ is the inverse image of $D$.
+\end{prop}
+\begin{proof}
+We apply the semistable reduction theorem of Kempf, Knudsen, Mumford and
+Saint-Donat \cite[Ch.~II, \S3 and Ch.~III]{KKMS} to $\bar X$ and $Y$, ignoring $D$, and check that
+$D$ stays in good position. Semistable reduction with a boundary divisor is also stated by Koll\'ar
+\cite[Theorem 2.60]{KolFam}. We need the toric description of $X'$ in Lemma~\ref{weight}.
+
+Let $t$ be a parameter at $0$. Near a point of $Y$ on exactly $a$ components of
+$Y$, with multiplicities $m_1,\dots,m_a$, and on $l$ components of $D$, there are
+coordinates $x_1,\dots,x_a,y_1,\dots,y_{k+1-a}$ in the \'etale topology such that
+$t=\prod x_i^{m_i}$ and $D$ is given by $y_1\cdots y_l=0$. A unit in the equation for $t$
+has been absorbed in $x_1$ by extracting a root. The pair
+$(\bar X,Y)$ is a toroidal embedding without self-intersection. It is described by a complex of
+cones with the integral function given by $t$, and the coordinates $y_j$ do not enter. The construction of \cite{KKMS} starts from a
+projective subdivision of this complex into cones over simplices that are unimodular
+for the lattice $\frac1e\Z$, compatible with all faces. For
+$C'\to C$ ramified of index $e$ at $0'$, it yields a projective
+modification $X'$ of the normalization of $\bar X\times_CC'$, such that $X'$ is smooth and $Y'$ is
+reduced and snc. A subdivision determines the modification canonically, and \'etale locally this is the toric
+modification given by the corresponding subdivided cone \cite[Ch.~II, \S2]{KKMS}. So in the above coordinates $X'$ is pulled back along
+$(x,y)\mapsto x$ from a toric modification
+$Z'$ of the normalization of $\{\prod x_i^{m_i}=s^e\}$, where $s$ is a
+parameter at $0'$ with $s^e=t$.
+
+So \'etale locally $X'$ is $Z'\times\mathbb A^{k+1-a}$, with $Y'$ the
+pullback of the reduced normal crossings divisor $\{s=0\}$ of the smooth
+variety $Z'$, and with $D'=\{y_1\cdots y_l=0\}$ a union of coordinate hyperplanes of the second
+factor. Therefore $Y'\cup D'$ has normal crossings. The components of $Y'$ are smooth.
+The inverse image of a component of $D$ is locally $Z'\times\{y_j=0\}$, so it is
+smooth, and its connected components are the components of $D'$ over it. None of them lies in $Y'$, so $D'$ is also
+the strict transform of $D$. Hence
+$Y'\cup D'$ is snc.
+\end{proof}
+
+\subsection{The complex of Steenbrink, Zucker and El Zein}\label{sec:complex}
+From now on let $X\to C$ with fibre $Y$ and divisor $D$ be as in the conclusion of
+Proposition~\ref{semistable}, near the point $0$, and let $s$ be a parameter at $0$ on a small disc $\Delta$.
+Let $\cU=X\setminus(Y\cup D)$ over $\Delta^*$, let
+$\tilde\Delta=\{u\in\C:\ e^{u}\in\Delta^*\}$ be the universal cover, and put
+$U_\infty=\cU\times_{\Delta^*}\tilde\Delta$. It is homotopy equivalent to every fibre $U_h$, $h\in\Delta^*$.
+As $Y$ is reduced, the monodromy on the cohomology of $U_\infty$ is
+unipotent.
+
+Let $\Omega^\bullet=\Omega^\bullet_X(\log(Y\cup D))$, and let $W^Y$, $W^D$ and $W^{Y\cup D}$ be
+the increasing filtrations by the number of logarithmic poles along $Y$, along $D$, and in total.
+Consider the double complex
+\[
+ A^{p,q}=\Omega^{p+q+1}/W^Y_q\Omega^{p+q+1}\qquad(p,q\ge0)
+\]
+with differentials $d\colon A^{p,q}\to A^{p+1,q}$ and
+$\dlog s\wedge\colon A^{p,q}\to A^{p,q+1}$, up to sign, and let $A$ be the associated
+simple complex of sheaves on $Y$. It has two increasing filtrations
+\[
+ M_rA^{p,q}=\im W^{Y\cup D}_{r+2q+1},\qquad W^D_lA^{p,q}=\im W^D_l ,
+\]
+and a Hodge filtration. This is the complex $A_{Y((0))}(\mathrm{Log}\,Z)$ of \cite[(3.3.1)]{EZ}, with $Z=D$. The filtrations called
+$W$ and $W^f$ there are our $M$ and $W^D$. The hypotheses are that $X\to\Delta$ is proper, that $Y$, $D$ and
+$Y\cup D$ have normal crossings, and that the monodromy is unipotent. The assertion on the relative weight filtration also needs
+$X$ to be K\"ahler. All this holds here. We use the following facts \cite[\S5]{SZ}, \cite{EZ}.
+\begin{enumerate}
+\item[(A1)] There is an isomorphism $H^m(Y,A)\cong H^m(U_\infty)$, induced by a
+ quasi-isomorphism of $A$ with the nearby cycle complex of $Rj_*\C_{\cU}$, where
+ $j\colon\cU\to X$ is the inclusion. In particular the stalk of the $m$-th cohomology
+ sheaf of $A$ at $P\in Y$ is $\varinjlim_{\mathbb D} H^m(\mathbb D\cap U_\infty)$, where $\mathbb D$ runs through small
+ neighbourhoods of $P$ and $\mathbb D\cap U_\infty$ is the preimage of $\mathbb D$ in $U_\infty$. Let
+ $\eta$ be a closed form in $\Omega^m$ near $P$. Then the
+ class of $\eta|_{\mathbb D\cap U_\infty}$ corresponds to the class of $\pm\dlog s\wedge\eta\in A^{m,0}$
+ \cite[3.4, 3.5]{EZ}.
+\item[(A2)] The complex $A$ with the filtration $M$, and every subcomplex $W^D_lA$ with
+ the filtration induced by $M$, underlie cohomological mixed Hodge complexes. So their spectral
+ sequences for $M$ degenerate at $E_2$. The statement for the subcomplexes is part of the definition
+ of a limit mixed Hodge complex in \cite[2.11]{EZ}, and is proved for $A$ in \cite[3.7, 3.10]{EZ}.
+\item[(A3)] The image of $H^m(Y,M_rA)$ is $M_{m+r}H^m(U_\infty)$, where $M$ is the
+ weight filtration of the limit, and it equals $M(N,W)$. The image of $H^m(Y,W^D_lA)$ is
+ $W_{m+l}H^m(U_\infty)$, where $W$ is the weight filtration of the mixed Hodge structure of the
+ fibres \cite[1.10, 3.10]{EZ}.
+\end{enumerate}
+Only the filtrations $W$ and $M$ on $H^m(U_\infty)$ enter in the sequel. By uniqueness of $M(N,W)$ they are the ones of
+Section~\ref{sec:limits}.
+
+For $a,l\ge0$ let $Z^{a,l}$ be the disjoint union of the connected components of the
+intersections of $a$ distinct components of $Y$ and $l$ distinct components of $D$. It is smooth and
+projective of dimension $k+1-a-l$ when $a\ge1$. Taking residues gives
+\begin{equation}\label{gr}
+ \Gr^M_rA\;\cong\;\bigoplus_{q\ge0}\ \bigoplus_{\substack{a\ge q+1\\ a+l=r+2q+1}}
+ \Omega^\bullet_{Z^{a,l}}[-(a+l-1)] .
+\end{equation}
+Indeed $\Gr^{W^{Y\cup D}}_{c}\Omega^{p+q+1}$ is the sum of the
+$\Omega^{p+q+1-c}_{Z^{a,l}}$ with $a+l=c$, dividing by $W^Y_q$ leaves those with
+$a\ge q+1$, and $\dlog s\wedge$ induces zero on $\Gr^M$. For $W^D_{l_0}A$ one has the same formula restricted to the
+terms with $l\le l_0$. In particular $\Gr^M_rW^D_{l_0}A$ is a direct summand of $\Gr^M_rA$.
+
+We need two cases. Since $a+l\le k+1$ on nonempty strata, we get $\Gr^M_rA=0$ for $r>k$, and
+\begin{equation}\label{gr2}
+ \Gr^M_kA\cong\bigoplus_{P\in Z_0}\C_P[-k],\qquad
+ \Gr^M_{k-1}A\cong\bigoplus_{\Gamma\in Z_1}\Omega_\Gamma^\bullet[-(k-1)] .
+\end{equation}
+Here $Z_0$ is the finite set of \emph{deepest points} $P$, which lie on
+$a(P)\ge1$ components of $Y$ and $l(P)$ components of $D$ with $a(P)+l(P)=k+1$. The set $Z_1$ consists of the
+curves $\Gamma$ that are components of intersections of $a\ge1$ components of $Y$ and $l$ of $D$ with
+$a+l=k$. In both cases only $q=0$ contributes.
+
+\subsection{The local torus}
+Let $P\in Z_0$, $a=a(P)$ and $l=l(P)$. Choose holomorphic coordinates at $P$ with
+$s=x_1\cdots x_a$ and $D=\{y_1\cdots y_l=0\}$. For $h\in\Delta^*$ near $0$ and small $\varepsilon_i,\delta_j>0$ with
+$\prod\varepsilon_i=|h|$ let
+\[
+ \gamma_P=\{\,|x_i|=\varepsilon_i,\ |y_j|=\delta_j,\ x_1\cdots x_a=h\,\}\subset U_h ,
+\]
+a real torus of dimension $a-1+l=k$ with a fixed orientation. We call $\gamma_P$ the \emph{local torus} at $P$. Its
+class in $H_k(U_h)\cong H_k(U_\infty)$ does not depend on the radii.
+
+Let $\rho_P\colon H^k(U_\infty)\cong H^k(Y,A)\to H^k(Y,\Gr_k^MA)\to\C$ be the
+component at $P$ of the map to the first sum in \eqref{gr2}. It is defined because $M_kA=A$.
+
+\begin{lem}\label{local}
+There is a constant $c_P\ne0$ such that $\langle\xi,\gamma_P\rangle=c_P\,\rho_P(\xi)$ for all
+$\xi\in H^k(U_\infty)$.
+\end{lem}
+\begin{proof}
+Let $\mathbb D=\{|x_i|<\varepsilon,|y_j|<\varepsilon\}$ be a small polydisc. Taking logarithms of the coordinates, we
+can write $\mathbb D\cap U_\infty$ as
+\[
+ \{(u,v)\in\C^a\times\C^l:\ \operatorname{Re}u_i<\log\varepsilon,\ \operatorname{Re}v_j<\log\varepsilon\}
+ \big/\,2\pi i\{(m,m')\in\Z^a\times\Z^l:\ \textstyle\sum m_i=0\},
+\]
+where the coordinate on $\tilde\Delta$ is $\sum u_i$. This is the quotient of a
+convex set by a free action of $\Z^{k}$. So $\mathbb D\cap U_\infty$ is homotopy equivalent
+to a torus of dimension $k$, and $\gamma_P$ generates $H_k(\mathbb D\cap U_\infty;\Z)$. In particular the class of
+$\gamma_P$ does not depend on the coordinates, up to sign. Hence
+the stalk at $P$ of the $k$-th cohomology sheaf of $A$ is a line, on which
+the pairing with $\gamma_P$ is an isomorphism to $\C$. The pairing of $\xi\in H^k(U_\infty)$ with $\gamma_P$ depends only on
+the image of $\xi$ in this line.
+
+The same is true of $\rho_P(\xi)$, since $\Gr^M_kA$ is a sum of skyscraper sheaves placed in degree $k$. It remains to see
+that the map from the line to $\C$ given by $\rho_P$ is not zero. Let
+\begin{equation}\label{omegaP}
+ \omega_P=\dlog x_1\wedge\cdots\wedge\dlog x_{a-1}\wedge\dlog y_1\wedge\cdots\wedge\dlog y_l .
+\end{equation}
+By (A1) the class of $\omega_P$ is represented by $\pm\dlog s\wedge\omega_P\in A^{k,0}$. Since $\dlog s=\sum\dlog x_i$,
+this is $\pm\bigwedge_{i\le a}\dlog x_i\wedge\bigwedge_j\dlog y_j$, whose residue at $P$ is $\pm1$.
+\end{proof}
+
+\subsection{The span of the local tori}
+Let $H=H_k(U_\infty)$ with the filtrations dual to those on $H^k(U_\infty)$, so that
+$W_jH$ and $M_jH$ are the annihilators of $W_{-j-1}H^k(U_\infty)$ and
+$M_{-j-1}H^k(U_\infty)$.
+
+\begin{prop}\label{span}
+One has $M_{-2k-1}H=0$. For $0\le n\le k$ the space $M_{-2k}H\cap W_{-2k+n}H$ is spanned by
+the local tori $\gamma_P$ with $l(P)\ge k-n$, that is, with $a(P)\le n+1$.
+\end{prop}
+\begin{proof}
+Write $H^k=H^k(U_\infty)$. Since $M_kA=A$, (A3) gives $M_{2k}H^k=H^k$, which is the first claim. By (A3) also
+$M_{2k-1}H^k$ is the image of $H^k(Y,M_{k-1}A)$, which is the kernel of
+$\rho=(\rho_P)\colon H^k\to\bigoplus_{P\in Z_0}\C$.
+
+Fix $n$ and put $l_0=k-n-1$. We claim that
+\begin{equation}\label{claim}
+ W_{2k-n-1}H^k+M_{2k-1}H^k=\{\xi\in H^k:\ \rho_P(\xi)=0\ \text{whenever}\ l(P)>l_0\}.
+\end{equation}
+By (A3), $W_{2k-n-1}H^k=W_{k+l_0}H^k$ is the image of $H^k(Y,W^D_{l_0}A)$. The image of
+$\Gr^M_kW^D_{l_0}A$ in $\Gr^M_kA$ is the sum over the points with $l(P)\le l_0$. So the left side is contained in the right side.
+
+Conversely let $\xi$ be in the right side. Consider the first differentials of the two spectral
+sequences for $M$ and the inclusion $W^D_{l_0}A\subset A$:
+\[
+\begin{array}{ccc}
+ H^k(Y,\Gr^M_kW^D_{l_0}A)&\xrightarrow{\ d_1\ }&H^{k+1}(Y,\Gr^M_{k-1}W^D_{l_0}A)\\[2pt]
+ \big\downarrow&&\big\downarrow\\[2pt]
+ H^k(Y,\Gr^M_kA)&\xrightarrow{\ d_1\ }&H^{k+1}(Y,\Gr^M_{k-1}A).
+\end{array}
+\]
+The vertical maps are injective, because they are inclusions of direct summands.
+By assumption $\rho(\xi)$ comes from an element $v$ of the upper left group. Since $\rho(\xi)$ comes from
+$H^k(Y,A)$, its image under $d_1$ is zero. Hence $d_1v=0$. By (A2) the spectral sequence of
+$W^D_{l_0}A$ degenerates at $E_2$. As $M_kW_{l_0}^DA=W^D_{l_0}A$, the element $v$ is the image of a class in
+$H^k(Y,W^D_{l_0}A)$. Let $\xi'\in W_{2k-n-1}H^k$ be the
+image of that class in $H^k$. Then $\rho(\xi')=\rho(\xi)$, so $\xi-\xi'\in M_{2k-1}H^k$. This proves \eqref{claim}.
+For $n=k$ we have $W^D_{-1}A=0$, and \eqref{claim} is the description of $M_{2k-1}H^k$ given before.
+
+By Lemma~\ref{local} the right side of \eqref{claim} is the annihilator of the span of the $\gamma_P$
+with $l(P)\ge k-n$. The annihilator in $H$ of the left side is $W_{-2k+n}H\cap M_{-2k}H$.
+Taking annihilators of both sides gives the result.
+\end{proof}
+
+\begin{rem}
+The inclusion ``$\supset$'' in \eqref{claim} can also be proved without the degeneration for the subcomplex $W^D_{l_0}A$. Let $\xi$ be in the right side, and let $l_1$ be minimal with
+$\xi\in W_{k+l_1}H^k+M_{2k-1}H^k$. Suppose that $l_1>l_0$. We may assume $\xi\in W_{k+l_1}H^k$. By the weight spectral sequence of the fibres, $\Gr^W_{k+l_1}H^k$ is the quotient of a
+mixed Hodge substructure of $H^{k-l_1}(D^{(l_1)}_\infty)(-l_1)$ by the image of $H^{k-l_1-2}(D^{(l_1+1)}_\infty)(-l_1-1)$, where $D^{(l)}$ is the disjoint union of the $l$-fold
+intersections of components of $D$ and $D^{(l)}_\infty$ is its limit fibre. The weights for $M$ of the latter group are at most $2k-2$. So $\Gr^M_{2k}\Gr^W_{k+l_1}H^k$
+embeds into $\Gr^M_{2k}$ of the former. By the case $n=k$ of the proposition for the components of $D^{(l_1)}$, this is detected by the residues at the points $P$ with $l(P)=l_1$.
+They vanish on $\xi$. So $\xi\in W_{k+l_1-1}H^k+M_{2k-1}H^k$, a contradiction.
+\end{rem}
+
+\section{The diagonal as a period}\label{sec:period}
+
+\subsection{The family}
+Let $f=\Diag R$, where $R\in\C(x_0,\dots,x_k)$ is regular at the origin and $k\ge1$. Write
+$R=R_1/R_2$ with polynomials such that $R_2(0)\neq0$. Put
+\[
+ B=\{R_2\ne0\}\subset\mathbb A^{k+1},\qquad p=x_0x_1\cdots x_k\colon B\to\mathbb A^1,\qquad U_t=p^{-1}(t).
+\]
+For $t\neq0$ the fibre $U_t$ is an open subset of a torus of dimension $k$, and $p$ is smooth
+there. The function $f$ converges near $0$. For small $t\ne0$ let
+$\gamma_t=\{|x_0|=\cdots=|x_k|=|t|^{1/(k+1)}\}\cap U_t$. Then
+\begin{equation}\label{period}
+ f(t)=\frac1{(2\pi i)^k}\int_{\gamma_t}\omega,\qquad
+ \omega=R\,\dlog x_1\wedge\cdots\wedge\dlog x_k ,
+\end{equation}
+for the orientation by the arguments of $x_1,\dots,x_k$. To see this, substitute $x_0=t/(x_1\cdots x_k)$ in the absolutely convergent series
+$R=\sum r_ix^i$. The monomial $x^i$ becomes $t^{i_0}\prod_{j\ge1}x_j^{i_j-i_0}$, and only
+those with $i_0=\cdots=i_k$ have a nonzero integral.
+
+Compactify $B\to\mathbb A^1$ to a projective $\bar X\to\PP^1$, with $\bar X$ smooth, such that $\bar X\setminus B$ together with the fibre over $0$
+is an snc divisor near that fibre. This is possible by
+Szab\'o's form of the resolution theorem \cite{Szabo}, \cite[Theorem 10.45]{KolSing}, which does not change the open set where the
+given space is smooth and the given divisor is snc. That set contains $B$, as $p^{-1}(0)\cap B$ is
+part of the coordinate hyperplanes. Let $D$ be the
+union of the components of $\bar X\setminus B$ that dominate $\PP^1$.
+There is a nonempty open set $S\subset\PP^1\setminus\{0,\infty\}$, the complement of
+finitely many points, such that over $S$ the map $\bar X\to\PP^1$ is smooth, $D$ is a relative snc divisor and $\bar X\setminus B=D$. For $t\in S$
+the open set $U_t=\bar X_t\setminus D_t$ is dense in $\bar X_t$ and irreducible and rational, so $\bar X_t$ is irreducible and rational. Over $S$
+we are in the situation of Section~\ref{sec:limits}, with $\cU=p^{-1}(S)$.
+
+For $c\in H_k(U_h)$, with $h\in S$ near $0$, let $\Per(c)$ be the germ at $h$
+of the function $t\mapsto\int_{c_t}\omega$, where $c_t$ is the flat continuation of $c$. Then $\Per$ is equivariant
+for $\pi_1(S,h)$, which acts on germs by analytic continuation. Periods satisfy a regular singular differential equation with
+quasi-unipotent local monodromy, the Gauss--Manin equation. Therefore $f$ has such an equation, and
+so does every right factor of its annihilator, in particular $L$. Shrinking $S$, we
+may assume that $L$ has no singular points in $S$. Removing further points from $S$ changes neither the image of $\pi_1(S,h)$ in $\GL(H_k(U_h))$ nor its action on solutions of $L$. Let $\Sol(L)$ be its space of solutions at $h$.
+
+\begin{lem}\label{sol}
+$\Sol(L)$ is spanned by the analytic continuations of $f$ along loops in $S$. So $\Sol(L)=\Per(J_0)$,
+where $J_0\subset H_k(U_h)$ is the span of $\pi_1(S,h)\cdot\gamma$.
+\end{lem}
+\begin{proof}
+The continuations are solutions of $L$. Their span is stable under monodromy. Its functions
+have moderate growth at all punctures. So by means of Wronskians it is the
+solution space of an operator over $\C(t)$, which annihilates $f$. By minimality of $L$ it is $\Sol(L)$. The
+second statement follows from \eqref{period}.
+\end{proof}
+
+\begin{prop}[Harder and Kramer-Miller]\label{HKM}
+If $f=\Diag R$ with $R$ rational in $k+1\ge2$ variables, then at every point of $\PP^1$ the Jordan blocks of the local
+monodromy of $L$ have size at most $k$. In particular $\nu(f)\le k-1$.
+\end{prop}
+\begin{proof}
+This is \cite[Theorem 2.5]{HK}, which is stated at the origin. The same proof works at every point, and we recall it in our notation. By Lemma~\ref{sol}, $\Sol(L)$ is a subquotient of
+$H_k(U_h)$. After a ramified base change we may assume that the local monodromy at the given
+point of $\PP^1$ is unipotent on $H_k(U_h)$. This does not change the sizes of Jordan blocks. It is enough to show $N^k=0$ on
+$H^k(U_h)$. The dimension of $\Gr_F^p$ is the same for the limit and for $H^k(U_t)$, where it
+is $\dim H^{k-p}(\bar X_t,\Omega^p(\log D_t))$ by \cite[3.2.13]{DelII}. It is zero unless $0\le p\le k$. For $p=0$ it is
+$\dim H^k(\bar X_t,\cO)$, which vanishes since $\bar X_t$ is smooth, projective and
+rational and $k\ge1$. So the splitting of the limit only has
+$I^{a,b}$ with $1\le a\le k$. As $N$ lowers $a$ by one, $N^k=0$.
+\end{proof}
+
+\subsection{The weight of the cycle}
+
+\begin{lem}\label{weight}
+Let $C'\to\PP^1$ be a finite map of smooth curves, $0'$ a point over $0$, and suppose that the local monodromy at
+$0'$ on $H=H_k(U_h)$ is unipotent. Then $\gamma\in M_{-2k}H$ for the limit at $0'$.
+\end{lem}
+\begin{proof}
+A further ramified base change replaces $N$ by a positive multiple and does not change $W$. So it does not change $M=M(N,W)$. Any two
+base changes are dominated by a third. Hence it suffices to
+prove the statement for one $C'$. We take the one given by Proposition~\ref{semistable} for
+$\bar X\to\PP^1$, with $s^e=t$ at $0'$, and the corresponding model $X'$. We show that
+$\gamma$ is, up to sign, a local torus $\gamma_P$ of $X'$. Then
+Proposition~\ref{span} with $n=k$ gives the claim.
+
+The origin $o\in B\subset\bar X$ lies on the $k+1$ components $x_i=0$ of the fibre and not on $D$. Near $o$ the
+coordinates $x_0,\dots,x_k$ may be used in the proof of Proposition~\ref{semistable}. So over a
+neighbourhood of $o$ the model $X'$ is the restriction of a toric variety $Z'$, proper and birational over the affine toric variety
+$Z''=\{\prod x_i=s^e\}\subset\mathbb A^{k+2}$. The latter is a hypersurface whose singular points all lie where two of the $x_i$ vanish, a set of codimension two
+in $Z''$. So it is normal. The fibre of $Z'$ over $o$ is complete and stable under the torus. So it contains a fixed point $P$ of the torus.
+Since $Z'$ is smooth, there are characters $z_0,\dots,z_k$ of the torus of $Z''$ that are coordinates on an affine chart
+$\mathbb A^{k+1}\ni P$ of $Z'$ and form a basis of the group of characters.
+
+Each divisor $z_j=0$ is contained in $\{s=0\}$. Indeed, let the
+integers $v_i\ge0$ be the orders of $x_i$ and $\sigma_j$ the order of $s$ along this divisor. Then $\sum v_i=e\sigma_j$. If $\sigma_j=0$, all these orders vanish. But $z_j$ is a Laurent monomial
+in the $x_i$ and $s$, so its order would vanish too, which is absurd. Since the fibre $s=0$ is
+reduced, $s=z_0\cdots z_k$. Thus $a(P)=k+1$ and $l(P)=0$. Each $x_i$ is a monomial in the
+$z_j$ with nonnegative exponents and vanishes at $P$.
+
+Fix $s\neq0$ small and let $T_s$ be the fibre of the torus of $Z''$ over $s$. It is a torsor under the algebraic torus
+$\{\prod\lambda_i=1\}$ of dimension $k$. Both $\gamma$ and $\gamma_P=\{|z_j|=\varepsilon_j\}\cap T_s$
+are orbits in $T_s$ of the maximal compact subgroup of this torus. If the
+$\varepsilon_j$ and $|s|$ are small, both are contained in
+\[
+ F=\{x\in T_s:\ |x_i|<\delta\ \text{for all }i\}\subset U_{t},\qquad t=s^e ,
+\]
+where $\delta$ is so small that $R_2\neq0$ for $|x_i|<\delta$. By taking absolute values, $F$ is the product of the compact
+torus with the convex set of all $(\log|x_i|)$ with $\sum\log|x_i|=e\log|s|$ and $\log|x_i|<\log\delta$. Hence any two orbits of the
+compact torus in $F$ are homologous in $F$ up to orientation, and $\gamma=\pm\gamma_P$ in $H_k(U_t)$.
+\end{proof}
+
+\subsection{Periods of local tori}
+Let $C'\to\PP^1$ be a finite map of smooth curves, $0'$ a point over $0$ and $X'$ a model over $C'$ near $0'$ as in the conclusion of
+Proposition~\ref{semistable}, such that $X'\setminus(Y'\cup D')$ is the base change of $\cU$ over a punctured
+neighbourhood of $0'$. Let $e$ be the ramification index. There is a
+parameter $s$ in the henselian local ring of $C'$ at $0'$ with $s^e=t$.
+
+\begin{lem}\label{local-period}
+Let $P\in Y'$ be a deepest point and $a=a(P)$. Then there are $b\ge0$ and an algebraic power series
+$\alpha\in\C[[x_1,\dots,x_a]]$ such that, on a small sector at $0'$,
+\[
+ \frac1{(2\pi i)^k}\int_{\gamma_P}\omega=s^{-b}\,(\Diag\alpha)(s).
+\]
+\end{lem}
+\begin{proof}
+Let $\cO$ be the henselian local ring of $X'$ at $P$. It contains coordinates
+$x_1,\dots,x_a,y_1,\dots,y_l$ with $a+l=k+1$, $s=x_1\cdots x_a$ and $D'=\{y_1\cdots y_l=0\}$. To obtain them,
+start from local equations of the components and
+absorb the unit in $x_1$. Every element of $\cO$ is algebraic over $\C(x,y)$, because $\cO$ is contained in an algebraic extension of the
+function field of $X'$, which has transcendence degree $k+1$. So the Taylor expansions in $(x,y)$ of elements of $\cO$ are
+algebraic power series, and they converge.
+
+On $X'\setminus(Y'\cup D')$ the form $\omega$ is a regular relative $k$-form over $C'$. The sheaf of relative logarithmic $k$-forms is free
+of rank one at $P$, generated by the form $\omega_P$ of \eqref{omegaP}. So $\omega=E\omega_P$ with $E$ regular outside
+$Y'\cup D'$. Hence there are integers $b,c_1,\dots,c_l\ge0$ and $\Phi\in\cO$ with
+\[
+ \omega=s^{-b}y_1^{-c_1}\cdots y_l^{-c_l}\,\Phi(x,y)\,\omega_P .
+\]
+Integrate over $|x_i|=|s|^{1/a}$, $|y_j|=\delta$, with $\delta$ fixed and $s$ small, such that this torus lies in a polydisc on which $\Phi$ converges. The integral over the
+$y_j$ selects the coefficient
+\[
+ \alpha(x)=[y_1^{c_1}\cdots y_l^{c_l}]\,\Phi ,
+\]
+which is algebraic, as it is obtained from $\Phi$ by differentiation and by setting $y=0$. Put $x_a=s/(x_1\cdots x_{a-1})$. As in
+\eqref{period}, the integral over $x_1,\dots,x_{a-1}$ selects the monomials of $\alpha$ with equal exponents and
+gives $\Diag\alpha(s)$. If necessary, replace $\alpha$ by $-\alpha$ to account for the orientation.
+\end{proof}
+
+\subsection{From algebraic to rational}
+The following is a variant of a theorem of Denef and Lipshitz \cite[Theorem 6.2]{DL}, see also \cite[Lemma 3.2]{HK}. We
+include the proof, which goes back to Furstenberg \cite{Fur}.
+
+\begin{lem}\label{DLlemma}
+Let $\alpha\in\C[[x_1,\dots,x_r]]$ be algebraic, $r\ge1$. Then there is a rational function in $r+1$ variables, regular at the origin, with diagonal
+$\Diag\alpha$.
+\end{lem}
+\begin{proof}
+Write $x=(x_1,\dots,x_r)$. The ring of algebraic power series is the henselization of $\C[x]$ at the origin. By the structure of
+\'etale algebras there are $\Pi\in\C[x,u]$ with $\Pi(0,0)=0$ and $\Pi_u(0,0)\ne0$, and a rational function $g(x,u)$ regular at the
+origin, such that $\alpha=g(x,\beta(x))$, where $\beta\in\C[[x]]$ is the solution of
+$\Pi(x,\beta)=0$ with $\beta(0)=0$. Put $xw=(x_1w,\dots,x_rw)$ and
+\begin{equation}\label{lift}
+ R_*(x,w)=\frac{w\,g(xw,w)\,\Pi_u(xw,w)}{\Pi(xw,w)} .
+\end{equation}
+The polynomial $\Pi(xw,w)$ is divisible by $w$, and the quotient has constant term $\Pi_u(0,0)\ne0$. So $R_*$ is
+regular at the origin. We claim that for all exponents $\mu$
+\begin{equation}\label{liftcoef}
+ [x^\mu w^{|\mu|}]\,R_*=[x^\mu]\,\alpha .
+\end{equation}
+Write $\Pi=(u-\beta)\Theta$ with a unit $\Theta\in\C[[x,u]]$. Then
+\[
+ R_*(x,w)=\frac{g(xw,w)}{1-\beta(xw)/w}+w\,\frac{g\Theta_u}{\Theta}(xw,w).
+\]
+In the second term every monomial $x^\mu w^i$ has $i>|\mu|$. In the first, $\beta(xw)/w$ is a power series without
+constant term in $x$. Expand $g(x,u)=\sum_ig_i(x)u^i$. The first term becomes
+$\sum_{i,j\ge0}g_i(xw)\beta(xw)^jw^{i-j}$. The monomials $x^\mu w^{|\mu|}$ come exactly from $i=j$ and
+contribute $[x^\mu]\sum_ig_i\beta^i=[x^\mu]\alpha$.
+
+The average $\frac1r\sum_{\zeta^r=1}R_*(x,\zeta w)$ is rational and regular at the origin, and invariant under $w\mapsto\zeta w$. So it equals
+$R(x,w^r)$ for a rational function $R$ in $r+1$ variables, which is a power series. A rational
+function that is a power series is regular at the origin, by faithful flatness of
+$\C[[x,w]]$ over the local ring. By \eqref{liftcoef} with
+$\mu=(m,\dots,m)$ we get $[x^\mu w^m]R=[x^\mu w^{rm}]R_*=[x^\mu]\alpha$. So $\Diag R=\Diag\alpha$.
+\end{proof}
+
+\begin{lem}\label{descent}
+Let $f\in K[[t]]$ be the diagonal of a rational function over $\C$ in $d$ variables, regular at the origin. Then it is the
+diagonal of such a function over $K$.
+\end{lem}
+\begin{proof}
+Fix the supports of numerator and denominator, and normalize the constant term of the denominator to be one. That the diagonal
+be $f$ is a system of polynomial equations over $K$ in the finitely many remaining coefficients. It has a solution
+in $\C$, so the ideal it generates is proper, and by the Nullstellensatz there is a solution in a finite extension $K'$ of $K$. Let
+$R'$ be the corresponding function. Apply $\frac1{[K':K]}\operatorname{Tr}_{K'/K}$ to the coefficients of its Taylor series. This gives
+the average of the conjugates of $R'$. It is rational over $K$ and regular at the origin, and its diagonal is $f$.
+\end{proof}
+
+\subsection{Proof of the theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $f=\Diag R$ with $R$ in $k+1$ variables. Since $f$ is not rational, $k\ge1$. Put $n=\nu(f)$. By Proposition~\ref{HKM},
+$n\le k-1$. This holds for every such $R$, so at least $n+2$ variables are needed in (1). If $f$ is the diagonal of an algebraic
+series in $r$ variables, then by Lemma~\ref{DLlemma} it is one of a rational function in $r+1$ variables, so $r\ge n+1$. This proves the lower bounds.
+
+For the upper bounds we first choose covers. There is a subgroup of finite index in $\pi_1(S,h)$ whose image in
+$\GL(H_k(U_h))$ has connected Zariski closure $G$. Intersecting it with the subgroup that belongs to the cover $t=s_1^m$, for suitable $m$, we may assume that the
+local monodromies at the points over $0$ are unipotent. This does not change $G$, since a subgroup of finite index in a group with connected Zariski closure
+has the same closure. Let $C_1\to\PP^1$ be the corresponding cover and $0_1$ the point over $0$ determined by the sector containing $h$.
+Resolve $\bar X\times_{\PP^1}C_1$ without changing it over the preimage of $S$, so that the fibre over $0_1$ and the closure $D_1$ of the preimage of $D|_S$ form an
+snc divisor near that fibre. Then apply Proposition~\ref{semistable} at $0_1$. We obtain a cover $C'\to C_1$, a point $0'$ and a model $X'$.
+Again $G$ does not change. Over a punctured
+neighbourhood of $0'$ the complement of $Y'\cup D'$ in $X'$ is the base change of $\cU$.
+
+Let $S'\subset C'$ be the preimage of $S$, $H=H_k(U_h)$, and $J=\Span(G\gamma)=\Span(\pi_1(S',h)\gamma)$. Consider $V=\Per(J)$. The kernel of $\Per$ on $J$ is stable
+under $\pi_1(S',h)$ and hence under $G$. So $\Per\colon J\to V$ is a surjection of
+representations of $G$. By Lemma~\ref{sol}, $V\subset\Sol(L)$. The local monodromy at $0'$ acts on $\Sol(L)$ as a power of the one
+at $0$. It is unipotent on $V$, with Jordan blocks of size at most $n+1$. So $N^{n+1}=0$ on $V$.
+
+By Proposition~\ref{span} for the model $X'$ we have $M_{-2k-1}H=0$, and by Lemma~\ref{weight} $\gamma\in M_{-2k}H$. Proposition~\ref{lower} with $b=-2k$ gives
+\[
+ \gamma'\in M_{-2k}H\cap W_{-2k+n}H\qquad\text{with}\qquad\Per(\gamma')=\Per(\gamma).
+\]
+By Proposition~\ref{span} again, $\gamma'=\sum_P\kappa_P\gamma_P$ with $\kappa_P\in\C$, where $P$ runs through deepest points with $a(P)\le n+1$.
+Hence by \eqref{period} and Lemma~\ref{local-period}
+\begin{equation}\label{sum}
+ f(s^e)=\sum_P\kappa_P\,s^{-b_P}\,(\Diag\alpha_P)(s),
+\end{equation}
+where $\alpha_P$ is algebraic in $a(P)\le n+1$ variables. This holds on a sector at $0'$ containing $h$. Both sides are
+meromorphic at $s=0$, so it is an identity of Laurent series.
+
+It remains to clean up this formula. Multiplication of a series in $x_1,\dots,x_a$ by $\prod_{i=a+1}^{n+1}(1-x_i)^{-1}$ does not change its diagonal. So we may assume that all $\alpha_P$
+have $n+1$ variables. Multiplication by a power of $x_1\cdots x_{n+1}$ multiplies the diagonal by the same power of $s$. Hence there are
+$b\ge0$ and one algebraic series $\alpha$ in $n+1$ variables with $s^bf(s^e)=\Diag\alpha$.
+
+Delete from $\alpha$ all monomials in which some exponent is less than $b$, and divide by $(x_1\cdots x_{n+1})^b$. This is done for one variable at a time by
+subtracting finitely many terms $x_i^j\beta_j$, where $\beta_j$ is a partial derivative of the series at $x_i=0$ divided by $j!$. So the result
+$\alpha_1$ is algebraic, and $\Diag\alpha_1=f(s^e)$. Now average $\alpha_1$ over the
+substitutions $x_i\mapsto\zeta_ix_i$ with $\zeta_i^e=1$. This gives $\alpha_2(x_1^e,\dots,x_{n+1}^e)$ with $\alpha_2$ algebraic, and $\Diag\alpha_2=f$.
+
+This proves (2). By Lemma~\ref{DLlemma}, $f$ is the diagonal of a rational function over $\C$ in $n+2$ variables. By
+Lemma~\ref{descent} there is one over $K$. This proves (1).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{finite}]
+A rational function is algebraic. If $f$ is not rational, finite local monodromy gives $\nu(f)=0$, and Theorem~\ref{main}(2) says that $f$ is the diagonal
+of an algebraic series in one variable, that is, $f$ is algebraic. Then it has finitely many analytic continuations. They span
+$\Sol(L)$, so the monodromy group of $L$ permutes a finite spanning set and is finite.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{other}]
+If $f$ is rational, $L$ has order at most one. Otherwise apply Proposition~\ref{HKM} to a rational function in $\nu(f)+2$ variables.
+\end{proof}
+
+\begin{rem}
+For $\nu(f)=0$ the results of Section~\ref{sec:tori} on local tori are only needed through Lemma~\ref{weight}. Indeed in this case
+Proposition~\ref{lower} puts $\gamma'$ in $W_{-2k}H$. This is a pure local system of type $(-k,-k)$ with a lattice and a polarization. Its
+monodromy is finite, so $G$ acts trivially on it, and the period of $\gamma'$ has finitely many branches.
+\end{rem}
+
+\begin{rem}
+The theorem is an existence statement. We do not bound the degree of the new rational function. It also
+needs a diagonal to start with. For a globally bounded solution of a differential equation that is not known to be a
+diagonal, we have no cycle in $M_{-2k}$, and nothing here bears on Christol's conjecture itself.
+\end{rem}
+
+\section{Examples}\label{sec:ex}
+
+\begin{ex}\label{multinomial}
+Every value of $\nu$ occurs. For $d\ge2$
+\[
+ \Diag\frac1{1-x_1-\cdots-x_d}=\sum_{m\ge0}\frac{(dm)!}{m!^d}\,t^m
+ ={}_{d-1}F_{d-2}\!\left(\tfrac1d,\dots,\tfrac{d-1}d;1,\dots,1;d^dt\right).
+\]
+Its hypergeometric equation is irreducible, and the local monodromy at $0$ is a single Jordan block of size $d-1$ \cite{BH}. So $\nu=d-2$, and $d$ is the
+least number of variables. This and related cases are in \cite{HMZ,HK}.
+\end{ex}
+
+\begin{ex}\label{hmzex}
+Consider the series
+\[
+ f_a(t)={}_3F_2\!\left(\tfrac a9,\tfrac{a+3}9,\tfrac{a+6}9;1,\tfrac a3;27t\right),\qquad a=2,4,
+\]
+with $\nu(f_a)=1$. They are diagonals of algebraic functions in three variables. For $a=2$ this is one of the two main examples of \cite{AKM}, and $a=4$ belongs to a
+one-parameter family given there. Hassani, Maillard and Zenine \cite[\S8]{HMZ} discuss $f_2$.
+Its operator is not homomorphic to its adjoint, and they considered a rational function in three variables unlikely. Its existence follows from
+Theorem~\ref{main}, and also from the algebraic formula in \cite[Proposition D(b)]{Jordan}. Here is one. Let
+\[
+ G_a(x,y,z)=\frac{3(1+z)^{5-a}}{(1+z)^3(3+3z+z^2+y)+x},\qquad
+ R_a(x,y,z^2)=\tfrac12\big(G_a(x,y,z)+G_a(x,y,-z)\big).
+\]
+Expanding in $x$ and then in $y$, and substituting $u=(1+z)^3-1=z(3+3z+z^2)$ in the residue, we find
+\[
+\begin{aligned}
+ [t^m]\Diag R_a&=3\tbinom{2m}m\,[z^{2m}]\,\frac{(1+z)^{2-a-3m}}{(3+3z+z^2)^{2m+1}}\\
+ &=\tbinom{2m}m\,[u^{2m}]\,(1+u)^{-m-a/3}
+ =\frac{(m+\frac a3)_{2m}}{m!^2}=\frac{(\frac a3)_{3m}}{m!^2(\frac a3)_m},
+\end{aligned}
+\]
+with rising factorials $(q)_m$. Splitting $(\frac a3)_{3m}$ into residue classes modulo $3$ gives $\Diag R_a=f_a$. Three variables are
+minimal, because $f_a$ is transcendental and diagonals in two variables are algebraic.
+\end{ex}
+
+\begin{ex}\label{square}
+The construction \eqref{lift} is explicit. Take $\alpha=((1-4x)(1-4y))^{-1/2}$, whose diagonal is $f=\sum_m\binom{2m}m^2t^m$, with $\nu(f)=1$. Here $\alpha=1+\beta$ and
+$\Pi=(1+u)^2(1-4x)(1-4y)-1$, and
+\[
+ R_*=\frac{2w(1+w)^2(1-4xw)(1-4yw)}{(1+w)^2(1-4xw)(1-4yw)-1}.
+\]
+The part of $R_*$ that is even in $w$ is $R(x,y,w^2)$ with $\Diag R=f$.
+\end{ex}
+
+\begin{rem}
+The program \texttt{verify.py} that accompanies this paper uses only the Python standard library. It checks
+Examples \ref{hmzex} and~\ref{square} for small indices by expanding the rational functions, and the recurrence satisfied by the coefficients in Example~\ref{multinomial}. For
+$k=2$ and one subdivision for each of $e=2,3$ it illustrates the toric coordinates used in Lemma~\ref{weight}. It does not check the theorem, the irreducibility or Jordan blocks of any equation, or any step that
+involves Hodge theory. No proof depends on it.
+\end{rem}
+
+\subsection*{Use of AI tools}
+AI systems generated the mathematics, the program and the text. ChatGPT generated an earlier version \cite{Arch}, which contains the
+strategy, Section~\ref{sec:lower} and the functions of Example~\ref{hmzex}. Claude wrote the present edition, including the proofs in
+Section~\ref{sec:tori} and of Lemma~\ref{weight}. Review has been by AI systems only. The paper has not
+undergone independent human peer review, and no claim of priority is made.
+
+\begin{thebibliography}{99}
+\bibitem{AKM} Y.~Abdelaziz, C.~Koutschan and J.-M.~Maillard, \emph{On Christol's conjecture},
+ J.~Phys.~A 53 (2020), 205201. \href{https://arxiv.org/abs/1912.10259}{arXiv:1912.10259}.
+\bibitem{Andre} Y.~Andr\'e, \emph{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part},
+ Compositio Math. 82 (1992), 1--24.
+\bibitem{Arch} \emph{Logarithms, rational diagonals and algebraic independence of lattice Green functions}, manuscript M0044, revision 2,
+ 30 December 2026, \url{https://github.com/muaddiberrant/math}.
+\bibitem{BH} F.~Beukers and G.~Heckman, \emph{Monodromy for the hypergeometric function ${}_nF_{n-1}$}, Invent. Math. 95 (1989), 325--354.
+\bibitem{CKS} E.~Cattani, A.~Kaplan and W.~Schmid, \emph{Degeneration of Hodge structures}, Ann. of Math. 123 (1986), 457--535.
+\bibitem{Chr90} G.~Christol, \emph{Globally bounded solutions of differential equations}, in: Analytic Number Theory (Tokyo, 1988),
+ Lecture Notes in Math. 1434, Springer, 1990, 45--64.
+\bibitem{Chr15} G.~Christol, \emph{Diagonals of rational fractions}, Eur. Math. Soc. Newsl. 97 (2015), 37--43.
+\bibitem{DelII} P.~Deligne, \emph{Th\'eorie de Hodge II}, Publ. Math. IH\'ES 40 (1971), 5--57.
+\bibitem{DelWeil} P.~Deligne, \emph{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{DL} J.~Denef and L.~Lipshitz, \emph{Algebraic power series and diagonals}, J.~Number Theory 26 (1987), 46--67.
+\bibitem{EZ} F.~El~Zein, \emph{Th\'eorie de Hodge des cycles \'evanescents}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) 19 (1986), 107--184.
+\bibitem{Fur} H.~Furstenberg, \emph{Algebraic functions over finite fields}, J.~Algebra 7 (1967), 271--277.
+\bibitem{HK} A.~Harder and J.~Kramer-Miller, \emph{The diagonal and Hadamard grade of hypergeometric functions}, Int. Math. Res. Not. IMRN 2026, no.~8, rnag040.
+ Numbering as in \href{https://arxiv.org/abs/2504.10354v1}{arXiv:2504.10354v1}.
+\bibitem{HMZ} S.~Hassani, J.-M.~Maillard and N.~Zenine, \emph{On the diagonals of rational functions: the minimal number of variables},
+ J.~Phys.~A 58 (2025), 255202. Unabridged version \href{https://arxiv.org/abs/2502.05543}{arXiv:2502.05543}.
+\bibitem{Jordan} D.~Jordan, \emph{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, preprint, 2026,
+ \href{https://hexagonmath.org/2611.00628}{Hexagon 2611.00628v2}.
+\bibitem{KKMS} G.~Kempf, F.~Knudsen, D.~Mumford and B.~Saint-Donat, \emph{Toroidal embeddings I}, Lecture Notes in Math. 339, Springer, 1973.
+\bibitem{KolFam} J.~Koll\'ar, \emph{Families of varieties of general type}, draft of 20 July 2017,
+ \url{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf}.
+\bibitem{KolSing} J.~Koll\'ar, \emph{Singularities of the minimal model program}, Cambridge Tracts in Math. 200, Cambridge Univ. Press, 2013.
+\bibitem{LL} Y.~H.~J.~Lam and D.~Litt, \emph{Algebraicity and integrality of solutions to differential equations}, preprint, 2025,
+ \href{https://arxiv.org/abs/2501.13175}{arXiv:2501.13175}.
+\bibitem{Lip} L.~Lipshitz, \emph{The diagonal of a D-finite power series is D-finite}, J.~Algebra 113 (1988), 373--378.
+\bibitem{Newton} T.~Newton, \emph{Quaternionic twists and the parity of rational diagonals}, preprint, 2026,
+ \href{https://doi.org/10.5281/zenodo.24543947}{doi:10.5281/zenodo.24543947}.
+\bibitem{Sch} W.~Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping}, Invent. Math. 22 (1973), 211--319.
+\bibitem{SZ} J.~Steenbrink and S.~Zucker, \emph{Variation of mixed Hodge structure I}, Invent. Math. 80 (1985), 489--542.
+\bibitem{Szabo} E.~Szab\'o, \emph{Divisorial log terminal singularities}, J.~Math. Sci. Univ. Tokyo 1 (1994), 631--639.
+\end{thebibliography}
+\end{document}

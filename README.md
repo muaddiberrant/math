@@ -9,6 +9,7 @@ This archive collects 89 preprints and two computational reports on arithmetic, 
 [Prints](prints/README.md) are self-contained papers prepared from these manuscripts for specialist review.
 
 - [An explicit rational diagonal for Christol’s series](prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/paper.pdf) gives an explicit three-variable rational function for ${}_3F_2(1/9,4/9,5/9;1/3,1;t)$ with a short telescoping proof. [Record and checks](prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/README.md)
+- [Logarithms at the origin and the number of variables of a rational diagonal](prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/paper.pdf) shows that a nonrational diagonal needs exactly two more variables than the largest logarithm exponent at the origin. Hassani, Maillard and Zenine conjectured this, and Harder and Kramer-Miller proved the lower bound. [Record and checks](prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/README.md)
 
 ## Reading paths
 
@@ -34,7 +35,7 @@ This archive collects 89 preprints and two computational reports on arithmetic, 
 | Motives and parity | [Schur functors](CONTENTS.md#m0054) · [Even tensor degrees](CONTENTS.md#m0055) · [Cyclotomic K3 periods](CONTENTS.md#m0056) |
 | Chow motives | [Spectral multiplicities and K3 surfaces](CONTENTS.md#m0049) · [A Chow-action test](CONTENTS.md#m0050) · [Hook Schur functors](CONTENTS.md#m0051) |
 | Christol’s conjecture | [Inhomogeneous equations](CONTENTS.md#m0072) · [Hypergeometric comparison](preprints/integral-horizontal-germs-at-a-semistable-limit-of-abelian-type-2026-12-30/paper.pdf#page=12) · [Middle convolution](CONTENTS.md#m0059) · [Divisor support and primitives](CONTENTS.md#m0047) · [Morris diagonals in every height](CONTENTS.md#m0048) |
-| Diagonals and monodromy | [Rational diagonals and lattice Green functions](CONTENTS.md#m0044) · [Values and derivatives](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf#page=23) · [Symmetric powers and four punctures](CONTENTS.md#m0045) |
+| Diagonals and monodromy | [Rational diagonals and lattice Green functions](CONTENTS.md#m0044) ([print](prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/README.md)) · [Values and derivatives](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf#page=23) · [Symmetric powers and four punctures](CONTENTS.md#m0045) |
 | Collatz dynamics | [Edit distance](CONTENTS.md#m0028) · [Leading digits and the median test](CONTENTS.md#m0029) · [Confined trajectories](CONTENTS.md#m0030) · [Block erasure](CONTENTS.md#m0031) |
 | Fractal geometry | [Information loss under smooth maps](CONTENTS.md#m0035) · [Exact projection entropy](CONTENTS.md#m0038) |
 | Free algebra | [A single matrix size for free inversion](CONTENTS.md#m0039) |

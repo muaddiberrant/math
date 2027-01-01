@@ -708,6 +708,8 @@ The result on André’s conjecture covers globally bounded D-finite series in t
 
 [M0044 record and build](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) · [LaTeX](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/build/main.tex) · Related [M0045](#m0045) · [M0042](#m0042) · [M0069](#m0069)
 
+**Print** · [Self-contained edition](prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/README.md)
+
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [diagonal_examples.py](checks/diagonal_examples.py), [parity_diagonal.py](checks/parity_diagonal.py), [green_series.py](checks/green_series.py), [green_degrees.py](checks/green_degrees.py), [green_values.py](checks/green_values.py)
 

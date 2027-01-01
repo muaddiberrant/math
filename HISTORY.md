@@ -2,6 +2,8 @@
 
 ## 1 January 2027
 
+- Added the print [Logarithms at the origin and the number of variables of a rational diagonal](prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/README.md), prepared from [M0044](CONTENTS.md#m0044). It contains the theorem on the number of variables and its corollaries, and writes out two steps that M0044 sketched, on semistable models with a horizontal boundary and on the span of the local tori. The M0044 manuscript is unchanged.
+
 - Added [M0091](CONTENTS.md#m0091) on lattice embeddings into open intervals of the Medvedev degrees of effectively closed sets and the complexity of degree comparisons.
 
 - Added [M0090](CONTENTS.md#m0090) on computable satisfiability at the Hall bound, with two finite Lean lemmas and two Python checks.

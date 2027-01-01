@@ -237,6 +237,8 @@ python3 -B heun_periods.py
 
 The first two programs check the explicit examples in M0044. They compare 82 hypergeometric coefficients and the two trivariate presentations through degree 12, with controls that change the coefficient extraction or numerator. These calculations do not certify the weight argument or the symmetry type.
 
+The [print](../prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/README.md) prepared from M0044 has its own program, [verify.py](../prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/verify.py). It checks the explicit examples in that paper for small indices. It does not check the theorem or the Hodge theory.
+
 The third program checks 189 constant terms on nine examples and the rational presentations for powers one through three through degree three. The fourth checks 27,930 finite words, 1,821 curvature matrices, 499 pairs of distinct residue roots and 44 prefixes of length 500. They use exact arithmetic and do not certify the general theorems.
 
 ## Frobenius comparisons and canonical coordinates
