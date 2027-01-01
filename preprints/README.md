@@ -234,6 +234,10 @@
 
 [M0092](../preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/README.md) · [Splitting and universality below Muchnik degrees of effectively closed sets](../preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/paper.pdf)
 
+## Frobenius and point counts
+
+[M0093](../preprints/euler-factors-from-sparse-taylor-coefficients-of-differential-forms-2027-01-01/README.md) · [Euler factors from sparse Taylor coefficients of differential forms](../preprints/euler-factors-from-sparse-taylor-coefficients-of-differential-forms-2027-01-01/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

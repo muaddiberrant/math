@@ -19,7 +19,8 @@
     "Chow motives": "Permutation projectors and the action of correspondences on cycles give criteria for Kimura finite-dimensionality.",
     "Hodge classes and algebraic support": "The geometric support of a rational class and its realization by an algebraic cycle can be tested separately on an open variety.",
     "Arithmetic of flat sections": "Reduction modulo primes tests integrality of differential equations and the position of fixed classes in filtered cohomology.",
-    "Computability and mathematical logic": "These papers study when infinite problems have computable solutions and how algorithms convert solutions of one problem into solutions of another."
+    "Computability and mathematical logic": "These papers study when infinite problems have computable solutions and how algorithms convert solutions of one problem into solutions of another.",
+    "Frobenius and point counts": "Sparse coefficients of differential forms and counts of lattice walks give finite ways to recover zeta functions over finite fields."
   },
   "papers": {
     "M0001": {
@@ -1999,6 +2000,28 @@
       "lean": [],
       "checks": [
         "muchnik_streams.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0093": {
+      "family": "Frobenius and point counts",
+      "directory": "euler-factors-from-sparse-taylor-coefficients-of-differential-forms-2027-01-01",
+      "title": "Euler factors from sparse Taylor coefficients of differential forms",
+      "published": "2027-01-01",
+      "edition": "1 January 2027",
+      "abstract": "For a smooth projective curve of genus $g$ over $\\mathbb F_q$, a determinant formed from Taylor coefficients of regular differentials on a smooth lift recovers the zeta numerator. The point may lie over an extension. The construction works at nonordinary primes.",
+      "result": "For $q=p^f>16g^2$, the method uses at most $g^2(fg+1)$ coefficients modulo $p^{fg}$. Truncation of the determinant at degree $g-1$ can fail for infinitely many genera. Degree $\\max(g,20)$ suffices over every finite field. Under the integral hypotheses in degree $k<p$, the matrices recover a lattice on crystalline slopes above $k-1$ with its divided Frobenius to prescribed precision. The determinant identifies every rational factor with a reciprocal root of slope below one, including its multiplicity.",
+      "note": "The sample count gives no running-time estimate for obtaining large Taylor coefficients. The determinant congruences alone can miss entire factors in higher degree. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No independent human peer review, formal verification or priority claim.",
+      "related": [
+        "M0064",
+        "M0065",
+        "M0070"
+      ],
+      "lean": [],
+      "checks": [
+        "sparse_curve.py",
+        "sparse_binary.py"
       ],
       "report": false,
       "versions": []

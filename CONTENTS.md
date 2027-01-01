@@ -26,6 +26,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
 - [Computability and mathematical logic](#computability-and-mathematical-logic) (3)
+- [Frobenius and point counts](#frobenius-and-point-counts) (1)
 
 ## Logarithmic connections
 
@@ -1424,3 +1425,22 @@ ChatGPT generated the arguments, manuscript and finite check. The program tests 
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [muchnik_streams.py](checks/muchnik_streams.py)
+
+## Frobenius and point counts
+
+Sparse coefficients of differential forms and counts of lattice walks give finite ways to recover zeta functions over finite fields.
+
+### M0093
+
+**[Euler factors from sparse Taylor coefficients of differential forms](preprints/euler-factors-from-sparse-taylor-coefficients-of-differential-forms-2027-01-01/paper.pdf)**
+
+Preprint · 1 January 2027
+
+For a smooth projective curve of genus $g$ over $\mathbb F_q$, a determinant formed from Taylor coefficients of regular differentials on a smooth lift recovers the zeta numerator. The point may lie over an extension. The construction works at nonordinary primes. For $q=p^f>16g^2$, the method uses at most $g^2(fg+1)$ coefficients modulo $p^{fg}$. Truncation of the determinant at degree $g-1$ can fail for infinitely many genera. Degree $\max(g,20)$ suffices over every finite field. Under the integral hypotheses in degree $k<p$, the matrices recover a lattice on crystalline slopes above $k-1$ with its divided Frobenius to prescribed precision. The determinant identifies every rational factor with a reciprocal root of slope below one, including its multiplicity.
+
+The sample count gives no running-time estimate for obtaining large Taylor coefficients. The determinant congruences alone can miss entire factors in higher degree. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No independent human peer review, formal verification or priority claim.
+
+[M0093 record and build](preprints/euler-factors-from-sparse-taylor-coefficients-of-differential-forms-2027-01-01/README.md) · [LaTeX](preprints/euler-factors-from-sparse-taylor-coefficients-of-differential-forms-2027-01-01/build/main.tex) · Related [M0064](#m0064) · [M0065](#m0065) · [M0070](#m0070)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [sparse_curve.py](checks/sparse_curve.py), [sparse_binary.py](checks/sparse_binary.py)

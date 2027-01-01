@@ -2,6 +2,19 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Euler factors from Taylor coefficients
+
+[M0093](../CONTENTS.md#m0093) · Both programs use the Python standard library.
+
+~~~sh
+python3 -B sparse_curve.py
+python3 -B sparse_binary.py
+~~~
+
+The first compares the formula at two points with direct counts for 25 good curve–prime pairs in genera two and three. It tests five genus and p-rank combinations, checks a pair over the field of order five with equal zeta numerators and distinct integral quotients, and perturbs a coefficient. Allow a few minutes for the cubic extensions.
+
+The second verifies both rows of the small-field cutoff table by integer arithmetic. It checks ten curves over the field of order four and twelve choices of parameters and trace weights at a closed point over the field of order two. Omitting the Frobenius twist fails on four curves. Freezing the trace weights fails in six cases. The tests do not verify the general crystalline comparison or the higher-degree recovery theorem.
+
 ## Paired decoding for Muchnik splitting
 
 [M0092](../CONTENTS.md#m0092) · Lemma 3. Run this command from the checks directory with Python 3.11 or later and assertions enabled.
@@ -386,3 +399,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0075 · Full linear groups from hypergeometric Frobenius graphs](../preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/README.md) — hypergeometric_graphs.py
 - [M0090 · Computable satisfiability at the Hall bound and universality on one cubic graph](../preprints/computable-satisfiability-at-the-hall-bound-and-universality-on-one-cubic-graph-2027-01-01/README.md) — computable_sat.py, cubic_sat.py
 - [M0092 · Splitting and universality below Muchnik degrees of effectively closed sets](../preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/README.md) — muchnik_streams.py
+- [M0093 · Euler factors from sparse Taylor coefficients of differential forms](../preprints/euler-factors-from-sparse-taylor-coefficients-of-differential-forms-2027-01-01/README.md) — sparse_curve.py, sparse_binary.py

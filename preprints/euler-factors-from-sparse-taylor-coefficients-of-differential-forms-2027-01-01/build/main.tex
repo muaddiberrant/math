@@ -1,0 +1,713 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathrsfs,mathtools,microtype}
+\usepackage[hmargin=1.04in,vmargin=1.04in]{geometry}
+\usepackage[pdfauthor={},pdftitle={Euler factors from sparse Taylor coefficients of differential forms},hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\val}{v_p}
+\newcommand{\ph}{\Phi}
+\newcommand{\rs}{\mathcal R}
+\newcommand{\Frob}{\operatorname{Frob}}
+\title[Euler factors from sparse Taylor coefficients]{Euler factors from sparse Taylor coefficients of differential forms}
+\date{1 January 2027}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review, formal verification or claim of priority.}
+\begin{document}
+\begin{abstract}
+We give a finite formula for the zeta numerator of a smooth projective curve of genus $g$ over $\FF_q$. A determinant of Taylor coefficients of $g$ regular differentials at one point of a smooth lift gives the degree-$n$ coefficient recursively modulo $q^n$. Over a prime field with $p>16g^2$, the first $g$ congruences recover the full numerator from $g+1$ coefficient matrices, including at nonordinary primes. For general $q=p^f$ we group the indices modulo $f$ and use an ordinary commutative determinant. A trace construction allows a point over an extension field. A family of quadratic twists shows that truncation at degree $g-1$ can lose information. In higher cohomological degree we give the determinant congruence and a finite bound for determining, with multiplicity, all rational factors having a Frobenius eigenvalue of slope less than one. Before taking the determinant, the matrices recover a canonical lattice on slopes above $k-1$ in degree $k$ with its semilinear action to prescribed precision.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The curve formula}\label{sec:curve}
+
+How much of the zeta function of a curve is determined by sparse coefficients of its regular differentials at one point? We give a finite calculation. In the first statement write $X$ for a smooth projective geometrically connected curve over $\Z_p$, $X_0$ for its special fibre, and $g\ge1$ for its genus. Choose a $\Z_p$-point, a formal parameter $t$ vanishing there, and a basis of integral regular differentials
+\[
+                    \omega_j=\sum_{n\ge1}b_{n,j}t^{n-1}\dd t
+                    \qquad (1\le j\le g).
+\]
+Use positive indices $m_1,\ldots,m_g$ for which
+\begin{equation}\label{eq:B}
+              B_s=(b_{m_i p^s,j})_{1\le i,j\le g},
+              \qquad B_0\in\mathrm{GL}_g(\Z_p).
+\end{equation}
+One can take all $m_i\le 2g-1$ by the degree of the canonical divisor on $X_0$. There is no requirement that the indices be consecutive. Write
+\[
+ Z(X_0,u)=\exp\left(\sum_{n\ge1}\#X_0(\FF_{p^n})\frac{u^n}{n}\right)
+          =\frac{L_p(u)}{(1-u)(1-pu)} .
+\]
+
+\begin{theorem}\label{thm:curve}
+For every $n\ge1$,
+\begin{equation}\label{eq:main}
+ [u^n]\left(L_p(u)\,
+       \frac{\det\big(\sum_{s\ge0}B_s u^s\big)}{\det B_0}\right)
+                          \in p^n\Z_p .
+\end{equation}
+If $p>16g^2$, the matrices $B_0,\ldots,B_g$ modulo $p^g$ determine $L_p$. No invertibility condition is imposed on any $B_s$ for $s>0$.
+\end{theorem}
+
+For example, put $L_p=\sum c_i u^i$ and let $d_i$ be the coefficients of the normalized determinant in \eqref{eq:main}. Start with $c_0=d_0=1$. For $1\le n\le g$ take the centred representative of
+\begin{equation}\label{eq:decode}
+                  c_n\equiv-\sum_{i=1}^n d_i c_{n-i}\pmod{p^n}.
+\end{equation}
+The Weil bound gives
+\[
+           2|c_n|\le 2\binom{2g}n p^{n/2}< p^n
+                         \qquad(p>16g^2).
+\]
+The remaining coefficients follow from $c_{2g-i}=p^{g-i}c_i$. In genus one this uses the familiar coefficient at $p$ when $m_1=1$. In higher genus the determinant permits the information to pass through singular intermediate matrices.
+
+For $q=p^f$ a block determinant gives the same rule with $p^n$ replaced by $q^n$. Through degree $D$ it needs only $B_0,\ldots,B_{fD}$, even though some individual entries in the block matrix can have larger indices. We give three further conclusions.
+\begin{itemize}
+\item For every $q$ one can use $D=\max(g,20)$, with the same hypothesis of a smooth lift and a marked point. For infinitely many genera, even at arbitrarily large primes, the normalized determinant through degree $g-1$ does not suffice.
+\item In degree one a triangular matrix formed from $B_0,\ldots,B_{a-1}$ recovers $H/\Phi^a H$ with Frobenius, where $H$ is crystalline cohomology and $\Phi$ is the $p$-power Frobenius. In degree $k$ a finite version recovers a lattice on slopes above $k-1$ with its divided Frobenius modulo any prescribed power of $p$.
+\item In degree $k$ of a smooth projective variety the congruence takes the same form, under good integral hypotheses. We give an explicit depth separating all rational factors with a root of slope less than one. Entire factors for which every Frobenius eigenvalue is divisible by $q$ in the ring of algebraic integers are invisible to this congruence.
+\end{itemize}
+Here and below the depth counts blocks of coefficients. Indices within the original Taylor series can be exponentially large in the depth. No bound on the cost of obtaining an individual coefficient is implicit.
+
+\subsection{Relation to earlier work}
+
+Honda related the vector of abelian integrals at a point of a curve to the type of its formal Jacobian \cite[Lemma~1 and Theorem~1]{Hon73}. The sparse matrices themselves have a precise antecedent. Under absolute unramifiedness, $p\ge 2g$ and preservation of the gap sequence, Kobayashi and Yamazaki use the matrices $B_s^{\mathsf t}$ for a Hermite basis and the gap indices to write a logarithm of the formal Jacobian \cite[Proposition~2.5, (3.23) and Theorem~4.5]{KY}. See also \cite[Corollary~3.2]{MS} for a congruence for Jacobians of $\mathrm{GL}_2$-type.
+
+Here is the overlap in prime-field notation. Put $\mathbf f(t)=(\int_0^t\omega_j)_j$ and suppose that a type matrix $H(z)=pI+\sum_{r\ge1}H_r z^r$ satisfies $H(T)\mathbf f(t)\in p\Z_p[[t]]^g$, where $T$ substitutes $t^p$ for $t$. If $p\nmid m_i$ for all $i$, take the coefficients at $m_i p^s$ and multiply by $m_i$. This gives
+\[
+       H(z)\,\frac1p\sum_{s\ge0} B_s^{\mathsf t}(z/p)^s
+                         \in\mathrm{GL}_g(\Z_p[[z]]) .
+\]
+Indeed the matrix is integral and its constant term is $B_0^{\mathsf t}$. Thus whenever $\det H(z)$ is identified up to a unit with $p^g L_p(z/p)$, \eqref{eq:main} follows. Honda's cofactor argument \cite[\S5.5]{Hon70} gives a Frobenius equation. For the characteristic-series formulation see \cite[Theorem~3.1(iii)]{Ra}. We give a direct comparison of presentations, so the proof also accounts for repeated factors without inferring multiplicities from an annihilating equation.
+
+Katz related formal expansion to the Dieudonn\'e module and to congruences of Atkin--Swinnerton-Dyer type \cite[\S\S5--6]{Ka81}. Theorems~8.4 and~8.5 and Corollary~8.6 of that paper, the last two using Illusie and Raynaud, identify the slopes detected by the full formal expansion after inverting $p$.
+
+Katz's internal reconstruction \cite[\S\S4--7]{Ka85} uses coefficient matrices at precisely this kind of dilated set of indices. Its main theorem uses Hasse--Witt and Cartier hypotheses giving invertible successive matrices. Further related work includes Stienstra's congruences for $L$-functions \cite{St} and Vlasenko's characteristic series for one-dimensional formal groups and higher Hasse--Witt matrices \cite{V1,V2}. These sources give essential precedents for both the choice of coefficients and their relation to Frobenius.
+
+Our question is how much \emph{finite} data suffices and what it determines without ordinarity. We first calculate a finite integral module in degree one and compare zeroth Fitting ideals. The determinant is specified up to a power-series unit before the change of variable $z=qu$. This ambiguity gives exactly the modulus in \eqref{eq:decode}. A Schur complement gives the same precision in higher degree. We treat overlapping indices, group the shifts over a nonprime field, and descend expansions at closed points. The final recovery bounds use the arithmetic of the resulting integral series.
+
+
+\section{A local representative for divided Frobenius}\label{sec:local}
+
+Let $W=W(\FF_q)$, $q=p^f$, with Witt automorphism $\sigma$. Let $X/W$ be smooth projective of relative dimension $m$, with geometrically connected special fibre $X_0$. Fix $1\le k\le m$ and assume $p>k$. We use the following integral hypotheses. The module
+\[
+               H=\HH^k_{\dR}(X/W)
+                 =\HH^k_{\cris}(X_0/W)
+\]
+is free, and its Hodge filtration is split as a filtration of $W$-modules with graded terms the free modules $\HH^{k-i}(X,\Omega^i_{X/W})$, commuting with reduction. We assume Hodge--de Rham degeneration and the corresponding base change in these degrees. These conditions hold for a smooth proper curve with good reduction and hold off a finite set for any fixed smooth projective model spread out from a number field. In the latter assertion one uses degeneration in characteristic zero, coherence and generic freeness, applied to the finitely many terms and maps.
+
+Write $\Phi$ for the $\sigma$-linear crystalline Frobenius on $H$. The convention is that the eigenvalues of $\Phi^f$ in degree $k$ have complex absolute value $q^{k/2}$. We use the characteristic polynomial comparison of Katz and Messing \cite{KM} and the Weil bounds \cite{Del}. Write
+\[
+            L_q^{(k)}(u)=\det(1-u\Phi^f\mid H)\in\Z[u].
+\]
+The crystalline comparison with the smooth lift and the calculation by a smooth embedding will be used in the form of \cite[Theorem~3.6 and Corollary~3.8]{BdJ}. The base $W$ is finite \'etale over $\Z_p$. The same calculation works over $W$ with its canonical divided powers on $p$.
+
+Fix formal coordinates $t_1,\ldots,t_m$ at a $W$-point. For a class $x\in H$, denote by $\omega_x$ a closed form representing its restriction to this formal neighbourhood. Two choices differ by an integral exact form, using the continuous de Rham complex. We use the $p$-power coordinate lift $F$ of relative Frobenius on this neighbourhood. Thus on expansions $F^*$ acts by $\sigma$ on the coefficients and sends $t_j$ to $t_j^p$. If a class is in $\Fil^i$, a \emph{filtered representative} means the local restriction of a cocycle in de Rham degrees at least $i$ representing the class. At $i=k$ this is just the given global regular $k$-form, which is closed by degeneration.
+
+For the connection between divisibility of Frobenius and the Hodge filtration see Mazur \cite{Maz}. We need divisibility together with a local integral representative.
+
+\begin{lemma}\label{lem:divided}
+For $0\le i\le k$ and $x\in\Fil^i H$ one has $\Phi x\in p^i H$. For a filtered representative the class of $p^{-i}\Phi x$ on the formal neighbourhood has representative
+\[
+                               p^{-i}F^*\omega_x
+\]
+modulo integral exact forms.
+\end{lemma}
+
+\begin{proof}
+We include the local filtration argument, since simply dividing a congruence of classes on the formal neighbourhood can lose information. Use the graph of the relative Frobenius $X_0\to X_0^{(\sigma)}$ inside $X\times_W X^{(\sigma)}$. Let $A^\bullet$ be the de Rham complex of its $p$-adically completed divided-power envelope, with the forms of the smooth ambient scheme. The two projections give maps $\pi_1^*,\pi_2^*$ from the respective completed de Rham complexes. The first is a quasi-isomorphism. On cohomology $(\pi_1^*)^{-1}\pi_2^*$ computes crystalline pullback by functoriality of the smooth-embedding comparison. The coefficient twist gives the stated semilinear convention.
+
+Let $J$ be the divided-power ideal of the special graph, including $p$. Use the closed subcomplex
+\[
+           K_i^\bullet=\sum_{l=0}^i J^{[i-l]}(\dd J)^l A^\bullet ,
+\]
+where the sum denotes its $p$-adic closure, $\dd J$ generates the ideal of forms in question and $J^{[a]}$ is the divided-power filtration. It is a subcomplex by $\dd(x^{[j]})=x^{[j-1]}\dd x$. The image of $\pi_2^*$ in degree one lies in $K_1^\bullet$ since locally a lifted target function is a $p$th power modulo $J$. Hence the image of the complex truncated below degree $i$ is contained in $K_i^\bullet$.
+
+We claim that
+\begin{equation}\label{eq:pd}
+       \pi_1^*:p^i\Omega^\bullet_{\widehat X/W}
+                                \longrightarrow K_i^\bullet
+\end{equation}
+is a quasi-isomorphism. Locally in \'etale coordinates choose a lift $F_0$ of the relative Frobenius, and write $z_j=t'_j-F_0^*t'_j$ for the target coordinate differences. The local description of the envelope is the completed divided-power polynomial algebra in the $z_j$ over the first factor. Indeed \'etale coordinates identify the graph formally with the zero section in these variables, and a map to a divided-power thickening is determined by the chosen differences by formal \'etaleness. The forms are products of horizontal forms and the $\dd z_j$.
+
+The coefficient of $z^{[\alpha]}\dd z_L$ in $K_i^\bullet$ must be divisible by
+\[
+                     p^{\max(i-|\alpha|-|L|,0)} .
+\]
+Conversely these divisibilities describe $K_i^\bullet$ exactly. In the divided-power filtration each $z_j^{[a]}$ has filtration at least $a$. A constant divided power $p^a/a!$ has valuation at least $\min(a,p-1)$, sufficient because $i<p$. These bounds give one inclusion by expansion, and the other follows by using the displayed divided-power monomials, exterior differentials and powers of $p$ themselves. One cannot replace $J^{[a]}$ here by an ordinary ideal power.
+
+In each variable the vertical complex contracts by sending $z_j^{[a]}\dd z_j$ to $z_j^{[a+1]}$, with the usual tensor product signs. This preserves $|\alpha|+|L|$ and is continuous in the completion. Applying the contractions successively retracts the complex onto its horizontal constant term, with coefficients in $p^i$. This proves \eqref{eq:pd}. Evaluation on the section $(1,F_0)$ is the corresponding local inverse. The calculation also holds on the completed local ring with any formal parameters, by the same divided-power coordinates there. In particular we may use the specified lift $F$, even if the parameters were chosen only on the completed ring.
+
+Apply \eqref{eq:pd} to the image under $\pi_2^*$ of a filtered cocycle. After division by $p^i$ on the first complex we obtain an integral class mapping to $p^{-i}\Phi x$. At the chosen point evaluation on $(1,F)$ gives the asserted representative. This argument uses division on the filtered comparison complex, before passing to the cohomology of a formal disc.
+\end{proof}
+
+\begin{lemma}\label{lem:basis}
+If the $e_j$ are a Hodge-adapted basis with filtration degrees $d_j$, then
+\(g_j=p^{-d_j}\Phi e_j\) form a $W$-basis.
+\end{lemma}
+\begin{proof}
+Integrality follows from Lemma~\ref{lem:divided}. Put $b=\operatorname{rank}H$. Hodge symmetry on the generic fibre gives $\sum_j d_j=kb/2$. The valuation of the determinant of the semilinear matrix is $kb/2$, since its $f$-fold product has determinant of valuation $fkb/2$ by duality. Thus the matrix of the $g_j$ has unit determinant. For the duality statement pair in degree $k$ by a power of an ample class, using hard Lefschetz on the generic fibre and the action by $q$ on the hyperplane class. This also gives
+\begin{equation}\label{eq:duality}
+     \det(1-u q^k(\Phi^f)^{-1})=L_q^{(k)}(u).
+\end{equation}
+\end{proof}
+
+
+\section{The finite module in degree one}\label{sec:module}
+
+First take $W=\Z_p$, $k=1$ and $X$ a curve. Choose $e_1,\ldots,e_{2g}$ adapted to the filtration, with last $g$ vectors $\omega_1,\ldots,\omega_g$. Write $D_j=\Phi\omega_j/p$. By Lemma~\ref{lem:basis}
+\begin{equation}\label{eq:gens}
+         pH\subseteq\Phi H\subseteq H,\qquad
+         H/\Phi H=\bigoplus_{j=1}^g\FF_p\overline D_j .
+\end{equation}
+For a one-form $\eta$ write $b_l(\eta)=[t^{l-1}\dd t]\eta$. An integral exact form contributes a multiple of $l$ at index $l$.
+
+For $a\ge1$ put $\rs_a=\Z_p[z]/z^a$, and define
+\begin{equation}\label{eq:jets}
+ \begin{split}
+ J_a:H&\longrightarrow(\rs_a[1/p]/\rs_a)^g,\\
+ J_a(x)&=\sum_{u=0}^{a-1}p^{-1-u}
+         \big(b_{m_i p^{u+1}}(\omega_x)\big)_{i=1}^g z^u
+                                      \pmod{\rs_a^g}.
+ \end{split}
+\end{equation}
+The tuple is a column. In this section $\omega_x$ is any integral representative on the disc. The formula is independent of it, even if some $m_i$ are multiples of $p$. By the case $i=0$ of Lemma~\ref{lem:divided},
+\begin{equation}\label{eq:shift}
+                 J_a(\Phi x)=z J_a(x).
+\end{equation}
+Indeed $F^*\eta$ has coefficient $p b_l(\eta)$ at index $pl$ and the constant term in \eqref{eq:jets} for $\Phi x$ is integral.
+
+\begin{proposition}\label{prop:finite}
+The kernel of $J_a$ is $\Phi^a H$. Its image is the module generated by the columns of
+\begin{equation}\label{eq:seriesB}
+          M_a(z)=p^{-1}\sum_{u=0}^{a-1}B_u(z/p)^u
+\end{equation}
+modulo $\rs_a^g$. In particular the image has length $ag$ over $\Z_p$. The endomorphism induced by $\Phi$ is multiplication by $z$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:divided} the restriction of $D_j$ is represented by $F^*\omega_j/p$. Thus the columns of $M_a$ are precisely the images of the $D_j$. Their constants are the columns of $p^{-1}B_0$. By \eqref{eq:gens} and the unit determinant of $B_0$, vanishing at the constant term of \eqref{eq:jets} is equivalent to membership in $\Phi H$. Apply \eqref{eq:shift} and induct on $a$. The spanning assertion follows by applying \eqref{eq:gens} successively, and the length follows from the index of $\Phi H$.
+\end{proof}
+
+One may multiply the output of \eqref{eq:jets} by $p^a$ and work modulo $p^a$. The resulting map is represented on the generators $\Phi^vD_j$, $0\le v<a$, by the ordinary block matrix with block $(u,v)$ equal to $p^{a-1-u+v}B_{u-v}$ for $u\ge v$ and zero otherwise.
+
+\begin{proof}[Proof of Theorem~\ref{thm:curve}]
+Let $\Lambda=\rs_a^g$. The map from $\Lambda$ to the image of $J_a$ given by $M_a$ has kernel $\Lambda\cap M_a^{-1}\Lambda$. The index exponent of the intersection in $\Lambda$ is $ag$. But the valuation of the determinant of $M_a^{-1}$ as a $\Q_p$-linear map is also $ag$, by its block triangular matrix with diagonal $p B_0^{-1}$. Comparing the two lattices with their intersection shows that $M_a^{-1}\Lambda\subseteq\Lambda$. Thus the matrix $M_a^{-1}$ has integral coefficients and presents $H/\Phi^a H$ over $\rs_a$.
+
+Over $\Z_p[z]$ the module $H$ with $z$ acting by $\Phi$ has the presentation $zI-\Phi$. Base change to $\rs_a$ presents the same quotient as above. The two square presentations give the same zeroth Fitting ideal, so
+\begin{equation}\label{eq:fitting}
+       \big(\det(zI-\Phi)\big)
+          =\big(\det M_a^{-1}\big)
+          =\left(\frac{p^g}{\det\sum_{j<a}B_j(z/p)^j}\right)
+                                            \quad\text{in }\rs_a .
+\end{equation}
+Here the polynomials are truncated at degree $a-1$ and the fractions are first formed with $p$ inverted. Both generators have nonzero constant terms and are non-zero-divisors. Their quotient is a unit in $\rs_a$. By duality $\det(zI-\Phi)=p^g L_p(z/p)$. The product
+\[
+                   L_p(z/p)\frac{\det\sum_{j<a} B_j(z/p)^j}{\det B_0}
+\]
+is therefore integral modulo $z^a$. Substitute $z=pu$ and let $a$ vary.
+\end{proof}
+
+\begin{remark}
+Let $m_i$ all be prime to $p$. The kernel in Proposition~\ref{prop:finite} can equally be tested by integrality of a primitive of $\omega_x$ at the $ga$ indices $m_i p^j$, $1\le j\le a$. If $p\mid m_i$, use \eqref{eq:jets}, which multiplies that primitive coefficient by $m_i$. Thus even overlapping sets of indices are allowed. If $x\in\Phi^a H$, integrality holds for \emph{every} primitive coefficient with index $l$ satisfying $v_p(l)\le a$, by the unscaled pullback formula.
+\end{remark}
+
+
+\section{The determinant in every degree}\label{sec:det}
+
+Return to the notation of Section~\ref{sec:local}. Fix a basis
+$\omega_1,\ldots,\omega_h$ of $\Fil^k H=\HH^0(X,\Omega^k_{X/W})$.
+We use the logarithmic coordinates of a regular form only as a convention for indexing coefficients. For $J=\{j_1<\cdots<j_k\}$ set
+\[
+   \dd\log t_J=\bigwedge_{j\in J}\frac{\dd t_j}{t_j},
+    \qquad
+    b_{I,J}(\eta)=[t^I\dd\log t_J]\eta.
+\]
+The coordinates of $I\in\mathbb N^m$ in $J$ must be positive for a nonzero coefficient. Choose $h$ pairs $(I_l,J_l)$ such that
+\[
+              B_s=\left(b_{p^s I_l,J_l}(\omega_j)\right)_{l,j=1}^h,
+                 \qquad \det B_0\in W^\times.
+\]
+They exist by injectivity of the restriction of regular forms to the completion of the smooth integral special fibre at the marked point. We assume here that the special fibre is geometrically connected. For a curve these are the indices of \eqref{eq:B}. If $h=0$, determinants of size zero are interpreted as one.
+
+Write $\Nm$ for the norm from $W$ to $\Z_p$. Use the $fh$ by $fh$ block matrix $C(u)$ with block indices $0\le i,j<f$ given by
+\begin{equation}\label{eq:fold}
+ C_{ij}(u)=\sum_{\substack{n\ge0\\fn+i-j\ge0}}
+                  \sigma^{j+1}(B_{fn+i-j})u^n,\qquad
+ \mathscr D(u)=\frac{\det C(u)}{\Nm(\det B_0)}.
+\end{equation}
+All determinants in this formula are over commutative rings.
+
+\begin{theorem}\label{thm:all}
+Under the integral hypotheses of Section~\ref{sec:local},
+\[
+           \mathscr D(u)\in 1+u\Z_p[[u]],\qquad
+           L_q^{(k)}(u)\mathscr D(u)\in 1+q u\Z_p[[qu]] .
+\]
+Through degree $d$ this congruence only uses $B_0,\ldots,B_{fd}$ modulo $p^{fd}$. In particular, for a curve and $q>16g^2$, at most $g^2(fg+1)$ Taylor coefficients modulo $p^{fg}$ suffice.
+\end{theorem}
+
+\begin{proof}
+The matrix $C(0)$ is block lower triangular, with determinant $\Nm(\det B_0)$. For the coefficient field, let $T$ send block $j$ to $j+1$ with the last block sent to $u$ times the first. Then
+\[
+ C(u)=\sum_{s\ge0} T^s\,\diag_{0\le j<f}(\sigma^{j+1}B_s),
+ \qquad
+ \sigma(C(u))=T^{-1} C(u) T
+\]
+in the Laurent series ring. This proves the first assertion.
+
+We work modulo integral series, keeping denominators of each coefficient separately. Write $W_{\Q}=W[1/p]$. Define the $W$-linear operation
+\[
+  \gamma(x)=\sum_{u\ge0}p^{-u-1}
+              \big(b_{p^{u+1}I_l,J_l}(\omega_x)\big)_{l=1}^h w^u
+          \quad\text{in}\quad
+          W_{\Q}[[w]]^h/W[[w]]^h .
+\]
+An exact integral form gives zero here. Indeed the coefficient of $\dd\eta$ at $(I,J)$ is a signed sum of terms $I_j b_{I,J\setminus\{j\}}(\eta)$ for $j\in J$. Let $S$ act by multiplication by $w$ and application of $\sigma$ to coefficients.
+
+Order the bases of Lemma~\ref{lem:basis} by filtration degree, with the top $e_j$ the chosen $\omega_j$. Use column coordinates and let $M$ be the change of basis $e=gM$. Set
+\[
+  U=\diag_j p^{[d_j=k]},\qquad
+  V=\diag_j p^{\max(k-1-d_j,0)} .
+\]
+Brackets denote the indicator. Lemma~\ref{lem:divided} and $F^*(\dd\log t_J)=p^k\dd\log t_J$ give
+\begin{equation}\label{eq:gamma}
+               U_{jj}\gamma(g_j)=V_{jj}S\gamma(e_j).
+\end{equation}
+In fact the constant term on the left is integral. For $u\ge1$ the coefficient is $p^{-u}V_{jj}$ times the $\sigma$-image of the source coefficient at $p^u I_l$. For a top input one also has the more precise representative of $\gamma(g_j)$ given by column $j$ of
+\[
+                 \sum_{u\ge0}p^{-u-1}\sigma(B_u) w^u
+\]
+with the indices of the top columns renumbered from 1 to $h$.
+
+\smallskip
+\noindent\textit{Grouping the shifts.}
+Put $z=w^f$. Group the coefficients of $w$ by residue class modulo $f$, writing a series as $\sum_{i=0}^{f-1}w^i a_i(z)$. Form the matrix $\Gamma$ whose columns in block $j$ are all the $S^j\gamma(g_l)$, choosing representatives in $W_{\Q}[[z]]$. There are $f$ blocks of $b$ columns, with $b=\operatorname{rank} H$. Equation \eqref{eq:gamma} says that $\Gamma\mathcal P$ is integral, where $\mathcal P$ is the following $fb$ by $fb$ block matrix over $W[[z]]$. In block column $j$ add $U$ in block row $j$, and subtract
+\[
+                  z^{[j=f-1]}\sigma^{j+1}(M)V
+\]
+in block row $j+1$ modulo $f$. When $f=1$, both terms belong to the same block.
+
+Define the inverse-semilinear map $D=p^{k-1}\Phi^{-1}$ on $H[1/p]$. In the $g$-basis it acts by $A\sigma^{-1}$ where $A=MVU^{-1}$. Factoring $U$ on the right in each block column and eliminating round the cycle gives
+\begin{equation}\label{eq:blockdet}
+       \det\mathcal P=p^{fh}\det(1-zD^f).
+\end{equation}
+More explicitly, after the factoring, every step from $j$ to $j+1$ uses $\sigma^{j+1}(A)$, with the factor $z$ on return to zero. The product acting on block zero is $A\sigma^{f-1}(A)\cdots\sigma(A)$, the matrix of $D^f$.
+
+\smallskip
+\noindent\textit{Removing the lower filtration degrees.}
+Separate all positions of degree less than $k$ from the top positions by the same permutation of rows and columns. The first diagonal block of $\mathcal P$ is invertible over $W[[z]]$, since at zero it is triangular with identity diagonal. Write $R(z)$ for the Schur complement on the $fh$ top positions. Then
+\begin{equation}\label{eq:R}
+       \det R(z)=p^{fh}\det(1-zD^f)\,U_1(z),
+                      \qquad U_1(z)\in1+z W[[z]] .
+\end{equation}
+Since the operations on block columns are integral, the product of the top columns of $\Gamma$ with $R(z)$ is integral. Those columns can be represented by the block matrix
+\[
+  \mathcal M_{ij}(z)=
+     \sum_{\substack{n\ge0\\fn+i-j\ge0}}
+       p^{-1-fn-i+j}\sigma^{j+1}(B_{fn+i-j})z^n.
+\]
+Its determinant is \(q^{-h}\det C(z/q)\), as is seen by extracting $p^{-1-i}$ from each row of block $i$ and $p^j$ from each column of block $j$. Thus $\det(\mathcal M R)$ is integral with constant term $\Nm(\det B_0)$, a unit. Divide by that constant and $U_1(z)$ in \eqref{eq:R}. This gives
+\[
+                  \det(1-zD^f)\,\mathscr D(z/q)\in 1+z W[[z]].
+\]
+Now $q D^f=q^k(\Phi^f)^{-1}$, so putting $z=qu$ proves the congruence by \eqref{eq:duality} and the already proved rationality over $\Z_p$.
+
+In the determinant expansion of $\det C(u)$ the sum of the row residue indices equals the sum of the column residue indices in every permutation. Therefore for a term of degree $d$ the nonnegative indices $fn+i-j$ of the coefficient matrices used sum to $fd$. None exceeds $fd$. All computations in \eqref{eq:fold} use integral entries and a unit denominator. This proves the precision assertion and, by \eqref{eq:decode} over $\FF_q$, the curve assertion.
+\end{proof}
+
+\begin{remark}
+For a smooth projective model over a number field with an algebraic point, the bases, local parameters and detecting minor can all be chosen before the place, excluding finitely many primes. For a curve in residue characteristic two the inequality $p>k$ is still satisfied. The proof never divides by a selected index $m_i$.
+\end{remark}
+
+
+\subsection{Expansion at a closed point}\label{sec:closed}
+
+The coefficients in \eqref{eq:fold} need not be taken at a rational point of $X_0$. Let $W'=W(\FF_{q^e})$, with Witt automorphism $\tau$, and choose a $W'$-point of $X$ and coordinates there. Keep the forms and Hodge basis over $W$. Take the $h$ detecting pairs over $W'$ and choose $\lambda_l\in W'$ such that
+\[
+     \widetilde B_s[l,j]=
+       \tr_{W'/W}\big(\tau^s(\lambda_l)
+                          b_{p^s I_l,J_l}(\omega_j)\big)
+\]
+has invertible initial matrix over $W$. Such weights exist. Expand the rows of a unit minor over $W'$ in a $W$-basis of $W'$. By multilinearity some choice of one coordinate vector from each row still has unit determinant. Each coordinate functional is a trace pairing because the extension is unramified, including when $p$ divides $e$.
+
+Theorem~\ref{thm:all} holds with $\widetilde B_s$ in place of $B_s$ and with the original $q$. To see this, apply the same weighted trace with weight $\tau^{u+1}(\lambda_l)$ in the coefficient of $w^u$ in $\gamma$. Divided pullback is compatible with the unramified extension. In the chosen chart it sends a coefficient $b$ to $\tau(b)$ before the power substitution and the differential factors. Now
+\[
+  \tr_{W'/W}\big(\tau^{u+1}(\lambda_l)\tau(b)\big)
+             =\sigma\big(\tr_{W'/W}(\tau^u(\lambda_l)b)\big).
+\]
+Consequently \eqref{eq:gamma} and the representative of the top columns hold for these weighted measurements. The entire block computation is over $W$, including the same $D^f$ in \eqref{eq:blockdet}. The answer therefore concerns $X_0/\FF_q$ itself.
+
+Every smooth projective geometrically connected curve over $\FF_q$ admits a smooth projective lift to $W$ by \cite[Expos\'e III, 7.3]{SGA}. The obstructions to deforming the curve and an ample line bundle lie in second coherent cohomology groups, which vanish. For $q^e\ge4g^2$ the Weil bound gives a point over $\FF_{q^e}$. Smoothness lifts this point, so the construction works for every such curve at the cost of Taylor data over the indicated extension.
+
+\section{Recovering a Frobenius module}\label{sec:recover}
+
+There is more information in the matrix before taking the determinant. We describe exactly which lattice it presents after removal of $p$-torsion, and give a finite precision bound for that lattice. We use the hypotheses and notation of Section~\ref{sec:det}, allowing also the weighted matrices of Section~\ref{sec:closed}.
+
+Write $H_{\Q}=H[1/p]$ and $b=\operatorname{rank}H>0$. The slope of an eigenvalue $\beta$ of $\Phi^f$ is $v_p(\beta)/f$. Let $\pi$ be projection onto the sum $H_>$ of generalized eigenspaces of slopes strictly greater than $k-1$, along the complementary slopes. The projection is defined over $W_{\Q}$ by local Galois invariance, and commutes with $\Phi$, since the Witt automorphism preserves the valuation. Put
+\[
+        \Psi=p^{1-k}\Phi,\qquad
+        L=\sum_{r\ge0}\Psi^r\pi H\ \subset H_>.
+\]
+This sum is a $W$-lattice. Indeed $(\Psi^f)^n$ tends to zero on $H_>$, so all sufficiently late terms lie in $\pi H$. By \eqref{eq:duality} the eigenvalues on $H_>$ are paired with those of slope less than one.
+
+Let $\Lambda=W[[z]]$. On the direct sum of $f$ equal blocks let $S=T_z\sigma$, where $T_z$ shifts up one block and sends the last block to $z$ times the first. Here $\sigma$ fixes $z$. Recall the matrix $\mathcal M$ of Section~\ref{sec:det}, and set
+\[
+   N=\operatorname{coker}_{\Lambda}(\mathcal M^{-1}),\qquad
+   N_{\mathrm{tor}}=N[p^\infty].
+\]
+
+\begin{theorem}\label{thm:module}
+The matrix $\mathcal M^{-1}$ is integral and commutes with $S$, so $N$ has an induced semilinear action. There is an isomorphism
+\[
+               (N/N_{\mathrm{tor}},S)\ \simeq\ (L,\Psi),
+                        \qquad z\ \longleftrightarrow\ \Psi^f .
+\]
+For $\nu\ge1$ put $c=h$ and take any positive integer $a$ with $a\ge b(\nu+c)$. Then
+\begin{equation}\label{eq:finiteN}
+       p^c\big(N/(S^aN+p^{\nu+c}N)\big)
+                    \ \simeq\ L/p^\nu L
+\end{equation}
+with its semilinear action. The left side is determined by the matrices $B_s$ for $0\le s<a$ modulo $p^{a+\nu+c}$.
+\end{theorem}
+
+\begin{proof}
+Since $\mathcal M R$ is an integral invertible matrix,
+$\mathcal M^{-1}=R(\mathcal M R)^{-1}$ is integral and has the same image as $R$. The expansion of $\mathcal M$ as a sum of $T_z^s$ times diagonal blocks with entries $p^{-1-s}\sigma^{j+1}(B_s)$ shows commutation with $S$. The same commutation holds for $\mathcal P$ by its block formula. The projections on the lower and top filtration indices preserve the shifts, so the Schur operations respect them as well. We have
+\[
+       N=\operatorname{coker}R\simeq\operatorname{coker}\mathcal P
+\]
+equivariantly, with the latter isomorphism induced by inclusion of the top rows.
+
+First invert $p$, working over $\Lambda[1/p]$, the ring of series over $W_{\Q}$ with bounded denominators. In the $g$-basis, $\Psi$ acts by $\sigma(A^{-1})\sigma$ since $\Psi=D^{-1}$. Map a vector $x$ in block $j$ of the target of $\mathcal P$ to
+\begin{equation}\label{eq:projection}
+                \pi\Psi^j\big(g\,\sigma^{-j}(x)\big).
+\end{equation}
+Here $g\,y=\sum_l g_l y_l$. Let $z$ act by $\Psi^f$. The formula extends to series since $\Psi^f$ contracts $H_>$. This map intertwines $S$ with $\Psi$. In block zero the relation imposed by a column of $\mathcal P$ is respected because
+\[
+             \Psi\big(g\,MVx\big)=g\,U\sigma(x).
+\]
+Equivalently the images of $Ux$ in block zero and $\sigma(M)Vx$ in the next block agree, with the wrap factor when $f=1$. All other relations follow by shifting.
+
+To see that this gives an isomorphism after inverting $p$, use the invertible blocks $\sigma^{j+1}(M)V$ for $0\le j<f-1$ to express all generators in terms of block zero. Going around the cycle gives the presentation
+\[
+                       zI-\Psi^f
+\]
+in the $g$-basis, up to multiplication by invertible matrices. Indeed the successive changes from the next block to the current one are $\sigma^{j+1}(A^{-1})$, with product $\sigma(A^{-1})\cdots\sigma^f(A^{-1})$. On the complementary slopes the polynomial determinant of this presentation is a unit in $\Lambda[1/p]$. All its roots have valuation at most zero, so after normalization at zero its coefficients are integral. On $H_>$ evaluation at $\Psi^f$ identifies the cokernel with $H_>$ itself. For a series $\sum x_n z^n$, the difference from its evaluation is divisible by $zI-\Psi^f$ by the finite geometric sum formula on each monomial. The resulting coefficient sums converge with bounded denominators because powers of $\Psi^f$ decay. This proves the assertion about the rational module.
+
+The image before inverting $p$ is exactly $L$ by \eqref{eq:projection} and the action of $z$. In particular its kernel is $N_{\mathrm{tor}}$. We bound the exponent of this kernel. Localize $\Lambda$ at the prime $(p)$, a discrete valuation ring with residue field $\FF_q((z))$. The length of $N_{(p)}$ is the valuation of $\det\mathcal P$ there. Since its constant term is $p^{fh}$, the length is at most $fh$.
+
+On each nonzero successive quotient for multiplication by $p$ on $N_{(p)}$, the semilinear action satisfies $S^f=z$. If its matrix is $B$ followed by $\sigma$ in dimension $m$, taking determinants in the $f$-fold product gives
+\[
+                         f\,\operatorname{ord}_z\det B=m.
+\]
+Thus each nonzero layer contributes at least $f$ in length, and $p^h N_{(p)}=0$. Localization is injective on $N_{\mathrm{tor}}$. Indeed $z$ acts injectively on $N$, as follows by reducing any identity $zx=\mathcal P y$ modulo $z$ and using injectivity of $\mathcal P(0)$. An element killed by $p$ and by some $s\notin(p)$ is then zero, since $s\bmod p$ is a power of $z$ times a unit. Induct on the exponent of $p$ to get injectivity. This proves $p^c N_{\mathrm{tor}}=0$.
+
+Now $\Psi$ is nilpotent on $L/pL$, since its powers contract $L$. The kernels of successive iterates are subspaces over the residue field and grow strictly until full. Hence $\Psi^b L\subseteq pL$, and $\Psi^aL\subseteq p^{\nu+c}L$. For $x\in L$ take a lift to $N$ and multiply by $p^c$ in the quotient on the left of \eqref{eq:finiteN}. This gives a well-defined surjection from $L/p^\nu L$. If the result is zero, projection to $L$ gives $p^c x\in p^{\nu+c}L$, proving injectivity.
+
+To compute the quotient, let $E=\Lambda^{fh}$ and use $S^a E=T_z^a E$. The quotient $E/S^a E$ has $a$ blocks of size $h$, indexed by $0\le u<a$, where $u=fn+i$ means degree $n$ in block $i$. Its shift moves one step forward, applies $\sigma$, and drops the last block. To use $\mathcal M$, first truncate modulo $z^d$ with $fd\ge a$, and then work in the quotient by $S^a$ after inverting $p$. This gives the ordinary triangular matrix
+\[
+            M^{[a]}_{uv}=
+                 \begin{cases}
+                    p^{-1-u+v}\sigma^{v+1}(B_{u-v})&u\ge v,\\
+                    0&u<v.
+                 \end{cases}
+\]
+The inverse is the reduction of the integral matrix $\mathcal M^{-1}$ by commutation with $S$, and presents $N/S^aN$ over $W$. The denominator at index $s$ is $p^{1+s}$. The stated input precision therefore determines $M^{[a]}$ to absolute precision $p^{\nu+c}$ there. Its inverse is integral, so a perturbation in $p^{\nu+c}$ preserves invertibility over $W_{\Q}$ and changes the inverse by a matrix in $p^{\nu+c}$. This proves the finite assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:k1}
+In degree one, for all $a\ge1$,
+\[
+                 (N/S^aN,S)\ \simeq\
+                   (H/\Phi^aH,\Phi).
+\]
+In particular the complete matrix series determines the positive-slope integral Frobenius module.
+\end{corollary}
+\begin{proof}
+Here $V=I$, so elimination of the intervening blocks works over $\Lambda$ without inverting $p$. After reduction modulo $z^d$ for any $d\ge1$ the presentation $zI-\Phi^f$ gives $H/(\Phi^f)^dH$, with $S$ acting by $\Phi$ as in \eqref{eq:projection} before projection. Take $fd\ge a$ and quotient further by the image of $S^a$. Also $\Phi H\subseteq H$, so $L=\pi H$.
+\end{proof}
+
+In any degree the full series thus retains the sizes of the Jordan blocks on $H_>$. The perfect pairing over $W_{\Q}$ used in \eqref{eq:duality} transfers these sizes to the paired slopes below one. The finite statement \eqref{eq:finiteN} recovers a lattice to prescribed precision. It makes no assertion that a fixed precision decides semisimplicity.
+
+\section{How many coefficients suffice?}\label{sec:bounds}
+
+\subsection{Curves over small fields}
+
+For completeness we give a cutoff valid even when the first Weil intervals contain several possible lifts. We use integer congruences at auxiliary primes on the \emph{same} truncated series.
+
+\begin{theorem}\label{thm:small}
+Let $X_0/\FF_q$ be a curve as in Theorem~\ref{thm:all}, $k=1$, $g\ge1$. For every $D\ge\max(g,20)$ the coefficients of $\mathscr D$ through degree $D$ modulo $q^D$ determine $L_q$. In particular one can use just $B_0,\ldots,B_{fD}$ modulo $p^{fD}$.
+\end{theorem}
+
+\begin{proof}
+Choose integer lifts of the specified coefficients, giving $E(X)$ with $E(0)=1$. Define
+\[
+      d_n=[X^n]\frac{XE'(X)}{E(X)},\quad t_n=\tr((\Phi^f)^n),
+           \qquad r_n=\frac{d_n-t_n}{q^n} \quad(1\le n\le D).
+\]
+The series \(A(X)=(L_q E)(X/q)\), truncated through degree $D$, has integer coefficients by Theorem~\ref{thm:all}, since only $p$ could divide their denominators. Its logarithmic derivative $XA'/A$ has coefficients $r_n$. Factor
+\[
+                 A(X)\equiv\prod_{j=1}^D(1-X^j)^{-a_j}
+                                      \pmod{X^{D+1}}
+\]
+with integers $a_j$, successively matching coefficients. Thus $r_n=\sum_{j\mid n} j a_j$. In particular for \emph{every} prime $l$ with $ln\le D$ one has
+\begin{equation}\label{eq:ghost}
+            r_{ln}\equiv r_n\pmod{l^{1+v_l(n)}} .
+\end{equation}
+The Weil bound $|d_n-q^n r_n|\le 2g q^{n/2}$ puts $r_n$ in an interval of length $4g q^{-n/2}$. Knowing its residue modulo any $M$ with $2^{n/2}M>4D$ therefore determines it.
+
+First let $D\ge35$ and proceed downwards in $n$. By \eqref{eq:ghost} we may take
+\[
+                  M=\prod_{l\le x,\ l\ {\rm prime}}l^{1+v_l(n)},
+                     \qquad x=D/n .
+\]
+For $x\ge7$ the product of the primes through $x$ exceeds $15x$. On $7\le x<14$ use $2\cdot3\cdot5\cdot7=210$, then double using Bertrand's postulate. This bound suffices since $2^{n/2}/n\ge 2^{3/2}/3$ for positive integral $n$. For $5\le x<7$, $M\ge30$ suffices by the same inequality. For $3\le x<5$ we have $n\ge8$. Here $M\ge6$ suffices for $n\ge11$, and at $8,9,10$ the extra prime powers give $M\ge48,18,12$, respectively. For $2\le x<3$ one has $n\ge12$, and $M\ge2$ suffices for $n\ge13$, while $M\ge8$ at $n=12$. Finally $x<2$ implies $n\ge18$, so $2^{n/2}>8n$.
+
+For smaller $D$ the following table gives the few steps using both directions of \eqref{eq:ghost}. Determine all indices from the second column first with $M=1$. Next read the pairs $(n,M)$ from left to right, continuing on the next line of the same row. A known index $n/l$ contributes $l^{v_l(n)}$ if $l$ divides $n$. For each prime use the larger of the two available powers.
+\[
+\begin{array}{ccl}
+ D&\text{first indices}&\text{successive pairs}\\ \hline
+20,21 &13,\ldots,D &(10,4),(8,16),(4,40),(2,140),(1,8398),\\
+ &&(12,3),(11,11),(7,14),(6,36),(5,30),(3,30),(9,18)\\[2pt]
+22,\ldots,34 &15,\ldots,D &(8,16),(4,40),(1,323),(13,13),(12,3),(11,22),\\
+ &&(7,21),(6,36),(3,210),(2,132),(14,14),(10,20),(9,18),(5,30)
+\end{array}
+\]
+For example $8398=2\cdot13\cdot17\cdot19$ and $323=17\cdot19$. In the first row $2^{n/2}M>84$ throughout, and in the second it exceeds 136. This determines all $r_n$. Use $t_1,\ldots,t_g$ in Newton's identities over $\Q$, then use reciprocity.
+\end{proof}
+
+\subsection{A sharp family}
+
+\begin{proposition}\label{prop:sharp}
+For infinitely many genera $g$ and arbitrarily large $p$ the normalized determinant $\mathscr D$ through degree $g-1$ can be identical for two curves over $\FF_p$ with different local numerators.
+\end{proposition}
+\begin{proof}
+Take a prime $l=2g+1\equiv3\bmod 4$. Choose a prime $p\equiv3\bmod4$ of multiplicative order $g$ modulo $l$. Such primes $p$ exist arbitrarily far out by cyclicity, the Chinese remainder theorem and Dirichlet's theorem. Use the two curves
+\[
+                            y^2=x^l+1,\qquad y^2=x^l-1
+\]
+with the point at infinity. There is a formal parameter $t$ with $x=t^{-2}$ and $y=t^{-l}(1\pm t^{2l})^{1/2}$. Use the regular forms
+\[
+         -\frac{x^{g-j}\dd x}{2y}
+               =t^{2j-2}(1\pm t^{2l})^{-1/2}\dd t,\qquad m_j=2j-1 .
+\]
+Thus $B_0=I$. In a nonzero determinant term the column associated with row $i$ satisfies $m_{\pi(i)}\equiv m_i p^{s_i}\bmod l$. Multiplication shows that $g$ divides $\sum s_i$. The two normalized determinants are both 1 modulo $u^g$, even in characteristic zero.
+
+At every extension degree $1\le n<g$ the map $x\mapsto x^l$ is a permutation. Hence both quadratic character sums are zero. Over $\FF_{p^g}$ the sums are opposite by $x\mapsto-x$ since $g$ is odd. Each is nonzero, as the terms with $x\ne0$ group into orbits of size $l$ and the term at zero is $1$ or $-1$. The two traces at degree $g$ differ, and Newton's identities prove the claim.
+\end{proof}
+
+The example concerns the truncation of the determinant. It does not give a lower bound on every algorithm using entries of the individual coefficient matrices.
+
+
+\subsection{The factors seen in higher degree}
+
+Call an irreducible rational factor of a reciprocal characteristic polynomial \emph{visible} if at least one of its Frobenius eigenvalues $\alpha$ satisfies $v_p(\alpha)<f$, with $v_p(p)=1$. Here $\alpha$ denotes a reciprocal root, so the linear factor in the series variable is $1-\alpha u$. This definition refers to the whole rational factor, independently of the chosen prolongation of $v_p$.
+
+\begin{theorem}\label{thm:visible}
+Let $b=\operatorname{rank}H>0$. Among integer polynomials of degree $b$ with constant term 1 and all reciprocal roots of complex absolute value $q^{k/2}$, the congruences in Theorem~\ref{thm:all} through any depth
+\[
+                  D>b-1+b^2(1+fk/2)
+\]
+determine the visible factors of $L_q^{(k)}$ with multiplicity. In particular they determine the entire polynomial if every factor is visible. A factor is invisible precisely when every one of its reciprocal roots divided by $q$ is an algebraic integer. Multiplying by such a factor or its power-series inverse preserves all the congruences.
+\end{theorem}
+
+\begin{proof}
+For two candidates, cancel their greatest common factor and write their quotient as $A(u)/B(u)$ with both polynomials of degree $b'\le b$, constant terms 1 and integer coefficients. This is possible by working with monic reciprocal polynomials. By the two congruences, the truncation $T$ of $A/B$ through degree $D$ has coefficient at index $i$ divisible by $q^i$ for $0\le i\le D$. Indeed both products with $\mathscr D$ are units in the truncated ring of series in $qu$.
+
+Suppose $B$ has a visible irreducible factor. Take an eigenvalue $\alpha$ of that factor and put $a(\alpha)=\alpha^{b'}A(1/\alpha)$. It is a nonzero algebraic integer by coprimality. In degrees $j>D$ every coefficient of $A-TB$ has valuation at least $f(j-b')$, and the lower coefficients vanish. Evaluation at $1/\alpha$ thus gives
+\[
+        v_p(a(\alpha))\ge (D+1-b')\big(f-v_p(\alpha)\big)
+                   \quad\text{if }v_p(\alpha)<f .
+\]
+Use the same inequality at all such conjugates of $\alpha$. The sum of $f-v_p(\alpha)$ over these conjugates is a positive integer. Indeed they form a union of local Galois orbits, so their product lies in $\Q_p^\times$. The remaining conjugates contribute nonnegative valuations. Thus the valuation of the absolute field norm from $\Q(\alpha)$ is at least $D+1-b'$.
+
+At every complex embedding we have $|a(\alpha)|\le (2q^{k/2})^{b'}$ by factoring $A$. The logarithm to base $p$ of the absolute field norm is at most $b^2(1+fk/2)$, a contradiction. Exchanging $A$ and $B$ proves the determination assertion. A finite search among integer candidates suffices in principle by the Weil bounds.
+
+Finally the reciprocal roots are algebraic integers, so dividing by $q$ preserves integrality away from $p$. At $p$ it preserves integrality precisely under the stated condition on every conjugate. The coefficients of such a factor in degree $i$ are then divisible by $q^i$, and the same is true for the power-series inverse.
+\end{proof}
+
+In degree two the invisible eigenvalues are $q$ times roots of unity by Kronecker's theorem. Vanishing of information on Tate factors already occurs in Stienstra's examples \cite[\S6.5]{StEx}. The visibility assertion concerns exactly what can be inferred from the determinant congruences. Other input, such as a prescribed algebraic part of the cohomology, may distinguish candidates having the same visible part.
+
+\begin{example}\label{ex:blowup}
+Even complete Taylor data of the regular forms can miss the distinction between two factors. Take the product of two copies of the elliptic curve $E:y^2=x^3-x$ over $\Q$, marked at $(O,O)$. Blow up either the two rational points $((\pm1,0),O)$ or the conjugate pair $((2,\pm\sqrt6),O)$. At large primes for which 6 is a nonsquare, the extra degree-two factors are respectively
+\[
+                           (1-pu)^2,\qquad 1-p^2u^2 .
+\]
+Indeed the exceptional classes are permuted by Frobenius with a Tate twist. Both surfaces have the same second Betti number and the same expansions of regular two-forms at the mark, since those forms are pulled back from the original surface. The common space of regular two-forms is one-dimensional.
+\end{example}
+
+\section{Examples and finite checks}\label{sec:examples}
+
+\subsection{One curve with two choices of point}
+
+For an odd prime $p$ and a monic polynomial $Q\in\Z_p[x]$ of degree $2g+1$ with $Q(0)=1$ and squarefree reduction, consider $y^2=Q(x)$. At $(0,1)$ the forms $x^{j-1}\dd x/y$ use $m_i=i$. At infinity use $x=t^{-2}$ and the forms of Proposition~\ref{prop:sharp}, now with $\big(t^{4g+2}Q(t^{-2})\big)^{-1/2}$ in place of the binomial factor. This gives $m_i=2i-1$.
+
+To compute a sparse coefficient of $J=Q^{-1/2}$ modulo $p^{h+1}$, take an integer $0\le h\le(p-1)/2$ and use
+\[
+ \frac{J(x)}{Q(x)^h}
+      \equiv A(x)\frac{J(x^p)}{Q(x^p)^h}\pmod{p^{h+1}},
+\]
+where
+\[
+ A=Q(x)^{(p-1)/2-h}
+       \sum_{i=0}^h\binom{-1/2}{i}
+            \big(Q(x)^p-Q(x^p)\big)^i Q(x^p)^{h-i}.
+\]
+This follows by expanding the inverse square root, since the difference in parentheses is divisible by $p$. The formula applies to any polynomial in $\Z_p[x]$ with constant term 1, including the reversed polynomial in the infinity chart. If $\Lambda_r$ keeps coefficients at $pn+r$ and renumbers them by $n$, replace a polynomial numerator $P$ by $\Lambda_r(PA)$ at each base-$p$ digit, starting at $P=Q^h$. The digits are read from the least significant end. The final answer is the constant coefficient of $P$.
+
+For example, take $Q=1+x+x^2+x^4+x^5$ at $p=79$. The two branches give the same numerator
+\[
+                 1+7u+79u^2+553u^3+6241u^4 .
+\]
+Its reduction has degree one. At $p=149$ the genus-three example $Q=1+x^7$ has numerator
+\[
+                           1-3278u^3+3307949u^6 .
+\]
+Here the reduction has degree zero, yet the third congruence detects a nonzero middle coefficient.
+
+\subsection{The same numerator and different integral modules}
+
+Over $\FF_5$ take the reductions of $y^2=Q_i(x)$ with
+\[
+       Q_1=1+2x^2+x^3-x^4+x^5,\qquad Q_2=1+2x+x^5.
+\]
+Both reductions are squarefree. The quadratic character sums over $\FF_5$ vanish. In $\FF_{25}=\FF_5(\sqrt2)$ sum first over $x=r+s\sqrt2$ with $r\in\FF_5$ and $s$ fixed. For $s=0,1,2$ the sums are $(4,3,-5)$ and $(4,-1,-1)$, respectively, by applying the prime-field character to the norm. The sums at $-s$ and $s$ coincide. Thus both numerators are $1+25u^4$.
+
+At $(0,1)$ the two matrices $B_1$ modulo 5 are respectively
+\[
+                 \begin{pmatrix}2&2\\3&3\end{pmatrix},\qquad
+                 \begin{pmatrix}0&0\\0&0\end{pmatrix},
+\]
+by expansion of $Q_i^{-1/2}$ through degree nine. The presentation for $H/\Phi^2H$ in Section~\ref{sec:module} is the inverse of \eqref{eq:seriesB} at $a=2$. Its diagonal blocks are $5B_0^{-1}$ and its lower off-diagonal block is $-B_0^{-1}B_1B_0^{-1}$. Hence the two modules have dimensions three and four after reduction modulo 5. Each has length four and is killed by 25. Their underlying additive groups are
+\[
+            \Z/25\Z\oplus(\Z/5\Z)^2,\qquad(\Z/5\Z)^4 .
+\]
+
+\subsection{A coefficient twist in characteristic two}
+
+Take $q=4$ and let $w^2+w+1=0$ in $W$ with nontrivial reduction. On
+\[
+                      y^2+y=x^5+wx
+\]
+use the branch at $(0,0)$, the forms $\dd x/(2y+1),x\,\dd x/(2y+1)$ and indices $1,2$. The smooth chart at infinity is obtained by setting $v=1/x$ and $z=yv^3$, giving $z^2+v^3z=v+wv^5$. The two forms are regular there, as follows by differentiating this equation. Their first coefficient matrix is triangular with unit determinant. Direct counting gives 5 and 17 points over the fields of orders 4 and 16, so $L_4=1+16u^4$. Through degree four the block determinant \eqref{eq:fold} reduces modulo 256 to
+\[
+                    1+8u+224u^2+128u^3+240u^4.
+\]
+Thus the degree-four coefficient after multiplication by $L_4$ is zero modulo $4^4$. The example uses overlapping index sets in \eqref{eq:jets}, interpreted with coefficient twists as in \eqref{eq:fold}.
+
+\subsection{A closed point of degree two}
+
+Now work over $\Z_2$ on $y^2+y=x^5+x$. In the quadratic unramified extension take the point $(w,w)$, with $w$ as above, and use $t=(x-w)/w$. Use the same two differential expressions and indices, with trace weights $1,w^2$ in Section~\ref{sec:closed}. The numerator over $\FF_2$ is
+\[
+                       1+2u+4u^2+4u^3+4u^4.
+\]
+The normalized determinant through degree seven, reduced modulo 128, is
+\[
+               1+18u+4u^2+36u^3+92u^4+96u^5+48u^6+32u^7 .
+\]
+If one keeps the weights fixed under dilation the determinant modulo 128 begins $1+68u+44u^2+24u^3$. The degree-three coefficient after multiplication by the numerator would be $388\equiv4\bmod 8$, contradicting the required precision.
+
+\subsection{Scope of the checks}
+
+The accompanying programs compare coefficient calculations to direct counting over finite fields. They test two expansions for each of 25 good curve--prime pairs in odd characteristic, ten fibres over $\FF_4$, and twelve choices of parameters and weights at a closed point over $\FF_2$. Negative controls change a coefficient, omit a twist or hold the trace weights fixed. A separate integer calculation verifies both rows of the cutoff table. These are finite tests of the formulas. The general proof uses the crystalline comparison and duality above.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BdJ}
+B.~Bhatt and A.~J. de Jong,
+\href{https://arxiv.org/abs/1110.5001}{Crystalline cohomology and de Rham cohomology},
+arXiv:1110.5001, 2011.
+
+\bibitem{Del}
+P.~Deligne,
+\href{https://www.numdam.org/item/PMIHES_1974__43__273_0/}{La conjecture de Weil, I},
+Publ. Math. IH\'ES \textbf{43} (1974), 273--307.
+
+\bibitem{SGA}
+A.~Grothendieck et al.,
+\href{https://arxiv.org/abs/math/0206203}{Rev\^etements \'etales et groupe fondamental},
+SGA~1, Expos\'e~III, Lecture Notes in Math. \textbf{224}, Springer, 1971.
+
+\bibitem{Hon70}
+T.~Honda,
+\href{https://www.jstage.jst.go.jp/article/jmath1948/22/2/22_2_213/_article}{On the theory of commutative formal groups},
+J. Math. Soc. Japan \textbf{22} (1970), 213--246.
+
+\bibitem{Hon73}
+T.~Honda, On the formal structure of the Jacobian variety of the Fermat curve over a $p$-adic integer ring,
+Symposia Mathematica \textbf{XI}, Academic Press, London, 1973, 271--284.
+
+\bibitem{Ka81}
+N.~M. Katz,
+\href{https://doi.org/10.1007/978-3-662-00734-1_6}{Crystalline cohomology, Dieudonn\'e modules, and Jacobi sums},
+in \emph{Automorphic Forms, Representation Theory and Arithmetic}, Tata Inst. Fund. Res. Studies in Math. \textbf{10}, 1981, 165--246.
+
+\bibitem{Ka85}
+N.~M. Katz, with an appendix by L.~Illusie,
+\href{https://www.numdam.org/item/ASENS_1985_4_18_2_245_0/}{Internal reconstruction of unit-root $F$-crystals via expansion-coefficients},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{18} (1985), 245--285.
+
+\bibitem{KM}
+N.~M. Katz and W.~Messing,
+\href{https://doi.org/10.1007/BF01405203}{Some consequences of the Riemann hypothesis for varieties over finite fields},
+Invent. Math. \textbf{23} (1974), 73--77.
+
+\bibitem{KY}
+S.~Kobayashi and T.~Yamazaki,
+\href{https://arxiv.org/abs/1210.5838}{Torsion points on Jacobian varieties via Anderson's $p$-adic soliton theory},
+arXiv:1210.5838.
+
+\bibitem{Maz}
+B.~Mazur,
+\href{https://doi.org/10.2307/1970906}{Frobenius and the Hodge filtration (estimates)},
+Ann. of Math. (2) \textbf{98} (1973), 58--95.
+
+\bibitem{MS}
+Y.~Miyasaka and H.~Shinjo,
+\href{https://www.ms.u-tokyo.ac.jp/journal/pdf/jms210205.pdf}{Honda theory for formal groups of abelian varieties over $\Q$ of $\mathrm{GL}_2$-type},
+J. Math. Sci. Univ. Tokyo \textbf{21} (2014), 355--372.
+
+\bibitem{Ra}
+D.~C. Ravenel,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/mypapers/high1.pdf}{Toward higher chromatic analogs of elliptic cohomology},
+in \emph{Elliptic Cohomology}, London Math. Soc. Lecture Note Ser. \textbf{342}, Cambridge Univ. Press, 2007, 286--305.
+
+\bibitem{StEx}
+J.~Stienstra,
+\href{https://www.numdam.org/item/GAU_1984-1985__12_2_A1_0/}{Les groupes formels d'Artin--Mazur et les congruences d'Atkin--Swinnerton-Dyer},
+Groupe de travail d'analyse ultram\'etrique \textbf{12} (1984--1985), exp.~18, 1--13.
+
+\bibitem{St}
+J.~Stienstra, Formal groups and congruences for $L$-functions,
+Amer. J. Math. \textbf{109} (1987), 1111--1127.
+
+\bibitem{V1}
+M.~Vlasenko,
+\href{https://arxiv.org/abs/1509.06002}{Formal groups and congruences},
+Trans. Amer. Math. Soc. \textbf{371} (2019), 883--902.
+
+\bibitem{V2}
+M.~Vlasenko,
+\href{https://arxiv.org/abs/1605.06440}{Higher Hasse--Witt matrices},
+Indag. Math. \textbf{29} (2018), 1411--1424.
+
+\end{thebibliography}
+\end{document}
