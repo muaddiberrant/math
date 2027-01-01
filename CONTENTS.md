@@ -1406,4 +1406,6 @@ ChatGPT generated the arguments and manuscript. The AI use declaration identifie
 
 [M0091 record and build](preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md) · [LaTeX](preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/build/main.tex) · Related [M0090](#m0090)
 
+**Print** · [Self-contained edition](prints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md)
+
 - No associated Lean proof.

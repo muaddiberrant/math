@@ -12,6 +12,8 @@ The construction preserves binary meets and joins. It places the countable atoml
 
 ChatGPT generated the arguments and manuscript. The AI use declaration identifies the contributions by section. Internal AI review only. No independent human peer review, formal verification or priority claim.
 
+A self-contained edition is available as a [print](../../prints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md).
+
 ## Verification
 
 - No associated Lean proof.

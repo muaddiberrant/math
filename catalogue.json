@@ -1981,7 +1981,8 @@
       "lean": [],
       "checks": [],
       "report": false,
-      "versions": []
+      "versions": [],
+      "print": "prints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/"
     }
   }
 }

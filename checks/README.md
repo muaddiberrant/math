@@ -13,6 +13,10 @@ python3 -B cubic_sat.py
 
 The first checks 4,064 width-two line assignments, 22,348 individual template positions, 165,776 second-join cases and the change of signs in an inactive replica. The second tests 788 finite truncations of the connected construction with 556,020 clauses in total. It checks occurrence counts at interior and boundary variables, signs, connectivity, path conditions, the error location and distances for active replicas. It sets the free source bit to one, which also works because all starting source bits are zero. The tests prescribe finite join outcomes. They do not establish the infinite classification or the preorder reduction.
 
+## Medvedev degrees
+
+[M0091](../CONTENTS.md#m0091) and the [print](../prints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md) prepared from it contain no computations and have no associated program.
+
 ## Pointed curves at a split degeneration
 
 These three programs accompany [M0089](../CONTENTS.md#m0089). They use only the Python standard library. Run them from this directory.
