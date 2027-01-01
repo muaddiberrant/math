@@ -1,0 +1,515 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[hmargin=1in,vmargin=1.04in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={A degree-seven map and an explicit rational diagonal in four variables}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Dg}{\operatorname{Diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sol}{\mathcal S}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\As}{\mathcal A}
+\newcommand{\Bs}{\mathcal B}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Fs}{\mathcal F}
+\title[A degree-seven map and a rational diagonal]{A degree-seven map and an explicit rational diagonal in four variables}
+\date{31 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and computational checks. Internal AI review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+We give a rational function in four variables over $\Q$ whose full diagonal is $\,{}_4F_3(2/15,6/15,8/15,9/15;1/3,1,1;t)$. We specify the function by a trace of size 24. The construction works with upper parameters $b-\delta,b+\delta,2\delta,1-2\delta$ and lower parameters $b,1,1$ for $b=1/3,2/3$ and every rational $\delta$. We parametrize a family of sections of a Weierstrass equation. A rational map of degree seven traces a three-dimensional period to a two-dimensional one, and a choice of coordinates makes all extraneous algebraic branches contribute zero to the desired coefficients.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The function}
+For a rational function $\mathcal R$ of four variables regular at the origin we use the convention
+\[
+ \Dg\mathcal R=\sum_{j\ge0}
+ [X_1^j X_2^j X_3^j X_4^j]\,\mathcal R\,t^j .
+\]
+Take $e\in\{1,2\}$, $b=e/3$ and $\delta\in\Q$. Let $k$ be any positive integer with $3k\delta\in\Z$. Set
+\[
+ a=k(3\delta-e),\qquad \epsilon=\gcd(k,2),\qquad
+ K_{e,\delta}={}_4F_3(b-\delta,b+\delta,2\delta,1-2\delta;b,1,1;t).
+\]
+In particular we want
+\begin{align}
+ K=K_{1,1/5}&={}_4F_3(2/15,6/15,8/15,9/15;1/3,1,1;t)\label{target}\\
+ &=1+\frac{32}{625}t+\frac{21896}{1171875}t^2+
+                    \frac{197789696}{19775390625}t^3+\cdots .\notag
+\end{align}
+For this example use $(e,k,a,\epsilon)=(1,5,-2,1)$ throughout.
+
+Here are the instructions for the rational function. The letters $\zeta,x,z,C,\Lambda$ denote generators of a finite algebra, with defining equations given in order. Start over $\Q(X_1,X_2,X_3,X_4)$ with
+\begin{equation}\label{first}
+ \zeta^2+\zeta+1=0,\qquad x^3=X_1,\qquad z^2=X_2,\qquad
+ y=X_3,\qquad u=xzy .
+\end{equation}
+In this algebra set
+\begin{align}
+ d&=1+2\zeta(1+x)^k,&m&=\frac{2((1+u)^3-1)}{d+3},
+ &A&=\frac{d-1-2m}{2\zeta(1+u)},\label{dm}\\
+ n&=-\frac{d^2+4m+3}{2m(d+3)+4},&
+ l&=n-m,& X&=mn.\label{n}
+\end{align}
+Put $\tau=X l$ and
+\begin{equation}\label{data}
+ \begin{aligned}
+ Q&=\tfrac12\big(d(m+n)+2m^2n+3m-3n\big),&
+ B&=n(d-3)-Q,\\
+ R_0&=1+3X-B,& D_0&=Q^2+4R_0,\\
+ P(s)&=(m+n)s^2+Bs-2X,&
+ I&=(m+n)X+B-2.
+ \end{aligned}
+\end{equation}
+Finish the algebra $\As$ by adjoining
+\begin{equation}\label{roots}
+ C^\epsilon=A/(1+x)^k,\qquad \Lambda^2-Q\Lambda-R_0=0.
+\end{equation}
+For $\epsilon=1$ the first relation is just a substitution. Now set
+\begin{equation}\label{next}
+ \begin{aligned}
+ E&=2\Lambda-Q,&W&=1+z+4(\Lambda-1)+2(\epsilon-1)(C-1),\\
+ h&=W^k C^{\epsilon(k-1)/2}, & h_z&=kh/W,\\
+ q&=h^3 Q,& R&=h^6R_0,\\
+ \Phi&=\frac{12k\zeta(1+x)^{k-1}(1+u)^2}{d+3},&
+ J&=-\frac{9P(1)^2 I}{m(d+3)+2}.
+ \end{aligned}
+\end{equation}
+For $v_*=(Q-2h^{-3})l$ define $g(s)=s(D_0+v_*s)/(s-X)$ and
+\begin{equation}\label{obs}
+ \Ls_e=-\frac{D_0+v_* X}{(1-X)^{3-e}I}+
+ \begin{cases}
+ \displaystyle\frac{g(1)P'(1)}{P(1)^2}-\frac{g'(1)}{P(1)},&e=1,\\[6pt]
+ \displaystyle\frac{g(1)}{P(1)},&e=2 .
+ \end{cases}
+\end{equation}
+The primes here are ordinary derivatives in the dummy variable $s$. Finally let
+\begin{equation}\label{FG}
+ \begin{aligned}
+ F&=\frac{xz(u/m)\,h_z\, h^{2e+2}(W^2(1+x)C^\epsilon)^a\Phi}
+                {2(1-\zeta^e)E(1-q-R)}\,\frac{\Ls_e J}{n l},\\
+ G&=\frac{x^2 z(u/m)\,h^3 D_0}{n l(1-q-R)} .
+ \end{aligned}
+\end{equation}
+
+\begin{thm}\label{main}
+Define the rational function
+\begin{equation}\label{answer}
+ \boxed{\displaystyle\mathcal R(X_1,X_2,X_3,X_4)=
+      \frac1{12}\,\tr_{\As/\Q(X_1,X_2,X_3,X_4)}
+                 \left(\frac{F}{1-X_4G}\right).}
+\end{equation}
+Then $\mathcal R$ is regular at the origin and $\Dg\mathcal R=K_{e,\delta}$. The trace is the ordinary trace of multiplication, of size $24\epsilon$. In particular \eqref{answer} for \eqref{target} uses a matrix of size 24.
+\end{thm}
+
+For example, use the monomial basis in the five generators in \eqref{first} and \eqref{roots}, with respective exponents strictly below $2,3,2,\epsilon,2$. A division means inversion of a multiplication matrix over the four-variable rational function field. The divisor 12 in \eqref{answer} accounts for the first three extensions. Of the last $2\epsilon$ local branches only one contributes to the diagonal.
+
+The rank-four example appears in \cite{M59,M76}. The plane compactification in \cite{M78} gives an existence argument for a nonresonant family, including the example. Its argument uses uniruledness and does not compute the rational function. We start from the quadratic equation in that construction. A family of lines with an involution leads to an explicit section passing through a singular fibre. We use the resulting rational curve in a trace of differentials. The diagonal proof here uses neither uniruledness nor a bound on the number of variables for general periods. Our lists have the precise representatives stated above, including possible resonances. We draw no conclusion for all globally bounded $D$-finite series.
+
+\section{The equation for a transported period}
+Take temporarily $\delta\in\Q$ with $0<\delta<1/3$. Let
+\[
+ (a_i)=(b-\delta,b+\delta,2\delta,1-2\delta),
+ \qquad (b_i)=(b,1,1,1).
+\]
+Thus $0<a_i<b_i\le1$. In this section use four coordinates
+$(Y_1,Y_2,Y_3,Y_4)=(x_0,y_0,\chi,\psi)$ with product $t$. On the open where none is $0,1,\infty$ choose sheets of the rational powers in
+\begin{align}
+ H_*&=x_0^{-b}(1-x_0)^\delta(1-y_0)^{-b-\delta}
+                    (1-\chi)^{-2\delta}(1-\psi)^{2\delta-1},\notag\\
+ \eta&=H_*\,\frac{\dd x_0}{1-x_0}\wedge
+                     \frac{\dd\chi}{\chi}\wedge\frac{\dd\psi}{\psi}.
+ \label{eta}
+\end{align}
+One may take the finite cyclic cover on which $H_*$ is single valued.
+
+\begin{lem}\label{ode}
+The integral of $\eta$ over any continuously transported compact closed three-cycle in this open cover satisfies, for $\theta=t\,\dd/\dd t$,
+\begin{equation}\label{operator}
+  \left(\theta^3(\theta+b-1)-t\prod_i(\theta+a_i)\right)f=0.
+\end{equation}
+For $t\ne0,1$ the integral of $|\eta|^2$ over the open cover is finite.
+\end{lem}
+\begin{proof}
+Write $\eta$ as $f_*=\prod_i f_i$ times logarithmic volume in $Y_1,Y_3,Y_4$, where
+\[
+ f_i=Y_i^{1-b_i}(1-Y_i)^{b_i-a_i-1}.
+\]
+With the variables initially independent and $D_i=Y_i\partial_{Y_i}$,
+\[
+ (D_i+b_i-1)f_i=Y_i(D_i+a_i)f_i .
+\]
+Multiply these four identities and restrict to the fibre. After integration every $D_i$ may be replaced by $D_2$. Indeed $D_i-D_2$ for $i\ne2$ differentiates along a logarithmic fibre coordinate, giving an exact form. All derivatives of $f_*$ used here are rational multiples of it and the primitives are single valued. Commutation gives the replacement also in products of derivatives. The remaining $D_2$ acts as $\theta$ since one can locally transport a cycle by keeping its projection to $Y_1,Y_3,Y_4$ fixed and continuing its sheets. This proves \eqref{operator}.
+
+For the second assertion the factors of the density against multiplicative area are
+\[
+ |Y_i|^{2(1-b_i)}|1-Y_i|^{2(b_i-a_i)-2}.
+\]
+They are bounded at zero, locally integrable at one and decay as $|Y_i|^{-2a_i}$ at infinity. Put $v_i=\log |Y_i|$. At least one $Y_i$ is bounded away from one by a fixed positive distance depending on $t$. On each of these four regions eliminate that coordinate, which changes logarithmic volume only by sign. The identity
+$2\sum_i\max(v_i,0)=\sum_i|v_i|+\log |t|$
+gives an upper bound by a constant times
+\[
+ \prod_{i\ {\rm retained}}
+ e^{-c|v_i|}\left(1+\mathbf1_{\{|Y_i-1|<1/2\}}\,|1-Y_i|^{2(b_i-a_i)-2}\right)
+\]
+for sufficiently small $c>0$. This is integrable, and lifting to the finite cover costs at most its degree.
+\end{proof}
+
+A holomorphic solution of \eqref{operator} with value one at zero is unique. Its coefficients are determined by
+\begin{equation}\label{rec}
+ f_0=1,\qquad (j+1)^3(j+b) f_{j+1}=\prod_i(j+a_i) f_j .
+\end{equation}
+For $K$ the operator is $\theta^3(\theta-2/3)-t\prod_{a\in\{2,6,8,9\}}(\theta+a/15)$. Its local exponents at $0,1,\infty$ are respectively
+$(0,0,0,2/3)$, $(0,1,2,2/3)$, $(2,6,8,9)/15$ by the indicial equations.
+
+\section{A surface of sections}\label{sec:surface}
+For now take $h,d,m$ as independent and retain \eqref{n}, \eqref{data}, and $q,R$ of \eqref{next}. Write
+\begin{equation}\label{surface}
+ T=h^3 \tau,\quad D=q^2+4R,\qquad
+ \kappa=\frac{1-q-R}{D},\qquad t=\kappa T .
+\end{equation}
+Thus fixing $t$ gives an explicit surface. Two identities we will use are
+\begin{align}
+ R_0&=\frac{(d-2m-1)^3}{4(m(d+3)+2)},\label{Rzero}\\
+ \frac{\partial(q,R,T)}{\partial(h,d,m)}
+ &=h^{11}
+ \det\begin{pmatrix}3Q&Q_d&Q_m\\6R_0&R_{0,d}&R_{0,m}\\3\tau&\tau_d&\tau_m\end{pmatrix}
+ =h^{11}J .\label{jac}
+\end{align}
+Both follow by substitution. To verify the determinant put $H_1=m(d+3)+2$. Insert $n_d=-(d+mn)/H_1$ and $n_m=-(2+n(d+3))/H_1$ into the last two columns. On multiplying the determinant by $32 H_1^5$, the expansion is
+\[
+ 9(d+1)(m+1)(d-2m-1)^2(d^2-2dm+4m^2+6m+3)^2\,I_0,
+\]
+where
+\[
+ I_0=d^2m^2-d^2m+d^2+8dm^2-2dm-4d+19m^2+23m+7.
+\]
+The factors satisfy $4H_1 P(1)=-(d-2m-1)(d^2-2dm+4m^2+6m+3)$ and $2H_1^2 I=-(d+1)(m+1)I_0$. In particular $q,R,t$ are generically local coordinates.
+
+Let $\lambda_0,\lambda_1$ be the roots of $L^2-qL-R$. Take $\lambda_0=h^3\Lambda$ and $\lambda_1=-R/\lambda_0$, so $\lambda_0-\lambda_1=h^3 E$. On a projective line with coordinate $\lambda$ set
+\begin{equation}\label{line}
+ \begin{aligned}
+ \chi&=\frac{(\lambda-\lambda_0)(1-\lambda_1)}
+                 {\lambda(\lambda_0-\lambda_1)},&
+ \psi&=\frac{(1-\lambda_0)(\lambda-\lambda_1)}
+                 {\lambda_0-\lambda_1},\\
+ r&=\lambda-R/\lambda-q,& H&=T/r,\qquad d'=R/\lambda^2 .
+ \end{aligned}
+\end{equation}
+Directly $(1-\psi)/(1-\chi)=\lambda$ and $\chi\psi=\kappa r$, so $H=t/(\chi\psi)$. This uses the involution $\lambda\mapsto -R/\lambda$ on the line, with quotient coordinate $r$.
+
+The task is to find $S,Y_0$ satisfying
+\begin{equation}\label{weier}
+ Y_0^2=(1-d')^2+4Hd'-4d'H(1-H) S^3/R .
+\end{equation}
+After multiplication by $\lambda^2 r^2$, the function $M=\lambda r Y_0$ must satisfy
+\begin{equation}\label{section}
+ M^2=r^2(q+r)^2+4RT r-4T(r-T) S^3.
+\end{equation}
+To see how to get a section, put $Z_1=r/T$. After rescaling, the Weierstrass form is
+\begin{equation}\label{sectionsearch}
+ \mathcal V^2=\mathcal U^3+
+ 16 Z_1(Z_1-1)^2\big[Z_1(q+T Z_1)^2+4R\big],
+\end{equation}
+with $\mathcal U=-4(Z_1-1)S$, $\mathcal V=4(Z_1-1) M/T$. Seek a quadratic $\mathcal U$ and a cubic $\mathcal V$ both vanishing at $Z_1=1$. This asks for a linear $S$ and quadratic $M$. Take
+\begin{equation}\label{choice}
+ s=\frac{r}{h^3 l},\qquad S=h^2(1-s),\qquad M=h^6 l\,P(s).
+\end{equation}
+Indeed, after dividing \eqref{section} by $h^{12}l^2$, subtracting the right side from the left gives
+\begin{align*}
+ &P(s)^2-s^2(Q+l s)^2-4R_0 X s+4X(s-X)(1-s)^3\\
+ &\hspace{1.5cm}=-mn s^2\big(d^2+2m(n(d+3)+2)+4n+3\big)=0
+\end{align*}
+by the definition of $n$. This verifies the section without an existence theorem for rational curves.
+
+\subsection{The auxiliary coordinate}
+Define
+\begin{equation}\label{Z}
+ Z=\frac{2H(1-H)}{Y_0+d'-1+2H},\qquad
+ x_0=Z+H,\qquad y_0=H/x_0,\qquad v=Z S^3/R .
+\end{equation}
+By \eqref{weier},
+\begin{equation}\label{eqx}
+ \begin{aligned}
+ Z&=\frac{Y_0-d'+1-2H}{2(1-d'S^3/R)},&
+ Y_0&=2x_0+d'-1-2d'v,\\
+ x_0(1-x_0)&=d' Z(1-v),& x_0y_0\chi\psi&=t .
+ \end{aligned}
+\end{equation}
+Use the auxiliary function $j=v^b(1-v)^{-\delta}$ and choose the sheet of $H_*$ by
+\begin{equation}\label{hj}
+                 H_* j= R^{\delta-b}\,\frac{S^e}{1-\psi}.
+\end{equation}
+This is possible since $v/(x_0(1-y_0))=S^3/R$ and
+\[
+ \frac{(1-x_0)(1-\psi)^2}{(1-v)(1-y_0)(1-\chi)^2}=R.
+\]
+Raising to the least common denominator of $b,\delta$ verifies the sheet relation.
+
+\begin{lem}\label{seven}
+For generic parameters the map $\lambda\mapsto v$ has degree seven. Its zero divisor consists of the two points over $S=0$ with multiplicity three each and the point over $r=T$ with $Y_0=d'+1$ with multiplicity one.
+\end{lem}
+\begin{proof}
+Use
+\begin{equation}\label{v}
+ v=\frac{2T(r-T)\lambda S^3}{R r(M-r(q+r)+2T\lambda)} .
+\end{equation}
+At $S=0$ the denominator in \eqref{Z} is nonzero by
+$Y_0^2-(d'-1+2H)^2=4H(1-H)$ there. The fibre over $r=T$ has $M^2=T^2((q+T)^2+4R)$ and the two values of $\lambda+R/\lambda$ are opposite. Thus exactly one value gives $Y_0=d'+1$. This gives a simple zero by \eqref{Z}. At the other point the alternative expression for $Z$ in \eqref{eqx} has nonzero numerator, so $v$ cannot vanish there. At $r=0$ formula \eqref{v} has no zero. At $\lambda=0,\infty$ one has $M/r^2\to(m+n)/l\ne1$, $S/r\to-1/(hl)$. Thus $v$ has a nonzero finite limit at zero and a pole at infinity.
+
+For clarity, the generic conditions just used include $X\ne0,1$, $P(1)\ne0$ and distinct inverse roots for $r=T,h^3l$, that is, $(Q+\tau)^2+4R_0$ and $(Q+l)^2+4R_0$ nonzero. These conditions and $D_0\ne0$ hold for instance at $d=0,m=1$. Indeed $n=-7/10$, $Q=37/20$, $R_0=-27/20$ there. At $r=T$, $Y_0=d'+1$ is then nonzero generically. These checks complete the zero count.
+\end{proof}
+
+\section{Tracing a differential}
+The notation $\tr_{\lambda/v}$ on a top form means the sum of its pullbacks by the inverse sheets of the degree-seven map, with $q,R$ as the two remaining local coordinates at fixed $t$.
+
+\begin{prop}\label{trace}
+With $\gamma=\dd v/((1-v)j)$ and the sheet in \eqref{hj},
+\begin{equation}\label{traceeq}
+ \tr_{\lambda/v}\eta=-\gamma\wedge\omega,\qquad
+ \omega=R^{\delta-b}\Bs\,\dd q\wedge\dd R,\qquad
+ \Bs=\frac{h^{2e-6}}{2E(1-q-R)}\,\Ls_e .
+\end{equation}
+\end{prop}
+\begin{proof}
+Set $U=\chi/(1-\chi),\, V=\psi/(1-\psi)$ and $A_1=1+U$. These give a line
+\[
+ V=\frac{(1-\lambda_0)(U+1-\lambda_1)}{\lambda_0(1-\lambda_1)},
+ \qquad \lambda=\frac{1+U}{1+V}.
+\]
+Subscripts $q,R$ below keep $U,t$ fixed. Use the derivation
+$\partial=V_R\partial_q-V_q\partial_R$.
+The coefficient after taking out $-R^{\delta-b}\gamma\wedge\dd q\wedge\dd R$ from the trace is
+\begin{equation}\label{Btrace}
+ \Bs=\tr_{U/v}
+ \left(\frac{S^e x_0\,\partial x_0}{d' Z U A_1 V v_U}\right).
+\end{equation}
+Indeed $\dd\chi/\chi=\dd U/(U A_1)$ and $\dd\psi/\psi=\dd V/(V(1+V))$. The factor $1+V$ cancels by \eqref{hj}. Substitute $1-x_0=d' Z(1-v)/x_0$ and move $\dd U$ past $\dd x_0$. In particular \eqref{Btrace} is rational in $v$.
+
+\smallskip\noindent\emph{Constancy.}
+The squared integral of the traced form is finite on the $v$-sphere times a relatively compact parameter chart away from the exceptional parameter loci. To see this work on the algebraic correspondence with the indicated finite choices of roots. Off its discriminant the square of a sum is bounded by seven times the sum of the squares. Integrating the latter gives at most a fixed multiple of the squared integral in Lemma~\ref{ode}. Indeed the algebraic map to the open Euler cover has bounded generic multiplicity on each dominant component, since source and target have the same dimension. On a nondominant component the top form pulls back to zero. This argument is made off lower-dimensional sets and also works after dividing by constant finite covering degrees. Absolute values of the possible sheet factors are the same.
+
+For almost every parameter pair, the integral in $v$ is therefore finite. The orders of $\gamma$ in local coordinates at $0,1,\infty$ on the base sphere are $-b,\delta-1,b-\delta-1$. All lie strictly between $-1$ and zero. Any pole of the rational multiplier would contradict square integrability, at these three points or elsewhere. Thus $\Bs$ is constant in $v$, as a rational identity.
+
+\smallskip\noindent\emph{Residues above zero.}
+Compute $\Bs$ by taking the residue of $\Bs\,\dd v/v$ at zero. A residue of a trace is the sum of the residues over the point. This follows by integrating over all inverse lifts of a small circle, without an extra ramification factor. Since $\partial U=\partial V=0$, we have
+$\partial H=\partial\lambda=0$ and $\partial d'=-d' V_q/R$. Differentiate
+\[
+ (1-d'S^3/R)Z^2+(d'-1+2H)Z=H(1-H)
+\]
+to obtain
+\[
+ Y_0\,\partial x_0/Z=d'\big(V_q/R+3v\,\partial S/S\big).
+\]
+Thus the rational differential upstairs used for the residue is
+\begin{equation}\label{polar}
+ \frac{x_0}{Y_0 U A_1 V}
+ \left(\frac{S^{e-3}V_q}{Z}+3 S^{e-1}\partial S\right)\dd U .
+\end{equation}
+The second summand is regular at all zeros of $v$ in Lemma~\ref{seven}. Indeed the points have $Y_0\ne0$ by $P(1)\ne0$ and the simple-zero calculation. The running coordinate $U$ is fractional linear in $\lambda$. Its zeros and the zeros of $V$ have $r=0$. Its pole has $\chi=1$, hence $\psi=1$ and $\kappa r=1$, distinct generically from the two relevant $r$ values. For those values $h$ can vary with $d,m$ fixed, and $\kappa r$ is nonconstant in $h$. The point $A_1=0$ has $\lambda=0$.
+
+As $x_0/Z=(Y_0+d'+1)/(2(1-H))$, it remains to take residues of
+\[
+ \frac12 S^{e-3}\frac{r}{r-T}
+      \left(1+\frac{d'+1}{Y_0}\right)\Fs(\lambda)\,\dd\lambda,\qquad
+ \Fs(\lambda)\,\dd\lambda=\frac{V_q}{U A_1 V}\,\dd U .
+\]
+At the unused point of $r=T$, $Y_0=-(d'+1)$ makes this differential regular. One may thus take both inverse points of $r=T$ and both of $S=0$.
+
+\smallskip\noindent\emph{The quadratic quotient.}
+Writing $D_1=\lambda_0-\lambda_1=h^3 E$, the line formula gives
+\[
+ \Fs(\lambda)=\sum_{i=0,1}f_i
+       \left(\frac1{\lambda-\lambda_i}-\frac1\lambda\right),
+ \qquad f_i=\frac1{D_1(\lambda_i-1)} .
+\]
+For example, differentiate $\lambda_0+\lambda_1=q$, $\lambda_0\lambda_1=-R$ at fixed $R$. The residues at $U=0$ and $V=0$ are respectively $f_0,f_1$. The only other possible pole is at $A_1=0$, and the three poles are simple. Set
+\[
+ c_+=f_0+f_1=\frac{q-2}{D_1(1-q-R)},\qquad
+ c_-=D_1(f_0-f_1)=-\frac{D}{D_1(1-q-R)} .
+\]
+The two inverse roots of $\lambda-R/\lambda=q+r$ give
+\begin{align*}
+ \tr_{\lambda/r}(\Fs\,\dd\lambda)&=c_+\,\dd r/r,\\
+ \tr_{\lambda/r}((\lambda+R/\lambda)\Fs\,\dd\lambda)
+                       &=(c_-/r-c_+)\dd r.
+\end{align*}
+Indeed the product of $(\lambda-\lambda_i)/\lambda$ on the two roots is $\lambda_i r/R$. For the second identity use $(\lambda+R/\lambda)\dd\lambda=\lambda\,\dd r$ and sum $\lambda_i/(\lambda-\lambda_i)$ to obtain $(2\lambda_i-q-r)/r$.
+
+Since $(d'+1)/Y_0=r(\lambda+R/\lambda)/M$, this yields
+\[
+ \Bs=\frac12\sum_{r=T,\,h^3 l}\Res
+      \frac{S^{e-3}}{r-T}\left(c_++\frac{r}{M}(c_- -r c_+)\right)\dd r .
+\]
+The term with $c_+$ outside the fraction has zero total residue, since its differential is regular at infinity and has no other poles. Substitute \eqref{choice} in the remaining term. This gives \eqref{traceeq}, because
+\begin{equation}\label{res}
+ \Ls_e=-\sum_{s=X,\,1}\Res
+   \frac{s\big(D_0+(Q-2 h^{-3})l s\big)}
+        {(s-X)(1-s)^{3-e}P(s)}\,\dd s .
+\end{equation}
+At $s=X$ use $P(X)=XI$. At $s=1$ take a simple residue for $e=2$ and differentiate $g/P$ for $e=1$. This is exactly \eqref{obs}.
+\end{proof}
+
+\section{Coordinates at the origin}\label{coords}
+Now fix $k$ and use the variables of Section 1, first regarding $x,z,u$ as independent and then substituting $u=xzy$. Take either root $\zeta$. The chosen local branch of \eqref{roots} has $C=\Lambda=1$ at the origin. In fact this holds identically on $u=0$ near the origin. There $m=0$, $A=(1+x)^k$ and $R_0=1-Q$. Both roots are simple at the centre, as are the alternative choices, when present.
+
+For the next two arguments allow $\delta$ to vary independently of $k$. On this chosen branch replace $(W^2(1+x)C^\epsilon)^a$ in $F$ by $R^{\delta-b}$ with constant value one. The replacement agrees with Section 1 when $a=k(3\delta-e)$ is an integer, because
+\begin{equation}\label{rpower}
+ R_0=A^3,\qquad
+ R=(h^2 A)^3,\qquad
+ h^2 A=\big(W^2(1+x)C^\epsilon\big)^k .
+\end{equation}
+Here \eqref{Rzero} and $m(d+3)+2=2(1+u)^3$ give the first equality.
+
+\begin{lem}\label{local}
+On the chosen branch $F,G$ are Taylor series in $x,z,y$ with $F(0)=1$ and $G(0)\ne0$. Moreover with $t$ as in \eqref{surface},
+\begin{equation}\label{wedge}
+ t=\frac{x^3 z^2 y}{G},\qquad
+ \omega\wedge\frac{\dd t}{t}
+      =(1-\zeta^e) F\,\frac{\dd z}z\wedge\frac{\dd x}x\wedge\frac{\dd y}y .
+\end{equation}
+\end{lem}
+\begin{proof}
+For the differential identity one may use the displayed expression for $\omega$ in \eqref{traceeq} on the total space. Since $\kappa$ is a function of $q,R$, the factor $\dd t/t$ can be replaced by $\dd T/T$ in the wedge. By \eqref{jac} and $T=h^3 m n l$,
+\[
+ \omega\wedge\frac{\dd t}{t}
+ =\frac{R^{\delta-b}h^{2e+2}\Ls_e J}{2 E(1-q-R)m n l}\,
+                    \dd h\wedge\dd d\wedge\dd m.
+\]
+The determinant of $(d,m)$ in $(x,u)$ is $\Phi$, and $h_z$ in \eqref{next} is computed holding $x,u$ fixed. After the substitution,
+$\dd h\wedge\dd d\wedge\dd m=h_z\Phi u\,\dd z\wedge\dd x\wedge\dd y/y$.
+This proves \eqref{wedge}, the first identity following directly from $D=h^6D_0$.
+
+For regularity, $u/m$ is a unit. Put $d_*=1+2\zeta$, so $d_*^2=-3$. At $u=0$ we have $n_x(0,0)=k(d_*+3)/2\ne0$. As $m$ is divisible by $x$ after substitution, $n,l$ are $x$ times units. The same holds for $P(1)$ since at $u=0$ its ratio to $n$ tends to $\zeta$. Thus $P'(1)=O(x)$, $I$ is a unit, $x\Ls_e$ is regular and $J$ is divisible by $x^2$. Finally $1-q-R$ is divisible by $z$ since $u=0$ at $z=0$ and $h=1$ there. The quotient has constant $-6k$, from $x=0$. These facts give both regularity assertions and the unit assertion for $G$.
+
+To evaluate $F$ set $y=0$ and then $z=0$ after canceling. Along $m=0$, with $c=\zeta-1$, one obtains as $x\to0$
+\[
+ \frac Qn\to c,\qquad
+ \frac{P(1)}n\to\zeta,\qquad
+ \frac{P'(1)}n\to 2+c,\qquad
+ \frac{J}{n^2}\to -6c\,n_d(d_*,0).
+\]
+For the last identity one may use the determinant in \eqref{jac} with $\tau=\tau_d=0$, $\tau_m=n^2$. From \eqref{obs}, since $g(1)\to4$ and $g'(1)\to0$, it follows that
+\[
+ n\Ls_1\to 4(2+c)/\zeta^2=-4,\qquad n\Ls_2\to 4/\zeta.
+\]
+Using $(u/m)m_u=1$ at $u=0$ and $n_x=n_d d_x$ there gives
+\[
+ F(0)=\frac{c}{4(1-\zeta^e)}\lim_{x\to0}n\Ls_e=1.
+\]
+\end{proof}
+
+\section{The actual Taylor solution}
+\begin{prop}\label{coeff}
+On the chosen branch, with the analytic power convention following \eqref{rpower}, for every complex $\delta$ and $j\ge0$,
+\begin{equation}\label{coefficient}
+ [x^{3j} z^{2j} y^j]\,F G^j
+   = \frac{(b-\delta)_j(b+\delta)_j(2\delta)_j(1-2\delta)_j}
+           {(b)_j (j!)^3}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Start with $0<\delta<1/3$ rational. Use a separate parameter $t_0$ in the integral
+\begin{equation}\label{three}
+ I(t_0)=\frac1{(2\pi i)^3}
+ \int\frac{F}{1-t_0 G/(x^3 z^2 y)}
+             \frac{\dd z}z\wedge\frac{\dd x}x\wedge\frac{\dd y}y
+\end{equation}
+on a product of small positively oriented circles about zero. It is holomorphic for sufficiently small $t_0$, has value one at zero by Lemma~\ref{local} and its coefficients are the left side of \eqref{coefficient}. For $x,z$ on their circles there is a unique small root $y$ of $t=x^3z^2 y/G=t_0$. For $t_0$ small enough it is simple, inside the chosen $y$-circle and the only pole there for nonzero $t_0$. This follows by the implicit function theorem and the argument principle, uniformly by compactness. Its logarithmic residue gives the two-form
+\[
+ \frac{F}{1-yG_y/G}\frac{\dd z}z\wedge\frac{\dd x}x
+                         =\frac{\omega}{1-\zeta^e}\bigg|_{t=t_0}
+\]
+by \eqref{wedge}. Here the derivative of $G$ is after substitution.
+
+To justify applying the differential equation, take a compact Pochhammer commutator about $0,1$ in the finite $v$-plane, with the sheet of $j$ returning at its end. The integral of $\gamma=v^{-b}(1-v)^{\delta-1}\dd v$ is nonzero. Shrinking the end circles gives the beta integral with positive arguments $1-b,\delta$ times two nonzero monodromy differences, up to orientation and the initial sheet.
+
+We describe the simultaneous choice of the loop and the two circles to avoid any exceptional sets. For generic values of the parameters and $v$, all seven inverse points are simple, in the charts above, and their images are in the open used in Lemma~\ref{ode}. The discriminant is nonzero by separability. Each excluded value of $\lambda$ from the chart or its image is contained in a finite set on the line over a generic surface point. In particular $\chi,\psi$ vary, $Z\ne0$ generically and $x_0=0,1$ would force $Z(1-v)=0$ by \eqref{eqx}. Also $y_0=1$ would force $Z=0$. Thus these exclusions are proper. Clearing denominators and taking products over sheets gives finitely many nonvanishing tests polynomial in $v$ with algebraic coefficients on the parameter chart. Include the nonvanishing Jacobians. The coordinate map to that chart is dominant by \eqref{jac} and the Jacobian $\Phi h_z$.
+
+Put $y$ equal to the small root. Each nonzero test, after clearing denominators, has a first nonzero Taylor coefficient in $t_0$ with coefficients meromorphic in $x,z$. Indeed the implicit recursion uses the Taylor units above and powers of $x,z$ in the denominators. For a quotient one may do this separately for numerator and denominator. Take the first nonzero power in $z$ and then in $x$ in those coefficients, obtaining nonzero polynomials in $v$. Choose the commutator to avoid their finitely many roots along its path. Extra detours away from $0,1$ do not change the homotopy class in the twice punctured plane. First choose a sufficiently small $x$-radius, then a sufficiently small $z$-radius, then a sufficiently small upper bound on $|t_0|$. Successive dominance of the leading terms is uniform on the compact contours, so the exclusions hold for every sufficiently small nonzero $t_0$.
+
+The entire inverse cover of the product of the two circles with the parametrized loop gives a compact closed three-cycle on mapping to the Euler cover. All sheets are taken, so permutations across seams preserve the cycle. The power of $R$ is defined near one, $j$ closes on the commutator and \eqref{hj} gives consistent choices of $H_*$. These cycles vary continuously for small nonzero $t_0$. By Proposition~\ref{trace} the integral of $\eta$ is a fixed nonzero multiple of $I(t_0)$, with multiplier up to orientation
+\[
+ (1-\zeta^e)(2\pi i)^2\int\gamma .
+\]
+Consequently \eqref{operator} and \eqref{rec} give \eqref{coefficient} in the stated interval.
+
+Finally keep $k$ fixed independently of $\delta$. Every individual coefficient on the left is a polynomial in $\delta$, because the sole dependence is through a power of a Taylor unit $R$ with constant one. The same holds on the right. Infinitely many rational values have been proved, which suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Return to $a=k(3\delta-e)\in\Z$. Formula \eqref{rpower} gives precisely the rational powers in \eqref{FG} on the chosen branch. At the centre of any other branch from \eqref{roots}, $W$ is one of $-3,-7,-11$. Then $h$ is nonzero and has modulus greater than one, while $Q=0$ and $R_0=1$. Thus $1-q-R$ is a unit. The other cancellations for regularity in Lemma~\ref{local} still hold. In particular the denominators inverted over the generic field in all the displayed expressions are nonzero on every branch. The defining equations are monic and generically separable of the indicated degrees.
+
+On such an alternative branch, \emph{before} substituting $u=xzy$, the expression $F G^j$ is divisible by $z^{j+1}$ in the power series ring in $z,u$ over the Laurent field in $x$ extended by the constant roots. Indeed $u/m$ is a unit and $n,l,P(1)$ at $u=0$ are nonzero in that field. After substitution the index $j$ in $y$ supplies another $z^j$. Thus
+\[
+                 [x^{3j}z^{2j}y^j]F G^j=0
+\]
+on every such branch, also for $j=0$.
+
+The ordinary trace over \eqref{roots} therefore keeps the desired coefficient exactly once. The normalized traces in $x,z$ select the powers divisible by three and two respectively and rename $x^3,z^2$ as $X_1,X_2$. This follows by summing the evaluations on the roots of the two pure-power equations. Either choice of $\zeta$ gives the same coefficient by Proposition~\ref{coeff}. Averaging the two gives the factor $1/12$ together with the first two normalizations. Extracting $X_4^j$ in \eqref{answer} gives the $G^j$ used above.
+
+The trace belongs to the rational function field and the preceding calculation gives it a Taylor expansion over $\Q$. To see local regularity algebraically, a numerator lying in the principal denominator ideal in the completion lies in that ideal in the local ring by faithful flatness of completion. Equivalently reduce modulo the denominator and use the intersection theorem for powers of the maximal ideal. This proves regularity and the claimed diagonal.
+\end{proof}
+
+\section{A surface carrying the system}
+The following consequence is independent of the last rationalization step. For the actual series it identifies an explicit geometric family on which the two-form can be used.
+
+\begin{cor}\label{surfaces}
+For $0<\delta<1/3$ rational, suppose no upper parameter is congruent to $b$ or to zero modulo integers. In particular this holds for \eqref{target}. Fix $t$ in \eqref{surface}, adjoin $\Lambda$ of \eqref{roots} and a root giving $R^{\delta-b}$. A smooth projective model of the resulting surface, on the component followed by the local period, has the dual of the rank-four solution system in second cohomology, after finite base change and shrinking the parameter open if necessary. The form $\omega$ gives the normalized Taylor solution up to the constant in \eqref{wedge} and the circle factors.
+\end{cor}
+\begin{proof}
+The form $\omega$ is holomorphic on the smooth projective model. Indeed the squared-integral proof of Proposition~\ref{trace} applies over the entire dense open of the surface. The generic degree used in that argument bounds the integral over the open by a constant times the integral on the Euler cover. Integrate over a small disk in $v$ away from zero and one where $\gamma$ is a nonvanishing differential. Removing the proper exceptional loci changes no volume integral. This bounds the squared integral of $\omega$ over the surface. A meromorphic top form with a divisorial pole on the smooth model would give a divergent integral near a general point of that divisor.
+
+Resolve over the geometric generic field and spread the projective model and form over an open after a finite extension of the parameter field, keeping the smooth part of the surface used for the cycles. The additional exclusions, if needed, may be included in the finite tests in Proposition~\ref{coeff}. A connected parametrized torus lies in a single component. Its continued periods include the continuations on this cover of a nonzero multiple of $K_{e,\delta}$, by the simple residue in that proposition.
+
+For the disjoint parameter lists the original solution system is irreducible by \cite[Propositions 3.2 and 3.3]{BH}. Its monodromy at zero has a block of size three at one by the companion matrix in \cite[Theorem 3.5]{BH}, since the full lower list contains exactly three integers. It stays irreducible on finite covers. Indeed on a finite-index normal subgroup the translates of a simple subspace span the representation, giving a semisimple restriction with simple summands of equal dimension. Some power of the local monodromy lies in the subgroup and retains a block of size three. Thus a summand has dimension at least three and the common dimension divides four, forcing dimension four. This also proves the assertion for a nonnormal subgroup by passing to its normal core.
+
+Consequently evaluation of $\omega$ on the span of the continued cycles gives the full solution space as a quotient. This is well defined on homology since $\omega$ extends holomorphically. By semisimplicity for smooth projective families on a smooth connected base \cite[Proposition 4.2.5 and Theorem 4.2.6]{Del}, the quotient splits on local systems. Dualizing gives the assertion.
+\end{proof}
+
+\section{Reproduction}
+The standard-library program \texttt{degree\_seven.py} implements \eqref{answer}. Its generic-point evaluator uses the five algebra generators, omitting the trivial extension at $\epsilon=1$. For the quadratic equation of $\Lambda$ it uses $E^2=D_0$. In the pure-power presentation the constant slot gives the normalized trace at each level. Special inputs can require further cancellation for evaluation.
+
+The default test works separately with the local Taylor series in $x,z,y$ over $\Q(\zeta)$ and computes indices zero through four for $K$. The option \texttt{--terms 8} tests through index seven. The program also tests the unwanted branches through index two, a terminating list and a negative parameter. To see the cancellations used in the implementation, write $p=P(1)/x$ and $p'=P'(1)/x$. Then
+\[
+ \frac{J\Ls_e}{x}=\frac{9}{m(d+3)+2}
+ \left[\frac{xp^2(D_0+v_*X)}{(1-X)^{3-e}}-I
+ \begin{cases} g(1)p'-g'(1)p,& e=1,\\ g(1)p,&e=2.\end{cases}\right]
+\]
+The program reserves one extra degree in $z$ for cancellation in $(1-q-R)/z$. These checks address the formula and its implementation at finite precision. The proof of the full identity is Proposition~\ref{coeff} and the selection of branches in Theorem~\ref{main}.
+
+\begin{thebibliography}{99}
+\bibitem{BH} F.~Beukers and G.~Heckman,
+\href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function}, Invent.\ Math.\ 95 (1989), \S3.
+\bibitem{Del} P.~Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II}, \S4.
+\bibitem{M59} \emph{One middle convolution and a binomial factor of a hypergeometric series}, \href{https://github.com/muaddiberrant/math/blob/6fa96dfaebc31a41173d1a95843b8095472399de/CONTENTS.md\#m0059}{M0059}.
+\bibitem{M76} \emph{Surface realizations of a rank-four hypergeometric series}, \href{https://github.com/muaddiberrant/math/blob/6fa96dfaebc31a41173d1a95843b8095472399de/CONTENTS.md\#m0076}{M0076}.
+\bibitem{M78} \href{https://github.com/muaddiberrant/math/blob/6fa96dfaebc31a41173d1a95843b8095472399de/preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/paper.pdf}{A rank-four family of rational diagonals of height three}, M0078, \S\S2--4.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,18 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Two explicit rational diagonals
+
+~~~sh
+python3 -B christol_ninths.py
+python3 -B degree_seven.py
+python3 -B degree_seven.py --evaluate 2 -1 1 1/2
+~~~
+
+[M0081](../CONTENTS.md#m0081) checks the first thirteen terms and a changed numerator. To write a fresh copy use `python3 -B christol_ninths.py --output ninths-copy.json`. The [coefficient table](../preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/christol.json) has integer rows [i,j,k,c] for the monomial with coefficient c and exponents i,j,k. The SHA-256 of the JSON is 8edd42ac6c41be3da442ee3c12968023a44a93b81b2d7097169b1b9c3a7983fe.
+
+[M0082](../CONTENTS.md#m0082) tests finite Taylor expansions on the local branches. The last command evaluates the rank-four trace at a particular rational point. These tests do not establish the all-index identities.
+
 ## Frobenius and unitary tensors
 
 ~~~sh
@@ -290,6 +302,8 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0078 · A rank-four family of rational diagonals of height three](../preprints/a-rank-four-family-of-rational-diagonals-of-height-three-2026-12-31/README.md) — height_three.py
 - [M0079 · A surface for the exterior cube of a cyclic triple cover](../preprints/a-surface-for-the-exterior-cube-of-a-cyclic-triple-cover-2026-12-31/README.md) — exterior_cube.py
 - [M0080 · Frobenius jumps and diagonals in unitary tensor systems](../preprints/frobenius-jumps-and-diagonals-in-unitary-tensor-systems-2026-12-31/README.md) — unitary_schur.py, unitary_curve_jets.py
+- [M0081 · An explicit three-variable rational diagonal for Christol's ninths](../preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/README.md) — christol_ninths.py
+- [M0082 · A degree-seven map and an explicit rational diagonal in four variables](../preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/README.md) — degree_seven.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py

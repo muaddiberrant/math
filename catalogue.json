@@ -1757,6 +1757,69 @@
       ],
       "report": false,
       "versions": []
+    },
+    "M0081": {
+      "family": "Diagonals and monodromy",
+      "directory": "an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31",
+      "title": "An explicit three-variable rational diagonal for Christol's ninths",
+      "published": "2026-12-31",
+      "edition": "31 December 2026",
+      "abstract": "The paper gives a rational function over $\\mathbb Q$ whose full Taylor diagonal is Christol’s ${}_3F_2(1/9,4/9,5/9;1/3,1;t)$. Three variables are minimal.",
+      "result": "Theorem 1.1 gives the function by a trace of size six. A cubic map and a change of residue coordinates give the full coefficient identity. Theorem 1.2 treats upper parameters $\\rho-1/3,\\rho,1-\\rho$ with the same lower parameters for every rational $\\rho$. The accompanying program generates the full numerator and denominator for the ninths.",
+      "note": "Jordan previously established existence for the ninths. The program expands the explicit quotient. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.",
+      "related": [
+        "M0077",
+        "M0078",
+        "M0073",
+        "M0075"
+      ],
+      "lean": [],
+      "checks": [
+        "christol_ninths.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0082": {
+      "family": "Diagonals and monodromy",
+      "directory": "a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31",
+      "title": "A degree-seven map and an explicit rational diagonal in four variables",
+      "published": "2026-12-31",
+      "edition": "31 December 2026",
+      "abstract": "An explicit trace gives a four-variable rational diagonal for ${}_4F_3(2/15,6/15,8/15,9/15;1/3,1,1;t)$.",
+      "result": "Theorem 1.1 treats the upper parameters $b-\\delta,b+\\delta,2\\delta,1-2\\delta$ with lower parameters $b,1,1$, for $b=1/3,2/3$ and every rational $\\delta$. The trace for the displayed example has size 24. The surface statement has additional hypotheses.",
+      "note": "The evaluator uses exact arithmetic. Its coefficient tests are finite. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.",
+      "related": [
+        "M0078",
+        "M0076",
+        "M0059",
+        "M0081"
+      ],
+      "lean": [],
+      "checks": [
+        "degree_seven.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0083": {
+      "family": "Diagonals and monodromy",
+      "directory": "two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31",
+      "title": "Two Kummer twists and hypergeometric diagonals of height three",
+      "published": "2026-12-31",
+      "edition": "31 December 2026",
+      "abstract": "For each fixed rank the paper proposes a finite computable exceptional set of nonresonant height-three residue tuples. Outside that set global boundedness implies a rational diagonal in exactly four variables.",
+      "result": "Theorem 1.3 permits moving intervals, auxiliary characters and matched pairs. Two successive Kummer twists lead to a variation of weight one and a surface realization.",
+      "note": "The paper gives an existence proof. It does not enumerate or settle the exceptions. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.",
+      "related": [
+        "M0047",
+        "M0077",
+        "M0078"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
     }
   }
 }

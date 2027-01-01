@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (10)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (13)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
@@ -844,6 +844,50 @@ The geometric step depends on M0079. In particular the result covers the tensor 
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [unitary_schur.py](checks/unitary_schur.py), [unitary_curve_jets.py](checks/unitary_curve_jets.py)
+
+### M0081
+
+**[An explicit three-variable rational diagonal for Christol's ninths](preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/paper.pdf)**
+
+Preprint · 31 December 2026
+
+The paper gives a rational function over $\mathbb Q$ whose full Taylor diagonal is Christol’s ${}_3F_2(1/9,4/9,5/9;1/3,1;t)$. Three variables are minimal. Theorem 1.1 gives the function by a trace of size six. A cubic map and a change of residue coordinates give the full coefficient identity. Theorem 1.2 treats upper parameters $\rho-1/3,\rho,1-\rho$ with the same lower parameters for every rational $\rho$. The accompanying program generates the full numerator and denominator for the ninths.
+
+Jordan previously established existence for the ninths. The program expands the explicit quotient. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.
+
+[M0081 record and build](preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/README.md) · [LaTeX](preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/build/main.tex) · Related [M0077](#m0077) · [M0078](#m0078) · [M0073](#m0073) · [M0075](#m0075)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [christol_ninths.py](checks/christol_ninths.py)
+
+### M0082
+
+**[A degree-seven map and an explicit rational diagonal in four variables](preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/paper.pdf)**
+
+Preprint · 31 December 2026
+
+An explicit trace gives a four-variable rational diagonal for ${}_4F_3(2/15,6/15,8/15,9/15;1/3,1,1;t)$. Theorem 1.1 treats the upper parameters $b-\delta,b+\delta,2\delta,1-2\delta$ with lower parameters $b,1,1$, for $b=1/3,2/3$ and every rational $\delta$. The trace for the displayed example has size 24. The surface statement has additional hypotheses.
+
+The evaluator uses exact arithmetic. Its coefficient tests are finite. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.
+
+[M0082 record and build](preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/README.md) · [LaTeX](preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/build/main.tex) · Related [M0078](#m0078) · [M0076](#m0076) · [M0059](#m0059) · [M0081](#m0081)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [degree_seven.py](checks/degree_seven.py)
+
+### M0083
+
+**[Two Kummer twists and hypergeometric diagonals of height three](preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/paper.pdf)**
+
+Preprint · 31 December 2026
+
+For each fixed rank the paper proposes a finite computable exceptional set of nonresonant height-three residue tuples. Outside that set global boundedness implies a rational diagonal in exactly four variables. Theorem 1.3 permits moving intervals, auxiliary characters and matched pairs. Two successive Kummer twists lead to a variation of weight one and a surface realization.
+
+The paper gives an existence proof. It does not enumerate or settle the exceptions. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.
+
+[M0083 record and build](preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/README.md) · [LaTeX](preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/build/main.tex) · Related [M0047](#m0047) · [M0077](#m0077) · [M0078](#m0078)
+
+- No associated Lean proof.
 
 ## Chow motives
 

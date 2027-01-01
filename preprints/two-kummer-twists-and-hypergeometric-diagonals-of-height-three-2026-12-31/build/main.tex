@@ -1,0 +1,547 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1in,vmargin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Two Kummer twists and hypergeometric diagonals of height three}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pH}{{}^{p}\!\HH}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Par}{\operatorname{Par}}
+\newcommand{\Mid}{\operatorname{Mid}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\DR}{\operatorname{DR}}
+\newcommand{\diag}{\operatorname{Diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\fraction}[1]{\left\{#1\right\}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lgd}{\dd\log}
+\newcommand{\V}{\mathbb V}
+\setlength{\emergencystretch}{1.5em}
+\title[Two Kummer twists and height three]{Two Kummer twists and hypergeometric diagonals of height three}
+\date{31 December 2026}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+For every fixed rank we give a finite, computable exceptional set of residue tuples outside which a nonresonant globally bounded hypergeometric series of height three is the diagonal of a rational function in four variables. The result is uniform in all admissible integral shifts. We also give a test involving moving circular intervals, auxiliary three-point characters and matched parameters that cancel at the original tuple. Two successive Kummer twists bound the Hodge indices of an intermediate variation. A monodromy argument excludes summands supported at points of the second parameter line. The remaining variation gives a family of abelian varieties and a degree-two realization of the original equation.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statements}
+
+Write $\T=\R/\Z$, with $\{x\}\in[0,1)$ denoting the standard representative.
+Consider
+\begin{equation}\label{series}
+ F(t)=\sum_{\nu\ge0}\frac{\prod_{i=1}^r(\alpha_i)_\nu}
+ {\prod_{i=1}^r(\beta_i)_\nu}t^\nu,\qquad \alpha_i,\beta_i\in\Q .
+\end{equation}
+The full lower list includes the factorial. We assume exactly three of its entries are integral, all three positive and at least one equal to $1$. This is the height-three condition here. Write $r=s+3$, $s\ge0$, and put the integral entries last. The residues $a_i,b_i\in\T$ of $\alpha_i,\beta_i$ satisfy
+\begin{equation}\label{nr}
+                  a_i\ne b_j\qquad(1\le i,j\le r).
+\end{equation}
+Repetitions within either list are allowed. A series is globally bounded if there is a positive integer $N$ such that a nonzero rational multiple of $F(Nt)$ has integral coefficients. A rational diagonal in $d$ variables is a series $\sum_{\nu\ge0}[x_1^\nu\cdots x_d^\nu]R\,t^\nu$ for $R$ rational over $\Q$ and regular at the origin.
+
+\begin{thm}\label{finite}
+For each $r$ there is a computable finite set of tuples
+$(a_1,\ldots,a_r,b_1,\ldots,b_s)$ outside which every globally bounded series \eqref{series} under these hypotheses is a rational diagonal in exactly four variables. One set works for all permitted lifts of the residues.
+\end{thm}
+
+We describe a sufficient condition. Write $D$ for the order of the residue tuple. For a unit $j\bmod D$, an integral vector $(u_1,\ldots,u_r,w_1,\ldots,w_s)$ and $\theta\in\T$, set
+\[
+ A_i=ja_i+u_i\theta,\qquad B_i=jb_i+w_i\theta,
+ \qquad w_i=0\quad(i>s).
+\]
+We call a parameter generic when it avoids finitely many indicated coincidences. Two entries in the same list that coincide identically may be retained with multiplicity.
+
+\begin{thm}[Circle criterion]\label{circle}
+Suppose a nonzero integral vector as above has the following property. For every $j$ and generic $\theta$, at all $\sigma\in(0,1)$ away from the displayed entries,
+\begin{equation}\label{walk}
+ 0\le W(\sigma)=\#\{i:\{A_i\}<\sigma\}
+       -\#\{i\le s:\{B_i\}<\sigma\}\le 3 .
+\end{equation}
+Here $\theta$ may omit all crossings of an upper with a lower and all zeros of a variable entry. Then $F$ is a rational diagonal in exactly four variables.
+\end{thm}
+
+The following more flexible criterion will be proved first. For $x\ne y$ let $(x,y)_+$ be the increasing open arc from $x$ to $y$ in $\T$. Pair each $b_i$ with an $a_i$ in any order, writing the pairs as $(b_i,a_i)$. One may apply finitely many operations
+\begin{equation}\label{padding}
+              (b,a)\longmapsto (b,d),(d,a),
+       \qquad d\in\Q/\Z,\quad d\ne b,a .
+\end{equation}
+Write $(B_i^0,A_i^0)$, $1\le i\le R$, for the resulting pairs. Here the capital letter $R$ also denotes the length after insertion, with the meaning clear from the indices.
+Choose $k\ge0$ auxiliary pairs $(P_h^0,Q_h^0)$ of distinct nonzero rational residues. Require
+\[
+                     n=R+k=2c+3,\qquad c\in\Z_{\ge0} .
+\]
+Use the common denominator $D_*$ of all these data. For each unit $j\bmod D_*$ and $\theta\in\T$ put
+\begin{align*}
+ L_i &=jB_i^0+l_i\theta, & R_i&=jA_i^0+u_i\theta,\\
+ P_h &=jP_h^0+p_h\theta, & Q_h&=jQ_h^0+q_h\theta .
+\end{align*}
+All slopes are integers. Impose the following two conditions on the ordinary slopes.
+\begin{enumerate}
+\item The $2R$ integers $l_i,u_i$ are not all equal.
+\item If $B_i^0=A_{i'}^0$, then $l_i\ne u_{i'}$.
+\end{enumerate}
+Thus the ordinary lists are disjoint at generic $\theta$. There is no restriction on which lower slots may move.
+
+\begin{thm}[Arc criterion]\label{arc}
+With these choices suppose
+\begin{equation}\label{bound}
+ \#\{i:\sigma\in(L_i,R_i)_+\}
+   +\#\{h:0<\{P_h\}<\{Q_h\}\}\le c+3
+\end{equation}
+for every $j$, every $\theta$ with disjoint ordinary lists and distinct nonzero endpoints within each auxiliary pair, and every $\sigma$ away from the ordinary endpoints. Then the dual of the solution system of
+\begin{equation}\label{op}
+  \prod_i(\vartheta+\beta_i-1)-t\prod_i(\vartheta+\alpha_i),
+                \qquad \vartheta=t\,\dd/\dd t ,
+\end{equation}
+occurs in degree two of a smooth projective family of surfaces after restricting the base and possibly making a finite base change. Moreover $F$ is a rational diagonal in exactly four variables.
+\end{thm}
+
+The test is finite for specified data. The coincidences among moving endpoints or with $0$ divide the parameter circle into finitely many intervals and crossing points, ignoring identically equal functions. On each open interval the circular order and all comparisons are fixed. At retained crossing points the same comparisons may be made directly. Equivalently one may test only generic $\theta,\sigma$ since a strict violation at an allowed pair persists nearby. In particular \eqref{bound} involves no additional test where opposite endpoints coincide.
+
+The results concern a subclass of Christol's conjecture. The finite set in Theorem~\ref{finite} is an exceptional set for a proof method. It has no associated assertion of failure of diagonality. We develop the product model of \cite{Product} in arbitrary rank, giving the arguments needed below. The passage from weight one to geometry is related to Jordan's height-two method \cite{Jordan}.
+
+\section{Orders and the finite set}\label{orders}
+
+\subsection{From the circle to arcs}
+For Theorem~\ref{circle} take $R=r$, $k=s$, $c=s$ with no insertions. Use slopes $l_i=w_i$ and the prescribed $u_i$. Take $(P_h,Q_h)=(B_h,A_h)$ for $h\le s$. For $i\le s$ with nonzero distinct endpoints,
+\[
+ \one_{\sigma\in(B_i,A_i)_+}+\one_{\{B_i\}<\{A_i\}}
+    =1+\one_{\{B_i\}<\sigma}-\one_{\{A_i\}<\sigma}.
+\]
+For $i>s$ the ordinary term is $1-\one_{\{A_i\}<\sigma}$. Thus the left side of \eqref{bound} is $r-W(\sigma)$. The three fixed slopes and the nonzero vector exclude a common translation. This proves the reduction.
+
+\subsection{The arithmetic condition}
+At $\theta=0$, condition \eqref{walk} for every unit is equivalent to global boundedness. We recall the argument of the ordering criterion of Christol \cite{Chr}. For $q=p^h$ a power of a sufficiently large prime and $j=q^{-1}\bmod D$, the unique $0\le v<q$ with $\gamma+v\equiv0\bmod q$ is $q\{j\gamma\}-\gamma$ at a nonintegral parameter $\gamma$, and $q-\gamma$ at a positive integral one. For each fixed list the indicated order between distinct residues works for all sufficiently large $p$ and every $h\ge1$. Ties within one list cause no ambiguity for the sign of a minimum, since all their jumps have one sign. The lower integral hits come last.
+
+Each complete period contributes zero to the difference of hit counts. The nonnegative prefix condition for every unit therefore gives nonnegative valuations at all sufficiently large primes. At the other primes denominator valuations grow at most linearly in $\nu$. For a $p$-integral rational parameter the $p^h$-hits count at most $\nu/p^h+1$ and vanish once $p^h$ exceeds a fixed multiple of $\nu+1$, by clearing the denominator. A parameter of negative valuation gives that same valuation for each factor. An integer dilation suffices.
+
+Conversely a negative prefix is realized just after a lower hit by taking arbitrarily large primes $p\equiv j^{-1}\bmod D$ by Dirichlet's theorem. No $p^2$-hit can intervene in this first period for sufficiently large $p$. These primes contradict global boundedness. Reversing the ordering by $-j$ changes the prefix at the complementary cut to $3-W(\sigma)$, giving the upper bound.
+
+\subsection{Effectivity}
+Here is the finite argument in a form that works in arbitrary dimension. Let $O\subset\T^N$ be the image of a finite union of bounded open rational polyhedra. A torsion point $x$ is admissible if every $jx$ with $j$ prime to its order avoids $O$. A direction is $0\ne v\in\Z^N$ such that $jx+\T v$ avoids $O$ for all such $j$.
+\begin{lem}\label{effect}
+The admissible points without a direction form a computable finite set.
+\end{lem}
+\begin{proof}
+In unimodular coordinates fix the first $d$ coordinates to a torsion point $\alpha$ of order $m$, starting with $d=0$, $m=1$. If $d=N$, record the point. Otherwise test by rational linear inequalities whether any fibre above a unit conjugate of $\alpha$ meets $O$. Only finitely many integral translates occur since the lifts are bounded. If there is no intersection, record this positive-dimensional closed coset and stop this branch. Every torsion point in the coset has a direction.
+
+In the other case choose a rational point $y$ in such an intersection and a rational number $0<\rho<1/2$ such that the open box of sup-radius $\rho$ around $y$ lies in $O$. For an integer $M\ge1$ put
+\[
+ P_M(z)=\prod_{i=1}^N\cos^{2M}\big(\pi(z_i-y_i)\big),
+ \qquad C_M=\frac{(3/4)^N}{\varphi(m)(4M)^{N-d}} .
+\]
+The average over the equally weighted Haar measures on the conjugate fibres is at least $C_M$. Indeed on the chosen fibre restrict each free coordinate to distance $1/(8M)$ from its centre. Each factor is at least $(1-1/(4M^2))^M\ge3/4$. Outside the original box the polynomial is at most $(1-4\rho^2)^M$ by the chord bound for sine. Increase $M$ until the latter is less than $C_M/2$.
+
+For an admissible point in this branch the unit average therefore differs from the fibre average by more than $C_M/2$. The Fourier coefficients of $P_M$ have absolute sum one and frequencies bounded by $M$ in sup-norm. For frequencies with zero free part the averages agree by surjectivity of reduction on units for divisors. For all other frequencies $v$ the fibre average is zero and the unit average is $\mu(q)/\varphi(q)$, where $q$ is the order of $v\cdot x$ and $\mu$ is the M\"obius function. This follows by summing the primitive $q$th roots of unity. Thus one such $v$ satisfies $q\le8/C_M^2$, since $\varphi(q)^2/q\ge1/2$ by prime powers.
+
+Branch over these frequencies and values. Subtract the fixed contribution, divide the free frequency by its greatest common divisor and enumerate all roots in $\T$. Complete the resulting primitive row to a unimodular basis of the free coordinates. This fixes one additional coordinate, so the recursion terminates.
+
+Let $C$ be the union of positive-dimensional terminal cosets. Retain the recorded admissible points outside $C$. If such a point $x$ of order $D$ had a direction $v$, take it primitive. The points $x+v/p$ for primes $p\nmid D$ have order $Dp$, are admissible, and tend to $x$. All but finitely many belong to $C$. Closedness would give $x\in C$, a contradiction.
+\end{proof}
+
+Apply the lemma with $N=r+s$ and $O$ the set of nonzero coordinates admitting a cut $\sigma\in(0,1)$ away from them with a violation of \eqref{walk}, read in the given coordinates. This is a finite union as required by choosing the subsets below the cut and projecting the strict inequalities. For tuples satisfying \eqref{nr}, a nonzero direction misses this open set precisely when the hypotheses of Theorem~\ref{circle} hold. A violation with ties persisting inside one list is detected by the same strict cut, and a violation at a crossing with the cut away from all coordinates persists nearby. Filter the recorded finite set by the original residue conditions. This proves Theorem~\ref{finite} subject to Theorem~\ref{arc}.
+
+\section{The image of compact supports over a punctured line}\label{middle}
+
+For a smooth $d$-dimensional variety $X$ and a finite-order character $\LL$ write
+\[
+ \Mid^d(X,\LL)=\im\big(H_c^d(X,\LL)\longrightarrow H^d(X,\LL)\big).
+\]
+We call the cohomology clean when the comparison from compact supports is an isomorphism in all degrees. For a local system $V$ on a nonempty open $U\subset\G$ put
+\[
+ \Par(V)=\im\big(H_c^1(U,V)\longrightarrow H^1(U,V)\big).
+\]
+This equals $H^1(\PP^1,j_*V)$ with ordinary $j_*$ for $j:U\hookrightarrow\PP^1$. The map from compact supports onto this group is surjective since $j_*V/j_!V$ is punctual. Its injection into ordinary cohomology follows by Leray. The same argument permits enlarging the puncture set by smooth points. A Kummer system on $\G$ is a rank-one local system with finite monodromy. We use $\KK_\lambda$ of horizontal monodromy $\exp(-2\pi i\lambda)$ at zero, for $\lambda\in\Q/\Z$.
+
+We work with the usual middle perversity and polarizable pure or graded-polarizable mixed Hodge modules \cite{BBD,Sai,Guide}. Our use of complex characters can throughout be carried out in rational objects. For a finite cover take its rational direct image, then the projector to a Galois orbit, and use individual complex eigenspaces after scalar extension. All comparisons are equivariant. The eigenspaces carry the induced complex Hodge filtrations. Finite Kummer twists are treated in the same way. In particular purity, strictness and direct image statements used on eigenspaces follow from the rational ones.
+
+\begin{lem}\label{image}
+Let $g:X\to\G$ be a morphism from a smooth affine variety of dimension $d$. For a finite-order local system $\LL$ define
+\[
+ A=\pH^0 Rg_!\LL[d],\qquad B=\pH^0 Rg_*\LL[d],\qquad P=\im(A\to B).
+\]
+Then $P$ is pure of weight $d$. Write its strict-support decomposition as
+\[
+ P=\IC_{\G}(V)\oplus \bigoplus_{z\in J} i_{z*}E_z
+\]
+for $V$ on a smooth open $U\subset\G$ and finitely many points $z$. The variation $V$ has weight $d-1$. For every rational $\lambda$,
+\begin{equation}\label{pass}
+ \Mid^d(X,\LL\otimes g^*\KK_\lambda)
+ \quad\text{is a subquotient of}\quad
+ \Par(V\otimes\KK_\lambda)\oplus
+       \bigoplus_{z\in J} E_z\otimes(\KK_\lambda)_z.
+\end{equation}
+For all but finitely many $\lambda$ it is canonically isomorphic to the right side. These assertions respect Hodge filtrations.
+\end{lem}
+\begin{proof}
+As $g$ is affine, Artin vanishing in its relative form
+\cite[4.1.1--2]{BBD} puts $Rg_!\LL[d]$ in perverse degrees at least zero and $Rg_*\LL[d]$ in degrees at most zero. For an affine curve, $R\Gamma_c$ sends the former half to degrees at least zero and $R\Gamma$ sends the latter half to degrees at most zero. By truncation, the natural arrows $A\to Rg_!\LL[d]$ and $Rg_*\LL[d]\to B$ give isomorphisms in degree zero after the respective functors. These statements also hold twisted by $\KK_\lambda$ by the projection formula. For a fixed twist suppress its notation. The resulting map in degree zero is
+\[
+ H_c^0(\G,A)\longrightarrow H_c^0(\G,P)
+  \longrightarrow H^0(\G,P)\longrightarrow H^0(\G,B).
+\]
+This proves a subquotient assertion without requiring exactness at the first or last arrow.
+
+The outer terms $A,B$ have weights respectively at most and at least $d$, by \cite[(4.5.1)--(4.5.2)]{Sai}. The image is pure by strictness. Its splitting and the weight of $V$ follow from strict support and \cite[3.21]{Sai}. On a curve $\IC_{\G}(V)$ is $(j_{U*}V)[1]$ for the ordinary direct image to $\G$. Applying the same compact-support surjection and ordinary injection as above identifies the middle arrow's image with the right side of \eqref{pass}. The identifications are Hodge compatible by the canonical maps from extension by zero to intermediate extension and from there to derived direct image.
+
+For a generic twist the monodromies at $0,\infty$ on the local parts of $A,B,P,\ker(A\to P)$ and $\operatorname{coker}(P\to B)$ have no eigenvalue $1$. Only finitely many twists are lost. At each end the cohomology of a punctured disc then vanishes, so $R\Gamma_c\to R\Gamma$ is an isomorphism for each of these objects. Both sides are concentrated in degree zero by affine vanishing. The two short exact sequences therefore stay exact after degree-zero cohomology, giving the asserted isomorphism.
+\end{proof}
+
+\subsection{Relative use of Lemma~\ref{image}}\label{relative}
+We specify the base changes needed below. Suppose $X$ is smooth affine of dimension $d+1$ over a smooth affine curve $T$, with smooth fibres $X_t$ of dimension $d$. Let $h=(t,g):X\to T\times\G$. Form $A,B,P$ for $h$ using the shift $[d+1]$. After deleting finitely many points of $T$ their restrictions to each $t$-slice, shifted by $[-1]$, give exactly the three objects of Lemma~\ref{image} for $g_t$. The full-support summand restricts to the corresponding full-support intersection complex. All other surviving supports form finite \'etale multisections of the second coordinate, with local systems on them.
+
+Here are details of this reduction. Compactify $h$ by an open immersion into a smooth variety proper over $T\times\G$, resolving the boundary to normal crossings while preserving $X$. Shrink $T$ so the compactification and all boundary strata are smooth over $T$, by generic smoothness applied also to every intersection. The derived direct image of the finite local system across the open immersion commutes with restriction to a $t$-slice, since locally it is computed by punctured discs in coordinates transverse to $t$. Extension by zero has the same base change property. Proper base change gives the claim for $Rh_!,Rh_*$ before perverse truncation. This also works for coefficients tensored with the pullback of a local system on $\G$. The base change maps can be taken in mixed Hodge modules by the six operations \cite[\S4]{Sai}, and isomorphisms can be checked on the underlying complexes.
+
+Next stratify $T\times\G$ for these fixed complexes, their perverse cohomology and the kernels and images under consideration. By shrinking $T$, the strata may be taken to be the open complement of a finite \'etale multisection and its disjoint smooth curves. Indeed, take the closures of the exceptional curves in $T\times\PP^1$, remove their vertical components and the finitely many bad values of the projections and intersections, including those with $0,\infty$. Locally this is a product stratification with a disc in $T$. Shifted restriction to a transverse slice is perverse exact here. More explicitly, in a product of discs the local systems on both strata pull back from a transverse disc. For a constructible complex the same local product description follows from the triangles for the open and closed strata. The attaching maps are pulled back as well, since the base disc is contractible and the direct image from the punctured transverse disc is computed in the transverse coordinate. Thus the support and cosupport conditions restrict with shift $[-1]$. This proves compatibility with the finitely many perverse truncations and images. It also proves compatibility with intermediate extension, either by the product description or its image definition. On the smooth open the Hodge variation is
+\begin{equation}\label{vfib}
+       V_{t,z}=\Mid^{d-1}(X_{t,z},\LL),
+\end{equation}
+by shrinking the open for cohomological base change, using the same normal-crossing argument for $h$ over that open. Its pure extension on a slice is uniquely determined by this variation. Alternatively, on the slice apply Lemma~\ref{image} directly to identify its Hodge structure.
+
+All comparison maps in \eqref{pass} can be used as maps of local systems of $t$. To see this, apply direct image with and without supports along the projection to $T$ to the truncation and image maps above. The same product argument, now including $0,\infty$ in $T\times\PP^1$ and using proper base change, identifies their fibres with the stated maps. Removing finitely many values ensures constructibility is local constancy. For every twist the perverse objects on $T\times\G$ simply tensor by the twist pulled back from the second factor, so their strata do not change. The endpoint monodromies used in the proof of Lemma~\ref{image} have locally constant conjugacy classes in $t$. Thus the finite set of excluded twists there may be chosen uniformly. Throughout this argument the $t$-line has only been shrunk. No cover has been made.
+
+\section{Detecting the highest Hodge index}\label{detection}
+
+For a variation $V$, its highest index is the largest $p$ with $\Gr_F^p V\ne0$. The following argument applies to rational polarizable variations and to complex direct factors given by Hodge projectors after scalar extension. We assume quasi-unipotent local monodromies.
+
+\begin{lem}\label{detect}
+Let $V\ne0$ on a nonempty open $U\subset\G$ have no subsystem isomorphic to the restriction of a Kummer system. If $p$ is its highest index, then for every rational $\lambda$ in some nonempty open interval of $\T$,
+\[
+                    \Gr_F^{p+1}\Par(V\otimes\KK_\lambda)\ne0.
+\]
+\end{lem}
+\begin{proof}
+Write $\Sigma=\PP^1\setminus U$ and $E$ for the flat holomorphic bundle. Let $E^a$ be Deligne's lattice with residue eigenvalues in $[a,a+1)$ at each puncture. Use $E^{>a}$ for the interval $(a,a+1]$. The Hodge filtration on each such lattice is induced by intersection with the direct image of the Hodge bundle on $U$. Write $F=F^p E^0$, $a_0=\rk F>0$, $\delta=\deg F$. For $0\le\alpha<1$ denote by $\nu_{x,\alpha}$ the dimension at $x$ of $F^pE^\alpha/F^p E^{>\alpha}$. Equivalently these are multiplicities in the filtration of $F/zF$ induced by the residue weights on $E^0/zE^0$, in a local coordinate $z$. Indeed $zF=F^pE^1$ by intersection, and $\sum_\alpha\nu_{x,\alpha}=a_0$. These conventions agree with \cite[\S2.2]{DS}, using $\exp(-2\pi i\alpha)$ for monodromy.
+
+First we compute the top piece. Denote by $M$ the left filtered differential module of the minimal extension on $\PP^1$. The extension formula \cite[(3.10.12)]{Sai}, in left-module notation \cite[(1.3.2)]{Guide} or \cite[(2.2.1)]{DS}, gives
+\[
+                 F^{p+1}M=0,\qquad F^p M=F^pE^{>-1}.
+\]
+All derivative terms from higher indices vanish. The de Rham complex in ordinary degrees $0,1$ has $F^u$ terms $F^uM$ and $\Omega^1\otimes F^{u-1}M$. Projective strictness \cite[Theorem 1.4]{Guide} gives degeneration at $E_1$, whence
+\begin{equation}\label{rr}
+ \dim\Gr_F^{p+1}\Par(V)=
+ h^0(\PP^1,\Omega^1\otimes F^pE^{>-1})
+ \ \ge\ \delta-a_0+\sum_{x\in\Sigma}\sum_{\alpha>0}\nu_{x,\alpha}.
+\end{equation}
+Indeed the change from $E^0$ to $E^{>-1}$ adds one length for each positive weight in $F$, by the lattice filtration and $zE^a=E^{a+1}$. Then use Riemann--Roch. In particular unipotent local blocks require no extra positive contribution in this lower bound.
+
+Apply \eqref{rr} to the twist. The two endpoint weights shift by $\lambda$ and $-\lambda$ modulo one. For generic $\lambda$ all these weights are positive, so the bound is
+\begin{equation}\label{twistedRR}
+             \delta(\lambda)+a_0+
+              \sum_{x\in\Sigma\cap\G}\sum_{\alpha>0}\nu_{x,\alpha}.
+\end{equation}
+If $\gamma_0=\{\lambda\},\,\gamma_\infty=\{-\lambda\}$, the twisted degree is
+\[
+ \delta(\lambda)=\delta-a_0(\gamma_0+\gamma_\infty)
+  +\sum_{x=0,\infty}\ \sum_{\alpha+\gamma_x\ge1}\nu_{x,\alpha}.
+\]
+The line lattice has degree $-\gamma_0-\gamma_\infty$, and twisting a local lattice requires an elementary enlargement for every weight crossing $1$. This is also \cite[Proposition 2.3.2]{DS}. The average of the step function \eqref{twistedRR} is therefore
+\begin{equation}\label{average}
+     \deg_{\rm par} F+
+      \sum_{x\in\Sigma\cap\G}\sum_{\alpha>0}(1-\alpha)\nu_{x,\alpha},
+ \qquad
+ \deg_{\rm par} F=\delta+\sum_{x\in\Sigma}\sum_\alpha\alpha\nu_{x,\alpha}.
+\end{equation}
+Only the numerical step function is integrated. Rational twists suffice for the Hodge assertions.
+
+We include the curvature justification of the sign and equality case in \eqref{average}. For the Hodge metric the first Chern form of the top bundle on $U$ is nonnegative. Its density is the squared norm of the map from the top to the next graded piece induced by the connection, with the usual Chern normalization \cite[(7.18)]{Sch}. This follows also by decomposing the flat connection into its grading-preserving metric connection, the lowering Higgs field and its adjoint. At the top the incoming lowering term vanishes. Consequently zero curvature trace makes the top bundle flat and unitary.
+
+The integral of this Chern form is $\deg_{\rm par} F$. We verify the boundary term explicitly. Let $s$ be a nonzero meromorphic section of $\det F$, of order $m_x$ at $x$. Near a puncture,
+\begin{equation}\label{growth}
+ \log\|s\|^2=
+ \left(m_x+\sum_\alpha\alpha\nu_{x,\alpha}\right)\log|z|^2
+        +O\big(\log(-\log|z|)\big).
+\end{equation}
+For this, take a local frame of $F$ lifting a basis adapted to the induced weight filtration. A frame vector of weight $\alpha$ has coefficients vanishing to order at least one in components of weight $<\alpha$ in a Deligne frame. Its weight-$\alpha$ projections, for all vectors of that weight, are independent at zero. On a sector a Deligne frame consists of a flat frame multiplied by the powers $z^\alpha$ and the unipotent logarithmic exponentials, the latter and their inverses polynomial in $\log z$. Strip off the latter and divide each frame column by its leading power $z^\alpha$. The columns then have independent limits, since $1+\alpha'-\alpha>0$ for any smaller weight $\alpha'$. The Hodge norms of a flat basis and its dual grow at most as powers of $-\log|z|$ by \cite[Theorem (6.6$'$)]{Sch} applied on sectors to the variation and its dual. These bounds in both directions give \eqref{growth} on taking the determinant. For complex factors one may take the direct sum with the conjugate, or apply the estimates in the rational ambient variation.
+
+Away from the divisor of $s$ and the punctures, $\log\|s\|^2$ is superharmonic. Its circular mean is concave in $\log|z|$. By \eqref{growth} the derivative of this mean tends to twice the displayed coefficient as $\log|z|\to-\infty$, by the secant bounds for a concave function. At other zeros or poles the same holds with just $m_x$. Stokes' theorem on the complement of small discs, using $c_1=-(i/2\pi)\partial\bar\partial\log\|s\|^2$, now gives the asserted integral because $\sum_x m_x=\delta$.
+
+Both terms in \eqref{average} are nonnegative. If both vanished, the nonzero flat unitary top bundle would have only weight zero at every interior puncture. Its monodromy there would be unitary with every eigenvalue $1$, hence trivial. It would factor through $\pi_1(\G)=\Z$ and split into rank-one Kummer systems by quasi-unipotence. This contradicts the hypothesis. Thus \eqref{average} is positive and the step function is positive on an open interval, as required.
+\end{proof}
+
+\begin{rem}
+For irreducible nonconstant $V$, the estimate can alternatively be read from \cite[Proposition 2.3.3]{DS} at Hodge index $p+1$ with generic endpoint twists. The erratum \cite{DSc} concerns Theorem 3.2.3 there. The argument above also applies to a reducible variation without choosing irreducible variations in each multiplicity space.
+\end{rem}
+
+\section{The product and its specializations}\label{model}
+
+We use the following character convention. For a multivalued monomial $H$ with rational exponents write $\LL(H)$ for the summand of the direct image of the constant sheaf on its finite cover whose de Rham forms are rational multiples of $H$. Thus the horizontal local system is dual to the branches of $H$, and $\LL(x^\lambda)=\KK_\lambda$. Multiplying $H$ by a rational unit on the open changes no character. All the relevant characters can equally be selected inside products of coordinate radical covers.
+
+\begin{lem}\label{product}
+Let $(B_i,A_i)_{i=1}^R$ be pairs in $\Q/\Z$ with the two lists disjoint. Put $C=\PP^1\setminus\{0,1,\infty\}$ and
+\[
+ Y_t=\{(x_1,\ldots,x_R)\in C^R:\ \prod_i x_i=t\},\qquad
+ H=\prod_i x_i^{-B_i}(1-x_i)^{B_i-A_i}.
+\]
+For $t\in\G\setminus\{1\}$ the cohomology of $\LL(H)$ is clean, concentrated in degree $R-1$, pure of that weight and of rank $R$. In $t$ it is the dual of the solution system of \eqref{op} for the lists $A,B$, with any rational lifts.
+\end{lem}
+\begin{proof}
+We give the boundary argument of \cite[\S6]{Product}. On the cocharacter lattice $\sum v_i=0$ of the torus fibre, subdivide its sign chambers using rays $e_i-e_j$ between positive indices $i$ and negative indices $j$. To describe the fan on each chamber, order the positive and negative indices each by their original order. Lay out consecutive intervals of lengths $v_i$ and, separately, of lengths $-v_j$ on the same segment. Their overlap lengths are coefficients of the rays $e_i-e_j$. The cones are determined by the ordering of the two sets of partial sums. They agree along common faces since zero lengths are discarded. In a maximal cone successive overlaps form the edges of a spanning tree, each new overlap introducing one new vertex. The rays are a lattice basis by leaf elimination. This gives a smooth complete toric compactification.
+
+The equations $x_i=1$ and the boundary have normal crossings. Indeed on an orbit meeting a boundary cone only indices absent from all its rays can take value one, by the fixed sign on each coordinate. Their characters are independent on that orbit. A cocharacter varying one such coordinate can be compensated at a single used index. In the torus any proper subset of the coordinate conditions is independent and the full set is excluded by $t\ne1$. The construction works in families, translating one torus coordinate by $t$. At $x_i=1$ the exponent is $B_i-A_i$ and at the ray $e_i-e_j$ it is $A_j-B_i$. All are nonintegral. The cohomology of the corresponding products of punctured discs vanishes along the boundary, so extension by zero equals derived direct image. This proves cleanness.
+
+Affine vanishing and duality give concentration, and the weights of compact and ordinary cohomology give purity. The Euler characteristic with this rank-one system equals the ordinary Euler characteristic. In inclusion--exclusion all positive-dimensional torus intersections have Euler characteristic zero. The $R$ intersections fixing $R-1$ entries are points, giving $(-1)^{R-1}R$.
+
+For the identification translate all upper and lower residues by $-B_R$. For the translated lists choose lifts $\tilde a_i\in(0,1)$ and $\tilde b_i\in(\tilde a_i,\tilde a_i+1)$, taking $\tilde b_R=1$. Such choices are possible by disjointness. If $\lambda$ is a lift of $B_R$, the original character admits the relative form
+\[
+  t^{-\lambda}\prod_i x_i^{1-\tilde b_i}
+      (1-x_i)^{\tilde b_i-\tilde a_i-1}
+                 \bigwedge_{i<R}\lgd x_i .
+\]
+With $x_i=1/y_i$ for $i<R$ the integrand, up to a nonzero constant, is
+\[
+ t^{-\lambda}(1-t\textstyle\prod_{i<R} y_i)^{-\tilde a_R}
+ \prod_{i<R} y_i^{\tilde a_i-1}(1-y_i)^{\tilde b_i-\tilde a_i-1}\,\dd y_i .
+\]
+For sufficiently small nonzero $t$ take a product of fixed Pochhammer commutators about $0,1$ in these coordinates. They give closed twisted cycles since the moving last factor admits a single branch along the product and the rank-one monodromies commute. Termwise integration gives, after dividing by a nonzero constant,
+\[
+  t^{-\lambda}\sum_{\nu\ge0}
+          \frac{\prod_i(\tilde a_i)_\nu}{\prod_i(\tilde b_i)_\nu}t^\nu .
+\]
+Indeed the beta integrals converge and the commutator factors are nonzero and unchanged by the integer shifts in $\nu$. This is a nonzero solution of \eqref{op} with lifts $\tilde a_i+\lambda,\tilde b_i+\lambda$, by the recurrence and conjugation by $t^{-\lambda}$. By \cite[Propositions 3.2--3.3 and Theorem 3.5]{BH} the equation is irreducible and its solution system depends only on the two residue lists. The continued periods span it. Their cycles are in the dual of the indicated rank-$R$ cohomology. Equality of ranks proves the claimed isomorphism on the original base.
+\end{proof}
+
+For a three-point character $v^a(1-v)^b$ with all of $a,b,a+b$ nonintegral the cohomology is clean of dimension one in degree one. Its index is $1$ precisely when $\{a\}+\{b\}<1$. Indeed if the sum is below one the nonzero form $v^{\{a\}}(1-v)^{\{b\}}\dd v/(v(1-v))$ extends holomorphically to the compact cover by the local orders at $0,1,\infty$. Its class persists on the open curve. If the sum exceeds one, conjugation gives index zero. We will use both this calculation and its clean cohomology assertion.
+
+\begin{lem}[Insertion of a matched pair]\label{insert}
+In the product model allow coincidences between the two lists, still assuming $B_i\ne A_i$ for every pair. After \eqref{padding}, the middle image for the old model, tensored with a constant line of weight one, is a subquotient of the middle image for the new model in degree one higher. This holds as local systems over a smaller $t$-open, with no finite cover.
+\end{lem}
+\begin{proof}
+Let $m$ be the dimension of the new fibre $X_t$. Write $x,x'$ for the new coordinates in place of $u=xx'$ and $H_0$ for the character monomial in the other $m-1$ coordinates. Over $u\ne1$ set
+\[
+                  x=u+(1-u)y,\qquad x'=u/x .
+\]
+Take $x$ for the pair $(d,a)$ and $x'$ for $(b,d)$. Up to a constant their factors satisfy
+\begin{equation}\label{fuse}
+ x^{-d}(1-x)^{d-a}(x')^{-b}(1-x')^{b-d}
+   =u^{-b}(1-u)^{b-a}y^{b-d}(1-y)^{d-a}.
+\end{equation}
+
+Let $P_t$ be the product of the old fibre with $C_y$, with the coefficient system on the right of \eqref{fuse} times $H_0$. This is the old system times a clean three-point factor. The open $X_t\cap\{u\ne1\}$ is identified with $O_t=P_t\setminus\Gamma_t$, where $\Gamma_t$ is the graph $y=-u/(1-u)$ excluded by $x\ne0$. On the graph the character is, up to a constant, $H_0u^{-d}$. Using the untouched coordinates, $u=t/\prod x_\ell$ identifies the graph with $C^{m-1}\setminus\{\prod x_\ell=t\}$. Its character extends to all of $C^{m-1}$ as $H_0t^{-d}\prod x_\ell^d$.
+
+Every factor of this enlarged product remains nontrivial at $1$. Each factor has compact cohomology confined to degree one by duality and noncompactness, even if one of the other two monodromies becomes trivial. The complete product has compact cohomology confined to degree $m-1$. The localization sequence therefore gives a surjection
+\[
+                H_c^{m-1}(\{\textstyle\prod x_\ell=t\},\LL)
+                        \longrightarrow H_c^m(\Gamma_t,\LL).
+\]
+The latter group has weights at most $m-1$ regardless of other coincidences. By strictness in the localization sequence for $\Gamma_t\subset P_t$, extension by zero gives
+\[
+           \Gr_m^W H_c^m(O_t,\LL)\twoheadrightarrow
+           \Gr_m^W H_c^m(P_t,\LL).
+\]
+The same holds for the dual character. As $\Mid^m(P_t,\LL)$ is pure of weight $m$, compact classes from $O_t$ consequently span it after extension and comparison.
+
+For clarity about the other open immersion $O_t\subset X_t$, take compact classes on $O_t$ and send them to the respective middle images for $X_t$ and $P_t$. The kernel of the former map is contained in the kernel of the latter. Indeed, a class killing all dual compact classes after extension to $X_t$ kills in particular those extended from $O_t$. The pairings of two such extensions, computed by compact cup product and trace, are identical in $X_t$ and $P_t$, since both are computed on $O_t$. The dual extensions span the dual middle image of $P_t$, and the pairing of middle images is perfect by Poincar\'e duality. This proves the claimed kernel inclusion. The image in the new middle group therefore surjects onto the old middle group tensored with the constant line, the latter identification by K\"unneth. The open immersions and comparison maps are algebraic in $t$, so after shrinking for cohomological base change this gives the assertion in families.
+\end{proof}
+
+\section{The two twists}\label{twotwists}
+
+Return to the data of Theorem~\ref{arc}. On $Z=C^{R+k}$ with coordinates $x_i,v_h$ put $t=\prod_i x_i$ and
+\begin{align*}
+ H&=\prod_{i=1}^R x_i^{-B_i^0}(1-x_i)^{B_i^0-A_i^0}
+           \prod_{h=1}^k v_h^{P_h^0}(1-v_h)^{Q_h^0-P_h^0},\\
+ f&=\prod_{i=1}^R x_i^{-l_i}(1-x_i)^{l_i-u_i}
+           \prod_{h=1}^k v_h^{p_h}(1-v_h)^{q_h-p_h}.
+\end{align*}
+The map $(t,f)$ is dominant. Dependence of the two logarithmic differentials would force the coefficients $-l_i-(l_i-u_i)x_i/(1-x_i)$ of $\lgd x_i$ in $\lgd f$ to agree. As functions of independent coordinates they would be equal constants, contradicting the condition on the ordinary slopes.
+
+Set $\LL_j=\LL(H^j)$, $\LL_{j,\theta}=\LL_j\otimes f^*\KK_\theta$ and $m=n-1=2c+2$. We use rational $\theta$. For all but finitely many such $\theta$, Lemma~\ref{product} and the auxiliary line calculation give a clean rank-$R$ system
+\[
+        W_{j,\theta}=H^m(Z_t,\LL_{j,\theta})
+\]
+on $\G\setminus\{1\}$. It is pure of weight $m$, with irreducible underlying local system equal to the dual hypergeometric system with lower and upper residues $L_i,R_i$, tensored with a constant line. At $\theta=0$ we have instead the unconditional inclusion as a subquotient
+\begin{equation}\label{zero}
+ \SSS_j^\vee\quad\text{in}\quad \Mid^m(Z_t,\LL_j).
+\end{equation}
+Here $\SSS_j$ is the solution system for the original, unpadded lists multiplied by $j$ modulo one. This follows by Lemmas~\ref{product} and~\ref{insert} and K\"unneth, forgetting the constant lines as local systems. This is the only input on the specialized fibre. In particular we do not require a clean specialization of the longer lists.
+
+\subsection{First twist}
+Fix $j$ and $\theta$ in the clean range just described. Further twisting on $Z$ by $t^*\KK_\sigma$ makes the cohomology a clean line in degree $n$ for generic rational $\sigma$. Indeed the ordinary factor on the $i$th punctured line has exponents $\sigma-L_i,L_i-R_i$. The three-point test gives index one precisely when $\sigma\in(L_i,R_i)_+$. The auxiliary factor has exponents $P_h,Q_h-P_h$ and gives index one precisely when $0<\{P_h\}<\{Q_h\}$. Thus the index of the whole line is exactly the left side of \eqref{bound}.
+
+Apply Lemma~\ref{image} to the first projection $t:Z\to\G$, with the fixed coefficient $\LL_{j,\theta}$. Its middle image over the smooth open is $W_{j,\theta}$, shifted by one, since the fibre comparison is an isomorphism there. For all but finitely many $\sigma$, $\Par(W_{j,\theta}\otimes\KK_\sigma)$ is a summand of the degree-$n$ line. This system $W_{j,\theta}$ has rank at least three and is irreducible, hence has no Kummer subsystem. Lemma~\ref{detect} and the density of rational twists imply
+\begin{equation}\label{first}
+              \Gr_F^p W_{j,\theta}=0\qquad (p>c+2).
+\end{equation}
+The exceptional twists in $\sigma$ may depend on $(j,\theta)$, since the conclusion is obtained for each fixed $(j,\theta)$.
+
+\subsection{Second twist}
+Work now over a smaller connected open $T\subset\G\setminus\{1\}$ of the original $t$-line and apply Section~\ref{relative} to $(t,f)$ with untwisted coefficient $\LL_j$. Write $V_j$ for the full-support variation on $S\subset T\times\G$ and $E_j$ for the direct sum of the remaining local systems on a finite \'etale multisection $D_j\to T$. Omit any zero fibres of $E_j$. The open $S$ can be chosen simultaneously for all $j$, with complement in $T\times\PP^1$ a finite \'etale multisection including $0,\infty$. Put $U_t=S_t$. Writing $\pi_j:D_j\to T$ and $z$ for the coordinate in the second factor, we obtain for generic rational $\theta$
+\begin{equation}\label{decomp}
+  W_{j,\theta}\simeq
+     \Par\big(V_j|_{U_t}\otimes\KK_\theta\big)
+       \oplus \pi_{j*}\big(E_j\otimes z^*\KK_\theta\big).
+\end{equation}
+The first term denotes the varying parabolic cohomology over $T$. At $\theta=0$ the corresponding right side contains $\SSS_j^\vee$ as a subquotient by \eqref{zero} and \eqref{pass}. The embedding as a summand at generic $\theta$ and the subquotient at zero have different justifications. Both take place on the original base. Shrinking a curve by finitely many points preserves irreducibility, since its map on fundamental groups is surjective.
+
+\begin{lem}\label{punctual}
+The term supported on $D_j$ is zero.
+\end{lem}
+\begin{proof}
+Suppose it is nonzero. By irreducibility it exhausts \eqref{decomp} at every generic $\theta$. The first term then vanishes generically. For a local system $V$ on $U_t$ of rank $a$, twisting generically kills all invariants and coinvariants at $0,\infty$. The Euler characteristic of its ordinary direct image to $\PP^1$ therefore gives
+\[
+ \dim\Par(V\otimes\KK_\theta)
+      =\sum_{x\in\G\setminus U_t}
+                 \big(a-\dim\ker(T_x-1)\big).
+\]
+Indeed the compactly supported Euler characteristic on $U_t$ is $-a$ times the number of interior punctures, and each such puncture contributes its invariant stalk. The degree-zero and degree-two groups are zero by the endpoint condition and duality. Hence $V_j|_{U_t}$ extends as a local system over $\G$. Its parabolic cohomology also vanishes at zero twist, since $H_c^1(\G,V)\to H^1(\G,V)$ is zero for any local system on $\G$. For example, restriction to a sufficiently small punctured disc is injective on ordinary $H^1$ by homotopy, whereas compact classes restrict to zero. Extra smooth punctures do not affect $\Par$.
+
+It follows that $\SSS_j^\vee$ is a subquotient of $\pi_{j*}E_j$ at zero twist. At generic twist irreducibility implies that the blocks given by the individual points over $t$ are permuted transitively, so all have some common rank $b$. This permutation is independent of $\theta$. A power of the zero loop fixing all blocks acts block diagonally at $\theta=0$. On the subquotient $\SSS_j^\vee$ the same power has a Jordan block of length three, by the three original integral lower entries and the companion theorem \cite[Theorem 3.5]{BH}. A power preserves this length because the eigenvalue is nonzero. The minimal polynomial of a subquotient divides that of the whole operator, so $b\ge3$. This argument allows $R>r$ and does not require any repeated entry at generic twist.
+
+At a generic twist the loop about $1$ is a pseudoreflection on $W_{j,\theta}$. A matrix moving one block to another has difference from the identity of rank at least $b$, by restriction to the moved block. Thus the loop about $1$ fixes all blocks. Any extra deleted points of the base have identity monodromy. The permutations of the loops about $0,\infty$ are consequently inverse and each is a single cycle by transitivity. Let their common cycle length be $e$.
+
+For either of these loops $g$, the restrictions of $g^e$ to the different blocks are conjugate for a fixed twist, by the action of $g$. On one fixed block this is transport in a fixed local system $E_j$ along a fixed lifted loop, times the Kummer scalar of its $z$-coordinate. Thus the ratios of eigenvalues of the whole $g^e$ range over a fixed finite set as $\theta$ varies. For the zero loop these ratios include $\exp(2\pi i e(L_i-L_{i'}))$ and for infinity $\exp(-2\pi i e(R_i-R_{i'}))$, by the dual of \cite[Definition 3.1 and Proposition 3.2]{BH}. A nonconstant integral slope has infinite image on any cofinite set of rational twists. It follows that all $l_i$ are equal to one integer $l$ and all $u_i$ to one integer $u$.
+
+The loop about $1$ preserves every block. Within each block the same fixed-matrix-times-scalar argument applies to this loop. Since its difference from the identity has rank one, one block accounts for the pseudoreflection and all other blocks are fixed pointwise. In the affected block of rank at least three there is an eigenvalue $1$. The exceptional eigenvalue, including the possibility $1$, therefore ranges over a fixed finite set of ratios. But this eigenvalue is the determinant, which by the product relation and the endpoint spectra is
+$\exp(2\pi i\sum_i(R_i-L_i))$ on the dual system. Its slope is $R(u-l)$, forcing $u=l$. This contradicts the hypothesis on the ordinary slopes.
+\end{proof}
+
+\subsection{Removing Kummer subsystems}
+We give the relative construction because only a variation on the two-parameter open will produce the needed family. Let $V_\Q$ be the rational sum underlying the components $V_j$. Concretely use the finite cyclic torsor defined by adjoining $H$ with exponent $D_*$ and take the rational projector to characters of order $D_*$. This works also if a restricted torsor becomes disconnected. Its complex components are the ones above, with any repetitions distinguished by the action. By \eqref{vfib}, $V_\Q$ carries a full invariant lattice. Indeed the map from compact to ordinary cohomology of the finite cover is defined integrally. Its image modulo torsion spans the rational image, and intersecting with the rational summand gives the required lattice. One may shrink $S$ to ensure the integral cohomology systems are locally constant, retaining the preceding form of the complement by shrinking $T$.
+
+The family of punctured lines $S\to T$ is topologically locally trivial, by moving disjoint small discs about the deleted points. In a fibre $U_t$ let $N_t$ be the kernel of $\pi_1(U_t)\to\pi_1(\G)$, normally generated by the interior puncture loops. Define $K$ fibrewise by the invariant spaces of $N_t$ on $V_\Q$. This is a rational local subsystem on $S$. Transport along paths identifies the normal subgroups up to base-point conjugacy, since the deleted points move in $\G$ and the two ends remain fixed. The invariant subspaces are therefore preserved.
+
+To check that $K$ is a subvariation, restrict first to one $U_t$. The restriction of $V_\Q$ is a polarizable rational variation with a lattice. Its underlying local system is semisimple by \cite[(7.25)]{Sch} or \cite[4.2.6 and the accompanying note]{Del}. Its $N_t$-invariant part is the sum of the isotypic components factoring through $\pi_1(\G)$, which over $\C$ consist of Kummer characters by quasi-unipotence. The projector to this sum is central in the algebra of flat endomorphisms of the restricted variation. It is a Hodge projector by \cite[4.2.8(ii)]{Del}. Equivalently, the flat endomorphisms are graded by Hodge type by \cite[(7.22)]{Sch}, and their semisimple centre has only type $(0,0)$ since elements of any other pure type are nilpotent.
+
+It follows that $K$ is pointwise a Hodge subspace on $S$. Its orthogonal projector for a flat polarization is a flat map of pointwise type $(0,0)$, so $K$ and its orthogonal complement $V'$ are subvariations. Average the polarization over the finite deck group to preserve the character decomposition. On each fibre $K$ has zero parabolic cohomology at every Kummer twist, and $V'$ has no Kummer subsystem. Write $V'_j$ for its complex character components.
+
+\begin{prop}\label{weight}
+The variation $V'(c)$ is polarizable of weight one and has only Hodge types $(1,0)$ and $(0,1)$. Moreover the varying $\Par(V'|_{U_t})$ contains the target $\SSS_1^\vee$ as a complex subquotient.
+\end{prop}
+\begin{proof}
+By \eqref{decomp}, \eqref{first} and Lemma~\ref{punctual}, the generic twisted parabolic cohomology of each $V'_j|_{U_t}$ has no index above $c+2$. Lemma~\ref{detect} gives no index above $c+1$ on this variation itself. One may fix a single $t$ in the common open of Section~\ref{relative} for this argument. Even if the open for a comparison has been further shrunk separately at each rational twist, the countably many choices still have a common complex point. The ranks of the Hodge bundles are constant on the connected open $S$.
+
+The weight of $V'$ is $m-1=2c+1$. Since all character components have the upper bound and the sum is rational, conjugation gives the lower bound $c$. The twist by $c$ gives the asserted types. At $\theta=0$, combine \eqref{zero}, Lemma~\ref{image} and Lemma~\ref{punctual}, then discard $K$ whose parabolic cohomology is zero. This proves the last assertion.
+\end{proof}
+
+\section{From the variation to a surface}\label{surface}
+
+Intersecting $V'$ with the lattice of $V_\Q$ gives a full invariant lattice on $V'$. Clear denominators of the polarization if necessary. Apply the equivalence of Deligne \cite[4.4.3]{Del}, also \cite[Theorem 7.13]{Milne}, to the dual of $V'(c)$ with this integral structure over the smooth algebraic variety $S$. We obtain an abelian scheme $a:A\to S$ with
+\[
+                   R^1a_*\Q\simeq V'(c).
+\]
+For the cohomological occurrence only the underlying local systems are needed. We may shrink $S$ for projectivity, for instance by spreading a generic projective embedding. Extra smooth punctures in the $U_t$ have no effect. Compactify $A$ projectively over $T$ and resolve preserving the smooth open. Shrink $T$ to obtain a smooth projective family $\bar A\to T$.
+
+Fix $t$ and denote $a^{-1}(U_t)$ by $A_{U_t}$. On the affine curve $U_t$ ordinary Leray gives an injection
+\[
+ H^1(U_t,R^1a_*\Q)\hookrightarrow H^2(A_{U_t},\Q).
+\]
+Its parabolic subgroup lies in the image of $H_c^2(A_{U_t},\Q)$. In fact compactly supported Leray has zero $(0,2)$ term, since $U_t$ is noncompact and connected. The $(1,1)$ term is a quotient of the total degree-two group with compact supports, as no differential meets it. Ordinary Leray has zero column two. Compatibility of the two filtrations with forgetting supports now proves the assertion. Extension by zero followed by restriction factors that image through $H^2(\bar A_t,\Q)$. All maps vary in $t$ by relative Leray and base change, shrinking if needed. Thus $\SSS_1^\vee$ occurs as a complex subquotient of $H^2(\bar A_t,\Q)$ by Proposition~\ref{weight}. Smooth projective cohomology is semisimple \cite[4.2.5--6]{Del}, so we can take an actual injection. Smooth ample sections cut the family to relative dimension two and retain this injection by weak Lefschetz. They may be taken on the generic fibre and spread, allowing a finite base extension if required. This proves the geometric assertion of Theorem~\ref{arc}.
+
+\section{The Taylor solution and the number of variables}\label{period}
+
+\subsection{A maximal monodromy period}
+We give the final step in some detail, following the local argument of \cite{Product}. Let $\SSS=\SSS_1$. In the original monodromy at zero the generalized eigenspace for $1$ is one Jordan block of length three by \cite[Theorem 3.5]{BH}. The recurrence makes $F$ a nonzero Taylor solution of \eqref{op}, since a lower entry is $1$. It spans the eigenspace for $1$. For any unipotent power of the zero loop, with logarithm $N$, we have
+\[
+                   F\in\im N^2 .
+\]
+Indeed the square on the original generalized $1$-eigenspace has that very image line. We use only this containment, since other eigenvalues can have length-three blocks.
+
+After finite base change at a point over zero take a projective semistable model of the surface family over a smooth curve in characteristic zero \cite[Theorem 2.60]{KK}. Use a flat projective closure, discarding vertical components, and resolve as in that theorem. A birational modification of the smooth generic surface dominating it retains the degree-two injection by pullback. Write $\tau$ for a local parameter with $t=\tau^e$, after extracting a root of a unit in an \'etale neighbourhood. On the new loop a further power only multiplies the logarithm by a nonzero scalar. The injection of $\SSS^\vee$ into degree two gives a quotient of homology onto $\SSS$. Lift a precursor of $F$ under the square of the logarithm and apply the square of the geometric homology logarithm. This gives a homology class mapping precisely to $F$.
+
+The corresponding de Rham cohomology section is algebraic on the base curve over $\C$. Indeed the connection of \eqref{op} is regular singular, and the smooth projective Gauss--Manin connection is regular by \cite[II.7.9]{Reg}, after shrinking for cohomological base change. The morphism of local systems is consequently algebraic on the connections by \cite[II.5.9]{Reg}. Take the image of the scalar evaluation section of the dual equation, equivalently the class of the cyclic generator of its differential module. Its period on the lifted class is $F(\tau^e)$.
+
+For a proper semistable degeneration $Y\to\Delta$ of surfaces, the nearby-cycle spectral sequence has the form
+\[
+        H^a(Y_0,R^b\psi\C)\ \Longrightarrow\ H^{a+b}_{\rm lim}.
+\]
+Here $R^b\psi$ is the local nearby cohomology, as in \cite[Appendix A.2]{Guide}. Locally the map is a product of $l$ coordinates and the nearby fibre retracts to a real $(l-1)$-torus. Turning one coordinate around the origin represents local transport and acts trivially on its cohomology. Thus the kernel of the degree-two edge map to $H^0(Y_0,R^2\psi\C)$ has a filtration with at most two pieces of trivial monodromy. Its logarithm square vanishes. The target is supported at the triple points, and the edge map is restriction to their local fibres. By duality the image of the logarithm square on homology is contained in the span of the local real two-tori at these triple points. This applies to the lifted period class.
+
+At such a point choose affine \'etale coordinates $u_1,u_2,u_3$ with $\tau=u_1u_2u_3$, absorbing a unit into a coordinate. Restrict the section to the generic fibre of this chart. On that smooth affine surface algebraic de Rham cohomology is computed by global forms, so choose a regular two-form representing the class. The relative logarithmic wedge $\lgd u_1\wedge\lgd u_2$ generates the top forms after inverting $\tau$. Clearing denominators on the base, the representative near the point is therefore
+\[
+          \tau^{-a} B(u_1,u_2,u_3)\,\lgd u_1\wedge\lgd u_2 ,
+                 \qquad a\ge0 ,
+\]
+where $B$ is regular on the chart and has an algebraic Taylor series in the \'etale coordinates. Indeed a nonzero base denominator is a power of $\tau$ times a unit locally. Representatives and their cohomology identities spread over a punctured neighbourhood. Integrating with $u_3=\tau/(u_1u_2)$ on two small circles selects exactly the terms of equal exponents. For small $\tau$ the series converges on the circles, which can be chosen inside the local chart. Absorbing orientation and constant factors, aligning the powers by monomials in $u_1u_2u_3$ and summing gives
+\[
+                 \tau^a F(\tau^e)=\diag B_*(\tau)
+\]
+for an algebraic Taylor series $B_*$ in three variables.
+
+Delete exponents below $a$ in each variable separately and divide by $(u_1u_2u_3)^a$. Such deletions preserve algebraicity by differentiation and specialization. A specialization of a regular algebraic series is algebraic, as one sees by dividing a polynomial relation by any common power of the specialized variable first. Average successively over the $e$th roots of unity in each variable and rename the $e$th powers as the variables themselves. The resulting series is algebraic by transitivity of algebraic extensions, and its diagonal is exactly $F$.
+
+\subsection{Rational lift and descent}
+By Denef--Lipshitz \cite[Theorem 6.2(i) and Remark 6.3]{DL} over the field $\C$, for an algebraic three-variable series $B'$ there is a rational function $R(\mathbf u,w)$ regular at zero such that
+\[
+ [\mathbf u^{\mathbf a}] B'
+       =[\mathbf u^{\mathbf a}w^{a_1+a_2+a_3}]R .
+\]
+Average over $w\mapsto\zeta w$ for $\zeta^3=1$ and replace $w^3$ by a new variable. This yields a rational function regular at zero, as also follows by multiplying through by the product of the conjugate denominators. Its ordinary four-variable diagonal is $F$. The renaming of the last power is needed to select exponent $\nu$ from $3\nu$.
+
+Normalize the denominator's constant term to one. All Taylor coefficients belong to the finitely generated $\Q$-algebra of numerator and denominator coefficients. Specializing at a maximal ideal gives a number field by Zariski's lemma, preserves regularity at zero and fixes every diagonal coefficient since they belong to $\Q$. Averaging the rational function over a Galois closure gives the assertion over $\Q$.
+
+\subsection{Minimality}
+For completeness we recall the obstruction to three variables, consistent with the diagonal-grade bound of \cite[Corollary 2.6]{HK}. If $F$ were such a diagonal, on the two-torus substitute $x_3=t/(x_1x_2)$ into the rational function. Its product with $\lgd x_1\wedge\lgd x_2$ gives $F$ as a small-torus period up to a constant. Continued cycles on the complement of the poles therefore supply $\SSS$ as a quotient of their span, by irreducibility. Thus $\SSS^\vee$ is a subquotient of degree two of that open surface family.
+
+Compactify the two-torus in a constant projective plane. After shrinking the parameter open, delete the finite singular and intersection points of the boundary and pole curves, then their disjoint smooth open parts. Gysin for the first deletion leaves degree two unchanged by codimension two. For the second it shows that each simple constituent of degree two comes from constant cohomology or degree one of the open curves. One may take a finite base change to separate components, compactify the smooth curves by normalization and separate their missing points. Their degree-one constituents come from the proper curves or finite systems, again by Gysin. On proper curves semistable reduction and the nearby-cycle filtration in degree one imply vanishing of the logarithm square. This also holds on every subquotient.
+
+Pass to a common normal finite cover over the open curve. The restriction of an irreducible representation to a normal finite-index subgroup is semisimple, since the translates of any simple subspace are simple for that subgroup and span the original representation. Hence some simple constituent of the restricted $\SSS^\vee$ retains a nonzero logarithm square at zero, a contradiction. Fewer variables could be padded by factors $1/(1-x)$, so four are minimal. This finishes Theorem~\ref{arc}, and thereby Theorems~\ref{circle} and~\ref{finite}.
+
+\begin{thebibliography}{99}
+\bibitem{BBD} A.~Beilinson, J.~Bernstein and P.~Deligne,
+\href{https://www.numdam.org/item/AST_1982__100__1_0.pdf}{Faisceaux pervers},
+Ast\'erisque 100 (1982), \S4.1.
+\bibitem{BH} F.~Beukers and G.~Heckman,
+\href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function},
+Invent.\ Math.\ 95 (1989), 325--354.
+\bibitem{Chr} G.~Christol,
+\href{https://www.numdam.org/item/GAU_1986-1987__14__A4_0.pdf}{Fonctions hyperg\'eom\'etriques born\'ees},
+Groupe de travail d'analyse ultram\'etrique 14 (1986--1987).
+\bibitem{Del} P.~Deligne,
+\href{https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II},
+Publ.\ Math.\ IH\'ES 40 (1971), 5--57.
+\bibitem{Reg} P.~Deligne,
+\href{https://translations.thosgood.net/978-3-540-05190-9.pdf}{Regular singular differential equations},
+Lecture Notes in Math.\ 163 (1970), Chapter II. Link to English translation.
+\bibitem{DL} J.~Denef and L.~Lipshitz,
+\href{https://www.xxyyzz.cc/lisboa/denef\%20lipshitz\%20diagonal.pdf\#page=15}{Algebraic power series and diagonals},
+J.~Number Theory 26 (1987), 46--67, \S6.
+\bibitem{DS} M.~Dettweiler and C.~Sabbah,
+\href{https://ems.press/content/serial-article-files/41214?nt=1}{Hodge theory of the middle convolution},
+Publ.\ RIMS 49 (2013), 761--800.
+\bibitem{DSc} M.~Dettweiler and C.~Sabbah,
+\href{https://ems.press/content/serial-article-files/41321?nt=1}{Erratum to Hodge theory of the middle convolution},
+Publ.\ RIMS 54 (2018), 427--431.
+\bibitem{HK} A.~Harder and J.~Kramer-Miller,
+\href{https://arxiv.org/abs/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, v1, 2025.
+\bibitem{Jordan} D.~Jordan,
+\href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, v2, 2026.
+\bibitem{KK} J.~Koll\'ar,
+\href{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf\#page=92}{Families of varieties of general type}, draft of July 20, 2017, Theorem 2.60 (semistable reduction of Kempf, Knudsen, Mumford and Saint-Donat).
+\bibitem{Milne} J.~S.~Milne,
+\href{https://arxiv.org/abs/1105.0887v1}{Shimura varieties and moduli}, Theorem 7.13.
+\bibitem{Sai} M.~Saito,
+\href{https://www.math.purdue.edu/~arapura/preprints/saito_mhm.pdf}{Mixed Hodge modules},
+Publ.\ RIMS 26 (1990), 221--333.
+\bibitem{Guide} M.~Saito,
+\href{https://arxiv.org/abs/1605.00435v5}{A young person's guide to mixed Hodge modules}, v5, 2016.
+\bibitem{Sch} W.~Schmid,
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf}{Variation of Hodge structure. The singularities of the period mapping},
+Invent.\ Math.\ 22 (1973), 211--319.
+\bibitem{Product} \href{https://github.com/muaddiberrant/math/blob/0b6108e7300fcbb585615688973d29a31acd375a/preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/paper.pdf}{Divisor support and hypergeometric diagonals}, M0047.
+\end{thebibliography}
+\end{document}

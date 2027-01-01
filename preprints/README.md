@@ -150,6 +150,12 @@
 
 [M0080](../preprints/frobenius-jumps-and-diagonals-in-unitary-tensor-systems-2026-12-31/README.md) · [Frobenius jumps and diagonals in unitary tensor systems](../preprints/frobenius-jumps-and-diagonals-in-unitary-tensor-systems-2026-12-31/paper.pdf)
 
+[M0081](../preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/README.md) · [An explicit three-variable rational diagonal for Christol's ninths](../preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/paper.pdf)
+
+[M0082](../preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/README.md) · [A degree-seven map and an explicit rational diagonal in four variables](../preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/paper.pdf)
+
+[M0083](../preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/README.md) · [Two Kummer twists and hypergeometric diagonals of height three](../preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/paper.pdf)
+
 ## Chow motives
 
 [M0049](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)

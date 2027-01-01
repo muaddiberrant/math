@@ -2,6 +2,8 @@
 
 ## 31 December 2026
 
+- Added [M0081](CONTENTS.md#m0081) and [M0082](CONTENTS.md#m0082) with explicit rational functions for the ninths and a rank-four family, and [M0083](CONTENTS.md#m0083) on two Kummer twists in height three.
+
 - Added [M0080](CONTENTS.md#m0080) on inert-prime denominator jumps and cases of Christol’s conjecture in arbitrary tensor order, with M0079 as geometric input.
 
 - Added [M0078](CONTENTS.md#m0078) on a four-variable existence proof for the rank-four series from M0059 and a nonresonant family of height three.
