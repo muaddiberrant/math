@@ -162,6 +162,10 @@
 
 [M0086](../preprints/short-coset-expansions-and-hypergeometric-diagonals-of-height-three-2026-12-31/README.md) · [Short coset expansions and hypergeometric diagonals of height three](../preprints/short-coset-expansions-and-hypergeometric-diagonals-of-height-three-2026-12-31/paper.pdf)
 
+[M0087](../preprints/blocks-and-sections-of-p-recursive-sequences-modulo-prime-powers-2027-01-01/README.md) · [Blocks and sections of $P$-recursive sequences modulo prime powers](../preprints/blocks-and-sections-of-p-recursive-sequences-modulo-prime-powers-2027-01-01/paper.pdf)
+
+[M0088](../preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/README.md) · [Torus support and splitting of globally bounded hypergeometric series in every height](../preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/paper.pdf)
+
 ## Chow motives
 
 [M0049](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)

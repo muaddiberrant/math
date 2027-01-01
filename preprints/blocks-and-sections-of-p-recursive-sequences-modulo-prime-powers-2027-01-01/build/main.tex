@@ -1,0 +1,571 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Blocks and sections of P-recursive sequences modulo prime powers}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{Diag}}
+\setlength{\emergencystretch}{1.2em}
+\title[Blocks and sections of $P$-recursive sequences]{Blocks and sections of $P$-recursive sequences modulo prime powers}
+\date{1 January 2027}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+Every integer $P$-recursive sequence has linear subword complexity modulo a fixed prime power. For modulus $M$ the sharp general upper bound is $O(n^{\omega(M)})$, where $\omega(M)$ counts distinct prime divisors. In particular this answers the parity growth question of Garrabrant and Pak. We give a uniform bound on the number of generators of the module spanned by all sections at a single depth. It is linear in the precision and independent of the prime and depth. The proof combines polynomial approximations to residue classes with an elementary differential operator dimension count. The argument also gives an optimal order bound for cubic patterns in multivariate $D$-finite series. We bound the number of nonzero finite poles in rational reductions by the recurrence width and explain the additional uniformity needed for Christol's conjecture.
+\end{abstract}
+\maketitle
+
+\section{Statement and consequences}
+
+Let $f(t)=\sum_{n\ge0}u_nt^n$ have coefficients in $\Z_p$ and satisfy
+\begin{equation}\label{operator}
+ Lf=0,\qquad 0\ne L=\sum_{i=0}^{d}t^i Q_i(\theta),\qquad
+ Q_i\in\Q_p[X],\qquad \deg Q_i\le r,\qquad \theta=t\,\frac{d}{dt}.
+\end{equation}
+We take $r\ge1$. For an integer sequence the condition of being
+$P$-recursive means that some nonzero linear recurrence with polynomial
+coefficients holds for all sufficiently large indices. Such a recurrence
+gives \eqref{operator} over $\Q$. Indeed, one rewrites it in the form
+$\sum_i Q_i(n-i)u_{n-i}=0$ for large $n$, so $Lf$ is a polynomial.
+Left multiplication by a suitable product of factors $\theta-j$ kills
+this polynomial. In particular $r,d$ can then be chosen independently of
+$p$. No assumption on complex growth is required.
+
+Fix $a\ge1$, set $R=\Z/p^a\Z$ and write $P=p^s$ with $s\ge0$.
+The sections at depth $s$ are the $P$ series
+\[
+             f_{s,i}(t)=\sum_{n\ge0}u_{Pn+i}t^n\pmod{p^a},
+                \quad 0\le i<P .
+\]
+For a finite $R$-module $V$ denote its minimum number of generators by
+$\mu(V)=\dim_{\F_p}V/pV$. This equality follows by lifting generators
+of the quotient and using $p^aV=0$.
+
+\begin{theorem}\label{main}
+Under \eqref{operator}, for every prime, depth and precision as above,
+\begin{equation}\label{simplebound}
+ \mu\left(\sum_{i=0}^{P-1} R f_{s,i}\right)\le 2r+ad-1 .
+\end{equation}
+More generally, put
+\[
+  f_{s,i,j}(t)=\sum_{n\ge0}\binom nj u_{Pn+i}t^n\pmod{p^a}
+\]
+and let $V$ be the $R$-span of all $t^b f_{s,i,j}$ for
+$0\le b\le \ell$, $0\le i<P$, $0\le j\le m$. Then
+\begin{equation}\label{bound}
+ \mu(V)\le
+ \left\lfloor \frac{AB-(A-d)_+(B-r)_+}{P}\right\rfloor
+ \le (\ell+2)r+(m+a)d-1 ,
+\end{equation}
+where $A=(\ell+2)P-1$, $B=(m+a)P-a+1$ and $x_+=\max(x,0)$.
+\end{theorem}
+
+For a word $w=(w_j)_{j\ge0}$ over a finite alphabet let $c_w(n)$ count
+the distinct contiguous words $(w_j,\ldots,w_{j+n-1})$ as $j$ varies.
+Garrabrant and Pak \cite[\S6.6, p.~140]{GP} ask for sharper upper
+bounds on growth when $w$ is the parity word of a $P$-recursive
+integer sequence. Their Lemma~2.1 exhibits a forbidden word.
+
+\begin{corollary}\label{complexity}
+For $w=(u_j\bmod p^a)_{j\ge0}$ under \eqref{operator}, and $n\ge1$,
+\[
+             c_w(n)\le p^{1+2a(2r+ad-1)} n.
+\]
+For every integer $P$-recursive sequence and fixed modulus $M\ge2$,
+\[
+                  c_{u\bmod M}(n)=O_{u,M}\big(n^{\omega(M)}\big).
+\]
+For every $M$ there is an integer sequence with algebraic generating
+function for which the last bound has optimal order of growth.
+\end{corollary}
+\begin{proof}
+Choose $P=p^s$ least with $P\ge n$. The aligned blocks
+$(u_{Pj},\ldots,u_{Pj+P-1})\bmod p^a$ take at most
+$p^{a(2r+ad-1)}$ distinct values. In fact express the $P$ sections as
+linear combinations of $2r+ad-1$ generators. The coefficients of the
+generators at index $j$ determine the entire block. Every contiguous
+word of length $n$ is determined by a pair of adjacent blocks and
+one of $P<pn$ offsets. This proves the first bound. The Chinese
+remainder theorem gives the second by multiplying the individual bounds.
+
+For sharpness, for each prime $q\mid M$ let $F_q\in t\Z[[t]]$ be the
+unique solution
+\[
+                    F_q=\left(\frac{t}{1-t}\right)^q+F_q^q .
+\]
+The coefficients are obtained successively because $q\ge2$.
+Reduction modulo $q$ gives
+\[
+           F_q\bmod q=\sum_{j\ge1}\frac{t^{q^j}}{1-t^{q^j}},
+\]
+so the positive coefficients are $v_q(h)\bmod q$ at indices $h\ge1$.
+Take $u$ from the algebraic series $\sum_{q\mid M}(M/q^{v_q(M)})F_q$.
+Its reduction modulo each $q\mid M$ is a nonzero scalar times
+$F_q\bmod q$.
+
+Suppose $n\ge2$ and $k_q$ is maximal with $2q^{k_q}\le n$.
+A word starting at a positive index $h$ determines $h\bmod q^{k_q}$.
+Otherwise two starts $h,h'$ giving the same word would satisfy
+$v_q(h'-h)=b<k_q$. The interval of length $n$ at $h$ contains two
+successive multiples of $q^{b+1}$. At least one has valuation
+exactly $b+1$, and the corresponding entry at $h'$ has valuation $b$.
+The reductions differ. Hence the number of words is at least
+$\prod_{q\mid M}q^{k_q}>\prod_{q\mid M} n/(2q)$.
+\end{proof}
+
+\section{Proof of the section bound}
+
+We use two facts about polynomials over $\Q_p$. The first one
+constructs approximants that take integral values even though their
+coefficients may have denominators.
+
+\begin{lemma}\label{indicator}
+Given $i,j$ with $0\le i<P$ and $j\ge0$, there is a polynomial
+$H_{i,j}(X)\in\Q[X]$ of degree at most $(j+a)P-a$, integral-valued
+on nonnegative integers, with
+\[
+ H_{i,j}(h)\equiv
+ \begin{cases}
+      \binom{n}{j}& h=Pn+i,\ n\ge0,\\
+      0& h\not\equiv i\pmod P
+ \end{cases}
+ \quad\bmod p^a.
+\]
+\end{lemma}
+\begin{proof}
+Let $S(h)$ be the integer on the right. In the binomial expansion
+$S(h)=\sum_{k=0}^h c_k\binom hk$, the $c_k$ are integers by
+triangularity. Summing the generating series of the binomial basis and
+substituting $z=x/(1+x)$ gives
+\begin{align*}
+ \sum_{k\ge0}c_k x^k
+ &=\frac1{1+x}\sum_{h\ge0} S(h)
+              \left(\frac{x}{1+x}\right)^h\\
+ &=\frac{x^{Pj+i}(1+x)^{P-1-i}}{((1+x)^P-x^P)^{j+1}} .
+\end{align*}
+Write $(1+x)^P-x^P=1+pU(x)$ with $U\in\Z[x]$ of degree
+at most $P-1$ and zero constant term. Modulo $p^a$ the expansion of
+$(1+pU)^{-j-1}$ terminates after the term in $U^{a-1}$. Thus
+$c_k\equiv0\bmod p^a$ above degree $Pj+P-1+(a-1)(P-1)$.
+Truncating the binomial expansion proves the claim.
+\end{proof}
+
+\begin{lemma}\label{weyl}
+For integers $A,B\ge1$ and $h_0\in\Z$, the $\Q_p$-span of
+\[
+       t^h\theta^j f,\qquad
+       h_0\le h<h_0+A,\quad 0\le j<B ,
+\]
+has dimension at most $AB-(A-d)_+(B-r)_+$.
+\end{lemma}
+\begin{proof}
+Factor out $t^{h_0}$. The space of formal differential operators
+$\sum_{h<A}t^h U_h(\theta)$, with $0\le h$ and $\deg U_h<B$, has
+dimension $AB$. Multiplication on the right by $L$ sends the analogous
+space with bounds $A-d,B-r$ into this one by
+$\theta t^i=t^i(\theta+i)$. It is injective. Indeed the polynomial
+at the highest power of $t$ in a product of two nonzero operators is
+the product of a nonzero translated polynomial and another nonzero
+polynomial. These multiples of $L$ annihilate $f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the polynomial of Lemma~\ref{indicator} to isolate one progression.
+For each additional index $0\le k<P$ consider the series
+\[
+                t^{k-i+Pb} H_{i,j}(\theta) f.
+\]
+It has coefficients in $\Z_p$, with a possible finite negative part.
+Its reduction in $R((t))$ is $t^k(t^b f_{s,i,j})(t^P)$.
+Let $W$ be the $\Z_p$-module generated by the displayed series over
+all the indicated indices $i,j,b,k$. By Lemma~\ref{weyl} its rank
+is at most $AB-(A-d)_+(B-r)_+$, since the shifts range from $1-P$ to
+$P-1+P\ell$, and the degrees in $\theta$ are less than $B$.
+Being finitely generated and torsion free over $\Z_p$, $W$ is free.
+
+The image of $W$ under coefficientwise reduction is exactly
+\[
+             \bigoplus_{k=0}^{P-1} t^k V(t^P).
+\]
+The sum is direct by the disjoint residue classes of its supports.
+Its minimum number of generators is $P\mu(V)$, at most the rank
+of $W$. This proves the first inequality of \eqref{bound}, without
+identifying this image with $W/p^aW$. For the second use
+$AB-(A-d)_+(B-r)_+\le rA+dB$ and
+$rA+dB=P((\ell+2)r+(m+a)d)-r-d(a-1)$, with $r\ge1$.
+\end{proof}
+
+\begin{remark}
+For the unweighted case modulo $p$, there is a particularly short
+argument. Lucas's rule in the form
+$(1+x)^{Pn+i}\equiv(1+x^P)^n(1+x)^i$ shows that the functions
+$\binom h j\bmod p$, $0\le j<P$, span all functions of $h\bmod P$.
+Thus the $P^2$ shifted projections above are reductions of integral
+linear combinations of $t^h\binom{\theta}{j}f$ with
+$1-P\le h<P$, $0\le j<P$. The same dimension count applies.
+\end{remark}
+
+\section{Divisibility and dependence on precision}
+
+\begin{corollary}\label{divisibility}
+For any $b\times b$ minor $\Delta$ of the infinite matrix with entries
+$u_{Pn+i}$, $0\le i<P$, $n\ge0$, one has
+\[
+           v_p(\Delta)\ \ge\ \sum_{a\ge1}(b-2r-ad+1)_+ .
+\]
+\end{corollary}
+\begin{proof}
+Project the section module onto the $b$ chosen columns. The rows of
+the chosen minor belong to that image. A submodule of an $m$-generated
+finite module over $R$ needs at most $m$ generators, as is seen by
+lifting to a submodule of $\Z_p^m$. For a nonsingular minor write
+$e_1,\ldots,e_b$ for the valuations of its elementary divisors over
+$\Z_p$. The row module modulo $p^a$ needs exactly
+$\#\{j:e_j<a\}$ generators. Apply \eqref{simplebound} and sum
+$\#\{j:e_j\ge a\}$ over $a\ge1$. For a singular minor put $v_p(0)=+\infty$.
+\end{proof}
+
+The linear dependence on $a$ in \eqref{simplebound} is necessary even
+for a fixed algebraic generating function, if uniformity in the prime
+is required. Take
+\[
+                  f(t)=(1-t)^{-1/2},\qquad
+                  u_n=4^{-n}\binom{2n}{n}.
+\]
+Here $d=r=1$. Take $P=p>2b$ and use rows and columns $0,\ldots,b-1$.
+The elementary divisor valuations of this minor are exactly
+$0,1,\ldots,b-1$. To see this, divide each column by $u_{pn}$,
+a unit by the binomial theorem modulo $p$. The entries become
+\[
+               q_i(pn), \qquad
+               q_i(X)=\prod_{j=1}^i \frac{X+j-1/2}{X+j}.
+\]
+Multiply the columns by $\prod_{j=1}^{b-1}(pn+j)$, again units.
+The resulting polynomials of degree at most $b-1$ form a basis
+over $\Z_p$. At the points $-k$, $1\le k\le b-1$, the polynomial
+of index $i<k$ vanishes, and the one of index $i=k$ is a unit there.
+Use $0$ as the remaining point, where the polynomial of index $0$
+is a unit. Thus the matrix is equivalent over $\Z_p$ to
+$((pn)^j)_{0\le j,n<b}$, a diagonal matrix with entries $p^j$ times
+a unit Vandermonde matrix. Choosing $b=a$ proves the assertion.
+The example becomes an integer sequence after scaling $t$ by $4$,
+which multiplies the rows and columns by units.
+
+\section{Several variables}
+
+Let $\nu\ge1$ and let $f=\sum_{\mathbf n\ge0}u_{\mathbf n}
+\mathbf t^{\mathbf n}\in\Z_p[[t_1,\ldots,t_\nu]]$ be $D$-finite,
+in the sense that its partial derivatives span a finite-dimensional
+space over $\Q_p(\mathbf t)$. A cubic pattern of side $n$ is the
+array of coefficients on a translate by a nonnegative vector of
+$\{0,\ldots,n-1\}^\nu$.
+
+\begin{theorem}
+At every depth $s$, the module of sections
+\[
+ \sum_{\mathbf n\ge0}u_{P\mathbf n+\mathbf i}\mathbf t^{\mathbf n}
+                  \pmod{p^a},\qquad
+                 \mathbf i\in\{0,\ldots,P-1\}^\nu ,
+\]
+has at most $C_f a^\nu$ generators. If the differential system is
+defined over $\Q$, the constant can be chosen independently of $p$.
+For an integer array with $D$-finite generating function over $\Q$,
+the number of cubic patterns of side $n$ modulo $M$ is
+$O_{f,M}(n^{\nu\omega(M)})$, and this order is attained for each $M$.
+\end{theorem}
+
+\begin{proof}
+Assume $f\ne0$ and choose a derivative basis including $f$. Each
+$\theta_i=t_i\partial_{t_i}$ acts on the basis by a matrix of
+rational functions, with a common polynomial denominator $H$.
+By the product rule all $\theta^{\mathbf j} f$, $|\mathbf j|\le N$,
+can be expressed in the basis with denominator $H^N$ and numerator
+degrees $\le C(N+1)$. Indeed applying another Euler operator increases
+the exponent of $H$ by at most one and the degree by at most the
+maximum of the degrees of $H$ and the matrix numerators. Clearing the
+remaining powers of $H$ gives the asserted common bound.
+It follows that the span of the shifts
+$\mathbf t^{\mathbf h}\theta^{\mathbf j} f$ with
+$1-P\le h_i<P$ and $|\mathbf j|\le \nu aP$ has dimension
+$O_f((aP)^\nu)$ by counting monomials after a common monomial shift.
+
+Use the product over coordinates of the indicator polynomials of
+Lemma~\ref{indicator} for $j=0$, followed by shifts
+$\mathbf t^{\mathbf k-\mathbf i}$ with
+$0\le k_i,i_i<P$. Their integral span reduces to the direct sum of
+$P^\nu$ copies of the section module. Dividing the dimension bound by
+$P^\nu$ proves the first assertion. At a fixed prime power there
+are therefore boundedly many aligned cubes of side $P$, independently
+of $P$. Any pattern of side $n\le P$ meets at most $2^\nu$ such cubes
+and has one of $P^\nu$ offsets. Choose $P$ minimal and multiply over
+prime powers as before. For the lower bound take the array
+$\sum_{i=1}^\nu u_{n_i}$, where $u$ is the algebraic example of
+Corollary~\ref{complexity}. Its series is a sum of $\nu$ products of
+algebraic and rational functions. Two choices of the $\nu$ words
+giving the same array must differ by a constant on each word, by
+varying just one coordinate. Thus a given array arises from at most
+$M^\nu$ choices of words.
+\end{proof}
+
+\section{Small ramification and the recurrence width}\label{support}
+
+Here only a single prime of integrality is used. Write
+$g=\bar f$ and $k=\overline{\F}_p$. We count points of the
+multiplicative line over $k$. The points zero and infinity are
+excluded. We make no hypothesis about the generic radius of the full
+differential system. In contrast, Okechukwu \cite[Theorems 1.1 and 1.2,
+\S2.1]{O} obtains conclusions about characteristic-zero algebraicity
+and linear growth of reduction degrees for diagonals, with a formulation
+for systems of generic radius one.
+
+\begin{proposition}\label{poles}
+Suppose \eqref{operator} holds. At each of $q$ distinct points
+$c\in k^\times$, suppose there is an embedding of $k(t,g)$ fixing $k(t)$
+into a Puiseux series field $k((x^{1/e}))$, where $x=t-c$ and $p\nmid e$.
+In using this hypothesis for a transcendental $g$, require the
+embedding of the field generated by \emph{all} its Hasse derivatives
+to preserve those derivatives. Assume that at each chosen point the
+expansion of $g$ has either an integral negative exponent or a
+nonintegral exponent. Let $E$ bound the reduced denominators of one
+such exponent per point.
+\begin{enumerate}
+\item If all the selected exponents are negative integers, then $q\le d$.
+In particular every rational reduction has at most $d$ distinct
+nonzero finite poles.
+\item If $E\ge2$ and $p>E((r-1)(d+1)+1)$, then $q\le d$.
+In particular, for a family of algebraic reductions of degrees $o(p)$
+the union of their finite nonzero pole and branch loci at each
+sufficiently large prime has cardinality at most $d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The Hasse operator $D_i$ takes the coefficient of $z^i$ after
+$t\mapsto t+z$. On a tame Puiseux expansion it takes $x^\lambda$
+to $\binom\lambda i x^{\lambda-i}$. This follows by lifting the
+$e$th root with given constant term, or by expanding in characteristic
+zero and reducing the $p$-integral binomial coefficients. For algebraic
+$g$ the compatibility in the statement is automatic. In our setting
+$g\in k((t))$ is separable. If $g^{p^a}$ is separable for $a>0$, its
+derivative vanishes and it is a $p$th power in $k(t,g^{p^a})$. To see
+this, $t$ is a separating variable and
+$1,t,\ldots,t^{p-1}$ form a basis over the $p$th power field.
+Descending on $a$ proves separability. Taylor maps extend uniquely
+across a separable extension by the simple-root lifting property.
+
+For each $c$ fix the coset modulo $\Z$ of the chosen exponent and write
+$\lambda_c$ for the least exponent in that coset occurring with nonzero
+coefficient. Its denominator is unchanged, and in the integral case
+$\lambda_c<0$. Put $P=p^s$ and take $s$ arbitrarily large. If all
+$\lambda_c$ are negative integers, then
+$\binom{\lambda_c}{jP}\not\equiv0\bmod p$ for every $j\ge0$ once
+$P>\max_c|\lambda_c|$. In fact the digits starting at position $s$
+are those of $-1$. In the other case put $J=(r-1)(d+1)+1$. For a
+nonintegral $\lambda_c=b/e$ in lowest terms, let $u$ be its least
+nonnegative residue modulo $P$ and write
+\[
+             (\lambda_c-u)/P=-k_c/e.
+\]
+For large $s$ one has $1\le k_c\le e-1$, since $0\le u<P$ and
+$k_c\ne0,e$. The first digit $v$ of $-k_c/e$ satisfies
+$ev+k_c\ge p$, hence $v\ge\lfloor p/e\rfloor\ge J$ under the
+hypothesis. The digit form of the binomial theorem, extended from
+nonnegative integers to $\Z_p$ by continuity, now gives
+$\binom{\lambda_c}{jP}\not\equiv0\bmod p$ for all $0\le j\le J$.
+In the first case take $J$ as large as desired.
+
+We claim that
+\[
+          t^h\binom{\theta}{jP}g,\qquad
+          0\le h<qP,\quad 0\le j\le J,
+\]
+are linearly independent over $k$. In a relation take the largest $j$
+having nonzero polynomial coefficient $A_j(t)$. At every chosen point,
+the lowest exponent in the selected coset of
+$\binom{\theta}{jP}g=t^{jP}D_{jP}g$ equals $\lambda_c-jP$, since
+$c\ne0$. Lower $j$ terms have lowest exponent at least
+$\lambda_c-jP+P$ there. Thus $A_j$ must vanish at every chosen point
+to order at least $P$, impossible in degree below $qP$.
+
+Lemma~\ref{weyl}, applied to the indicated integral lifts before
+reduction, bounds this number of independent elements by
+$r qP+d(JP+1)$. Dividing by $P$ and letting $s$ increase gives
+$(J+1-r)q\le dJ$. In the first case send $J$ to infinity.
+In the second case $(J+1-r)(d+1)>dJ$.
+Finally when the degree is $o(p)$, every local extension is tame with
+ramification index at most that degree. On the normalization of
+$k(t,g)$ a ramified place must exhibit a fractional exponent of $g$,
+since an integral-power expansion would generate only the base
+completed field.
+\end{proof}
+
+\begin{remark}
+The conclusion bounds a cardinality, with neither a prescribed set of
+points nor a bound on their pole orders. For example the polynomial
+$t^N$ is annihilated by $\theta-N$, with fixed bidegree even when $N$
+is large. The hypothesis of a tame expansion matters for fractional
+exponents. A branch with denominator $p-1$ can have very small
+nonzero digits at every position.
+\end{remark}
+
+\section{A simultaneous prime-power obstruction}\label{lacunary}
+
+We give an example showing why the estimates for positive depths,
+even if taken together over all primes and precisions, are insufficient
+for recovering a characteristic-zero presentation.
+
+\begin{proposition}
+There is a positive-radius integer series $U$ satisfying the following.
+\begin{enumerate}
+\item The entire bound \eqref{bound} holds with $d=1,r=2$ at every
+prime, precision, and \emph{positive} depth, including all weights
+and shifts.
+\item At precision $a$ the combined span over all depths, including
+zero, is generated by at most $2a+1$ series. At precision one it is
+generated by at most two, and $\bar U$ is a polynomial of degree $<p$.
+\item $U$ is not $D$-finite.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Set $N_0=1$, $N_j=2^{2^j}$ for $j\ge1$, and take
+\[
+          U(t)=\sum_{j\ge1}\operatorname{lcm}(1,\ldots,N_j)
+                         (N_{j-1}!)^2 t^{N_j}.
+\]
+The logarithm of the least common multiple is $O(N_j)$ by the
+elementary Chebyshev estimate. One may also use the fact that
+$\operatorname{lcm}(1,\ldots,2n)$ divides
+$\operatorname{lcm}(1,\ldots,n)\binom{2n}{n}$, verified prime by
+prime, and iterate at powers of two. The additional logarithm is
+$O(\sqrt{N_j}\log N_j)$. Thus the radius is positive. The gaps
+exclude a nonzero polynomial recurrence, by applying it at an
+isolated nonzero term with index larger than all integral roots of
+the first nonzero coefficient.
+
+Fix $p,a$. All surviving $N_j$ are less than $p^a$. If there are
+any, let $N_b$ be the largest. Since
+$2\lfloor N_{b-1}/p\rfloor\le2v_p(N_{b-1}!)<a$, every earlier
+surviving term has index below $p\lceil a/2\rceil$. Thus at depth
+$s\ge1$ every weighted section is supported in
+\[
+               [0,\lceil a/2\rceil-1]\ \cup\
+                       \{\lfloor N_b/p^s\rfloor\}.
+\]
+Including shifts through $\ell$ gives an ambient free module of
+rank at most $2\ell+1+\lceil a/2\rceil$. Every submodule satisfies
+this same generator bound. In \eqref{bound}, for $P\ge2$ and
+$(d,r)=(1,2)$ the first upper bound equals
+\[
+       2\ell+4+m+a-\left\lceil (a+3)/P\right\rceil
+               \ \ge\ 2\ell+1+\lceil a/2\rceil .
+\]
+For all positive depths together the extra exponent contributes
+at most $a$ values, since $N_b<p^a$. Add the original series for
+depth zero. If $a=1$ every positive-depth section is constant.
+\end{proof}
+
+At depth zero, requiring the weighted and shifted bound for every
+prime already forces $D$-finiteness. Indeed fix $m,\ell$ so large
+that $(m+1)(\ell+1)>(\ell+2)r+(m+1)d-1$. Every maximal minor of
+the indicated series modulo $p$ vanishes, so every corresponding
+integer minor is zero. Dependence over $\Q$ gives an equation in
+$t$ and $\theta$. The example therefore separates the positive-depth
+conditions from precisely this use of the characteristic-zero operator.
+
+\section{Consequences and limits for Christol's conjecture}
+
+Fix $a=1$ and write $V_s$ for the $\F_p$-span of the depth-$s$
+sections. Theorem~\ref{main} gives $\dim V_s\le 2r+d-1$.
+The entire span $U_s=V_0+\cdots+V_s$ satisfies a dichotomy. Either
+it eventually stabilizes, or
+\[
+            s+1\le\dim U_s\le (s+1)(2r+d-1)\qquad(s\ge0).
+\]
+Indeed the $p$ linear section operators
+$\Lambda_i\sum u_nt^n=\sum u_{pn+i} t^n$ take $V_s$ collectively
+onto a spanning family of $V_{s+1}$. Equality $U_s=U_{s+1}$
+therefore makes $U_s$ stable under every $\Lambda_i$.
+
+For clarity, finite total span is equivalent to algebraicity over
+$\F_p(t)$. If the span is finite, write a basis as a column $Y$.
+Expansion by residue classes gives $Y=A(t)Y^{[p]}$, with entrywise
+powers. The rational span of the entries therefore lies in that of
+their $p$th powers. As taking $p$th powers preserves the rank over
+$\F_p(t)$, the two spaces coincide and a linear dependence among
+successive powers of the original series follows. Rank preservation
+uses the basis $1,t,\ldots,t^{p-1}$ over the respective $p$th power
+subfields for $\F_p(t)$ and $\F_p((t))$.
+
+Conversely let the reduction $g$ be algebraic. A linear dependence
+between $g,g^p,\ldots$ over $\F_p(t)$ exists. If its lowest exponent
+is $p^b$ with $b>0$, clear denominators and split the coefficients
+according to exponents modulo $p^b$ to obtain a relation starting
+with $g$. For $g\ne0$ this gives
+$Dg=\sum_{j=1}^m A_j g^{p^j}$ for polynomials $D\ne0,A_j$.
+Take the span of $t^h g^{p^j}/D$ for $0\le j<m$ and $0\le h\le H$
+in Laurent series. It contains $g$ for $H\ge\deg D$ and is stable
+under sections for $H$ sufficiently large. In fact for $j>0$
+replace $1/D$ by $D^{p-1}/D^p$, and for $j=0$ substitute the relation
+and use $D^{p-2}/D^p$ in place of $1/D^2$. In both cases
+$\Lambda_i(B C^p)=\Lambda_i(B)C$ and
+$\deg\Lambda_i(B)\le\deg(B)/p$ for polynomial $B$ when nonzero,
+so a common $H$ works. This proves finite total span.
+
+Even dimension one at each depth allows the second case of the
+dichotomy. Take $\alpha\in\Z_p\setminus\Q$ with digits $\alpha_j$
+and $f=(1-t)^\alpha$. The binomial coefficients are $p$-integral by
+approximation by nonnegative integers, and the reduction is
+\[
+                    g=\prod_{j\ge0}(1-t^{p^j})^{\alpha_j}.
+\]
+The first $s$ factors give a polynomial of degree less than $p^s$,
+with constant term one. Consequently every section at depth $s$ is
+a scalar times the product with the first $s$ digits deleted, and
+the section of index zero is this product. Distinct digit strings
+give distinct products by the first differing digit. The deleted
+tails cannot repeat because $\alpha$ is irrational. They cannot all
+belong to one finite-dimensional space over a finite field.
+This example has a $p$-adic parameter. A rational-coefficient
+example at one prime is $\exp(\arctan t)$ at a prime
+$p\equiv1\bmod4$, as discussed in \cite[Example 2.1.2]{CFV}.
+The series $\log(1-t)$ fails the integrality hypothesis at every
+prime already in degree $p$.
+
+For a Taylor diagonal of $A/B$ with $B(0)=1$, the combined span of
+all depths has a uniform bound at primes of good reduction. Indeed
+multivariate section with residue $(i,\ldots,i)$ commutes with taking
+the corresponding univariate section of the diagonal. Over $\F_p$
+the new numerator is the multivariate section of $AB^{p-1}$ and
+the denominator remains $B$. Degrees in each variable stay bounded
+by the larger of its initial degrees in $A$ and $B$. Thus the
+diagonal condition has stronger consequences than the one-depth
+estimate. We have neither a general return argument for globally
+bounded series nor a construction of one bounded rational presentation
+in characteristic zero.
+
+\begin{thebibliography}{9}
+\bibitem{GP}
+S.~Garrabrant and I.~Pak,
+\href{https://ems.press/content/serial-article-files/37077}{Words in linear groups, random walks, automata and $P$-recursiveness},
+J. Comb. Algebra \textbf{1} (2017), 127--144, especially \S6.6.
+\bibitem{CFV}
+X.~Caruso, F.~F\"urnsinn and D.~Vargas-Montoya,
+\href{https://arxiv.org/abs/2504.09429v2}{Galois groups of reductions modulo $p$ of $D$-finite series},
+arXiv:2504.09429v2.
+\bibitem{O}
+O.~Okechukwu,
+\href{https://hexagonmath.org/pdf/2612.11519v1}{A linear lower bound for the degrees of diagonals modulo primes},
+Hexagon 2612.11519v1, 29 December 2026.
+\end{thebibliography}
+\end{document}

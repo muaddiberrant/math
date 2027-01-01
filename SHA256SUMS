@@ -1,10 +1,10 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-945af2d293ed469edffb557d03d335f619f2d78ff6f8b8ed4fc2e2ec392d19af  CONTENTS.md
+a81ddcfd161caa058cd5cd948c9dfcdb9d842609542b8a6cfd95032146a932b6  CONTENTS.md
 e6d2acf293e680a147d19b5513cf3830c49891c8d14bf9a75e56cfecae8cb19c  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-d2453539481985e6b9be1611210851c909487aeea6237e188c8c9e88d823329b  README.md
-ac0f90b6c318637e454aa732287f08ca54cf97139fc5525670115c3917515b13  catalogue.json
+23298120caa12b8940e290761dac6e8f0e06c5bbff3724edb8eade0b3767d37f  README.md
+e5d39aad4f023f994a9527d4bdf11c31892cf8be74528d307639095c5fd7b1ac  catalogue.json
 69e67116abe8b023ec25fb3bdbb28ab1c1243019fcf8af7433a98d59207add91  checks/README.md
 bd626d8d5050008152e3fc71d8b9b33fce72ea9de67e085e6649df972f80b319  checks/abelian_widths.py
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
@@ -124,7 +124,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-151bbf4aa10e4c2b3d6d1cd0450d226fe04a4240b1cf4ae68c518cbb8aa04c64  preprints/README.md
+c764cccbf316a6a764e5477d7ea25ad1d6c73ea4a28bf8965024c78c4e8f2a90  preprints/README.md
 1b2c920a3579c11132f9465ac0a749f086423701a033feb66373f262abf4a968  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 bd423d87fdb7adb17b861ae9044673abd9f8e24391535c4b1ec90e526d234177  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 21398152efbedcffa2c87f07779e0132fd6a6853d9d4a3961eb2d069b523888c  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -174,6 +174,9 @@ dd9996ac99093c3e36a474c1b50718ff2a526459d14475af7c50bf2207f9939c  preprints/an-a
 79062d4128e4e3b2e27dd0c1c9adf82c4b64b1e501b66321e067d8a80808b2e4  preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/build/main.tex
 8edd42ac6c41be3da442ee3c12968023a44a93b81b2d7097169b1b9c3a7983fe  preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/christol.json
 4bb99d1e03dd3b632ce216d0b9de96d183e3f8d29ac8259314bf79d230e48c21  preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/paper.pdf
+5c0c494c457b085788c1cf2041744d0ebe283773bae35c1edf74a36967d242ed  preprints/blocks-and-sections-of-p-recursive-sequences-modulo-prime-powers-2027-01-01/README.md
+057b84863cbf3ae6f20409e4ddfbd45dd02403f5cefac2e0fe5a6f6309eac1b4  preprints/blocks-and-sections-of-p-recursive-sequences-modulo-prime-powers-2027-01-01/build/main.tex
+276d741e83477e22b4a1164b071146b88c28421c9d3d6ebf45427dc8d32ab480  preprints/blocks-and-sections-of-p-recursive-sequences-modulo-prime-powers-2027-01-01/paper.pdf
 0204e4529eb0dc4eda1f4e3fe9592830a1e051cc88137bb8d72c9ea08ab02724  preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/README.md
 9781056c40c440ea3403f75d77eccf557bfe5208b0b2f78478b7591ddf5607ad  preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/archive/source.typ
 a68a80f44274e0039bc321b588882ef5bc42d3d678782ae79e16b59fd7082b3f  preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/build/main.tex
@@ -393,6 +396,9 @@ a37d2dc4dad210707f7e6821bca8c5bfb9f17c3306d255958a0ad6b0a4577587  preprints/the-
 b094f341bfbec57c68c633177c0dd60a41a3c0636edf08a66cc1707544760f17  preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/README.md
 14e963f85e87413a91613f00aa3a58a2333037a4a9ccdd475100a87131b2a9be  preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/build/main.tex
 774ee2fdd4767fc0c4b43f00ceae1e1e0f6cc57f03961ea0d2b99d69a9659fe2  preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/paper.pdf
+10eec3944f3ed0103f03fda9593c2efad20c4965e6544e7f75cf78a812c55bef  preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/README.md
+ff40c91125c11be1044bf2c3de8f62ba6c5d67fca13a81ee5aec5863961390c1  preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/build/main.tex
+3628cf3774b9c3d50d5f0ce13c714d6ac04b834e58199053df17b793f5cbf1eb  preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/paper.pdf
 33672913d11eef5161a87ec7f79148ad1b5d2c16b9db6954ccf38d91d46e47b5  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/README.md
 4e2e03387227413f96ee8be8cb5594e4084cd8d08635ba551867342018001b3b  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/archive/source.typ
 090c50ab3b3013c135308482cb50b0e7b005533d95b7be472e8dc66a2d55515a  preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/build/main.tex

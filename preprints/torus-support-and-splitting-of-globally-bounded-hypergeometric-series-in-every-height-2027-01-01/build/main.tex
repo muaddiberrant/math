@@ -1,0 +1,263 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1in,vmargin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Torus support and splitting in every height}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pH}{{}^{p}\!\HH}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Par}{\operatorname{Par}}
+\newcommand{\Mid}{\operatorname{Mid}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\DR}{\operatorname{DR}}
+\newcommand{\diag}{\operatorname{Diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\fraction}[1]{\left\{#1\right\}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lgd}{\dd\log}
+\newcommand{\V}{\mathbb V}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\Char}{\operatorname{Char}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\pos}{\operatorname{pos}}
+\title[Torus support and splitting]{Torus support and splitting of globally bounded hypergeometric series in every height}
+\date{1 January 2027}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. No human referee, formal verification or priority claim. The argument uses the elementary compression and finite-table results in \cite{Compression} and the geometric lemmas in \cite{Torus}.}
+\begin{document}
+\begin{abstract}
+We propose a reduction for nonresonant rational hypergeometric series of arbitrary rank at fixed height $h$. A compressed family with at least $h-1$ independent parameters, counting the cut, either supplies a diagonal in $h+1$ rational variables or gives a Hadamard factorization of the normalized series into two globally bounded kernels of smaller heights. At height three only the first outcome occurs. At every fixed height the remaining problems reduce recursively to finitely many geometric realizations of fixed variations on tori of dimension at most $h-2$. The principle in the proof is that a proper support in a Mellin transform of Euler characteristic one either forces a smaller torus or splits off a hypergeometric factor. The remaining geometric realizations are not proved here.
+\end{abstract}
+\maketitle
+
+\section{The reduction}
+Write $\T=\R/\Z$ and $\psi(y)=\{y\}-1/2$ off zero. For an integral divisor $v=\sum_x v_x[x]$ of degree zero on $\Q/\Z$ with $v_0=-h<0$ use the normalized series
+\[
+      F_v(t)=\sum_{n\ge0}\prod_x(\langle x\rangle)_n^{v_x}\,t^n ,
+\]
+where $\langle x\rangle$ lies in $(0,1]$. We include the implicit factorial. This records a nonresonant series, with positive multiplicities in the upper list and negatives in the lower. We call $v$ admissible if $F_v$ is globally bounded, in the sense of positive radius and integrality after nonzero integer scaling and dilation. The normalization can be removed by contiguity, retaining positive integral lower entries with at least one factorial \cite{Compression}. Write $[d]^*[x]=\sum_{dy=x}[y]$.
+
+The walk $W_j$ counts the signed jumps of $jv$ from $0$ up to the cut $\sigma\in(0,1)$, excluding zero. Here $jv$ denotes multiplication of positions by a common unit, not multiplication of coefficients. By the criterion of Christol \cite{Chr}, admissibility is equivalent to $0\le W_j\le h$ at every ordinary cut and every unit of the denominator. The centered function $h/2-W_j$ has jumps $-jv$ on the circle, including the upward jump $h$ at zero. In particular both bounds are attained.
+
+We use two elementary inputs of \cite{Compression}. At each fixed height there is an effective bound on $K$ such that any admissible $v$ has a presentation
+\begin{equation}\label{pres}
+          v=\sum_{i=1}^{K}\eps_i[m_i]^*[c_i],\qquad
+          \eps_i\in\{1,-1\},\quad m_i>0,\quad c_i\in\Q/\Z,
+\end{equation}
+with no nonempty vanishing subsum. Put $I=\{i:c_i=0\}$, $J=I^c$. Thus $\sum\eps_i m_i=0$ and $\sum_{i\in I}\eps_i=-h$. A finite computable table of choices
+\[
+              (K,\eps,I,S,c^*+T)
+\]
+covers these data, with connected subtori $S,T\subset\T^K$, $m\in\Lie S$, $c\in c^*+T$, and $c^*$ torsion. Every $y\in c^*+T$ has $y_i=0$ for $i\in I$, and $\sum\eps_i x_i=0$ identically on $S$. For each unit $j$ of the order of $c^*$ the function
+\begin{equation}\label{H}
+ H(x,y)=\sum_i\eps_i\psi(x_i-y_i)+\sum_{i\in J}\eps_i\psi(y_i)
+\end{equation}
+satisfies $|H|\le h/2$ for every $x\in S$, $y\in jc^*+T$ off the displayed walls. At $(m\sigma,jc)$ this is $h/2-W_j(\sigma)$ for units of a joint denominator. All occurrences of a unit below use a joint denominator, enlarging it as needed. Reduction of its units onto the units of any divisor is surjective.
+
+Define the dimension of the data to be $b=\dim(S+T)$. We may first divide all $m_i$ by their greatest common divisor. This removes a common inverse-image operation on $v$, leaving $h$, admissibility and irredundancy unchanged. Diagonality with a fixed number of variables is equivalent before and after this operation \cite{Compression}. A splitting below also pulls back, since the two reduced factors remain admissible. Thus we take the vector $m$ primitive.
+
+\begin{thm}\label{dich}
+Suppose $h\ge3$ and $b\ge h-1$. At least one of the following conclusions holds.
+\begin{enumerate}
+\item The nonresonant equation occurs, on the cohomological side, in degree $h-1$ of a smooth projective family after shrinking and possibly taking a finite cover. Its Taylor solution is a rational diagonal over $\Q$ in exactly $h+1$ variables.
+\item One has $v=v_1+v_2$ with $v_i$ admissible and of positive heights $h-e,e$ where $1\le e\le h-3$. In particular $F_v=F_{v_1}\star F_{v_2}$, where $\star$ denotes the coefficientwise product. Cancellations are permitted between the two lists.
+\end{enumerate}
+For nonprimitive $m$ the first conclusion is understood after removing the common inverse-image operation for the geometric occurrence, with the same diagonal bound for the original series.
+\end{thm}
+
+In height three this gives an alternative proof of the finite reduction of \cite{Compression}, without a separate insertion argument. For height four every split has a height-one factor and a height-three factor. Height one is algebraic by interlacing \cite{BH}. The exceptional data in our theorem have $b\le h-2$, a bound on the joint dimension of the size and offset directions, independent of rank.
+
+\begin{thm}\label{fixed}
+For each $h\ge3$, there is a finite collection of rational geometric variations on smooth opens in algebraic tori of dimensions $1\le b\le h-2$, given by character summands, direct images and extraction of positive Euler characteristic constituents. Each variation comes with an invariant lattice. After a Tate twist its weight is $h-b$ and its indices lie in $[0,h-b]$. It suffices, besides solving the smaller positive heights, to realize these variations as local-system summands of smooth projective cohomology in degree $h-b$ on possibly smaller dense opens. This implies rational diagonality for every admissible $v$ at height $h$.
+\end{thm}
+
+The geometric condition in Theorem~\ref{fixed} concerns the cohomological degree. The construction already supplies geometry in a higher degree. We give no deduction of the required lower degree from the Hodge indices alone. All references to a fixed collection allow some entries to be unused.
+
+\section{Mellin comparisons, including special twists}
+
+We recall the needed results of \cite{Torus}. Work with complex perverse sheaves in geometric polarizable Hodge modules, retaining rational ambient objects with invariant lattices on smooth strata. A finite-order twist of a character is denoted by $\KK_\xi$, in the convention of horizontal monodromy $\exp(-2\pi i\xi)$ for one coordinate. The compact angle torus is the real torus of unitary twists. Its rational points are the finite-order twists. For a perverse sheaf $M$ on a torus $A$ put
+\[
+      \mc_A(M)=\im\big(H^0_c(A,M)\longrightarrow H^0(A,M)\big).
+\]
+A line of this form has a Hodge index, the sole integer at which its decreasing Hodge filtration has a nonzero graded piece. All operations with complex characters use projectors after scalar extension of rational Hodge objects. Isotypic projectors on a fixed strict support are Hodge projectors by \cite[Corollary 4.2.8(ii)]{Del}. Selecting a conjugation-stable sum of isotypic projectors gives a rational object. In particular, taking the unique positive Euler characteristic constituent in a character component, when it exists with multiplicity one, commutes with conjugating the characters. This uses the strict support equivalence and preservation of Euler characteristics by field automorphisms, as in \cite[\S5]{Torus}.
+
+\begin{lem}\label{special}
+Let $M$ be simple and pure, of Euler characteristic one on $A$. At every finite-order twist the compact comparison has rank at most one. In a sequence of coordinate projections, take at each step the unique positive simple constituent of the perverse middle image, if present. Whenever the total comparison at a twist is nonzero, such a constituent survives every step for that choice of forgotten coordinates. The total line and its Hodge index agree with the compact comparison of each surviving constituent with the remaining twist. We use actual perverse images at special characters, without choosing limiting identifications.
+\end{lem}
+
+\begin{proof}
+On a torus all perverse Euler characteristics are nonnegative \cite[Corollary 1.4]{FK}. A simple of Euler characteristic zero is a twisted shifted pullback along a positive-dimensional subtorus \cite[Theorem 5.5]{LMW}. Its total compact comparison vanishes for all twists, by splitting off that torus and using K\"unneth. Indeed on $\G$ the comparison for a constant character factors through $\PP^1$ and vanishes in every degree. A nontrivial character has no cohomology.
+
+For a coordinate projection $\pi$ forgetting $\G$, the complexes $R\pi_* M$ and $R\pi_! M$ are perverse for \emph{every} twist, absorbed here in $M$. For $*$ use affineness and the exactness of $\pi^*[1]$ for perverse sheaves to obtain the range $[-1,0]$. A simple subobject of $\pH^{-1}R\pi_* M$ would give by adjunction a nonzero map from a simple smooth pullback shifted by one to $M$. This is impossible by the Euler characteristic. Duality handles $!$. The middle image is pure of the same weight by the opposite weight bounds, hence semisimple. It has Euler characteristic at most one, since both source and target have Euler characteristic one and the kernel and cokernel have nonnegative Euler characteristic. The map on total compact comparison factors through that for the middle image by naturality. Only a unique positive simple can contribute. Induction ending on a point gives the rank bound and the identifications since all maps preserve the Hodge filtrations strictly.
+\end{proof}
+
+\begin{lem}\label{intermediate}
+Suppose $\rho:A\to\G$ is a torus quotient with connected kernel and $M$ as in Lemma~\ref{special}. Suppose $\mc_A(M\otimes\rho^*\KK_\sigma)$ is a line for generic rational $\sigma$ and its Hodge index varies. After projecting in the kernel as in Lemma~\ref{special}, the terminal positive constituent on $\G$ occurs on a dense open as a subquotient of the perverse middle image for $\rho$.
+\end{lem}
+\begin{proof}
+We give details because a sequence of middle images need not be an identification of derived direct images. For any pure semisimple perverse object $P$ on an intermediate torus and an affine projection $\delta$ to $\G$, write
+\[
+                J_\delta(P)=\im(\pH^0R\delta_!P\to\pH^0R\delta_*P).
+\]
+The total compact comparison factors through that of $J_\delta(P)$ by affineness as in \cite[\S5]{Torus}. A zero Euler characteristic simple can contribute no positive constituent to $J_\delta$. Indeed split off one dimension in the intersection of its translation torus with $\ker\delta$ if that intersection has positive dimension. The comparison through this factor vanishes. Otherwise its translation torus maps isogenously to the target and, after this isogeny, the whole family is a character times a constant complex. All perverse constituents then come from smooth local systems on $\G$.
+
+For the projection $\rho=\delta\pi$ with $\pi$ a first coordinate projection, the same affine factorization shows $J_\rho(M)$ is a subquotient of $J_\delta(\im(R\pi_!M\to R\pi_*M))$. Induction implies it has at most one positive constituent and that this constituent must be the terminal one. Existence follows by the nonzero total compact comparison and the vanishing for zero Euler characteristic summands. A punctual simple alone has constant index, whereas our terminal line has varying index. Thus the constituent has full support on $\G$.
+\end{proof}
+
+\begin{lem}\label{curve}
+A full-support simple geometric perverse object on $\G$ of Euler characteristic one is the intersection extension of a translated nonresonant hypergeometric cohomological system. Its generic finite-order twist has a single cohomology line. As the twist angle runs around the circle, the negative of the jump divisor of the Hodge index is the signed parameter list, with upper sign positive. Simultaneous conjugation acts by the corresponding unit on the positions.
+\end{lem}
+\begin{proof}
+For an irreducible local system on a punctured torus line its intersection extension is the ordinary open direct image shifted by one. Its Euler characteristic is the sum of the drops in invariant dimension at the interior punctures. Thus there is exactly one such puncture with nontrivial monodromy, a pseudoreflection. Translate it to $1$. Regularity and quasi-unipotence hold for the geometric systems being used. In the inverse infinity and zero monodromy pair the difference has rank one. They have no common eigenvalue. Indeed if $Q=P+uv^t$ are the two matrices, irreducibility forces $u$ to be cyclic for $P$ and $v^t$ cyclic for its transpose action. At an eigenvalue $\lambda$ of $P$, the adjugate of $\lambda-P$ has rank one and the pairing $v^t\operatorname{adj}(\lambda-P)u$ is nonzero, by cyclicity. The determinant formula now gives the assertion. The same proof applies in rank one. Levelt's description \cite[Propositions 3.2--3.3 and Theorem 3.5]{BH} identifies the system with the dual solution system having the indicated spectra.
+
+For clarity, realize this dual as in the punctured-line product lemma of \cite{Torus}, with factors $x_i^{-b_i}(1-x_i)^{b_i-a_i}$ and coordinate $\prod x_i$. The generic twist by $\sigma$ has top index
+\[
+                        \sum_i\one_{\sigma\in(b_i,a_i)_+}
+\]
+on its single cohomology line. This is the index on the hypergeometric constituent itself. The product map has clean generic fibres over the complement of $1$, and the intersection extension already has Euler characteristic one, accounting for the entire generic line by the affine comparison. The polarizable complex variation on an irreducible hypergeometric system is unique up to a fixed shift \cite[Proposition 2.6]{Fed}. This changes no jump. Translation changes only a constant Kummer fibre of type $(0,0)$ in the twist. Conjugation acts on the two spectra by a common unit.
+\end{proof}
+
+\begin{lem}\label{extrema}
+Let $M$ be simple of Euler characteristic one, supported on an irreducible subvariety $Z$ of dimension $e$ in an algebraic torus $A$. If the generic local system on $Z$ has rank one and Hodge index $a$, then each nonzero compact comparison after a finite-order twist has index in $[a,a+e]$. Both endpoints occur at generic finite-order twists, where one may additionally avoid any specified proper Zariski closed subset of the character torus.
+\end{lem}
+\begin{proof}
+The local system has finite monodromy by \cite[Corollary 4.2.8(iii)]{Del}, applied in the rational ambient object. As in the support proposition of \cite{Torus}, compact comparison factors through the intersection extension on a projective closure. Trivializing the character on a finite cover and resolving shows the degree-zero intersection cohomology there to be a summand of degree $e$ of a smooth projective model with the constant Hodge shift. This gives the interval.
+
+Choose $e$ coordinates algebraically independent on $Z$. Project away the others with generic finite twists, successively. The images are clean simple by the generic projection lemma of \cite{Torus}. At the end the support is full and the variation has the same Hodge index, by direct image on a dense open where the map of supports is finite \'etale. This computation is valid also when $Z$ is singular, by avoiding the images of the bad locus and shrinking for generic finiteness. For subsequent one-coordinate projections, a simple full-support positive object stays full-support at generic twists. Indeed on the general punctured fibre the variation has no Kummer subsystem, by the normality argument in \cite[\S4]{Torus}. If the invariants of the kernel of the fibre fundamental group map to $\pi_1(\G)$ were the whole system, it would be a character along the fibre times a pullback on a dense open. Its intermediate extension would be a twisted pullback and have Euler characteristic zero. Otherwise these invariants vanish by irreducibility. The restricted fibre system is semisimple by polarizability, so a nonzero restriction with no Kummer subsystem has positive fibre Euler characteristic. Its generic twisted parabolic cohomology is then nonzero.
+
+The top detection lemma of \cite{Torus} applied at each of the last $e$ steps now gives a final line of index at least $a+e$. The choice at each step can be made in an open interval avoiding finitely many exceptions and keeping any requested Laurent polynomials nonzero as polynomials in the remaining variables. Duality, or conjugation and the complementary Hodge index, gives the other endpoint.
+\end{proof}
+
+\section{A fixed realization of the compressed count}
+
+We realize \eqref{H} by one construction per entry of a finite table. The geometric torus $A$ will be specified by choosing integral coordinates on its compact twist torus. The variables in \eqref{H} are angles, not the coordinates on the algebraic variety.
+
+\subsection{Removing redundant motion}
+Set $T_0=(S\cap T)^\circ$. Choose a connected complement $T_1$ up to finite isogeny, so $T_0+T_1=T$ and their Lie algebras are complementary in $\Lie T$. With $c=c^*+z_1+z_0$ choose $z_i\in T_i$ torsion. We may replace $c$ by
+\[
+              c'=c^*+u+z_1,\qquad u\in T_0,
+\]
+from a fixed finite menu of torsion values of $u$, so that $c'_i\ne0$ for every $i\in J$. In fact choose a one-parameter subgroup on which each nonzero restriction of these coordinates to $T_0$ is nonconstant. Take $|J|+1$ multiples of a torsion point of sufficiently large prime order there so their images in each such coordinate are distinct. At most one value is forbidden per coordinate. Constant coordinates already have the required values. If $T_0$ is trivial just use $u=0$.
+
+For each simultaneous unit $j$ the constant parts $\sum_{i\in J}\eps_i\psi(jc_i)$ and $\sum_{i\in J}\eps_i\psi(jc'_i)$ agree. Indeed the variable parts in $x\in S$ differ by translation by an element of $T_0$. Both full profiles attain $h/2$ and $-h/2$ near the origin on the line $x=m\sigma$, by the common zero set $I$ and positivity of $m_i$. Both lie between these bounds, so their constant difference after translation is zero.
+
+We therefore use the twist torus $S\times T_1$ with origin data $y=c^*+u+y_1$. Its dimension is $b$ and the map on Lie algebras $(x,y_1)\mapsto x-y_1$ is injective. The desired line of angle $\sigma$ in the original profile is obtained by the finite-order translation $(c'-c,z_1)$ followed by $(m\sigma,0)$. At conjugate $j$ multiply both the constant terms and the translation by $j$. In arguments about subtori we recenter by this translation so the desired line goes through zero. Each primitive vector $(m,0)$ extends to an integral basis of the cocharacter lattice of this angle torus.
+
+\subsection{A product of punctured lines}
+List the affine integral forms
+\[
+          I_\nu=\eps_i(x_i-y_i)\ \ (1\le i\le K),
+          \qquad I_\nu=\eps_i y_i\ \ (i\in J)
+\]
+in that order, of total length $m_*=2K-|I|$. Their sum is identically zero. Let $P_0=\kappa$, $P_\nu=P_{\nu-1}+I_\nu$ for a rational offset $\kappa$ on the circle. Choose it so no $P_\nu$ vanishes identically on the desired translated line. Any $m_*+1$ distinct rational offsets suffice as a menu since $P_{m_*}=P_0$. This works for all simultaneous conjugates. None of the $I_\nu$ is identically zero on the line.
+
+On $C^{m_*}$, $C=\PP^1\setminus\{0,1,\infty\}$, use three-point characters with the two exponents on coordinate $z_\nu$ given by
+\[
+                         -P_{\nu-1},\qquad -I_\nu .
+\]
+This means that the constant parts define the finite character on the product, using the convention of \cite{Torus}. The linear parts specify a morphism $g:C^{m_*}\to A$ by multiplying, for each twist coordinate, the corresponding integer powers of $z_\nu$ and $1-z_\nu$. The resulting generic twist has clean cohomology concentrated in degree $m_*$, a single line. A three-point character with exponents $u,v$ contributes centered Hodge index $-\psi(u)-\psi(v)+\psi(u+v)$ when none of $u,v,u+v$ vanishes. Thus the centered index telescopes to
+\[
+    \sum_\nu\big(\psi(P_{\nu-1})+\psi(I_\nu)-\psi(P_\nu)\big)
+                     =H(x,y).
+\]
+At a conjugate the constants are transformed as above. Cleanness and this computation hold for generic points on every recentered subtorus containing the desired line, since no required form vanishes identically on the line.
+
+Let $M$ be the positive simple constituent in the middle perverse image of $g$ on the specified finite character, before recentering. It exists with multiplicity one and Euler characteristic one by the generic compact comparison calculation in \cite[\S5]{Torus}. More explicitly, on generic twisting the comparison is exact on the finite list of perverse sheaves in that image diagram, and the product contributes one line. At all special twists the product comparison factors through that of the middle perverse image by affineness. Consequently whenever the product gives its clean line the positive simple also gives exactly that line, by Lemma~\ref{special}. Its module weight is $m_*$. We have constructed just finitely many such rational orbits before recentering, since only the table, complementary tori, finite offset choices and the auxiliary starting value enter the construction.
+
+\subsection{Every remaining direction is visible}\label{visible}
+After recentering, restrict to any connected angle subtorus containing the desired line. On its Lie algebra each ordinary argument without its sign is
+\[
+                   m_i\sigma+\ell_i(\theta)-jc_i
+\]
+in coordinates extending the primitive cut direction. Its $m_i$ endpoint graphs in $\sigma$ have common velocity $-\ell_i/m_i$. Group the atoms by these velocities. Each group gives a nonzero jump on a generic endpoint graph. Indeed, if the jumps of that entire group vanished, its signed inverse-image divisor at $\theta=0$ would vanish because all its graphs translate with one velocity. This contradicts irredundancy, which persists under unit conjugation. Auxiliary terms do not vary in $\sigma$. At a general point of a surviving graph there are no other walls except coincident graphs of its own group. Any connected group leaving the profile invariant on generic points must therefore be tangent to a graph from each group. Its Lie algebra is annihilated by all $m_i\,\dd\sigma+\dd\ell_i$. These span the dual by the injectivity just proved. Thus there is no positive-dimensional translation invariance, including after any such restriction. This argument can be stated using only finite-order twists. The two sides of a genuine jump have open sets of samples, and rational angles are dense in each set.
+
+\section{What a proper support forces}\label{proper}
+Write $n=\min(b,h-1)$. If $b>h-1$, restrict the recentered twist torus to any connected subtorus of dimension $n$ containing the desired line, using coordinates of an extended basis. This is implemented on the sheaf by successive special projections, retaining the unique positive constituent. Lemma~\ref{special} and the clean product line ensure existence. On this torus and on any further such restriction the generic index is
+\begin{equation}\label{range}
+      p=m_*/2+H(x,y)\ \in [a,a+h],\qquad a=(m_*-h)/2,
+\end{equation}
+for all conjugates. Here $a$ is an integer since $h=-\sum_{i\in I}\eps_i$. Along the pure cut, the index is $a+h-W_j(\sigma)$. Write $t$ for the coordinate whose twists give the pure cut.
+
+If the support of the resulting simple $M$ is proper and its connected translation stabilizer meets $\ker(t)$ in positive dimension, project by any one-dimensional subtorus of this intersection at the trivial forgotten twist. The support stays proper, since the old support was invariant under the subgroup and therefore the inverse image of a proper closed subset of the quotient. As above retain the unique positive constituent. Continue until this is no longer possible. Conjugates have the same support and the same choices work throughout. In particular this cannot produce a proper support on the $t$-line since a point has constant index.
+
+In the proper-support case denote the final algebraic torus by $A'$, its dimension by $n'\le h-1$ and the simple constituent by $M'$. Its connected stabilizer $H_0$ has dimension one. Indeed it has dimension at most one by the stopping rule. A finite stabilizer would imply generic rank one by the Gaussian-degree lemma of \cite{Torus}. Lemma~\ref{extrema} would then put every nonzero compact index in an interval of length at most $n'-1<h$, contradicting the pure cut.
+
+Split $A'=H_0\times B$, with support $H_0\times Z$. The subvariety $Z\subset B$ has finite stabilizer. Orient $H_0$ so that $t$ restricts to $z\mapsto z^d$ with $d>0$. Set $e=\dim Z$. We have $e\le n'-2\le h-3$. Moreover $e>0$. Otherwise the sheaf is supported on $H_0$ times a point and its generic index only depends on the twist on $H_0$. This contradicts Section~\ref{visible} since $n'\ge2$.
+
+\subsection{The vertical equation}
+Fix a general point of $Z$ and restrict the variation on the smooth locus of the support to the corresponding punctured $H_0$. The punctures are taken on an open of $Z$ over which they form an \'etale multisection. This system has no Kummer subsystem by the same normal-subgroup argument as in Lemma~\ref{extrema}, now on $H_0\times Z$ with $Z$ restricted to its smooth locus. If it were a twisted pullback, intersection extension on the product followed by closed inclusion would have Euler characteristic zero. The restriction is semisimple by \cite[Theorem 4.2.6]{Del}.
+
+For generic finite-order twist $w$ on $H_0$, push to $B$. The result $N_w$ is simple and pure of Euler characteristic one and supported on $Z$. Indeed its generic rank there equals the dimension of the parabolic cohomology of the twisted fibre system, positive since each irreducible non-Kummer term has a positive drop. As in the line projection argument of \cite{Torus}, restriction to the general punctured fibre uses transverse intersection extension, and the two endpoints are clean for generic $w$. A single complex base point can be taken for countably many twists and the finitely many conjugates. By the Gaussian-degree lemma the generic rank of $N_w$ is one. Hence the fibre system had exactly one irreducible summand, with a single drop of one. Lemma~\ref{curve} applies to its intersection extension on $H_0$. Write $\nu_j(w)$ for the generic Hodge index of the resulting rank-one variation on $Z$ at conjugate $j$.
+
+The notation retains the relative Hodge indices, without any base-dependent shift. On restricting the module to an open of its support one obtains a variation shifted by $\dim Z+1$. After fibre cohomology in degree one it is the parabolic variation shifted by $\dim Z$. This follows either by the filtered transverse restriction used in \cite[\S4]{Torus} or by smooth base change at general points of the proper coordinate compactification. Enlarge the denominator to include the orders of the local spectra of the vertical system. The negative jump divisors of $\nu_j$ are the simultaneous unit conjugates of a single signed hypergeometric divisor $u$ by Lemma~\ref{curve}. In particular no uniform choice of the additive Hodge shift of the different conjugates is required.
+
+\subsection{The height account}
+For every generic $w$ one has
+\begin{equation}\label{bound}
+                     a\le\nu_j(w)\le a+h-e .
+\end{equation}
+Indeed the generic total lines on twisting further in the $B$ coordinates have indices in \eqref{range}. The set where any of the finitely many required character exponents is zero can be avoided generically on $B$, excluding at most finitely many $w$ with an identically bad exponent. The clean projection along $H_0$ identifies these lines with those of $N_w$. Lemma~\ref{extrema} gives both endpoint indices $\nu_j(w)$ and $\nu_j(w)+e$ among those choices. This proves \eqref{bound}.
+
+On the pure cut $\sigma$ the corresponding twist on $H_0$ is $w=d\sigma$. The remaining $B$ twist need not be generic. Nevertheless the full comparison has a nonzero image at generic $\sigma$ on this line, by the original clean product. The projection along $H_0$ is clean at these generic $w$ also for this $B$ twist, by the projection formula. Thus the interval part of Lemma~\ref{extrema} gives
+\begin{equation}\label{split}
+       0\le a+h-W_j(\sigma)-\nu_j(d\sigma)\le e .
+\end{equation}
+Across zero $a+h-W_j$ has an upward jump of $h$. Its two summands in \eqref{bound} and \eqref{split} can jump up by at most $h-e$ and $e$, respectively. Both bounds must be attained. It follows that the signed negative jump divisors
+\[
+                    v_1=[d]^*u,\qquad v_2=v-v_1
+\]
+have heights $h-e$ and $e$. Both have degree zero and the same description holds at every simultaneous conjugate. Each corresponding negative jump count from just right of zero to any other generic cut is in the required interval, by subtracting its value from the right limit at zero. This is the full walk test for both. Hence both divisors are admissible. Since the lists use the representatives in $(0,1]$, cancellation in a sum of signed divisors gives the exact coefficient identity $F_v=F_{v_1}\star F_{v_2}$. This proves the splitting assertion.
+
+\section{Full support and the fixed problems}\label{full}
+Suppose the simple sheaf on the $n$-torus has full support, where $n=\min(b,h-1)$. As in the proof of Lemma~\ref{extrema} its generic coordinate projections are simple and full-support. Thus the top detection proof of \cite[\S4]{Torus} applies directly. The top Hodge index on the smooth open is at most $a+h-n$ in weight $m_*-n$ by \eqref{range}. Taking the rational orbit, conjugation gives bottom at least $a$. After a Tate twist by $a$ the weight is $h-n$ and the indices are in $[0,h-n]$. If $n=h-1$, this gives a polarizable weight-one integral variation of the two required types. Use the integral dual in Deligne's equivalence \cite[4.4.3]{Del} to obtain its realization in degree one of an abelian scheme, after shrinking for projectivity.
+
+If $n=b<h-1$, no projection was used in constructing this full-support variation. Undo the finite recentering character. The weight bounds on the variation are unchanged since the character has type $(0,0)$. The resulting variation is one from the fixed finite construction. Assuming the geometric condition of Theorem~\ref{fixed}, we have a smooth projective degree $h-n$ realization on a dense open. Recenter by the desired finite character. A finite character twist is realized by taking a fibre product with a finite \'etale cover of the base over that open. Neither a change in cohomological degree nor any uniform bound on the order of this cover is required.
+
+We finish the argument in both cases. On projecting to the original $t$ coordinate, Lemmas~\ref{special} and \ref{intermediate} supply a positive constituent with index $a+h-W_j$ for generic $\sigma$ at the successive terminal step. Lemma~\ref{curve} therefore identifies the constituent at $j=1$ as the dual system for $F_v$, up to a constant dilation of the base. It occurs in the middle perverse image of the projection of the full-support system.
+
+For the geometric passage embed the torus in ${\G}_t\times(\PP^1)^{n-1}$ after choosing the splitting. Let $Y$ be a smooth compactification of the realizing family with projective morphism to this larger base. The intersection extension of the realized system is a summand of the derived direct image from $Y$ shifted by $n+(h-n)=h$, by decomposition and the perverse degree on the dense open. This requires only a local-system summand. The compact-to-ordinary comparison for the projection factors through this extension. Taking perverse degree zero over the $t$-line gives ordinary cohomology in degree $h-1$ on a smooth open. The hypergeometric system therefore occurs as a subquotient of this degree and hence as a summand. Cutting by smooth ample sections, taking a finite cover if needed, and undoing the constant dilation give the geometric conclusion. The maximal block at zero, local torus period and coefficient descent argument in \cite[\S7]{Torus} now give the rational diagonal over $\Q$ in precisely $h+1$ variables. Working over $\C$ before coefficient descent accommodates arbitrary nonzero constant dilations.
+
+This proves Theorem~\ref{dich}. For Theorem~\ref{fixed} take the finite menu of full-support rational variations in the low-dimensional cases. Entries with no relevant torsion point are unnecessary. If desired first restrict to the entries with the stated Hodge bounds. An admissible point in a full-support case imposes these bounds by the argument above. All other cases either give the diagonal directly or split by Section~\ref{proper}. The product of any two rational diagonals on disjoint sets of variables is a rational function whose complete diagonal is their Hadamard product. This proves the assertion by induction on height, using the height-two theorem of Jordan \cite{Jordan} or \cite{Torus}, and interlacing for height one.
+
+\section{Scope}
+The compression bound is uniform in rank. The finite collection involves boundedly many character exponents and fixed torus dimensions at each given height. A single low-dimensional variation may still have many different projections to a line. The proof does not supply a numerical census of the remaining systems, a degree-lowering theorem for all of them, or a transfer from arbitrary integral $D$-finite equations to these hypergeometric families.
+
+\begin{thebibliography}{99}
+\bibitem{BH} F.~Beukers and G.~Heckman, \href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function}, Invent.\ Math.\ 95 (1989), 325--354.
+\bibitem{Chr} G.~Christol, \href{https://www.numdam.org/item/GAU_1986-1987__14__A4_0.pdf}{Fonctions hyperg\'eom\'etriques born\'ees}, Groupe de travail d'analyse ultram\'etrique 14 (1986--1987).
+\bibitem{Del} P.~Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II}, Publ.\ Math.\ IH\'ES 40 (1971), 5--57.
+\bibitem{Fed} R.~Fedorov, \href{https://arxiv.org/abs/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}, Proposition 2.6.
+\bibitem{FK} J.~Franecki and M.~Kapranov, \href{https://arxiv.org/abs/math/9909088}{The Gauss map and a noncompact Riemann--Roch formula for constructible sheaves on semiabelian varieties}, Theorem 1.3.
+\bibitem{Jordan} D.~Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, v2.
+\bibitem{LMW} Y.~Liu, L.~Maxim and B.~Wang, \href{https://arxiv.org/abs/1804.05014v3}{Perverse sheaves on semi-abelian varieties}, v3.
+\bibitem{Compression} \emph{Short coset expansions and hypergeometric diagonals of height three}, archive M0086, 31 December 2026. Only the explicit bound, finite table and contiguity results are used.
+\bibitem{Torus} \emph{Torus deformations and rational diagonals of hypergeometric series}, archive M0084, 31 December 2026.
+\end{thebibliography}
+\end{document}

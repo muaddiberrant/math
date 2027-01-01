@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (16)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (18)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
@@ -932,6 +932,34 @@ The exceptional set is neither enumerated nor settled. The energy estimates and 
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [coset_identities.py](checks/coset_identities.py), [coset_example.py](checks/coset_example.py), [coset_example.json](checks/coset_example.json)
+
+### M0087
+
+**[Blocks and sections of $P$-recursive sequences modulo prime powers](preprints/blocks-and-sections-of-p-recursive-sequences-modulo-prime-powers-2027-01-01/paper.pdf)**
+
+Preprint · 1 January 2027
+
+Every integer $P$-recursive sequence has linear subword complexity modulo a fixed prime power. For modulus $M$ the sharp general upper bound is $O(n^{\omega(M)})$, where $\omega(M)$ counts distinct prime divisors. In particular this answers the parity growth question of Garrabrant and Pak. We give a uniform bound on the number of generators of the module spanned by all sections at a single depth. It is linear in the precision and independent of the prime and depth. The proof combines polynomial approximations to residue classes with an elementary differential operator dimension count. The argument also gives an optimal order bound for cubic patterns in multivariate $D$-finite series. We bound the number of nonzero finite poles in rational reductions by the recurrence width and explain the additional uniformity needed for Christol's conjecture.
+
+ChatGPT generated the arguments and manuscript. No independent human peer review, formal verification or priority claim.
+
+[M0087 record and build](preprints/blocks-and-sections-of-p-recursive-sequences-modulo-prime-powers-2027-01-01/README.md) · [LaTeX](preprints/blocks-and-sections-of-p-recursive-sequences-modulo-prime-powers-2027-01-01/build/main.tex) · Related [M0075](#m0075) · [M0073](#m0073)
+
+- No associated Lean proof.
+
+### M0088
+
+**[Torus support and splitting of globally bounded hypergeometric series in every height](preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/paper.pdf)**
+
+Preprint · 1 January 2027
+
+We propose a reduction for nonresonant rational hypergeometric series of arbitrary rank at fixed height $h$. A compressed family with at least $h-1$ independent parameters, counting the cut, either supplies a diagonal in $h+1$ rational variables or gives a Hadamard factorization of the normalized series into two globally bounded kernels of smaller heights. At height three only the first outcome occurs. At every fixed height the remaining problems reduce recursively to finitely many geometric realizations of fixed variations on tori of dimension at most $h-2$. The principle in the proof is that a proper support in a Mellin transform of Euler characteristic one either forces a smaller torus or splits off a hypergeometric factor. The remaining geometric realizations are not proved here.
+
+The full Christol conjecture remains open in this work. ChatGPT generated the arguments and manuscript. No independent human peer review, formal verification or priority claim.
+
+[M0088 record and build](preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/README.md) · [LaTeX](preprints/torus-support-and-splitting-of-globally-bounded-hypergeometric-series-in-every-height-2027-01-01/build/main.tex) · Related [M0084](#m0084) · [M0086](#m0086) · [M0083](#m0083)
+
+- No associated Lean proof.
 
 ## Chow motives
 
