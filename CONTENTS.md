@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (19)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (20)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
@@ -981,6 +981,21 @@ The result requires a presentation over the specified period field. The general 
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [quartic_pencil.py](checks/quartic_pencil.py), [curve_period_orders.py](checks/curve_period_orders.py), [nodal_character.py](checks/nodal_character.py)
+
+### M0094
+
+**[Algebraic series as Laurent constant terms](preprints/algebraic-series-as-laurent-constant-terms-2027-01-01/paper.pdf)**
+
+Preprint · 1 January 2027
+
+The paper gives a finite test for the coefficients of an algebraic series over $\mathbb Q$ to be constant terms of $QP^n$ for Laurent polynomials $P,Q$ over $\mathbb Q$. This addresses [Question 1.7 of Bostan, Straub and Yurkevich](https://arxiv.org/pdf/2212.10116v3#page=5). For a finite sum the proposed minimum is the number of finite poles of the rational average plus the dimension of an inertia-fixed space. Two variables suffice per term. For balanced integral factorial ratios of height one the possibilities are precisely binomial and super Catalan ratios. The sequence $(8n)!n!/((4n)!(3n)!(2n)!)$ in [Yurkevich’s Question 10.46](https://homepage.univie.ac.at/herwig.hauser/Publications/yurkevich%20dissertation%202023.pdf#page=187) is excluded even from finite sums. The proof uses invariant cycles, interpolation of principal parts and simply laced root systems.
+
+The general hypergeometric question and Christol’s conjecture remain open here. ChatGPT generated the arguments, paper and separate finite calculation. Internal AI review only. No independent human peer review, formal verification or priority claim.
+
+[M0094 record and build](preprints/algebraic-series-as-laurent-constant-terms-2027-01-01/README.md) · [LaTeX](preprints/algebraic-series-as-laurent-constant-terms-2027-01-01/build/main.tex) · Related [M0044](#m0044) · [M0087](#m0087) · [M0081](#m0081)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [algebraic_ct.py](checks/algebraic_ct.py)
 
 ## Chow motives
 

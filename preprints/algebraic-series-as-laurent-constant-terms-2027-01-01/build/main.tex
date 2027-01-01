@@ -1,0 +1,1174 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=1.04in]{geometry}
+\usepackage[pdfauthor={},pdftitle={Algebraic series as Laurent constant terms},hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\x}{\mathbf x}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\GL}{\mathrm{GL}}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Diag}{Diag}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\av}{av}
+\DeclareMathOperator{\Newt}{Newt}
+\title[Algebraic series as Laurent constant terms]{Algebraic series as Laurent constant terms}
+\date{1 January 2027}
+\thanks{ChatGPT generated the arguments, manuscript and finite calculation. Review was internal to the AI system. No independent human peer review, formal verification or claim of priority.}
+\begin{document}
+\begin{abstract}
+Given an algebraic power series over $\Q$, we give a finite criterion for its
+coefficients to have the form $\CT QP^n$ with Laurent polynomials $P,Q$ over
+$\Q$ in any number of variables. We determine the least number of such terms
+in a sum. When finite, this number is a pole count plus the dimension of an
+inertia-fixed space. Two variables per term suffice. The key geometric step
+excludes algebraicity for pure powers when the smallest Newton face through
+the origin has dimension at least two. We apply the criterion to integral
+factorial ratios of height one. Precisely the binomial and super Catalan
+families are constant terms, even if finite sums are allowed.
+\end{abstract}
+\maketitle
+\raggedbottom
+\enlargethispage{4pt}
+
+\section{Introduction}
+
+Which algebraic series $f(t)=\sum_{n\ge0}a_nt^n\in\Q[[t]]$ admit an expression
+\begin{equation}\label{eq:ct}
+                 a_n=\CT_{\x} Q(\x)P(\x)^n\qquad(n\ge0)
+\end{equation}
+for Laurent polynomials $P,Q$ over $\Q$? Here $\CT$ extracts the coefficient
+of the zero exponent vector. We call \eqref{eq:ct} a \emph{constant term}
+and use $P^0=1$, even for $P=0$.
+
+This is the algebraic case of a question of Zagier, posed explicitly by
+Bostan, Straub and Yurkevich \cite[Question~1.7]{BSY}. They classify the
+case of rational generating functions, including the least number of
+terms in a rational linear combination. The question is already delicate
+for the sequence
+\begin{equation}\label{eq:example}
+           a_n=\frac{(8n)!\,n!}{(4n)!\,(3n)!\,(2n)!}
+                       \quad (1,140,60060,29745716,\ldots).
+\end{equation}
+Yurkevich \cite[Question~10.46]{Yur} and Straub \cite[slide~11]{Str}
+ask whether this sequence is a constant term. Its generating function is
+algebraic. We show that it cannot even be a finite sum of constant terms.
+
+We give a test using the splitting field of the input series. Write
+$\ell(f)$ for the least number of summands of the form \eqref{eq:ct},
+allowing a separate set of variables for each summand. Scalars can be
+absorbed in $Q$. Put $\ell(0)=0$ and use $\infty$ if no finite sum exists.
+The test works with the germ
+\[
+          F(z)=z^{-1} f(z^{-1})=\sum_{n\ge0}a_nz^{-n-1}.
+\]
+This convention places the two poles of a univariate Laurent polynomial
+over the expansion point $z=\infty$.
+
+\subsection{The data for the test}
+Let $L$ be the splitting field over $\Q(z)$ of the minimal polynomial of
+$F$ and $\Gamma=\Gal(L/\Q(z))$. Choose an embedding into Puiseux series
+at infinity giving the specified branch of $F$. Let $I$ be the inertia
+group for this choice. Put
+\[
+        H=\frac1{|\Gamma|}\sum_{\gamma\in\Gamma}\gamma F,\qquad
+        F^\circ=F-H,\qquad V=\Q[\Gamma]F^\circ\subset L.
+\]
+In particular $H\in\Q(z)$ and $F^\circ\in V^I$. The span defining $V$
+uses rational scalars. Let $p(H)$ count the distinct finite poles of $H$,
+including zero when it is a pole.
+
+Use all intermediate fields $\Q(z)\subseteq K\subseteq L$ with the
+following property. The smooth projective curve of $K$ is a projective
+line over $\Q$, and exactly two points lie above infinity, both rational.
+Equivalently $K=\Q(x)$ with $z=P(x)$ a Laurent polynomial having poles
+at both $0$ and $\infty$, after choosing the coordinate $x$.
+For each such $K$ put
+\[
+       W_K=\av_I(V\cap K),\qquad
+       \av_I h=\frac1{|I|}\sum_{\gamma\in I}\gamma h .
+\]
+
+\begin{theorem}\label{thm:main}
+The number $\ell(f)$ is finite if and only if all three conditions hold.
+\begin{enumerate}
+\item Every finite pole of $H$ is rational.
+\item At each finite $z_0\in\overline{\Q}$ no branch of $F^\circ$
+has a term $(z-z_0)^{-m}$ with $m$ a positive integer in its Puiseux
+expansion.
+\item $F^\circ\in\sum_K W_K$.
+\end{enumerate}
+When they hold,
+\begin{equation}\label{eq:length}
+                   \ell(f)=p(H)+\dim_{\Q} V^I.
+\end{equation}
+Each summand can be taken in the form
+\begin{equation}\label{eq:two}
+           \CT_{x,y} \bigg(\sum_{j=0}^J R_j(x)y^{-j}\bigg)
+                              \big(P(x)+y\big)^n
+\end{equation}
+with univariate Laurent polynomials $R_j,P$ over $\Q$.
+\end{theorem}
+
+Thus a single constant term is possible exactly when the tests pass and
+the right side of \eqref{eq:length} is at most one. Negative fractional
+powers in condition~2 are permitted. The group used in the test includes
+the action on the constant field of $L$. It is important that the poles
+in the intermediate fields be rational individually.
+
+These are finite tests on the input. Only the poles on a normalization
+and the principal parts there need inspection in condition~2. The fields
+in condition~3 come from subgroups of a finite group. One can check that
+the constant field is $\Q$, test genus zero and find the points over
+infinity. A rational point on a genus-zero curve supplies a coordinate
+by Riemann--Roch. The two points can be moved to $0,\infty$ over $\Q$.
+In fact $[K:\Q(z)]\le 2|I|$, since the two points account for two
+inertia orbits. All remaining span and intersection tests are rational
+linear algebra in a finite extension of $\Q(z)$, by clearing denominators
+and comparing coefficients. No size bound on a prospective expression
+\eqref{eq:ct} is needed.
+
+
+\subsection{Two applications}
+For rational $f$, formula \eqref{eq:length} gives the characteristic-root
+count of \cite[Theorem~1.6]{BSY}. The transformation to $F$ records a
+finite initial part by a pole at zero. For factorial ratios we obtain
+the following classification.
+
+\begin{theorem}\label{thm:factorial}
+Let $a_i,b_j$ be positive integers with $\sum_{i=1}^m a_i=\sum_{j=1}^{m+1}b_j$.
+Suppose
+\[
+              u_n=\frac{\prod_{i=1}^m(a_i n)!}
+                             {\prod_{j=1}^{m+1}(b_j n)!}
+\]
+is an integer for every $n\ge0$. The following are equivalent.
+\begin{enumerate}
+\item The sequence is a finite sum of constant terms.
+\item It is a pure constant term $\CT_x P(x)^n$ in one variable.
+\item For some positive integers $a,b$ it is one of
+\begin{equation}\label{eq:families}
+       \frac{((a+b)n)!}{(an)!(bn)!},
+       \qquad
+       \frac{(2an)!(2bn)!}{(an)!(bn)!((a+b)n)!}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Here height one refers to the excess of one factorial in the denominator.
+This isolates two of the three infinite families in Bober's classification
+\cite[Theorem~1.2]{Bob}. Our proof uses the geometry of root systems and
+does not require the classification of integral ratios.
+Section~\ref{sec:orbit} gives a direct obstruction for \eqref{eq:example}.
+The last section gives a separate finite check on the sporadic cases.
+Section~\ref{sec:shifts}
+extends the classification to nonresonant rational hypergeometric
+parameters with a single integral lower parameter, including the
+factorial. The general hypergeometric question of \cite[Question~1.8]{BSY}
+remains open here.
+
+\subsection{Proof strategy}
+There are two reductions in the proof of Theorem~\ref{thm:main}.
+First one has to control an expression with arbitrarily many Laurent
+variables, arbitrary prefactors and possible cancellation between
+summands. Sections of the coefficients modulo large primes allow us to
+pass from a shortest representation of an algebraic series to the pure
+series for each base separately.
+For pure powers we use the geometry of a compactified Laurent polynomial,
+following Duistermaat and van der Kallen \cite[\S\S3--5]{DK}.
+Their work on vanishing constant terms supplies an important precedent
+for the compactification and local torus calculation. To exclude even
+finite branching we use a collapse of cycles after a finite base change
+and Deligne's global invariant cycle theorem.
+
+The second reduction starts with a univariate Laurent polynomial with
+two poles. The constant term is a sum over one of the two sets of local
+inverse branches at infinity, up to a polynomial. Projection to the
+splitting field of the given series preserves the two-orbit description.
+Conversely one can prescribe the polar parts of the required functions
+on these covers by differentiating residues. This last step explains
+why allowing a prefactor and one more variable gives the exact test.
+
+\section{Separating the pure powers}\label{sec:separate}
+
+We recall two elementary diagonal facts. Every algebraic series over
+$\Q$ is the diagonal of a bivariate rational series regular at the
+origin, by Furstenberg \cite{Fur}. For clarity, if $D_0(t,f(t))=0$
+with $v=\ord_t(D_0)_y(t,f(t))<\infty$, choose $m>v$ and write
+$f=f_0+t^m g$, where $f_0$ is the polynomial truncation through degree
+$m$ and $g(0)=0$. Taylor expansion gives a polynomial
+\[
+     D(t,y)=t^{-m-v}D_0(t,f_0+t^m y),\qquad
+     D(t,g)=0,\qquad D_y(0,0)\ne0.
+\]
+Indeed the constant term in $y$ has the required divisibility by the
+equation at $g$. Then $g=\Diag(y^2D_y(xy,y)/D(xy,y))$. The fraction is
+regular after cancelling $y$. To see the identity, factor
+$D(t,y)=(y-g(t))U(t,y)$ with $U$ a unit. In the logarithmic derivative
+multiplied by $y^2$ and evaluated at $(xy,y)$ only the simple pole
+contributes to the diagonal, giving $g$. The polynomial part and shift
+are included by adding $f_0(xy)$ and multiplying the diagonal input
+for $g$ by $(xy)^m$.
+
+Conversely the diagonal of any such rational function $R$ is algebraic.
+For small $t$ it is the integral of $R(t/y,y)\dd y/y$ on a small fixed
+circle divided by $2\pi i$. The residues inside are algebraic functions,
+including for multiple poles, by partial fractions over an algebraic
+closure of $\Q(t)$.
+
+\begin{lemma}\label{lem:separate}
+Suppose $f$ is algebraic and
+\[
+        a_n=\sum_{j=1}^m a_{j,n},\qquad
+        a_{j,n}=\CT Q_j P_j^n
+\]
+is a representation of minimum length. Then each
+$\sum_{n\ge0}(\CT P_j^n)t^n$ is algebraic.
+\end{lemma}
+\begin{proof}
+Assume $m>0$. The sequences $a_{j,\cdot}$ are independent over $\Q$,
+since a relation would eliminate a term by changing the other
+prefactors. Choose nonnegative integers $r_i$, $1\le i\le m$, for
+which $(a_{j,r_i})_{i,j}$ is invertible. For every sufficiently large
+prime $p$ and all $n\ge0$ one has
+\begin{equation}\label{eq:split}
+             a_{pn+r_i}\equiv
+                  \sum_{j=1}^m a_{j,r_i}\CT P_j^n \pmod p .
+\end{equation}
+Indeed $P_j^p$ reduces to $P_j(\x^p)$, and the only possible exponent
+of $Q_j P_j^{r_i}$ divisible by $p$ in every coordinate is zero.
+This is the constant term congruence used in \cite[\S3]{BSY}.
+
+Take $f=\Diag(N/D)$ as above, with $D(0,0)=1$. Write $\Lambda_{r,r}$
+for extraction of the exponent pairs $(pu+r,pv+r)$, reindexed by
+$(u,v)$. Over $\F_p$ for $p>r_i$ we have
+\[
+       \sum_{n\ge0}a_{pn+r_i}t^n
+            =\Diag\left(\frac{\Lambda_{r_i,r_i}(ND^{p-1})}{D}\right).
+\]
+Both partial degrees of the new numerator are bounded by the
+corresponding larger degrees of $N,D$. Hence all these sections belong
+to the reductions of a fixed finite span of algebraic series
+$\Diag(x^u y^v/D)$ over $\Q$.
+By \eqref{eq:split} the same holds for each pure series at all
+sufficiently large primes. If one pure series lay outside the span
+in characteristic zero, finitely many coefficient rows would witness
+independence from a basis by a nonzero rational minor. That minor stays
+nonzero modulo all sufficiently large primes, a contradiction.
+\end{proof}
+
+
+\section{A Laurent period with infinite branching}\label{sec:geometry}
+
+For $P\ne0$ let $\Newt(P)$ denote the convex hull of its exponent vectors.
+The following step allows arbitrary complex coefficients. In particular
+we impose no smoothness condition at the boundary of a toric model.
+
+\begin{theorem}\label{thm:interior}
+Suppose $d\ge2$ and the origin is in the interior in $\mathbb R^d$ of
+$\Newt(P)$ for a Laurent polynomial in $d$ variables. The germ
+\[
+                       \sum_{n\ge0}(\CT P^n)t^n
+\]
+has infinitely many branches under analytic continuation. In particular
+it is transcendental over $\C(t)$.
+\end{theorem}
+
+\begin{proof}
+\emph{A corner and a compactification.}
+Choose a vertex of the polytope. The open cone of linear functionals
+with unique minimum at that vertex contains a lattice basis. Indeed
+complete a primitive interior vector of the cone to a basis and add
+sufficiently large multiples of it to each of the other vectors.
+The corresponding monomial change preserves constant terms.
+All the minima are strictly negative by interiority. We thus have
+\[
+             P=x^{-a}U(x),\qquad a_i>0,\qquad U(0)\ne0,
+\]
+where $U$ is a polynomial. Resolve the rational map
+$T=1/P:(\PP^1)^d\dashrightarrow\PP^1$ by a projective modification
+$X$ with $X$ smooth, leaving the torus and a neighbourhood of the
+chosen origin unchanged. This uses resolution in characteristic zero
+on the graph, which over these opens is already smooth.
+Write $X_t=T^{-1}(t)$. Over a nonempty open set $S$ of the base we
+have a smooth projective family. We may shrink $S$ throughout.
+
+\smallskip
+\noindent\emph{A residue on the complete fibre.}
+Set $\Omega=\bigwedge_i \dd x_i/x_i$. For general $t\ne0$ the form
+\[
+                     \Omega_t=\frac{1}{1-tP}\,\Omega
+                              =\frac{T}{T-t}\,\Omega
+\]
+on $X$ has no poles except for a possible simple pole along $X_t$.
+Here is the boundary check. At a prime divisor of the boundary,
+consider the vector of orders of the $x_i$. If it is zero, $\Omega$
+is regular there. Otherwise a change of lattice basis gives monomials
+$y_i$ with orders $m,0,\ldots,0$ and $m>0$. Up to sign the volume
+form is unchanged. It has at most a simple pole, and the residue is,
+up to sign, $m\bigwedge_{i=2}^d\dd\log\bar y_i$.
+If this is nonzero, the reductions $\bar y_2,\ldots,\bar y_d$ are
+algebraically independent over $\C$ by the differential criterion.
+The coefficient of the least power of $y_1$ in $P$ therefore has
+nonzero reduction. This power is negative by interiority, so $T$
+vanishes on the divisor and cancels the pole. Divisors on which $T$
+is constant give at most finitely many exceptional values of $t$.
+Checking divisors suffices since $X$ is smooth.
+
+We obtain a regular $(d-1)$-form $\eta_t=\Res_{X_t}\Omega_t$ on the
+projective fibre. These forms vary single-valuedly on $S$. Indeed
+after excluding the bad values, the residue is the restriction of
+the relative form given by dividing $\Omega$ by $\dd T/T$.
+
+\smallskip
+\noindent\emph{The period.}
+Near the chosen corner take coordinates
+$w_1=x_1 U(x)^{-1/a_1}$ and $w_i=x_i$ for $i>1$, so that $T=w^a$.
+The volume form becomes a holomorphic unit times
+$\bigwedge_i \dd w_i/w_i$. A small product of coordinate circles in
+$w$ represents the standard torus class in the original torus,
+since each $x_i/w_i$ is a holomorphic unit there and at the corner.
+For $t$ sufficiently small we may integrate the geometric series on
+these circles. In the $w_1$ integration the factor $w^a/(w^a-t)$
+removes the pole at zero. All the roots of $w^a=t$ in $w_1$ lie inside.
+The residue theorem gives
+\begin{equation}\label{eq:period}
+          \sum_{n\ge0}(\CT P^n)t^n
+          =\frac{1}{(2\pi i)^{d-1}}\int_{\gamma_t}\eta_t ,
+\end{equation}
+where $\gamma_t$ is the union of the real tori on $w^a=t$ at the
+chosen moduli, oriented via projection to the last $d-1$ circles.
+The moduli may vary within the polydisc subject to
+$\prod_i|w_i|^{a_i}=|t|$. Their logarithms form a convex set, so this
+does not change the homology class.
+
+\smallskip
+\noindent\emph{The consequence of finite branching.}
+Suppose that the orbit of the period germ under continuation were finite.
+There is a connected finite \'etale cover $S'\to S$ on which the chosen
+germ is single-valued, by the correspondence between finite topological
+and finite \'etale covers of a complex algebraic curve.
+Complete $S'$ to a smooth projective curve $C$ and take a smooth
+projective compactification $Y$ of $X_S\times_S S'$ by resolving its
+closure in $X\times C$, unchanged on the open family. This can be
+done component by component.
+
+On the rational monodromy span of the class of $\gamma_t$ over $S'$
+there is an invariant linear functional sending every translate of
+this class to one. Indeed any relation between translates gives,
+on taking periods, its coefficient sum times the same germ, which
+has constant term one. By Deligne's semisimplicity theorem for a
+smooth projective family \cite[(4.2.5)(iii), Theorem~4.2.6]{Del},
+the functional extends invariantly to the full rational homology in
+degree $d-1$. By the global invariant cycle theorem
+\cite[Theorem~4.1.1(ii)]{Del}, this cohomology class is the
+restriction of a class on $Y$. It pairs to one with the transported
+cycle on every fibre along a lift of a sufficiently short radial arc
+ending at zero.
+
+\smallskip
+\noindent\emph{Collapse after the cover.}
+At the resulting point of $C$ choose a coordinate $s$ with $t=s^e$,
+taking the arc to be $s>0$. Put $c=\gcd(a_1,\ldots,a_d)$ and
+$b=a/c$. There are $c$ torus components labelled by
+$w^b=\zeta s^{e/c}$, $\zeta^c=1$. For each choose constants
+$|\kappa_i|=1$ with $\kappa^b=\zeta$. Consider the analytic map
+\[
+                   w_i=\kappa_i v_i^e,\qquad s=v^a .
+\]
+It satisfies $w^a=s^e$ and has full rank away from the coordinate
+hyperplanes, where its image lies in the smooth open family for
+$v$ sufficiently small.
+
+Embed $Y$ in projective space. The rational inverse of the resolution
+on the relevant component, composed with this parametrization, has
+homogeneous coordinates given by a tuple of convergent power series in
+$v$, not all identically zero. Indeed one may clear denominators of
+the rational coordinates in the local ring of the closure at the
+corner. The parametrization has open image in the component away
+from the walls, so at least one resulting germ is nonzero.
+
+Choose positive $\lambda_i$ linearly independent over $\Q$ and take
+$|v_i|=r^{\lambda_i}$, $s=r^{a\cdot\lambda}$ for $r\to0^+$.
+In the tuple of series a unique exponent with nonzero coefficient
+vector minimizes $\lambda\cdot\alpha$. Only finitely many exponents
+have weight below any fixed bound. After division by the initial
+monomial the tuple tends uniformly in the angles to that nonzero
+vector, by absolute convergence on a fixed smaller polydisc.
+Hence its projective image tends to a single point of $Y$.
+
+The subtorus $v^b=r^{b\cdot\lambda}$ maps onto the chosen component
+of $\gamma_t$ at moduli $|w_i|=r^{e\lambda_i}$. This follows because
+$b$ is primitive, so the kernel of its character on the compact torus
+is connected and the $e$th power map on it is surjective.
+Thus each component of $\gamma_t$ lies in a contractible coordinate
+ball of $Y$ for small $s$. Since $d-1>0$, its homology class in $Y$
+vanishes. This contradicts the pairing above.
+\end{proof}
+
+
+\begin{corollary}\label{cor:faces}
+Suppose $\CT Q P^n$ over $\Q$ is not the zero sequence. It has algebraic
+generating function if and only if $0$ is outside $\Newt(P)$ or the
+smallest face through $0$ has dimension at most one. Use the empty
+polytope for $P=0$. Moreover in any minimum-length expression for an
+algebraic series each summand admits the form \eqref{eq:two}.
+\end{corollary}
+\begin{proof}
+If $0$ belongs to the polytope, only the smallest face through $0$
+contributes to pure powers. Restrict to this face and use coordinates
+in the lattice in its linear span. The origin is then interior.
+Lemma~\ref{lem:separate} and Theorem~\ref{thm:interior} give the
+necessary restriction on the face for every summand.
+
+For the converse, if $0$ is outside the polytope, a strictly separating
+linear form shows that only finitely many coefficients can be nonzero.
+These are represented by \eqref{eq:two} with $P(x)=0$ and constant $R_j$.
+Otherwise take an integral linear form vanishing on the face and strictly
+positive on the rest of the support. Write $P=P_0+P_1$ with $P_0$ on
+the face. Only boundedly many factors $P_1$ can contribute against the
+fixed prefactor $Q$. In the expansion with $j$ such factors keep from
+$Q P_1^j$ only exponents in the linear span of the face. In dimension
+one use a primitive generator of the lattice on this line, denoting
+the corresponding monomial by $x$. In dimension zero use constants.
+Writing the result as $R_j(x)$ gives
+\[
+          a_n=\sum_{j=0}^{\min(n,J)}
+                    \binom nj\CT_x R_j(x)P_0(x)^{n-j},
+\]
+which is \eqref{eq:two}. Its generating function is algebraic by
+univariate residues, as made explicit below.
+\end{proof}
+
+\section{Two poles and their inverse branches}\label{sec:poles}
+
+In the variable $z$ the series corresponding to \eqref{eq:two} is
+\begin{equation}\label{eq:transform}
+                \sum_{j=0}^J\CT_x\frac{R_j(x)}{(z-P(x))^{j+1}},
+\end{equation}
+expanded in $z^{-1}$. A constant $P=\lambda$ gives precisely the
+proper rational functions with poles contained in $\{\lambda\}$,
+by partial fractions. In the remaining case of
+Corollary~\ref{cor:faces}, $P$ has both positive and negative exponents.
+
+\begin{lemma}\label{lem:residue}
+Suppose $z=P(x)$ has its two poles at $0$ and $\infty$. Put
+$\partial_z=(P'(x))^{-1}\dd/\dd x$ on $\Q(x)$.
+Up to a polynomial in $z$, expression \eqref{eq:transform} is
+\begin{equation}\label{eq:small}
+            \sum_{\alpha\to0} h(\alpha),\qquad
+ h(x)=\sum_{j=0}^J \frac{(-1)^j}{j!}\,
+          \partial_z^j\left(\frac{-R_j(x)}{xP'(x)}\right),
+\end{equation}
+where the sum is over roots of $P(\alpha)=z$ tending to zero as
+$z\to\infty$. The functions $h$ obtainable this way are exactly the
+elements of $\Q(x)$ having no negative integer powers of $z-z_0$ on
+any branch over a finite $z_0$.
+\end{lemma}
+\begin{proof}
+For $j=0$ integrate $R_0(x)\dd x/(x(z-P(x)))$ on a fixed small circle
+for $|z|$ large. The residue at zero is polynomial in $z$, by expanding
+$-P^{-1}/(1-z/P)$ there. The other residues are the indicated terms.
+Apply $(-1)^j\partial_z^j/j!$ to the same formula with numerator $R_j$
+to obtain \eqref{eq:small}.
+
+At a point of ramification index $e$ above $z_0$ take a parameter $y$
+with $z-z_0=y^e$. The point has $x\ne0,\infty$. Before differentiation
+the lowest possible exponent in $y$ is $1-e$, since $P'$ has order
+$e-1$. Integer powers of $z-z_0$ there are nonnegative, and their
+derivatives have the same property. All other exponents stay
+nonintegral in $z-z_0$.
+
+Conversely every desired polar monomial is of the form $y^{-r-ej}$
+with $1\le r<e$ and $j\ge0$. It is a nonzero constant multiple of
+$\partial_z^j y^{-r}$. For each $j$ prescribe the coefficients of
+$-R_j/(xP')$ in degrees $1-e$ through $ej-1$ at every ramification
+point above finite values. Use the required coefficients in degrees
+$-r$ and zero elsewhere in this range, accounting for $(-1)^j/j!$.
+This is a finite collection of ordinary jet conditions on $R_j$.
+Terms of degree at least $ej$ create no poles after $j$ derivatives.
+Polynomial interpolation supplies the required $R_j$ over a number
+field. The resulting sum matches all principal parts of $h$ and creates
+no poles elsewhere on $\C^\times$. Since $P$ and $h$ are rational
+over $\Q$, averaging the interpolating polynomials over a finite Galois
+extension preserves this conclusion. The difference is regular on
+$\C^\times$ and rational over $\Q$, hence Laurent. Absorb it into
+$R_0$ by multiplication by $-xP'(x)$.
+\end{proof}
+
+The two groups of inverse branches tending to the two poles are the
+two inertia orbits on the embeddings of $\Q(x)$ into a normal closure.
+Indeed a local parameter at a pole of order $e$ gives $e$ inverse
+branches cyclically permuted about infinity. We use this description
+also inside larger normal extensions. Restriction of embeddings maps
+an inertia orbit onto an inertia orbit, with constant multiplicity.
+
+
+\section{Proof of the recognition theorem}\label{sec:recognize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Necessity.}
+Start with a minimum-length representation and use
+Corollary~\ref{cor:faces}. Let $R(z)$ be the sum of the constant-base
+terms in \eqref{eq:transform}. The other summands are traces
+\eqref{eq:small} up to polynomials. Take a common finite Galois
+extension $L'/\Q(z)$ containing all the inverse branches, with a
+Puiseux embedding at infinity corresponding to our expansion.
+Then $L\subseteq L'$.
+The averages over $\Gal(L'/\Q(z))$ of the nonconstant-base terms are polynomials.
+Indeed their conjugates have no negative integer powers at finite
+points by Lemma~\ref{lem:residue}, and a rational function with this
+property is polynomial. Thus $H-R$ is polynomial. This proves the first
+two conditions and requires at least $p(H)$ constant-base terms.
+
+Write $\Gamma'=\Gal(L'/\Q(z))$. Subtract from every $h$ in
+\eqref{eq:small} its $\Gamma'$-average. The resulting small-root sums
+add to $F^\circ$. The finite rational span of all the translates of
+these centred functions contains $V$. By Maschke's theorem there is a
+$\Gamma'$-equivariant rational projection of this span onto $V$, on which
+$\Gamma'$ acts through $\Gamma$. Apply it to the equality for $F^\circ$.
+Each projected function still lies in the original $\Q(x)$, since the
+stabilizer of $x$ fixes it. Hence it belongs to $V\cap K$ for
+\[
+                            K=L\cap\Q(x).
+\]
+This descent works also when the normal closures have extra constants.
+
+By L\"uroth's theorem $K$ is rational. The points of its projective line
+above infinity are images of the two original poles, since the map of
+complete curves is surjective. Thus there are one or two points and
+each is rational. In the first case the projected sum is a multiple of
+the full trace and is zero, since every member of $V$ has average zero.
+In the second case the trace on the small roots is a multiple of the
+sum on one of the two inertia orbits for $K$. Choose the embedding of
+the original $x$ to be one of the small roots, using a translate of $h$
+if necessary. Then this sum is a multiple of $\av_I$ on $V\cap K$.
+This gives condition~3, with one contribution per nonconstant base.
+
+\smallskip
+\noindent\emph{Counting the terms.}
+For any $u\in V\cap K$ the cyclic module $\Q[\Gamma]u$ is the image of
+the permutation module on the embeddings of $K$, by sending the basis
+element of the embedding $\gamma|_K$ to $\gamma u$. The $I$-fixed
+subspace of the permutation module has dimension two. Its constant
+vector maps to zero. Taking $I$-invariants is exact by averaging, so
+\[
+                         \dim(\Q[\Gamma]u)^I\le1 .
+\]
+If $F^\circ$ is a sum of $m$ such averages, $V$ is contained in the
+sum of the corresponding $m$ cyclic modules. Averaging gives
+$\dim V^I\le m$. Conversely, under condition~3 choose a basis of
+$\sum_K W_K$ from the union of the $W_K$. At most $\dim V^I$ basis
+vectors are needed to express $F^\circ$, and scalar multiples can be
+included in $u$. This proves the required count on the trace side.
+
+\smallskip
+\noindent\emph{Realization.}
+For each selected field choose a coordinate so that the point associated
+to the identity embedding is $x=0$, the other $x=\infty$. The average
+$\av_I u$ is the sum over the small roots divided by their number.
+By condition~2 all members of $V$, including every such $u$, satisfy
+the principal-part condition of Lemma~\ref{lem:residue}, since it is
+linear and stable under conjugation. The lemma and \eqref{eq:transform}
+realize each average up to a polynomial in $z$ by one term
+\eqref{eq:two}. Realize the proper part of $H$ by partial fractions at
+its $p(H)$ rational poles. The resulting sum agrees with $F$ up to a
+polynomial. Both series tend to zero at infinity on the chosen branch,
+so the polynomial is zero. This proves sufficiency and
+\eqref{eq:length}.
+\end{proof}
+
+\begin{example}\label{ex:unram}
+If $I$ is trivial, every field in the test has degree two.
+Then $V$ must be spanned by lines on which $\Gamma$ acts by signs,
+since $V$ has average zero. In particular $f=(1-t)^{1/3}$ cannot
+be a finite sum. Its branches are unramified at the expansion point,
+but a loop about $1$ has order three on their span.
+
+For a family of finite lengths take distinct positive rational numbers
+$c_1,\ldots,c_m$ and set
+\[
+                    f(t)=\sum_{i=1}^m(1-4c_i t)^{-1/2}.
+\]
+The transformed summands are $1/\sqrt{z(z-4c_i)}$. Their signs can be
+varied independently by loops at the distinct $4c_i$. Hence $H=0$,
+$I$ is trivial and $\dim V=m$. Each is represented in the original
+variable by the pure powers of $c_i(1+x)^2/x$. The minimum is $m$.
+Adding terms $1/(1-\lambda t)$ for $l$ distinct rational $\lambda$
+raises the minimum to $m+l$.
+\end{example}
+
+\begin{example}
+The algebraic series $1/((1-t)\sqrt{1-4t})$ has transformed germ
+$z/((z-1)\sqrt{z(z-4)})$. Its average is zero and the two branches
+have simple poles at $1$. Condition~2 excludes even a finite sum,
+although the series is a bivariate rational diagonal.
+\end{example}
+
+
+\section{An orbit obstruction for factorial ratios}\label{sec:orbit}
+
+We use the hypergeometric convention
+\[
+ u_n=C^n\frac{\prod_{i=1}^d(\alpha_i)_n}{\prod_{i=1}^d(\beta_i)_n},
+ \qquad \beta_d=1,\qquad
+ (a)_n=\prod_{j=0}^{n-1}(a+j),
+\]
+with $C\ne0$ and no upper parameter congruent to a lower one modulo
+$\Z$. The lower list includes the factorial. The generating function
+satisfies, with $\theta=t\,\dd/\dd t$,
+\begin{equation}\label{eq:hg}
+ \left(\prod_i(\theta+\beta_i-1)-Ct\prod_i(\theta+\alpha_i)\right)f=0 .
+\end{equation}
+Let $a(X),b(X)$ be the monic polynomials with roots
+$\exp(2\pi i\alpha_i)$ and $\exp(2\pi i\beta_i)$ respectively.
+By Beukers and Heckman \cite[Propositions~3.2--3.3, Theorem~3.5]{BH},
+monodromy is irreducible, generated by $A,B$ with these characteristic
+polynomials and $\operatorname{rank}(A-B)=1$. The loop about zero
+acts by $B^{-1}$. Any pair satisfying these polynomial and rank
+conditions is simultaneously conjugate to this pair. In particular
+one may take companion matrices.
+
+\begin{lemma}\label{lem:orbit}
+If $f$ is algebraic and a finite sum of constant terms, the group
+$G=\langle A,B\rangle$ is finite and has a nonzero vector orbit on
+which $B$ has at most two cycles.
+\end{lemma}
+\begin{proof}
+The branches of $f$ span the full irreducible solution space and are
+permuted by continuation, giving finiteness. Take a common open curve
+avoiding all branch values in a minimum representation as in
+Corollary~\ref{cor:faces}. By Lemma~\ref{lem:residue}, the span of the
+branches is a subquotient of a sum of permutation representations on
+inverse sheets, with possible trivial summands. Indeed the translates
+of a rational function of a root are images of the basis of the sheet
+module. Multiplication by the single-valued factor $z$ in going back
+from $F$ to $f$ changes no monodromy. Removing additional points does
+not change the image on the solution space.
+
+Use the common finite permutation group of all these covers.
+Our irreducible constituent is nontrivial since $a(1)\ne0$.
+By semisimplicity it is a quotient of one sheet module. The basis
+vectors of this transitive module map to one nonzero orbit.
+The loop around $t=0$ has just two cycles on the sheets, one for
+each pole, so at most two on the image.
+\end{proof}
+
+For a balanced factorial ratio form
+\begin{equation}\label{eq:ratio}
+       \frac{a(X)}{b(X)}
+         =\frac{\prod_i(X^{a_i}-1)}{\prod_j(X^{b_j}-1)}
+          \quad\text{in lowest terms}.
+\end{equation}
+Splitting $(kn)!=k^{kn}\prod_{j=1}^k(j/k)_n$ and cancelling gives
+the corresponding parameters in $(0,1]$ with the scale
+$C=\prod_i a_i^{a_i}/\prod_j b_j^{b_j}$. At height one exactly one
+lower $1$ remains. Integrality in Theorem~\ref{thm:factorial} implies
+algebraicity by the theorem of Rodriguez-Villegas
+\cite{RV}, see also \cite[Theorem~4.6]{Bob}.
+
+\subsection{The explicit question}
+For \eqref{eq:example} we have
+\[
+                     a=X^4+1,\qquad b=(X^3-1)(X+1).
+\]
+This sequence is integral. For example the two root sets strictly
+interlace, also after every simultaneous power coprime to $24$, so
+the finite-monodromy criterion \cite[Theorem~4.8]{BH} gives algebraicity
+and \cite[Theorem~4.6]{Bob} gives integrality.
+On the four coordinate vectors take
+\[
+ A:e_1\mapsto e_2\mapsto e_3\mapsto e_4\mapsto-e_1,\qquad
+ B:e_1\mapsto e_2\mapsto e_3\mapsto e_1,\quad e_4\mapsto-e_4 .
+\]
+The two maps have the stated polynomials and their difference has rank
+one. They generate the full signed permutation group. Indeed $B^3$
+changes one sign, its conjugates give all sign changes, and the
+permutations generate $S_4$ since they include a four-cycle and,
+by taking a quotient, an adjacent transposition.
+
+Since $B$ has order six, the orbit in Lemma~\ref{lem:orbit} has size
+at most twelve. A vector with $k$ nonzero coordinates has orbit size
+at least $2^k\binom4k$. Only $k=1$ is possible. But on the eight signed
+coordinate vectors, up to a common scalar, $B$ has cycles of lengths
+$3,3,2$. This proves the negative answer to \eqref{eq:example}.
+
+\section{The two possible characteristic quotients}\label{sec:roots}
+
+We give a proof using root systems. It treats common dilations at the
+same time and needs no enumeration of exceptional factorial ratios.
+
+\begin{proposition}\label{prop:pair}
+Let $A,B$ generate a finite irreducible group over $\C$, have coprime
+rational characteristic polynomials $a,b$ with $b(1)=0$, and satisfy
+$\operatorname{rank}(A-B)=1$. If a nonzero vector orbit has at most
+two $B$-cycles, then for some positive integers $u,v$ one has
+\begin{equation}\label{eq:possible}
+ \frac{a(X)}{b(X)}=
+ \frac{X^{u+v}-1}{(X^u-1)(X^v-1)}
+ \quad\text{or}\quad
+ \frac{a(X)}{b(X)}=\frac{(X^u+1)(X^v+1)}{X^{u+v}-1}.
+\end{equation}
+The expressions on the right allow cancellation.
+\end{proposition}
+
+\begin{proof}
+\emph{Reduction to one root system.}
+By the companion description of \cite[Theorem~3.5]{BH} the matrices
+can be taken rational. Average a positive definite rational form over
+$G$. The element $R=A^{-1}B$ is an orthogonal reflection. Choose a
+rational normal vector and scale it to squared length two, calling it
+$\alpha$. The square of the scaling factor is rational. The set
+$\Phi=\{\pm g\alpha:g\in G\}$ spans the real space by irreducibility
+and is stable under all its root reflections. The inner products
+between roots are rational. They are integers, since the product of the
+reflections with normals $\alpha',\beta'$ has trace
+$d-4+(\alpha',\beta')^2$ in dimension $d$, an algebraic integer.
+Thus $\Phi$ is a reduced simply laced crystallographic root system.
+Its Weyl group $W$ is normal in $G$, and $G=\langle W,A\rangle$.
+
+The components are permuted in a single cycle by $A$ and by $B$,
+with the same permutation. Indeed $R\in W$ and any union of orbits
+gives an invariant subspace. Write $m$ for the number of components
+and $V_0$ for the space of the component containing $\alpha$.
+Set $A_0=A^m|_{V_0}$ and $B_0=B^m|_{V_0}$. Only the transition out of
+$V_0$ differs, so $B_0=A_0R|_{V_0}$. In bases transported successively
+by $A$ the block cycle gives
+\[
+                    a(X)=a_0(X^m),\qquad b(X)=b_0(X^m),
+\]
+where $a_0,b_0$ are the two restricted characteristic polynomials.
+The stabilizer of $V_0$ acts on it by $\langle W_0,A_0\rangle$,
+with $W_0$ the full component Weyl group.
+
+Let $w$ be a nonzero $B$-fixed real linear form. Its restriction to
+every component is nonzero. On the orbit in the hypothesis, $w$ takes
+at most two values. Any nonzero component of a vector gives at least
+two values under its own Weyl group, since the orbit spans the component
+over $\C$ and has mean zero. Two nonzero components give at least three
+values by independent addition. Hence every orbit vector is supported
+on exactly one component. The intersection of the orbit with $V_0$
+is one orbit under its stabilizer, and each $B$-cycle meets it in one
+$B_0$-cycle. It suffices to work on this component, allowing the group
+$\langle W_0,A_0\rangle$ on the orbit. Substituting $X^m$ at the end
+just multiplies $u,v$ by $m$.
+
+We now suppress subscripts and use the classification of irreducible
+simply laced root systems \cite[\S2.4]{Hec}. The group acting on the
+orbit contains the Weyl group and is generated by it and $A$.
+
+
+\smallskip
+\noindent\emph{An obstruction from two perpendicular roots.}
+Suppose that the group is transitive on ordered pairs of perpendicular
+roots and that the roots perpendicular to any root span its perpendicular
+hyperplane. In rank greater than one, each nonzero vector $x$ pairs
+nontrivially with both members of some perpendicular pair. To see this,
+choose a root $\alpha'$ pairing nontrivially with $x$. If all roots
+perpendicular to $\alpha'$ pair trivially with $x$, then $x$ is a
+multiple of $\alpha'$. Choose a nonparallel root not perpendicular to
+$\alpha'$, possible by irreducibility, and repeat. Now $x$ cannot be
+a multiple of the chosen root. This argument uses the bilinear extension
+of the form for complex vectors.
+
+Apply this fact to $w$ using the invariant form and to an orbit vector.
+By transitivity one can move the vector so that the same perpendicular
+pair works for both. The two commuting reflections now change $w$ on
+that vector by independent nonzero increments $c_1,c_2$. The four
+increments $0,c_1,c_2,c_1+c_2$ give at least three distinct values.
+This is impossible.
+
+This excludes $E_6,E_7,E_8$. For detail, their perpendicular systems
+are irreducible and of full perpendicular rank. In the usual $E_8$
+model take the roots $\pm e_i\pm e_j$ and the half-sign vectors with
+an even number of minus signs. Take $E_7$ perpendicular to $e_7+e_8$,
+and $E_6$ also perpendicular to $e_6-e_7$. The root counts are
+$240,126,72$ respectively in decreasing rank. To check perpendicularity
+to $e_1+e_2$, the integral roots remaining include $e_1-e_2$ and
+a system $D_6,D_4,D_3$ on coordinates $3$ through $8,6,5$ respectively.
+In rank seven they also include $e_7-e_8$. The surviving half-sign
+vectors connect these pieces and give the additional dimension needed
+in rank six. Indeed their signs in positions $1,2$ are opposite, in
+rank seven and below those in $7,8$ are opposite, and in rank six the
+signs in $6,7$ are equal. Each such vector pairs with $e_1-e_2$ and
+some root in the indicated $D$ block. This verifies connectivity and
+full rank. Since a simply laced irreducible Weyl group is transitive
+on its roots, the perpendicular Weyl group gives the required
+transitivity on ordered pairs.
+
+\smallskip
+\noindent\emph{Type $A$.}
+In rank one the quotient is $(X+1)/(X-1)$, the first possibility
+with $u=v=1$. In higher rank work on the sum-zero space on $r+1$
+coordinates, where $r$ is the rank. Every root automorphism is a
+permutation times a common sign. Indeed the images of the basis
+$e_i-e_{r+1}$ must have pairwise inner product one, forcing a common
+positive coordinate or a common negative coordinate. The signs of
+$A,B$ agree because $R$ is a transposition.
+
+With positive sign the permutation of $A$ has one cycle since $A$
+has no eigenvalue one. The transposition splits this cycle into two
+of lengths $u,v$, giving the first quotient. With negative sign all
+cycles of the permutation of $A$ are odd. Each permutation cycle
+contributes an eigenvalue $-1$ before removing the common signed
+line. Thus $A,B$ cannot both have at least two cycles, by coprimality.
+
+If the permutation of $A$ has a single cycle of odd length $k$, then
+$a=(X^k+1)/(X+1)$ and $a(1)=1$. This is impossible by the following
+useful observation. The form $w$ takes exactly two values on the orbit,
+since the orbit spans and has mean zero. After rescaling these values
+are $-\lambda,1-\lambda$ where $0<\lambda<1$ is the frequency of the
+second. In $w a(A)x=0$ for an orbit vector $x$, each entry $w A^j x$
+is a bit minus $\lambda$. The polynomial $a$ has integer coefficients
+since its roots are roots of unity and its coefficients rational.
+The same holds on the restricted component, by $a(X)=a_0(X^m)$
+before suppression of subscripts. Thus $a(1)\lambda$ is an integer.
+This rules out $a(1)=1$. In the remaining case $A$ has two odd
+cycles and $B$ one even cycle on the coordinates. Removing the common
+signed line gives the second quotient.
+
+\smallskip
+\noindent\emph{Type $D$.}
+In the standard model $\{\pm e_i\pm e_j:i<j\}$ of $D_r$, $r\ge5$,
+the roots perpendicular to $e_1+e_2$ consist of the pair
+$\pm(e_1-e_2)$ and an irreducible $D_{r-2}$ on the remaining
+coordinates. Thus all root automorphisms preserve perpendicular pairs
+of equal support. The sums of these pairs are precisely the $\pm2e_i$,
+so the automorphisms are signed permutations.
+
+In $D_4$ there are three Weyl group orbits of ordered perpendicular
+pairs. They have equal support, or disjoint supports with product of
+the four signs positive or negative. This follows directly from
+permutations and even sign changes. If $A$ permutes these classes in
+a three-cycle the perpendicular-pair obstruction applies, since the
+perpendicular rank is three. Otherwise $A$ fixes a class, also fixed
+by $B$. We can conjugate it to the equal-support class. Indeed the
+orthogonal matrix
+\[
+     \frac12\begin{pmatrix}
+       1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1
+     \end{pmatrix}
+\]
+preserves the roots and takes the vectors $\pm2e_i$ to the eight
+sign vectors of even parity. A single sign change exchanges the
+two disjoint-support classes. Hence in suitable coordinates $A,B$
+are again signed permutations.
+
+Every cycle of $A$ is negative, since a positive cycle gives a fixed
+vector. Multiplication by $R$, a signed transposition, cannot leave a
+cycle untouched, by coprimality. If two negative cycles join to form
+one positive cycle, we obtain the second quotient. The alternative
+is that a negative $r$-cycle splits into a negative $j$-cycle and a
+positive $(r-j)$-cycle. In this case the group contains all even
+signed permutations and an element with odd sign parity, so is the
+full signed permutation group. A vector supported on one coordinate
+has three $B$-cycles in its orbit. For a vector supported on $k\ge2$
+coordinates the orbit size obeys
+\[
+           2^k\binom rk\le |O|\le
+                    2\,\operatorname{lcm}(2j,r-j)\le r^2 .
+\]
+The left side is log-concave in $k$ and exceeds $r^2$ at both endpoints
+$2,r$ for $r\ge5$. When $r=4$, the lcm bound is at most twelve, less
+than both endpoint values. This finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:factorial}]
+Lemma~\ref{lem:orbit} and Proposition~\ref{prop:pair} apply to
+\eqref{eq:ratio}. A finite product $\prod_{j\ge1}(X^j-1)^{e_j}$ with
+integer exponents determines those exponents. Compare a primitive root
+at the largest index where two lists differ. Thus \eqref{eq:possible}
+identifies the factorial ratio itself, after writing
+$X^j+1=(X^{2j}-1)/(X^j-1)$. The resulting two forms are exactly
+\eqref{eq:families}, with all common dilations allowed.
+
+Conversely the Laurent bases for \eqref{eq:families} are respectively
+\[
+          \frac{(1+x)^{a+b}}{x^a},\qquad
+          (-1)^b\frac{(1+x)^{2a}(1-x)^{2b}}{x^{a+b}} .
+\]
+For the first use the binomial theorem. On $x=e^{i\theta}$ the second
+becomes $4^{a+b}\cos^{2a}(\theta/2)\sin^{2b}(\theta/2)$. The mean of
+its $n$th power is
+$4^{(a+b)n}\mathrm B(an+\tfrac12,bn+\tfrac12)/\pi$ by the beta integral,
+which gives the stated factorial ratio.
+\end{proof}
+
+
+\section{Hypergeometric parameters}\label{sec:shifts}
+
+For $a\in\Q$ let $\langle a\rangle$ denote its representative modulo
+$\Z$ in $(0,1]$. We first treat a class where algebraicity need not be
+assumed.
+
+\begin{theorem}\label{thm:shifts}
+In \eqref{eq:hg} take $C\in\Q^\times$, all parameters rational,
+$\beta_d=1$ the only integral lower parameter, and
+$\alpha_i-\beta_j\notin\Z$ for every $i,j$.
+The sequence is a finite sum of constant terms if and only if the
+quotient $a(X)/b(X)$ is one of \eqref{eq:possible}. In that case
+it is a single constant term.
+\end{theorem}
+
+\begin{proof}
+\emph{The test at $pn$.}
+For any finite sum of constant terms, \eqref{eq:split} with $r=0$
+shows that for fixed $n$ the residues of $u_{pn}$ agree for all
+large primes with a single rational number depending only on $n$.
+This congruence needs neither minimality nor algebraicity.
+
+Let $D$ be a common denominator of the parameters. For $p$ large
+in a given invertible residue class modulo $D$, let $s$ be the
+inverse class. Then
+\begin{equation}\label{eq:pn}
+ u_{pn}\equiv C^n
+        \frac{\prod_i(\langle s\alpha_i\rangle)_n}
+             {\prod_j(\langle s\beta_j\rangle)_n}\pmod p .
+\end{equation}
+Indeed among $a+k$ for $0\le k<p$ the unique multiple of $p$ in
+$\Z_{(p)}$ is $p\langle sa\rangle$ for fixed nonintegral $a$ or
+positive integral $a$ and large $p$. Over $n$ blocks these distinguished
+factors give $p^n(\langle sa\rangle)_n$. The other factors give
+$(-1)^n$ modulo $p$ by Wilson's theorem. All divided products for
+fixed $n$ are units away from finitely many primes.
+
+By Dirichlet's theorem and equality modulo infinitely many primes, the
+right sides of \eqref{eq:pn} agree as rational numbers for every $s$,
+for each $n$. Taking consecutive quotients and using disjointness of the
+two lists shows that both multisets of residues are invariant under all
+units modulo $D$. Thus $a(X),b(X)$ are rational, and
+\[
+                       a(X)/b(X)=\prod_m(X^m-1)^{e_m}
+\]
+for finitely supported integers $e_m$ by cyclotomic factorization.
+We have $\sum m e_m=0$ by degrees and $\sum e_m=-1$ by the order
+at $1$.
+
+Define $v_n=\prod_m((mn)!)^{e_m}$. Splitting factorials shows that
+the normalized series on the right of \eqref{eq:pn} for $s=1$ has
+coefficients $c^n v_n$ for fixed $c\in\Q^\times$. These coefficients
+are also those of a finite sum of pure constant terms by
+\eqref{eq:split} at $r=0$ and comparison for each fixed $n$.
+In particular $v_n$ is integral away from a fixed finite set of primes,
+uniformly in $n$. This already implies integrality everywhere. The
+right-continuous step function $\sum e_m\lfloor mx\rfloor$ is periodic
+with period one. A negative value would give a negative open interval
+in $[0,1]$, hence for every large prime a point $n/p$ in that interval.
+Legendre's formula gives a negative $p$-valuation of $v_n$, since
+$mn<p^2$ on the fixed support. Nonnegativity conversely gives all the
+valuations nonnegative. Theorem~\ref{thm:factorial}, absorbing the scale
+$c$ in the bases, proves necessity.
+
+\smallskip
+\noindent\emph{Integer shifts.}
+Assume now \eqref{eq:possible}. Replace all parameters by their
+representatives in $(0,1]$ to obtain $f_0$. Its coefficients are
+one of \eqref{eq:families} times a rational geometric factor.
+In particular $f_0$ comes from a pure Laurent polynomial $P$ with two
+poles. Integer changes in any of the nonintegral parameters give
+\[
+                 f=\mathcal D f_0,\qquad
+                 \mathcal D\in\Q(t)[\dd/\dd t].
+\]
+Indeed raising an upper parameter $\alpha$ or lowering a nonintegral
+lower parameter $\beta$ applies $\theta+\alpha$ or $\theta+\beta-1$,
+respectively, up to a nonzero scalar. To invert such a step, right
+divide the current operator in \eqref{eq:hg} by $\theta+c$, with
+$c=\alpha$ or $\beta-1$. The remainder is obtained by substituting
+$\theta=-c$ on the right. It is nonzero by nonresonance, since only
+one of the products vanishes. This proves the assertion in both
+directions, and proves algebraicity of $f$.
+
+We must check that these differential operations preserve the required
+form of the residues. At $z=0$ the exponents of $z^{-1}f(1/z)$ are
+$\alpha_i-1$, all nonintegral. At $z=C$ the exponents are
+\[
+            0,1,\ldots,d-2,\qquad
+                         \sum_j\beta_j-1-\sum_i\alpha_i
+\]
+with the integer list empty for $d=1$, by the indicial equations of
+\eqref{eq:hg}, cf. \cite[\S2]{BH}. The last exponent is a half-integer
+outside $\Z$. Indeed the determinant ratio of the two matrices for
+\eqref{eq:possible} is $-1$, by evaluation at zero.
+Consequently no branch has a negative integral exponent at a finite
+point. Indeed the integer-power part is obtained by local monodromy
+averaging and if it had a pole its leading exponent would be an
+indicial root.
+
+For a pure power, the fixed residue at $x=0$ in Lemma~\ref{lem:residue}
+is zero. Thus $z^{-1}f_0(1/z)$ is exactly a sum over the small roots
+of $P(x)=z$. Transforming $\mathcal D$ to the $z$ convention and applying
+it under the sum expresses $F$ as such a sum with a rational function
+$h(x)$ over $\Q$, since differentiation uses $\partial_z$.
+Project the span of the conjugates of $h$ in a common normal closure
+equivariantly onto the rational span of the conjugates of $F$, as in
+Section~\ref{sec:recognize}. The projected $h$ still belongs to $\Q(x)$
+and gives the same sum. It now satisfies the principal-part condition,
+since every conjugate of $F$ does. Lemma~\ref{lem:residue} gives one
+constant term up to a polynomial in $z$, and that polynomial vanishes
+by the expansion at infinity.
+\end{proof}
+
+
+\begin{corollary}\label{cor:contract}
+Suppose $f\in\Q[[t]]$ is algebraic and is given from index zero by
+\[
+               u_n=C^n\prod_i(c_i)_n\bigg/\prod_j(d_j)_n ,
+              \qquad C\in\Q^\times ,
+\]
+with arbitrary complex parameters outside $\Z_{\le0}$, counting any
+factorial in the lower list. Cancel identical parameters, then repeatedly
+delete a pair with $c_i-d_j$ a positive integer, choosing a smallest such
+difference each time. If both lists become empty, the sequence is a
+constant term. Otherwise compute $a/b$ from the remaining lists by the
+root convention of Section~\ref{sec:orbit}. A finite sum is possible
+exactly for \eqref{eq:possible}, and then a single term suffices.
+\end{corollary}
+\begin{proof}
+By the contraction theorem of F\"urnsinn and Yurkevich
+\cite[Definition~3.4, Theorem~3.5 and Lemma~4.10]{FY}, applied after
+rescaling the variable, the remaining lists are rational, of equal
+length, and strictly interlace after multiplication by every unit modulo
+the common denominator. If nonempty there is exactly one integral lower
+parameter $m$ and no integral upper one. Indeed in the ordering on
+$(0,1]$ the entries alternate starting with an upper entry and ending
+with a lower one. Applying negation would reverse this order if there
+were no integer, and strictness prevents repetitions.
+
+The original coefficients equal the contracted ones times a polynomial
+$U(n)$ with $U(0)=1$, since $(a+k)_n/(a)_n=(a+n)_k/(a)_k$.
+This polynomial is rational over $\Q$ by interpolation from its values.
+For a finite sum, \eqref{eq:pn} applies to the contracted lists,
+also for the positive integer $m$. The factor $U(pn)$ is one modulo
+large $p$. The necessity proof of Theorem~\ref{thm:shifts} therefore
+applies unchanged.
+
+For sufficiency subtract $m-1$ from all contracted parameters. The
+new lists have the same residues and meet the hypotheses of
+Theorem~\ref{thm:shifts}. Recovering the contracted sequence takes
+a forward shift by $m-1$ and division by the coefficient at $m-1$.
+A forward shift is incorporated by multiplying the prefactor by a
+power of the base. A polynomial in $n$ is a constant term with
+base $1+y$ by the basis $\binom nj$, and products use disjoint
+variables. This also proves the empty case.
+\end{proof}
+
+\section{A finite check on the exceptional ratios}\label{sec:check}
+
+We include a separate verification of the exclusions for the
+$52$ sporadic cases in Bober's Table~2. The proof of
+Proposition~\ref{prop:pair} is independent of this calculation.
+The accompanying \texttt{algebraic\_ct.py} generates the candidates
+without a transcription of the table.
+
+For each degree $d\le8$ form coprime pairs $a,b$ of squarefree products
+of cyclotomic polynomials of degree $d$ on each side, with $b(1)=0$,
+strictly interlacing on the circle. This range covers the reduced
+degrees of the sporadic entries of \cite[Table~2]{Bob}.
+Only orders $m\le128$ are needed since
+$\varphi(m)\ge\sqrt{m/2}$ by the prime-power formula.
+Discard pairs with $a,b$ both polynomials in $X^e$ for some $e>1$
+and pairs from the three families (7)--(9) of \cite[Theorem~1.2]{Bob}
+at coprime arguments between $1$ and $9$. This leaves the following
+counts, with $u=a(1)$.
+\[
+ \begin{array}{c|rrrrr}
+ (d,u)&(4,1)&(6,1)&(6,3)&(7,2)&(8,1)\\ \hline
+ \text{count}&2&5&5&10&30
+ \end{array}
+\]
+
+Take the companion matrices with $Ae_i=Be_i=e_{i+1}$ for $0\le i<d-1$
+and last columns given by the negatives of the low-to-high coefficients,
+excluding the leading terms. Then $w=(1,\ldots,1)$ is $B$-fixed.
+The two-value argument in type $A$ excludes $u=1$. For $u=2,3$ the
+condition $u\lambda\in\Z$ allows the values to be scaled to
+$1,1-u$ in some order. For each vector $v$ in a proposed orbit form
+$s=(wA^iv)_{0\le i<d}$. Its successor under $A$ is
+\[
+             T(s)=(s_1,\ldots,s_{d-1},-\sum_{i<d}a_i s_i),
+\]
+where $a_i=[X^i]a$. With $c=(a_i-b_i)_{i<d}$ a column, the successor
+under $B$ is
+\[
+                T(s)+\frac{s_0-s_1}{u}(wA^ic)_{0\le i<d} .
+\]
+Indeed $(B-A)v=c\,v_{d-1}$ and $wc=u$. Starting with
+$\{1,1-u\}^d$, retain in each round just the states whose two successors
+belong to the preceding set. The set empties in at most twelve rounds
+in every remaining case. An actual orbit could never be deleted.
+
+\begin{thebibliography}{99}
+
+\bibitem{BH}
+F.~Beukers and G.~Heckman,
+\href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function $\,_nF_{n-1}$},
+Invent. Math. \textbf{95} (1989), 325--354.
+
+\bibitem{Bob}
+J.~W. Bober,
+\href{https://arxiv.org/abs/0709.1977}{Factorial ratios, hypergeometric series, and a family of step functions},
+J. London Math. Soc. (2) \textbf{79} (2009), 422--444.
+
+\bibitem{BSY}
+A.~Bostan, A.~Straub and S.~Yurkevich,
+\href{https://arxiv.org/abs/2212.10116v3}{On the representability of sequences as constant terms},
+J. Number Theory \textbf{253} (2023), 235--256.
+Numbering here follows arXiv:2212.10116v3.
+
+\bibitem{Del}
+P.~Deligne,
+\href{https://www.numdam.org/item/PMIHES_1971__40__5_0/}{Th\'eorie de Hodge II},
+Publ. Math. IH\'ES \textbf{40} (1971), 5--57.
+
+\bibitem{DK}
+J.~J. Duistermaat and W.~van der Kallen,
+\href{https://webspace.science.uu.nl/~kalle101/powers.pdf}{Constant terms in powers of a Laurent polynomial},
+Indag. Math. (N.S.) \textbf{9} (1998), 221--231.
+
+\bibitem{FY}
+F.~F\"urnsinn and S.~Yurkevich,
+\href{https://arxiv.org/abs/2308.12855v3}{Algebraicity of hypergeometric functions with arbitrary parameters},
+Bull. London Math. Soc. \textbf{56} (2024), 2824--2846.
+Numbering here follows arXiv:2308.12855v3.
+
+\bibitem{Fur}
+H.~Furstenberg,
+\href{https://doi.org/10.1016/0021-8693(67)90061-0}{Algebraic functions over finite fields},
+J. Algebra \textbf{7} (1967), 271--277.
+
+\bibitem{Hec}
+G.~Heckman, \href{https://www.math.ru.nl/~heckman/CoxeterGroups.pdf}{Coxeter groups},
+lecture notes, Radboud University Nijmegen, 2018.
+
+\bibitem{RV}
+F.~Rodriguez-Villegas,
+\href{https://arxiv.org/abs/math/0701362}{Integral ratios of factorials and algebraic hypergeometric functions},
+arXiv:math/0701362, 2007.
+
+\bibitem{Str}
+A.~Straub,
+\href{https://arminstraub.com/downloads/slides/2025constantterms-montreal.pdf}{Diagonal and constant term representations of sequences},
+SIAM/CAIMS Annual Meetings, Montr\'eal, 1 August 2025.
+
+\bibitem{Yur}
+S.~Yurkevich,
+\href{https://homepage.univie.ac.at/herwig.hauser/Publications/yurkevich\%20dissertation\%202023.pdf}{Integer sequences, algebraic series and differential operators},
+doctoral dissertation, 2023.
+
+\end{thebibliography}
+\end{document}

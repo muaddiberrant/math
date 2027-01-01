@@ -2,6 +2,16 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Algebraic series as Laurent constant terms
+
+[M0094](../CONTENTS.md#m0094) · Use the Python standard library.
+
+~~~sh
+python3 -B algebraic_ct.py
+~~~
+
+The program for Section 9 generates the interlacing cyclotomic pairs of degrees at most eight after removing common substitutions and the three infinite families. Of the 52 remaining pairs, 37 fail the test at one. For the other 15 the finite set of possible states empties within twelve rounds. The proof by root systems in Section 7 is independent of this calculation. The program does not implement the general recognition criterion or check the geometric proof.
+
 ## Euler factors from Taylor coefficients
 
 [M0093](../CONTENTS.md#m0093) · Both programs use the Python standard library.
@@ -380,6 +390,7 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0085 · Moving integer slots in hypergeometric systems and three diagonal certificates](../preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/README.md) — short_certificates.py
 - [M0086 · Short coset expansions and hypergeometric diagonals of height three](../preprints/short-coset-expansions-and-hypergeometric-diagonals-of-height-three-2026-12-31/README.md) — coset_identities.py, coset_example.py, coset_example.json
 - [M0089 · Rational diagonals and the periods of pointed curves at a split degeneration](../preprints/rational-diagonals-and-the-periods-of-pointed-curves-at-a-split-degeneration-2027-01-01/README.md) — quartic_pencil.py, curve_period_orders.py, nodal_character.py
+- [M0094 · Algebraic series as Laurent constant terms](../preprints/algebraic-series-as-laurent-constant-terms-2027-01-01/README.md) — algebraic_ct.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py

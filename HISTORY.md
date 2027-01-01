@@ -2,6 +2,8 @@
 
 ## 1 January 2027
 
+- Added [M0094](CONTENTS.md#m0094) on recognizing algebraic series as Laurent constant terms, the minimum number of summands and the classification of integral factorial ratios of height one.
+
 - Added [M0093](CONTENTS.md#m0093) on Euler factors and integral Frobenius modules from sparse Taylor coefficients, with two finite checks.
 
 - Added [M0092](CONTENTS.md#m0092) on splitting and universality below Muchnik degrees, with a finite test of paired decoding.

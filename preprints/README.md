@@ -168,6 +168,8 @@
 
 [M0089](../preprints/rational-diagonals-and-the-periods-of-pointed-curves-at-a-split-degeneration-2027-01-01/README.md) · [Rational diagonals and the periods of pointed curves at a split degeneration](../preprints/rational-diagonals-and-the-periods-of-pointed-curves-at-a-split-degeneration-2027-01-01/paper.pdf)
 
+[M0094](../preprints/algebraic-series-as-laurent-constant-terms-2027-01-01/README.md) · [Algebraic series as Laurent constant terms](../preprints/algebraic-series-as-laurent-constant-terms-2027-01-01/paper.pdf)
+
 ## Chow motives
 
 [M0049](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)
