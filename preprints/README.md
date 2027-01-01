@@ -156,6 +156,8 @@
 
 [M0083](../preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/README.md) · [Two Kummer twists and hypergeometric diagonals of height three](../preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/paper.pdf)
 
+[M0084](../preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/README.md) · [Torus deformations and rational diagonals of hypergeometric series](../preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/paper.pdf)
+
 ## Chow motives
 
 [M0049](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)

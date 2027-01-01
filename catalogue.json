@@ -1820,6 +1820,25 @@
       "checks": [],
       "report": false,
       "versions": []
+    },
+    "M0084": {
+      "family": "Diagonals and monodromy",
+      "directory": "torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31",
+      "title": "Torus deformations and rational diagonals of hypergeometric series",
+      "published": "2026-12-31",
+      "edition": "31 December 2026",
+      "abstract": "A sufficient condition at arbitrary height $h\\ge2$ asks for $h-2$ independent simultaneous deformations preserving all unit ordering inequalities.",
+      "result": "Theorem 1.1 proposes a realization in cohomological degree $h-1$ and a rational diagonal in exactly $h+1$ variables. The proof uses a signed strip lemma and the support of a perverse sheaf of Euler characteristic one.",
+      "note": "For each fixed rank and height $h\\ge3$, the possible exceptions lie in an effective finite union of torsion cosets of dimension at most $h-3$. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.",
+      "related": [
+        "M0083",
+        "M0047",
+        "M0078"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
     }
   }
 }

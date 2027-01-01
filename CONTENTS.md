@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (13)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (14)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
@@ -886,6 +886,20 @@ For each fixed rank the paper proposes a finite computable exceptional set of no
 The paper gives an existence proof. It does not enumerate or settle the exceptions. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.
 
 [M0083 record and build](preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/README.md) · [LaTeX](preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/build/main.tex) · Related [M0047](#m0047) · [M0077](#m0077) · [M0078](#m0078)
+
+- No associated Lean proof.
+
+### M0084
+
+**[Torus deformations and rational diagonals of hypergeometric series](preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/paper.pdf)**
+
+Preprint · 31 December 2026
+
+A sufficient condition at arbitrary height $h\ge2$ asks for $h-2$ independent simultaneous deformations preserving all unit ordering inequalities. Theorem 1.1 proposes a realization in cohomological degree $h-1$ and a rational diagonal in exactly $h+1$ variables. The proof uses a signed strip lemma and the support of a perverse sheaf of Euler characteristic one.
+
+For each fixed rank and height $h\ge3$, the possible exceptions lie in an effective finite union of torsion cosets of dimension at most $h-3$. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.
+
+[M0084 record and build](preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/README.md) · [LaTeX](preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/build/main.tex) · Related [M0083](#m0083) · [M0047](#m0047) · [M0078](#m0078)
 
 - No associated Lean proof.
 

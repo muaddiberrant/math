@@ -1,0 +1,460 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1in,vmargin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Torus deformations and hypergeometric diagonals}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pH}{{}^{p}\!\HH}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Par}{\operatorname{Par}}
+\newcommand{\Mid}{\operatorname{Mid}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\DR}{\operatorname{DR}}
+\newcommand{\diag}{\operatorname{Diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\fraction}[1]{\left\{#1\right\}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lgd}{\dd\log}
+\newcommand{\V}{\mathbb V}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\Char}{\operatorname{Char}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\codim}{\operatorname{codim}}
+\title[Torus deformations and hypergeometric diagonals]{Torus deformations and rational diagonals of hypergeometric series}
+\date{31 December 2026}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Internal AI review only. No independent human peer review or priority claim. The one-dimensional Hodge argument and parts of the period calculation use the companion paper M0083.}
+\begin{document}
+\begin{abstract}
+We propose a sufficient condition for a globally bounded nonresonant hypergeometric series of height $h\ge2$ to be the diagonal of a rational function in $h+1$ variables. The residue data should move in $h-2$ independent directions while preserving the ordering inequalities at all unit conjugates. At fixed rank and height $h\ge3$, the resulting exceptional set is contained in an effectively computable finite union of torsion cosets of dimension at most $h-3$. The proof uses a bound for the oscillation of signed strip counts. It forces full support of a simple perverse sheaf of Euler characteristic one. Successive Kummer twists then reduce the geometric realization problem to a variation of weight one.
+\end{abstract}
+\maketitle
+
+\section{The proposed theorem}
+Write $\T=\R/\Z$ and use representatives in $[0,1)$. Fix $r=s+h$ with $s\ge0$ and $h\ge2$. Take rational parameters $\alpha_i,\beta_i$ for $1\le i\le r$, of residues $a_i,b_i\in\T$. The last $h$ lower parameters are positive integers including a $1$, and the first $s$ are nonintegral. Require nonresonance $a_i\ne b_j$ for every $i,j$. Repetitions within either list are allowed. The implicit factorial is included in the lower list. Put
+\begin{equation}\label{series}
+  F(t)=\sum_{m\ge0}\frac{\prod_i(\alpha_i)_m}{\prod_i(\beta_i)_m}t^m,
+  \qquad (\alpha)_m=\prod_{k=0}^{m-1}(\alpha+k).
+\end{equation}
+Use $\vartheta=t\,\dd/\dd t$ and write $\SSS$ for the local system of solutions of
+\begin{equation}\label{op}
+ \left(\prod_i(\vartheta+\beta_i-1)-t\prod_i(\vartheta+\alpha_i)\right)y=0 .
+\end{equation}
+A series in $\Q[[t]]$ of positive complex radius is globally bounded if a nonzero integer multiple after a nonzero integer dilation of $t$ has coefficients in $\Z$. For a rational function regular at zero we use the complete Taylor diagonal.
+
+Write $D$ for the joint denominator. For $l=h-2$ choose integral row vectors $U_i,V_i\in\Z^l$ spanning $\Q^l$, with $V_i=0$ for $i>s$. For each unit $j$ modulo $D$ and $\theta\in\T^l$ put
+\[
+      A_i=ja_i+U_i\theta,\qquad B_i=jb_i+V_i\theta .
+\]
+For $0<\sigma<1$ away from these endpoints put
+\[
+ W_j(\sigma,\theta)=
+    \#\{i:\{A_i\}<\sigma\}-\#\{i\le s:\{B_i\}<\sigma\}.
+\]
+Generic real parameters here avoid the walls $A_i=0$, $B_i=0$ for $i\le s$, $A_i=B_k$ and the equalities with the cut. Identical same-list repetitions are harmless.
+
+\begin{thm}\label{torus}
+Suppose for all units $j$ and generic $(\sigma,\theta)$ one has
+\begin{equation}\label{safe}
+                     0\le W_j(\sigma,\theta)\le h .
+\end{equation}
+Then $\SSS^\vee$ occurs in degree $h-1$ of a smooth projective family of relative dimension $h-1$, after shrinking the base and possibly taking a finite cover. Moreover $F$ is the complete diagonal of a rational function over $\Q$ regular at zero in exactly $h+1$ variables.
+\end{thm}
+
+At $\theta=0$ these inequalities are the criterion of Christol for global boundedness in this setting. The theorem asks for their simultaneous preservation on a torus through the given data. Separate tests on its coordinate circles would be insufficient.
+
+\begin{cor}\label{families}
+Fix $r,h$ with $h\ge3$. All globally bounded nonresonant tuples as above give rational diagonals in $h+1$ variables except possibly for residues contained in an effectively computable finite union of torsion cosets of dimension at most $h-3$ in $\T^{r+s}$. The same union works for all allowed lifts.
+\end{cor}
+
+In height two the test has no moving parameter and recovers the result of Jordan \cite{Jordan}. In height three the exceptions form a finite set, as in the companion paper \cite{Mellin}. In height four this argument leaves finitely many points and one-parameter families. The statement concerns residue parameters, so even a point can represent infinitely many integral shifts. We do not deduce Christol's conjecture for all hypergeometric series or for arbitrary globally bounded $D$-finite series.
+
+\subsection{Proof idea}
+We use $h-1$ Mellin parameters, one from the original independent variable and $h-2$ from the deformation. The generic twisted cohomology of a product of punctured lines is a line of Hodge index $r-W_j$. Its contributing simple perverse sheaf on the parameter torus must have full support. Indeed, on a smaller support with finite stabilizer the Euler characteristic forces generic rank one, limiting how far this index can vary. A strip calculation rules out such a limit on every relevant slice. Projections deal with positive-dimensional stabilizers. Once full support is available, each fibre direction detects one more Hodge index under twisting. There are enough directions to leave just two adjacent levels on the original variation. We use the equivalence with abelian schemes only at that point.
+
+\section{Oscillation on slices}
+
+\begin{lem}[Signed strips]\label{strips}
+Let distinct nonzero real linear functionals $u_i$ span the dual of a real vector space of dimension $b\ge1$. For nonzero integers $m_i$ the oscillation of
+\[
+                        \sum_i m_i\one_{0<u_i(x)<1}
+\]
+away from the walls is at least $b$.
+\end{lem}
+\begin{proof}
+Group parallel functionals, including opposite signs, and use one linear coordinate for each direction. Its contribution is a compactly supported step function. It is nonzero on some interval since each nonzero endpoint belongs to just one of the original functionals in that group. Take the closure of the union of the open intervals on which this contribution is nonzero. Merge touching intervals. Each endpoint of the resulting finite union separates zero from a nonzero integer on sufficiently small open sides.
+
+For each basis of directions take the set on which every coordinate in the basis is in its indicated closed support. This is a nonempty finite union of compact parallelotopes. Maximize a linear functional $v$ over the union for all bases, at $x_*$. Choose $v$ outside the spans of any $b-1$ directions. Call a direction active when its coordinate at $x_*$ is in its closed support. These directions span the dual. For every active basis the point $x_*$ must be the maximizing vertex of the corresponding local box. Thus each active coordinate is at an endpoint. Orient its covector $w_i$ outwards. The coordinates of $v$ in every such oriented basis are strictly positive.
+
+Write $v=\sum a_i w_i$ in a fixed active basis. If another active direction has outward covector $w=\sum c_iw_i$, exchange it for any $w_i$ with $c_i\ne0$. Positivity gives $c_i>0$ and $a_j>a_ic_j/c_i$ for every $j\ne i$. Two nonzero coordinates would give opposite strict inequalities. A single nonzero coordinate would repeat a direction. Thus precisely $b$ directions are active. Near $x_*$ these give $b$ independent changes of at least one in absolute value. All other terms vanish off the walls there. Choosing the higher value of every change and then the lower proves the result.
+\end{proof}
+
+\begin{lem}\label{slices}
+Let $S\subset\T^{l+1}$ be any connected subtorus of dimension $b>0$. For each $j$, on some nonempty open set of translates of $S$, the oscillation of $p_j=r-W_j$ at generic points is at least $b$. The high and low samples can be taken in open sets of the ambient torus.
+\end{lem}
+\begin{proof}
+If the $\sigma$ coordinate varies on $S$, cross the origin in $S$ in a direction varying this coordinate. No nonintegral slot is at zero near that point. At the two sides of zero on the circle the count changes by $h\ge b$. Take nearby open sets preserving this difference.
+
+Otherwise $S$ lies in the $\theta$ coordinates. On its Lie algebra take $b$ independent restrictions of the moving slopes, which is possible by the spanning hypothesis. Solve the $b$ affine equations setting those slots equal to zero modulo one at a common $\theta_*\in S$. For small $\sigma>0$ put $\theta=\theta_*+\sigma x$, with $x$ in the Lie algebra of $S$. For bounded $x$ only the slots at zero at $\theta_*$ can contribute to the count. Their contributions are the signed strips in Lemma~\ref{strips}. No such restricted slope is zero, since at the identity of $S$ the slot is nonzero. Equal restricted functionals among these slots have the same sign, since equality with opposite signs would give a forbidden equality of the original intercepts. Combine them and apply the lemma. Take the two resulting finite samples and then take $\sigma$ sufficiently small. Their counts persist in ambient open sets, and off the walls one may perturb the translated slice. Vanishing of a difference of endpoints away from the cut cannot affect the two counts.
+\end{proof}
+
+\section{Projections of perverse sheaves on tori}\label{project}
+
+We use complex algebraic tori and the middle perversity. Write $\Char(T)$ for the algebraic torus of rank-one characters of the fundamental group of $T$, and $\KK_\eta$ for the corresponding local system. We identify finite-order characters with rational points in the compact twist coordinates by $\lambda\mapsto\exp(-2\pi i\lambda)$. A generic rational character will avoid a specified proper Zariski closed subset of $\Char(T)$. Such characters are dense on every real open box of the compact character torus, since no nonzero Laurent polynomial vanishes identically on a box.
+
+The Hodge modules used below are polarizable and pure or graded polarizable and mixed \cite{Sai,Guide}. We work with rational objects and complex summands cut out by Hodge projectors. For finite characters we can use direct images from finite covers and take eigenspaces. Purity, strict support and strictness statements pass to these summands. Write $\pH$ for perverse cohomology, $\IC_Z(V)$ for the perverse intersection extension from a smooth dense open of $Z$, and $\chi$ for Euler characteristic. All geometric variations below have quasi-unipotent local monodromies. The rational variations have invariant lattices. For the original direct images these are obtained on smooth strata by taking compactly supported cohomology with integral coefficients on the finite covers, then images modulo torsion. More generally finite integral constructible complexes give lattices on strata, and rational subquotients of such local systems inherit lattices by intersection and projection. Projective direct images of intersections may also be computed using finite stratifications and intersection complexes with a lattice, then tensoring with $\Q$.
+
+\begin{lem}\label{simple}
+Let $M$ be a simple perverse sheaf arising as a factor of a pure Hodge module on a torus $T$, with $\chi(M)=1$. Write $T=B\times\G$ and $\pi:T\to B$. For all but finitely many finite-order twists on the second factor the map
+\[
+ R\pi_!(M\otimes\KK_\eta)\longrightarrow R\pi_*(M\otimes\KK_\eta)
+\]
+is an isomorphism, and the result is a simple pure perverse sheaf with Euler characteristic one and the original module weight.
+\end{lem}
+\begin{proof}
+Compactify the coordinate by $\PP^1$. At zero and infinity the nearby cycles of the untwisted complex have only finitely many eigenvalues, by constructibility. Twisting multiplies them by the scalar monodromy or its inverse. Away from the finitely many choices creating eigenvalue one, the boundary restrictions of the derived open direct image vanish by the nearby-cycle triangle (the cone of monodromy minus identity). This gives the stated equality. Affineness puts the two images in opposite perverse half categories \cite[\S4.1]{BBD}. The result is perverse, and pure by the two weight bounds. It is semisimple and has the same Euler characteristic by the compact-support formula and invariance of Euler characteristic under a rank-one twist.
+
+Here are details on simplicity. Let
+\[
+ \mathcal V^i(M)=\{\gamma\in\Char(T): H^i(T,M\otimes\KK_\gamma)\ne0\}.
+\]
+For $q>0$ one has
+\begin{equation}\label{strict}
+                \codim \mathcal V^{-q}(M)>q .
+\end{equation}
+This is the torus case of \cite[Remark 6.4]{LMW}. To see it, any component of codimension $c\le q$ is a translate of the characters from a quotient $\rho:T\to B'$ with connected kernel of dimension $c$ by \cite[Theorem 5.3]{LMW}. Absorb the translation by twisting $M$. Generic vanishing \cite[Corollary 4.8]{LMW} on every perverse cohomology sheaf of $R\rho_*M$ implies $\pH^{-q}R\rho_*M\ne0$. Since $\rho^*[c]$ is perverse exact, adjunction puts $R\rho_*M$ in perverse degrees at least $-c$. Thus $c=q$. A simple subobject $L$ of this bottom cohomology gives by truncation and adjunction a nonzero map $\rho^*L[c]\to M$. The source is simple, since $\rho$ is a split torus projection and the fibre is connected. This would make $M$ have Euler characteristic zero, a contradiction.
+
+For a generic fixed character of the forgotten coordinate the loci downstairs are slices of the loci upstairs, and \eqref{strict} persists by the dimension theorem. Any simple summand of Euler characteristic zero downstairs would be a twisted pullback shifted by $q$ along a torus of dimension $q>0$ of a simple perverse sheaf of positive Euler characteristic \cite[Theorem 5.5]{LMW}. By generic vanishing and degree-zero ordinary cohomology of the kernel with trivial coefficients, its degree $-q$ locus contains a translated subtorus of codimension $q$. This contradicts \eqref{strict}. Every summand thus has positive Euler characteristic, since perverse Euler characteristics on tori are nonnegative \cite[Corollary 1.4]{FK}. Their sum is one.
+\end{proof}
+
+\begin{lem}\label{fixed}
+For a fixed quotient $\rho:T\to B$ of tori with connected kernel, the support of $R\rho_!(M\otimes\KK_\eta)$, taken as the closure of the union of supports of the cohomology sheaves, is constant on a Zariski open dense set of twists on the kernel. Here fix a splitting to extend the twists.
+\end{lem}
+\begin{proof}
+Compactify the projection using a projective compactification of the kernel. Choose a finite stratification adapted to the complex, the boundary and the projection, so the compactified projection is stratified locally trivial over each base stratum. This same stratification gives constructibility for all twists. Indeed, one can filter by extension by zero of local systems on individual strata and use stratified triviality over small contractible base sets. At one point in each connected base stratum, the ! stalk is compactly supported cohomology of the fibre with the restricted twisted complex. Triangulating the compact fibre with its boundary and constructibility strata gives a finite complex over the Laurent polynomial ring of the kernel characters. Concretely on the open simplices the character factor is trivializable and its transition maps multiply the fixed gluing maps by Laurent monomials. Equivalently use the universal rank-one local system and proper base change after extension by zero. The resulting complex is perfect by finite cellular filtration, and specialization is derived tensor product. The ranks are thus constant generically, simultaneously on the finite set of representatives.
+\end{proof}
+
+\begin{lem}\label{finite-stabilizer}
+If the support $Z$ of a simple perverse sheaf $M$ with $\chi(M)=1$ on $B$ has finite translation stabilizer, its generic local system on $Z$ has rank one.
+\end{lem}
+\begin{proof}
+The closure of the logarithmic conormal over the smooth locus of $Z$ has dimension $\dim B$. Its projection to $\operatorname{Lie}(B)^*$ is dominant. Otherwise a general conormal pair $(z,\omega)$ lies on a positive-dimensional fibre. Choose an algebraic curve in the smooth locus over this same $\omega$. On its normalized projective completion some torus coordinate has a zero or pole. The vector $v$ of orders at that point is a nonzero cocharacter of $B$. The restriction of the invariant form $\omega$ is zero, so taking a residue gives $\omega(v)=0$. There are countably many $v$. Irreducibility over $\C$ forces a fixed such equation on the conormal, since countably many proper closed subsets cannot cover a nonempty Zariski open set. The corresponding invariant vector field is tangent to $Z$. Its flow preserves $Z$, or equivalently its derivation preserves the radical ideal and decomposes it into weight spaces. This gives a positive-dimensional stabilizer.
+
+The logarithmic conormal consequently has positive Gaussian degree. Its multiplicity in the characteristic cycle is the generic rank on $Z$, as is seen on a smooth open. The index formula of Franecki and Kapranov \cite[Theorem 1.3]{FK} sums the Gaussian degrees with nonnegative multiplicities to give one. This proves the claim.
+\end{proof}
+
+\begin{prop}[Support from oscillation]\label{support}
+Suppose $M$ is as in Lemma~\ref{simple} with $\dim T=n$, and its generic finite-order twisted cohomology is a single line of Hodge index $p$. Suppose that for every positive-dimensional connected compact twist subtorus of dimension $b$, two generic samples in a common translate differ in index by at least $b$, with the respective indices constant on ambient open neighbourhoods among generic rational twists. Then $M$ has full support. The same holds after any fixed sequence of split one-coordinate projections with sufficiently generic twists in the omitted coordinates.
+\end{prop}
+\begin{proof}
+For any fixed such sequence, write $B$ for its quotient torus, assumed of dimension $b>0$. Use Lemma~\ref{fixed} for the cumulative projection to get a generic support. Suppose it is proper. If it has a positive-dimensional stabilizer, choose a one-dimensional subtorus of the stabilizer and project once more, again taking the generic support for the cumulative projection. The new support is proper, since the preceding support was invariant under this subtorus and was the inverse image of a proper closed subset downstairs. Indeed for fixed earlier twists with that support, the next projection has zero stalk outside its image. All these generic conditions can be met simultaneously by Lemma~\ref{fixed}. Iteration ends with a proper support $Z$ with finite stabilizer on a positive-dimensional quotient, still denoted $B$. The dimension cannot drop to zero since a nonempty proper irreducible closed subset of a one-dimensional torus has finite stabilizer.
+
+We specify the choices. The successive quotients just used are determined by generic supports before fixing any twist. A finite set of cumulative Zariski open conditions can be imposed in any prescribed product of open intervals for the omitted angles. At each stage one avoids the finitely many exceptions in Lemma~\ref{simple} and keeps future open conditions nonempty. The latter is possible by avoiding specializations making a nonzero Laurent polynomial identically zero in the remaining coordinates. Take rational angles. Apply the oscillation assumption to the subtorus of characters from $B$. First take the forgotten coordinates in a common small box for the two samples. Then take the two remaining twists generically in their respective boxes. The composition is clean at each omitted step and the projection formula identifies both final lines with the twisted cohomology of the same simple pure object on $B$.
+
+By Lemma~\ref{finite-stabilizer} the local system on the smooth open of $Z$ has rank one. It has finite monodromy by \cite[Corollary 4.2.8(iii)]{Del} applied to the ambient integral variation. Its complex Hodge type is fixed, say $(a,a')$. After further finite twists the possible indices in perverse degree-zero cohomology with clean comparison lie in
+\[
+                             [a,a+\dim Z].
+\]
+Indeed take the closure of $Z$ in a projective compactification of $B$, and on a resolution of it take a smooth projective model of the finite cover killing the finite monodromy on a dense open. The intersection extension on the closure is a summand of the projective direct image from this model with the indicated constant Hodge shift. This follows from the decomposition theorem on the generic local system and strict support. Its middle cohomology thus has the stated bounds. The map from compact to ordinary cohomology on $B$ factors through that of the intersection extension on the closure. For generic twists the map is an isomorphism, for example by finishing the coordinate projections using Lemma~\ref{simple}. Since $\dim Z<b$, the two samples contradict these bounds.
+\end{proof}
+\section{Detecting the highest Hodge index}\label{detection}
+
+We call the cohomology clean when the comparison from compact supports is an isomorphism in all degrees. For a local system $V$ on a nonempty open $U\subset\G$ put
+\[
+ \Par(V)=\im\big(H_c^1(U,V)\longrightarrow H^1(U,V)\big).
+\]
+This equals $H^1(\PP^1,j_*V)$ with ordinary $j_*$ for $j:U\hookrightarrow\PP^1$. The map from compact supports onto this group is surjective since $j_*V/j_!V$ is punctual. Its injection into ordinary cohomology follows by Leray. The same argument permits enlarging the puncture set by smooth points. A Kummer system on $\G$ is a rank-one local system with finite monodromy. We use $\KK_\lambda$ of horizontal monodromy $\exp(-2\pi i\lambda)$ at zero, for $\lambda\in\Q/\Z$.
+
+For a variation $V$, its highest index is the largest $p$ with $\Gr_F^p V\ne0$. The following argument applies to rational polarizable variations and to complex direct factors given by Hodge projectors after scalar extension. We assume quasi-unipotent local monodromies.
+
+\begin{lem}\label{detect}
+Let $V\ne0$ on a nonempty open $U\subset\G$ have no subsystem isomorphic to the restriction of a Kummer system. If $p$ is its highest index, then for every rational $\lambda$ in some nonempty open interval of $\T$,
+\[
+                    \Gr_F^{p+1}\Par(V\otimes\KK_\lambda)\ne0.
+\]
+\end{lem}
+\begin{proof}
+Write $\Sigma=\PP^1\setminus U$ and $E$ for the flat holomorphic bundle. Let $E^a$ be Deligne's lattice with residue eigenvalues in $[a,a+1)$ at each puncture. Use $E^{>a}$ for the interval $(a,a+1]$. The Hodge filtration on each such lattice is induced by intersection with the direct image of the Hodge bundle on $U$. Write $F=F^p E^0$, $a_0=\rk F>0$, $\delta=\deg F$. For $0\le\alpha<1$ denote by $\nu_{x,\alpha}$ the dimension at $x$ of $F^pE^\alpha/F^p E^{>\alpha}$. Equivalently these are multiplicities in the filtration of $F/zF$ induced by the residue weights on $E^0/zE^0$, in a local coordinate $z$. Indeed $zF=F^pE^1$ by intersection, and $\sum_\alpha\nu_{x,\alpha}=a_0$. These conventions agree with \cite[\S2.2]{DS}, using $\exp(-2\pi i\alpha)$ for monodromy.
+
+First we compute the top piece. Denote by $M$ the left filtered differential module of the minimal extension on $\PP^1$. The extension formula \cite[(3.10.12)]{Sai}, in left-module notation \cite[(1.3.2)]{Guide} or \cite[(2.2.1)]{DS}, gives
+\[
+                 F^{p+1}M=0,\qquad F^p M=F^pE^{>-1}.
+\]
+All derivative terms from higher indices vanish. The de Rham complex in ordinary degrees $0,1$ has $F^u$ terms $F^uM$ and $\Omega^1\otimes F^{u-1}M$. Projective strictness \cite[Theorem 1.4]{Guide} gives degeneration at $E_1$, whence
+\begin{equation}\label{rr}
+ \dim\Gr_F^{p+1}\Par(V)=
+ h^0(\PP^1,\Omega^1\otimes F^pE^{>-1})
+ \ \ge\ \delta-a_0+\sum_{x\in\Sigma}\sum_{\alpha>0}\nu_{x,\alpha}.
+\end{equation}
+Indeed the change from $E^0$ to $E^{>-1}$ adds one length for each positive weight in $F$, by the lattice filtration and $zE^a=E^{a+1}$. Then use Riemann--Roch. In particular unipotent local blocks require no extra positive contribution in this lower bound.
+
+Apply \eqref{rr} to the twist. The two endpoint weights shift by $\lambda$ and $-\lambda$ modulo one. For generic $\lambda$ all these weights are positive, so the bound is
+\begin{equation}\label{twistedRR}
+             \delta(\lambda)+a_0+
+              \sum_{x\in\Sigma\cap\G}\sum_{\alpha>0}\nu_{x,\alpha}.
+\end{equation}
+If $\gamma_0=\{\lambda\},\,\gamma_\infty=\{-\lambda\}$, the twisted degree is
+\[
+ \delta(\lambda)=\delta-a_0(\gamma_0+\gamma_\infty)
+  +\sum_{x=0,\infty}\ \sum_{\alpha+\gamma_x\ge1}\nu_{x,\alpha}.
+\]
+The line lattice has degree $-\gamma_0-\gamma_\infty$, and twisting a local lattice requires an elementary enlargement for every weight crossing $1$. This is also \cite[Proposition 2.3.2]{DS}. The average of the step function \eqref{twistedRR} is therefore
+\begin{equation}\label{average}
+     \deg_{\rm par} F+
+      \sum_{x\in\Sigma\cap\G}\sum_{\alpha>0}(1-\alpha)\nu_{x,\alpha},
+ \qquad
+ \deg_{\rm par} F=\delta+\sum_{x\in\Sigma}\sum_\alpha\alpha\nu_{x,\alpha}.
+\end{equation}
+Only the numerical step function is integrated. Rational twists suffice for the Hodge assertions.
+
+We include the curvature justification of the sign and equality case in \eqref{average}. For the Hodge metric the first Chern form of the top bundle on $U$ is nonnegative. Its density is the squared norm of the map from the top to the next graded piece induced by the connection, with the usual Chern normalization \cite[(7.18)]{Sch}. This follows also by decomposing the flat connection into its grading-preserving metric connection, the lowering Higgs field and its adjoint. At the top the incoming lowering term vanishes. Consequently zero curvature trace makes the top bundle flat and unitary.
+
+The integral of this Chern form is $\deg_{\rm par} F$. We verify the boundary term explicitly. Let $s$ be a nonzero meromorphic section of $\det F$, of order $m_x$ at $x$. Near a puncture,
+\begin{equation}\label{growth}
+ \log\|s\|^2=
+ \left(m_x+\sum_\alpha\alpha\nu_{x,\alpha}\right)\log|z|^2
+        +O\big(\log(-\log|z|)\big).
+\end{equation}
+For this, take a local frame of $F$ lifting a basis adapted to the induced weight filtration. A frame vector of weight $\alpha$ has coefficients vanishing to order at least one in components of weight $<\alpha$ in a Deligne frame. Its weight-$\alpha$ projections, for all vectors of that weight, are independent at zero. On a sector a Deligne frame consists of a flat frame multiplied by the powers $z^\alpha$ and the unipotent logarithmic exponentials, the latter and their inverses polynomial in $\log z$. Strip off the latter and divide each frame column by its leading power $z^\alpha$. The columns then have independent limits, since $1+\alpha'-\alpha>0$ for any smaller weight $\alpha'$. The Hodge norms of a flat basis and its dual grow at most as powers of $-\log|z|$ by \cite[Theorem (6.6$'$)]{Sch} applied on sectors to the variation and its dual. These bounds in both directions give \eqref{growth} on taking the determinant. For complex factors one may take the direct sum with the conjugate, or apply the estimates in the rational ambient variation.
+
+Away from the divisor of $s$ and the punctures, $\log\|s\|^2$ is superharmonic. Its circular mean is concave in $\log|z|$. By \eqref{growth} the derivative of this mean tends to twice the displayed coefficient as $\log|z|\to-\infty$, by the secant bounds for a concave function. At other zeros or poles the same holds with just $m_x$. Stokes' theorem on the complement of small discs, using $c_1=-(i/2\pi)\partial\bar\partial\log\|s\|^2$, now gives the asserted integral because $\sum_x m_x=\delta$.
+
+Both terms in \eqref{average} are nonnegative. If both vanished, the nonzero flat unitary top bundle would have only weight zero at every interior puncture. Its monodromy there would be unitary with every eigenvalue $1$, hence trivial. It would factor through $\pi_1(\G)=\Z$ and split into rank-one Kummer systems by quasi-unipotence. This contradicts the hypothesis. Thus \eqref{average} is positive and the step function is positive on an open interval, as required.
+\end{proof}
+
+\begin{rem}
+For irreducible nonconstant $V$, the estimate can alternatively be read from \cite[Proposition 2.3.3]{DS} at Hodge index $p+1$ with generic endpoint twists. The erratum \cite{DSc} concerns Theorem 3.2.3 there. The argument above also applies to a reducible variation without choosing irreducible variations in each multiplicity space.
+\end{rem}
+
+
+\begin{prop}\label{top}
+Under the hypotheses of Proposition~\ref{support}, suppose the generic line has Hodge index at most $p_*$. On the smooth open of $T$ the generic variation of $M$ has highest Hodge index at most $p_*-n$.
+\end{prop}
+\begin{proof}
+Choose a flag of coordinate projections down to a point. At every step the starting and ending objects are simple with full support for generic choices by Lemma~\ref{simple} and Proposition~\ref{support}. More explicitly, for each cumulative projection the generic support is full. We may impose these finitely many open conditions as we go. For any earlier choices retaining nonempty later open conditions the next coordinate has only finitely many additional exceptions to avoid.
+
+Write $T_0=B\times\G$ for the current torus and $V$ for the variation on a smooth open. Shrink $B$ so the complement in each vertical line consists of finitely many points tracing a finite \'etale multisection, possibly empty. Over this open the intersection extension restricts on a fibre line, up to the base shift, to the intersection extension there. This follows from the local product stratification by the open and disjoint sections, or by noncharacteristic restriction. The identification respects Hodge structures. Indeed one may use smooth transverse slices of the Hodge module, where the filtered minimal extension restricts to the filtered minimal extension, and proper base change on the line compactification at clean twists.
+
+The restriction of $V$ to a general punctured fibre has no Kummer subsystem. To see this, take the invariants of the kernel of the map of the fibre fundamental group to $\pi_1(\G)$. They are invariant under the total fundamental group by the homotopy sequence of this locally trivial family of punctured curves, since the coordinate to $\G$ is global. Irreducibility on the open makes these invariants zero or everything. In the latter case the representation on a fibre factors through $\pi_1(\G)$ and its image commutes with the entire representation, by the same conjugation calculation. It acts by scalars. Such a local system has zero parabolic cohomology after any finite-order twist, which would contradict full support of the next projection.
+
+Let $a$ be the top index on this open. For a generic twist in the forgotten coordinate the variation downstairs has fibre the twisted parabolic cohomology of the line. In fact the intersection extension on the line is the ordinary open direct image of the local system shifted by one. Generic twisting removes the eigenvalue one at the two ends, so that extension there is clean. A common fibre can be used for all the rational twists under consideration, by avoiding countably many proper closed subsets of $B$ over $\C$. Lemma~\ref{detect} gives an open interval of rational twists on which the next top index is at least $a+1$. Choose one also avoiding the finite exceptions just described. Repeat, preserving the condition that the final twist can be taken generic, including any finite set of prescribed nonvanishing Laurent polynomial conditions. After $n$ steps the index has risen by at least $n$. The upper bound on the line proves the proposition.
+\end{proof}
+\section{The product and its specializations}\label{model}
+
+We use the following character convention. For a multivalued monomial $H$ with rational exponents write $\LL(H)$ for the summand of the direct image of the constant sheaf on its finite cover whose de Rham forms are rational multiples of $H$. Thus the horizontal local system is dual to the branches of $H$, and $\LL(x^\lambda)=\KK_\lambda$. Multiplying $H$ by a rational unit on the open changes no character. All cyclic covers can equally be taken inside the product of the coordinate radical covers.
+
+\begin{lem}\label{product}
+Let $(B_i,A_i)_{i=1}^R$ be pairs in $\Q/\Z$ with the two lists disjoint. Put $C=\PP^1\setminus\{0,1,\infty\}$ and
+\[
+ Y_t=\{(x_1,\ldots,x_R)\in C^R:\ \prod_i x_i=t\},\qquad
+ H=\prod_i x_i^{-B_i}(1-x_i)^{B_i-A_i}.
+\]
+For $t\in\G\setminus\{1\}$ the cohomology of $\LL(H)$ is clean, concentrated in degree $R-1$, pure of that weight and of rank $R$. In $t$ it is the dual of the solution system of \eqref{op} for the lists $A,B$, with any rational lifts.
+\end{lem}
+\begin{proof}
+We give the boundary argument of \cite[\S6]{Product}. On the cocharacter lattice $\sum v_i=0$ of the torus fibre, subdivide its sign chambers using rays $e_i-e_j$ between positive indices $i$ and negative indices $j$. To describe the fan on each chamber, order the positive and negative indices each by their original order. Lay out consecutive intervals of lengths $v_i$ and, separately, of lengths $-v_j$ on the same segment. Their overlap lengths are coefficients of the rays $e_i-e_j$. The cones are determined by the ordering of the two sets of partial sums. They agree along common faces since zero lengths are discarded. In a maximal cone successive overlaps form the edges of a spanning tree, each new overlap introducing one new vertex. The rays are a lattice basis by leaf elimination. This gives a smooth complete toric compactification.
+
+The equations $x_i=1$ and the boundary have normal crossings. Indeed on an orbit meeting a boundary cone only indices absent from all its rays can take value one, by the fixed sign on each coordinate. Their characters are independent on that orbit. A cocharacter varying one such coordinate can be compensated at a single used index. In the torus any proper subset of the coordinate conditions is independent and the full set is excluded by $t\ne1$. The construction works in families, translating one torus coordinate by $t$. At $x_i=1$ the exponent is $B_i-A_i$ and at the ray $e_i-e_j$ it is $A_j-B_i$. All are nonintegral. The cohomology of the corresponding products of punctured discs vanishes along the boundary, so extension by zero equals derived direct image. This proves cleanness.
+
+Affine vanishing and duality give concentration, and the weights of compact and ordinary cohomology give purity. The Euler characteristic with this rank-one system equals the ordinary Euler characteristic. In inclusion--exclusion all positive-dimensional torus intersections have Euler characteristic zero. The $R$ intersections fixing $R-1$ entries are points, giving $(-1)^{R-1}R$.
+
+For the identification translate all upper and lower residues by $-B_R$. For the translated lists choose lifts $\tilde a_i\in(0,1)$ and $\tilde b_i\in(\tilde a_i,\tilde a_i+1)$, taking $\tilde b_R=1$. Such choices are possible by disjointness. If $\lambda$ is a lift of $B_R$, the original character admits the relative form
+\[
+  t^{-\lambda}\prod_i x_i^{1-\tilde b_i}
+      (1-x_i)^{\tilde b_i-\tilde a_i-1}
+                 \bigwedge_{i<R}\lgd x_i .
+\]
+With $x_i=1/y_i$ for $i<R$ the integrand, up to a nonzero constant, is
+\[
+ t^{-\lambda}(1-t\textstyle\prod_{i<R} y_i)^{-\tilde a_R}
+ \prod_{i<R} y_i^{\tilde a_i-1}(1-y_i)^{\tilde b_i-\tilde a_i-1}\,\dd y_i .
+\]
+For sufficiently small nonzero $t$ take a product of fixed Pochhammer commutators about $0,1$ in these coordinates. They give closed twisted cycles since the moving last factor admits a single branch along the product and the rank-one monodromies commute. Termwise integration gives, after dividing by a nonzero constant,
+\[
+  t^{-\lambda}\sum_{\nu\ge0}
+          \frac{\prod_i(\tilde a_i)_\nu}{\prod_i(\tilde b_i)_\nu}t^\nu .
+\]
+Indeed the beta integrals converge and the commutator factors are nonzero and unchanged by the integer shifts in $\nu$. This is a nonzero solution of \eqref{op} with lifts $\tilde a_i+\lambda,\tilde b_i+\lambda$, by the recurrence and conjugation by $t^{-\lambda}$. By \cite[Propositions 3.2--3.3 and Theorem 3.5]{BH} the equation is irreducible and its solution system depends only on the two residue lists. The continued periods span it. Their cycles are in the dual of the indicated rank-$R$ cohomology. Equality of ranks proves the claimed isomorphism on the original base.
+\end{proof}
+
+For a three-point character $v^a(1-v)^b$ with all of $a,b,a+b$ nonintegral the cohomology is clean of dimension one in degree one. Its index is $1$ precisely when $\{a\}+\{b\}<1$. Indeed if the sum is below one the nonzero form $v^{\{a\}}(1-v)^{\{b\}}\dd v/(v(1-v))$ extends holomorphically to the compact cover by the local orders at $0,1,\infty$. Its class persists on the open curve. If the sum exceeds one, conjugation gives index zero. We will use both this calculation and its clean cohomology assertion.
+
+
+\subsection{The positive constituent}
+Set $m=r+s=h+2s$ and $n=l+1=h-1$. On $X=C^{m}$ with $r$ coordinates $x_i$ and $s$ coordinates $v_i$, take the character given by
+\[
+ H=\prod_{i=1}^r x_i^{-b_i}(1-x_i)^{b_i-a_i}
+                  \prod_{i=1}^s v_i^{b_i}(1-v_i)^{a_i-b_i}.
+\]
+Define $g:X\to T=\G^{n}$ by $t=\prod_i x_i$ and the $l$ entries of the vector of units
+\[
+             f=\prod_{i=1}^r x_i^{-V_i}(1-x_i)^{V_i-U_i}
+                      \prod_{i=1}^s v_i^{V_i}(1-v_i)^{U_i-V_i}.
+\]
+Use $\LL_j=\LL(H^j)$ for units $j$ modulo $D$. Pulling back a twist with rational angles $(\sigma,\theta)$ changes the $i$th ordinary pair of exponents to $(\sigma-B_i,B_i-A_i)$ and the $i$th auxiliary pair to $(B_i,A_i-B_i)$. For generic twists, the three-point calculation gives clean cohomology, a single line in degree $m$. Its Hodge index is
+\begin{align}
+ p_j(\sigma,\theta)
+  &=\sum_i \one_{\sigma\in (B_i,A_i)_+}
+                +\sum_{i\le s}\one_{\{B_i\}<\{A_i\}}\notag\\
+  &=r-W_j(\sigma,\theta),\label{index}
+\end{align}
+where the open arc runs in the increasing direction. Indeed for $i\le s$ the sum of the two indicators is
+$1+\one_{\{B_i\}<\sigma}-\one_{\{A_i\}<\sigma}$.
+For $i>s$ only the ordinary term occurs and equals $1-\one_{\{A_i\}<\sigma}$.
+
+Consider the perverse objects
+\[
+ A_j=\pH^0 Rg_!\LL_j[m],\qquad B'_j=\pH^0 Rg_*\LL_j[m],
+ \qquad P_j=\im(A_j\to B'_j).
+\]
+Here $B'_j$ denotes a sheaf, unrelated to the lower slots. The image is pure of weight $m$, by the upper weight bound for $!$ and lower bound for $*$. It is semisimple.
+
+We spell out the comparison used twice below. For an affine morphism $\rho:T\to B$ the image of the map
+\[
+ \pH^0 R(\rho g)_!\LL_j[m]\longrightarrow\pH^0 R(\rho g)_*\LL_j[m]
+\]
+is a subquotient of
+\begin{equation}\label{middle}
+      \im\big(\pH^0 R\rho_!P_j\longrightarrow\pH^0 R\rho_* P_j\big).
+\end{equation}
+The same holds after finite twists on $T$. Indeed $g$ is affine, so its $!$ image lies in degrees $\ge0$ and its $*$ image in degrees $\le0$. The map factors canonically through the perverse map $A_j\to B'_j$ for purposes of degree zero after $\rho$. More precisely the arrows from $A_j$ into the first complex and from the second complex to $B'_j$ induce isomorphisms after $\pH^0R\rho_!$ and $\pH^0R\rho_*$ respectively, by affineness. Between those arrows use naturality of the comparison, factoring the map of perverse sheaves through $P_j$. This gives \eqref{middle}.
+
+When $\rho$ maps to a point and the twist on $T$ is generic, the subquotient is the whole image. Indeed on the finite list of perverse sheaves in the map and its kernel, image and cokernel the two cohomology functors are then equal, concentrated in degree zero and exact on the given sequences. Concentration follows by generic vanishing and duality. Cleanness can be seen by successively compactifying one torus coordinate and twisting to avoid boundary eigenvalues as in Lemma~\ref{simple}. Alternatively embed in $(\PP^1)^n$, resolve a stratified compactification and use a torus twist avoiding invariants at infinity. For clarity, the sequential choice alone suffices. At each step the finitely many sheaves have only finitely many forbidden endpoint eigenvalues, and all the relevant images remain perverse by affineness. Hence such choices meet any prescribed product of angle intervals and any nonempty Zariski open conditions. The same argument applies after a prescribed change of integral coordinates. In fact generic cleanness holds on a Zariski open since the cone of the comparison on total cohomology is computed by finite complexes over the character ring, using a triangulated compactification as in Lemma~\ref{fixed}.
+
+Consequently $\chi(P_j)=1$. There is precisely one positive Euler characteristic simple constituent $M_j$, with multiplicity one. All other constituents have zero generic twisted cohomology. The generic line of $M_j$ therefore has the index in \eqref{index}. We justify extraction with its Hodge filtration. On any given strict support the isotypic projectors for the irreducible local systems belong to the centre of the flat endomorphism algebra. By \cite[Corollary 4.2.8(ii)]{Del} these are of Hodge type $(0,0)$ in the rational ambient variation after scalar extension. Within isotypic components the character projectors themselves are Hodge projectors. The sum of the positive isotypic projectors over all supports for the full rational orbit is rational. Indeed the property $\chi>0$ is preserved by automorphisms of the coefficients, as is seen on intersection extension and finite cellular complexes. The projectors extend by the strict-support equivalence. This gives the desired rational sum with components $M_j$.
+
+Apply Lemma~\ref{slices} and Propositions~\ref{support} and \ref{top}. All $M_j$ have full support and the top index of their variations is at most
+\[
+                         r-n=s+1 .
+\]
+The weight on the smooth open is $m-n=2s+1$. Complex conjugation of the rational sum gives the opposite bound $s$. After a Tate twist by $s$ we have a polarizable variation of types $(1,0),(0,1)$ with a full invariant lattice on a smooth open of $T$.
+
+\section{Recovering the original equation}\label{recover}
+Write $\rho:T\to\G$ for the original coordinate $t$. We now take all deformation twists equal to zero. By Lemma~\ref{product} and the nonresonant auxiliary pairs, the compact comparison for $\rho g$ on a general $t$-fibre is an isomorphism and the resulting degree $m-1$ system for $j=1$ is $\SSS^\vee$ up to a constant line. We use the underlying complex local systems from now on. By \eqref{middle} this system occurs as a subquotient in the compact comparison for $P_1$, with the shift by one on the base understood.
+
+We show that the zero Euler characteristic constituents do not supply this system. By \cite[Theorem 5.5]{LMW} each is a twisted shifted pullback along a quotient by a positive-dimensional subtorus $K$. If $K\cap\ker\rho$ has positive dimension, split off a one-dimensional subtorus in this intersection. The comparison through it is zero in cohomology by K\"unneth, since on $\G$ the compact-to-ordinary maps for a character vanish in every degree. For the trivial character this follows by factoring through $\PP^1$, and for other characters all groups vanish. In the remaining case $K$ maps isogenously to the $t$-torus. Pulling back by this isogeny identifies the total space with $K\times\ker\rho$ by multiplication. The constituent becomes a product of a rank-one character on $K$ with a complex on the fixed kernel, up to shifts. All its direct images therefore have scalar monodromy on this cover. The nontrivial unipotent block of length $h\ge2$ of $\SSS^\vee$ at zero survives every finite cover. Since the target is simple on the original open, it must occur in the comparison image for $M_1$.
+
+Let $V$ be the rational variation of the positive summands, before twisting, on a common smooth dense open $S\subset T$. By Deligne's equivalence \cite[4.4.3]{Del}, also \cite[Theorem 7.13]{Milne}, there is an abelian scheme $a:A\to S$ with $R^1a_*\Q\simeq V(s)$. Use the dual for the homology convention and clear denominators of the polarization if needed. Shrink $S$ so the scheme is projective. Embed $T$ as an open in $\bar T=\G\times(\PP^1)^l$ over the $t$-line. Take a smooth compactification projective over $\bar T$ $Y\to\bar T$ of the abelian scheme, using projective closure and resolution away from $A$. The intersection extension to $\bar T$ of $R^1a_*\Q[n]$ is a summand of the derived direct image of $\Q_Y[n+1]$, by the decomposition theorem. Indeed, on $S$ this is the perverse degree zero piece with that shift. Restricting this extension to $T$ gives the positive summands up to the common Tate twist.
+
+The comparison for $M_1$ factors by extension by zero and restriction through this intersection extension on $\bar T$. Its perverse degree-zero direct image to the $t$-line is a summand of the corresponding direct image of $\Q_Y[n+1]$. On a smooth open of the line this is ordinary degree $n$ cohomology, shifted by one. We have obtained $\SSS^\vee$ as a subquotient of smooth projective degree $n$ cohomology, hence a summand by semisimplicity \cite[4.2.5--6]{Del}. By weak Lefschetz cut the family by smooth ample sections to relative dimension $n$ if needed. The cuts may be made over the generic point and spread, passing to a finite extension if necessary. This proves the geometric claim of Theorem~\ref{torus}.
+
+\section{The analytic solution at zero}
+We include the diagonal argument in general degree, following \cite{Product,Mellin}. At zero the generalized eigenspace of eigenvalue one of \eqref{op} is a single block of length $h$ by \cite[Theorem 3.5]{BH}. The recurrence, including a lower parameter $1$, makes $F$ a nonzero Taylor solution. It spans the eigenspace. For any unipotent power of the zero monodromy let $N$ be its logarithm. Then $F\in\im N^n$ for $n=h-1$. No uniqueness of the block among the other eigenvalues is required.
+
+After a finite base change at zero and projective semistable reduction \cite[Theorem 2.60]{KK}, use a local algebraic parameter $\tau$ such that $t=\tau^e$, extracting the root of a unit \'etale locally. A dominating smooth modification retains the injection on cohomology by pullback. On a further loop power the logarithm just scales. The injection of $\SSS^\vee$ gives a quotient of degree $n$ homology onto $\SSS$. Lift a precursor of $F$ and apply the $n$th power of the homological monodromy logarithm. The resulting cycle maps to precisely $F$. The observation to integrate is algebraic over the complex base curve. Indeed both the hypergeometric connection and the projective Gauss--Manin connection are regular singular \cite[II.7.9]{Reg}. The local-system map is algebraic on connections by \cite[II.5.9]{Reg}. Apply it to the scalar evaluation section of the dual equation. Its period on the cycle is $F(\tau^e)$.
+
+For the proper semistable family the nearby-cycle spectral sequence
+\[
+ H^a(Y_0,R^b\psi\C)\Longrightarrow H^{a+b}_{\rm lim}
+\]
+has trivial monodromy on these displayed terms. Locally $\tau$ is a product of $k$ coordinates and the nearby fibre retracts to a real $(k-1)$-torus on which transport acts trivially on cohomology. The kernel of the edge map in degree $n$ to $H^0(Y_0,R^n\psi\C)$ has a filtration of at most $n$ such subquotients. Its logarithm to power $n$ vanishes. The edge map restricts to the local fibres at the $(n+1)$-fold points, since only these can have nonzero local $n$th cohomology. Dualizing, the cycle above is a linear combination of their local real $n$-tori.
+
+Use affine \'etale coordinates $u_1,\ldots,u_h$ with $\tau=u_1\cdots u_h$ near such a point. On the smooth affine generic chart, represent the observation by a regular algebraic $n$-form. The wedge of the first $n$ relative logarithmic differentials generates the top forms there. Clearing base denominators the representative near the point is
+\[
+                 \tau^{-a}B(u)\bigwedge_{i=1}^{n}\lgd u_i,\qquad a\ge0 ,
+\]
+with $B$ regular and algebraic as a Taylor series in the \'etale coordinates. Cohomology identities spread after shrinking the punctured base. Integrating over small circles with $u_h=\tau/(u_1\cdots u_n)$ selects exactly the terms whose $h$ exponents are equal. The series converges on these circles for sufficiently small $|\tau|$. Absorb constants and align the powers of $\tau$ by monomials in the product. Thus $\tau^aF(\tau^e)$ is the diagonal of an algebraic Taylor series in $h$ variables.
+
+Delete exponents below $a$ in each variable and divide by $(u_1\cdots u_h)^a$. These operations preserve algebraicity by differentiation and specialization, dividing polynomial relations by common powers of the specialized variable first. Average over the $e$th roots of unity in each variable and rename the $e$th powers as variables. This gives an algebraic series $B'$ with diagonal $F$. By Denef--Lipshitz \cite[Theorem 6.2(i) and Remark 6.3]{DL}, there is a rational function $R(u,w)$ over $\C$ regular at zero with
+\[
+          [u^{\mathbf m}]B'=[u^{\mathbf m}w^{m_1+\cdots+m_h}]R .
+\]
+Average over $w\mapsto\zeta w$ for $\zeta^h=1$ and rename $w^h$. The result is rational and regular, with ordinary diagonal $F$. Normalize the denominator at zero to one. Specialize the finitely generated $\Q$-algebra of numerator and denominator coefficients at a maximal ideal. This retains every diagonal coefficient since each is rational, and yields a number field by Zariski's lemma. Averaging over a Galois closure gives a rational function over $\Q$.
+
+To see minimality, suppose a diagonal presentation in $h$ variables existed. Substituting $u_h=t/(u_1\cdots u_n)$ expresses $F$ as a small-torus period on an open $n$-torus with the poles deleted, integrated against the logarithmic volume form. Continued cycles span the solution system after applying this period map, by irreducibility. Thus $\SSS^\vee$ is a subquotient of open degree $n$ cohomology. Compactify this torus in constant $\PP^n$ and resolve the boundary over a smaller base. By the blowup formula for smooth centres, the new projective degree $n$ cohomology has only constant or lower-degree pieces from the centres. By the normal crossings weight spectral sequence, the other pieces in open degree $n$ come from cohomology of degree $n-i$ of $i$-fold boundary intersections for $i\ge1$, up to Tate twists. One may make finite base changes for the components. Every simple constituent therefore has a zero monodromy logarithm of $n$th power by the monodromy theorem. This contradicts the block of length $n+1$. Indeed restriction of an irreducible representation to a finite-index normal subgroup is semisimple, since the conjugates of a simple subspace span. At least one simple constituent must retain the nonzero $n$th power. This also excludes fewer variables by padding with factors $1/(1-u)$. Compare \cite[Corollary 2.6]{HK}. This completes the proof of Theorem~\ref{torus}.
+
+\section{Effective exceptional families}
+At zero deformation the necessity and sufficiency of the inequalities follow from the ordering test of Christol \cite{Chr}. Here are details allowing arbitrary lifts. For sufficiently large primes $p\nmid D$ and $q=p^k$, put $j=q^{-1}\bmod D$. For each nonintegral parameter $\gamma$ the first index $0\le i<q$ with $\gamma+i$ divisible by $q$ is $q\{j\gamma\}-\gamma$. For a positive integral parameter it is $q-\gamma$. The ordering of distinct residues is uniform for large $p$, and all integral entries are last. On complete periods the numbers of hits agree. Nonnegative prefix counts thus give integrality at $p$ by summing over $k$. At the finitely many other primes valuations grow at worst linearly in absolute value by the elementary factorial count, so a dilation suffices. Conversely a negative prefix gives a negative valuation for large primes $p\equiv j^{-1}\bmod D$ at a suitable truncation within the first $p$ positions. No power $p^2$ intervenes. Such primes exist by Dirichlet's theorem. Negating $j$ replaces a generic prefix count at the complementary cut by $h$ minus that count, giving the upper bound.
+
+In $\T^{r+s}$ take the open set $O$ where all slots are nonzero and some cut away from the slots violates the two bounds. It is a finite union of open rational polyhedra modulo integers by sorting at the cut. We call a torsion point admissible if its unit orbit misses $O$. We recall the effective argument from \cite{Mellin} to obtain a finite union of admissible cosets.
+Put $N=r+s$. In unimodular coordinates fix the first $d$ coordinates to a torsion point $\alpha$ of order $m$, starting with $d=0$, $m=1$. If $d=N$, record the point. Otherwise test by rational linear inequalities whether any fibre above a unit conjugate of $\alpha$ meets $O$. Only finitely many integral translates occur since the lifts are bounded. If there is no intersection, record this positive-dimensional closed coset and stop this branch. Every torsion point in the coset has a direction.
+
+In the other case choose a rational point $y$ in such an intersection and a rational number $0<\rho<1/2$ such that the open box of sup-radius $\rho$ around $y$ lies in $O$. For an integer $M\ge1$ put
+\[
+ P_M(z)=\prod_{i=1}^N\cos^{2M}\big(\pi(z_i-y_i)\big),
+ \qquad C_M=\frac{(3/4)^N}{\varphi(m)(4M)^{N-d}} .
+\]
+The average over the equally weighted Haar measures on the conjugate fibres is at least $C_M$. Indeed on the chosen fibre restrict each free coordinate to distance $1/(8M)$ from its centre. Each factor is at least $(1-1/(4M^2))^M\ge3/4$. Outside the original box the polynomial is at most $(1-4\rho^2)^M$ by the chord bound for sine. Increase $M$ until the latter is less than $C_M/2$.
+
+For an admissible point in this branch the unit average therefore differs from the fibre average by more than $C_M/2$. The Fourier coefficients of $P_M$ have absolute sum one and frequencies bounded by $M$ in sup-norm. For frequencies with zero free part the averages agree by surjectivity of reduction on units for divisors. For all other frequencies $v$ the fibre average is zero and the unit average is $\mu(q)/\varphi(q)$, where $q$ is the order of $v\cdot x$ and $\mu$ is the M\"obius function. This follows by summing the primitive $q$th roots of unity. Thus one such $v$ satisfies $q\le8/C_M^2$, since $\varphi(q)^2/q\ge1/2$ by prime powers.
+
+Branch over these frequencies and values. Subtract the fixed contribution, divide the free frequency by its greatest common divisor and enumerate all roots in $\T$. Complete the resulting primitive row to a unimodular basis of the free coordinates. This fixes one additional coordinate, so the recursion terminates.
+
+At a zero-dimensional branch test admissibility directly. A positive-dimensional terminal coset of dimension at least $h-2$ supplies the required simultaneous deformation for every nonresonant point in it. Take any $h-2$ independent integral directions in its connected part. All unit translates preserve the inequalities when the slots and cut are generic, by the stopping rule. The lower-dimensional terminal cosets thus give the announced exceptional union. This proves Corollary~\ref{families}.
+
+\begin{rem}
+The strip lemma also bounds the dimension of a simultaneous admissible deformation by $h$. For any deformation space of dimension $d$, restricting to the pure deformation directions in the proof of Lemma~\ref{slices} gives oscillation at least $d$, while \eqref{safe} bounds it by $h$. This uses no cohomological input.
+\end{rem}
+
+\begin{thebibliography}{99}
+\bibitem{FK} J.~Franecki and M.~Kapranov,
+\href{https://arxiv.org/abs/math/9909088}{The Gauss map and a noncompact Riemann--Roch formula for constructible sheaves on semiabelian varieties}, Theorem 1.3.
+\bibitem{LMW} Y.~Liu, L.~Maxim and B.~Wang,
+\href{https://arxiv.org/abs/1804.05014v3}{Perverse sheaves on semi-abelian varieties}, v3.
+\bibitem{Mellin} \href{https://github.com/muaddiberrant/math/blob/b0ff3dfe4f4761ee2d65ec5273dc0fe18c9ee843/preprints/two-kummer-twists-and-hypergeometric-diagonals-of-height-three-2026-12-31/paper.pdf}{Two Kummer twists and hypergeometric diagonals of height three}, M0083.
+\bibitem{BBD} A.~Beilinson, J.~Bernstein and P.~Deligne,
+\href{https://www.numdam.org/item/AST_1982__100__1_0.pdf}{Faisceaux pervers},
+Ast\'erisque 100 (1982), \S4.1.
+\bibitem{BH} F.~Beukers and G.~Heckman,
+\href{https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf}{Monodromy for the hypergeometric function},
+Invent.\ Math.\ 95 (1989), 325--354.
+\bibitem{Chr} G.~Christol,
+\href{https://www.numdam.org/item/GAU_1986-1987__14__A4_0.pdf}{Fonctions hyperg\'eom\'etriques born\'ees},
+Groupe de travail d'analyse ultram\'etrique 14 (1986--1987).
+\bibitem{Del} P.~Deligne,
+\href{https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf}{Th\'eorie de Hodge II},
+Publ.\ Math.\ IH\'ES 40 (1971), 5--57.
+\bibitem{Reg} P.~Deligne,
+\href{https://translations.thosgood.net/978-3-540-05190-9.pdf}{Regular singular differential equations},
+Lecture Notes in Math.\ 163 (1970), Chapter II. Link to English translation.
+\bibitem{DL} J.~Denef and L.~Lipshitz,
+\href{https://www.xxyyzz.cc/lisboa/denef\%20lipshitz\%20diagonal.pdf\#page=15}{Algebraic power series and diagonals},
+J.~Number Theory 26 (1987), 46--67, \S6.
+\bibitem{DS} M.~Dettweiler and C.~Sabbah,
+\href{https://ems.press/content/serial-article-files/41214?nt=1}{Hodge theory of the middle convolution},
+Publ.\ RIMS 49 (2013), 761--800.
+\bibitem{DSc} M.~Dettweiler and C.~Sabbah,
+\href{https://ems.press/content/serial-article-files/41321?nt=1}{Erratum to Hodge theory of the middle convolution},
+Publ.\ RIMS 54 (2018), 427--431.
+\bibitem{HK} A.~Harder and J.~Kramer-Miller,
+\href{https://arxiv.org/abs/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, v1, 2025.
+\bibitem{Jordan} D.~Jordan,
+\href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, v2, 2026.
+\bibitem{KK} J.~Koll\'ar,
+\href{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf\#page=92}{Families of varieties of general type}, draft of July 20, 2017, Theorem 2.60 (semistable reduction of Kempf, Knudsen, Mumford and Saint-Donat).
+\bibitem{Milne} J.~S.~Milne,
+\href{https://arxiv.org/abs/1105.0887v1}{Shimura varieties and moduli}, Theorem 7.13.
+\bibitem{Sai} M.~Saito,
+\href{https://www.math.purdue.edu/~arapura/preprints/saito_mhm.pdf}{Mixed Hodge modules},
+Publ.\ RIMS 26 (1990), 221--333.
+\bibitem{Guide} M.~Saito,
+\href{https://arxiv.org/abs/1605.00435v5}{A young person's guide to mixed Hodge modules}, v5, 2016.
+\bibitem{Sch} W.~Schmid,
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf}{Variation of Hodge structure. The singularities of the period mapping},
+Invent.\ Math.\ 22 (1973), 211--319.
+\bibitem{Product} \href{https://github.com/muaddiberrant/math/blob/0b6108e7300fcbb585615688973d29a31acd375a/preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/paper.pdf}{Divisor support and hypergeometric diagonals}, M0047.
+\end{thebibliography}
+\end{document}
