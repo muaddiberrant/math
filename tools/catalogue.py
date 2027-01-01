@@ -82,7 +82,7 @@ for family, intro in families.items():
         related = " · ".join(f"[{i}](#{i.lower()})" for i in p["related"])
         contents.extend([f"### {pid}", f"**[{title}]({path}paper.pdf)**",
                          edition, p["abstract"] + " " + p["result"], p["note"],
-                         f"[{pid} record and build]({record}) · [LaTeX]({path}build/main.tex) · Related {related}",
+                         f"[{pid} record and build]({record}) · [LaTeX]({path}build/main.tex)" + (f" · Related {related}" if related else ""),
                          f"**Print** · [Self-contained edition]({p['print']}README.md)" if p.get("print") else "",
                          evidence(p, "")])
         for key in back:
@@ -115,7 +115,7 @@ for family, intro in families.items():
                       p["result"], p["note"],
                       f"A self-contained edition is available as a [print](../../{p['print']}README.md)." if p.get("print") else "",
                       "## Verification", evidence(p, "../../"),
-                      "## Related work", companions,
+                      "## Related work" if companions else "", companions,
                       "## Manuscript files",
                       "[PDF](paper.pdf) · [LaTeX](build/main.tex) · [Attribution and citation](../../PUBLICATION.md)",
                       "The source includes its bibliography and figures. With TeX Live and Latin Modern installed, run from this directory" + (" (TikZ required)" if "tikz" in tex else ""),

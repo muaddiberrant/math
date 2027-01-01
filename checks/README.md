@@ -2,6 +2,17 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Computable satisfiability
+
+[M0090](../CONTENTS.md#m0090) · Both scripts use only the Python standard library.
+
+~~~sh
+python3 -B computable_sat.py
+python3 -B cubic_sat.py
+~~~
+
+The first checks 4,064 width-two line assignments, 22,348 individual template positions, 165,776 second-join cases and the change of signs in an inactive replica. The second tests 788 finite truncations of the connected construction with 556,020 clauses in total. It checks occurrence counts at interior and boundary variables, signs, connectivity, path conditions, the error location and distances for active replicas. It sets the free source bit to one, which also works because all starting source bits are zero. The tests prescribe finite join outcomes. They do not establish the infinite classification or the preorder reduction.
+
 ## Pointed curves at a split degeneration
 
 These three programs accompany [M0089](../CONTENTS.md#m0089). They use only the Python standard library. Run them from this directory.
@@ -357,3 +368,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0073 · Frobenius jumps and Galois groups of two hypergeometric series](../preprints/frobenius-jumps-and-galois-groups-of-two-hypergeometric-series-2026-12-30/README.md) — hypergeometric_frobenius.py
 - [M0074 · One horizontal solution and the Lam–Litt integrality conjecture](../preprints/one-horizontal-solution-and-the-lam-litt-integrality-conjecture-2026-12-30/README.md) — horizontal_tensors.py, horizontal_lifts.py, horizontal_legendre.py
 - [M0075 · Full linear groups from hypergeometric Frobenius graphs](../preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/README.md) — hypergeometric_graphs.py
+- [M0090 · Computable satisfiability at the Hall bound and universality on one cubic graph](../preprints/computable-satisfiability-at-the-hall-bound-and-universality-on-one-cubic-graph-2027-01-01/README.md) — computable_sat.py, cubic_sat.py

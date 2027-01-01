@@ -226,6 +226,10 @@
 
 [M0075](../preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/README.md) · [Full linear groups from hypergeometric Frobenius graphs](../preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/paper.pdf)
 
+## Computability and mathematical logic
+
+[M0090](../preprints/computable-satisfiability-at-the-hall-bound-and-universality-on-one-cubic-graph-2027-01-01/README.md) · [Computable satisfiability at the Hall bound and universality on one cubic graph](../preprints/computable-satisfiability-at-the-hall-bound-and-universality-on-one-cubic-graph-2027-01-01/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

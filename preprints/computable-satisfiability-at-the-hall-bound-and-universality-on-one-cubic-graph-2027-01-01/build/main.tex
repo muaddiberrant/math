@@ -1,0 +1,752 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{deep}{HTML}{104E51}
+\usepackage[pdfauthor={},pdftitle={Computable satisfiability at the Hall bound and universality on one cubic graph},colorlinks=true,allcolors=deep]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}\setlength{\footskip}{21pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Computable satisfiability}}
+\fancyhead[R]{\small M0090 \quad 1 January 2027}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sect}[1]{\section*{\texorpdfstring{\color{deep}#1}{#1}}}
+\raggedbottom
+\newtheorem{lemma}{Lemma}
+\newcommand{\DNR}{\mathrm{DNR}}
+\newcommand{\Sig}{\Sigma^0_3}
+\newcommand{\Av}{\operatorname{Avoid}}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\openpage}[1]{\newpage\sect{#1}}
+\title[Computable satisfiability at the Hall bound]{Computable satisfiability at the Hall bound and universality on one cubic graph}
+\date{1 January 2027}
+\begin{document}
+\begin{abstract}
+Matching each clause to a different variable proves classical satisfiability
+when the width $k$ equals the occurrence cap. We determine when an algorithm
+can always produce a coherent assignment on an infinite input. The
+exceptions are precisely $k=2,3$. For $k\ge4$ we use resolution trees of
+minimal contradictions, small edge cuts and a growing family of partial
+assignments. At width three we encode almost inclusion of computably
+enumerable sets by changing signs on a fixed incidence graph. On this family
+one-query conversion has the same comparison power as nonuniform Turing computation.
+
+\end{abstract}
+\maketitle
+\sect{1. Main results}
+Each clause in a proper $k$-CNF has $k$ literals on distinct variables.
+Names range over decidable sets of natural numbers. We require algorithms
+giving the signed literals of each clause and the complete list of
+occurrences of each variable. Sample connectivity uses shared variables within the sample. A computable solution returns a bit on
+every variable and satisfies every clause.
+
+\begin{theorem}[Classification]
+Let $1\le d\le k$. Every countable computably presented proper $k$-CNF
+with at most $d$ occurrences per variable is satisfiable. There is a uniform
+computable solution procedure except for
+\[
+                 (k,d)=(2,2),\ (3,3).
+\]
+In each exception some instance has no computable solution at all.
+\end{theorem}
+
+For solution classes $P,Q$, write $P\le_w Q$
+if every member of $Q$ computes some member of $P$, and $P\le_M Q$
+if a single oracle procedure works for all members of $Q$. These are
+Muchnik and Medvedev reducibility. Write $P\le_1 Q$ here for a
+conversion in which each output bit is a computable constant or a copy
+of one computably specified input bit. The subscript is local notation.
+
+\begin{theorem}[One graph]\label{univ}
+For any computable, nondecreasing, unbounded $h\colon\N_{>0}\to\N_{>0}$
+there is a uniformly computable sequence of signings of one connected
+cubic bipartite incidence graph. For their solution classes $P_i$,
+\[
+ W_i\subseteq^* W_j\ \iff\ P_i\le_1 P_j\ \iff\
+ P_i\le_M P_j\ \iff\ P_i\le_w P_j.
+\]
+Here $W_i$ are the computably enumerable sets, and $\subseteq^*$ permits
+finitely many exceptions. Each variable has both signs with unchanged
+multiplicities. Each $P_i$ is strictly between computability
+and $\DNR$ in Muchnik degree. The same all-zero assignment misses at most
+$h(L)$ clauses in every connected sample of $L$ clauses in every signing.
+\end{theorem}
+
+\openpage{2. Existence, strict surplus and width two}
+For $u$ clauses the $ku$ incidences give at least $ku/d$ neighboring
+variables. Thus every finite set of clauses admits a matching into
+distinct variables by Hall's theorem, as in Tovey \cite[Theorem 2.4]{Tovey}.
+An infinite branch through the finitely branching tree of matchings of
+initial segments covers all clauses. Give each matched variable the
+value satisfying its matched clause. This proves classical existence.
+
+\paragraph{Effective surplus.} When $d<k$, process variables in order.
+Match the current variable to one remaining incident clause or leave it
+unused. Remove the variable and any matched clause. Choose the first
+option preserving Hall's inequalities. An existing covering matching
+supplies at least one such option.
+
+If $t$ variables have now been removed, a violation on $u$ remaining
+clauses implies $ku/d-t<u$, hence $u<dt/(k-d)$. Some connected component
+under sharing remaining variables must violate Hall by additivity. It must
+touch the just removed variable in the prior graph, since otherwise
+it already violated Hall. Enumerate all candidate subsets in the finite
+incidence ball of radius $2dt+2$ around that variable before the step.
+This decides the test. Every clause is covered by the time its last
+variable is processed. Simulating through a variable's stage gives its bit.
+This is a special case of the effective Hall method \cite{Kierstead}.
+At $k=d=1$ choose the value for the sole incidence, or zero if absent.
+
+\paragraph{A delayed change at width two.}
+Fix a standard enumeration $(\varphi_e)$ of partial programs. For each $e$
+start two disjoint lines, each with variables $x_i$, $i\in\Z$, and clauses
+$(x_i\lor\neg x_{i+1})$. All names include $e$ and the line number.
+If both predicted bits $\varphi_e(x_0)$ become available, use the first
+stage $n\ge2$ by which both computations halt with bits. On each line,
+if the prediction is zero, choose clause $n$ and mark its literal $x_n$.
+If one, choose clause $-n-1$ and mark its literal $\neg x_{-n}$. Replace
+the two chosen clauses by one containing the two marked literals and
+one containing the two unmarked literals, in that order.
+
+Widths and occurrence counts are preserved. For a clause at position $i$
+one need only test through $|i|+1$ simulation steps. Searching for two
+occurrences then computes the reverse lists. For a total binary program
+the unchanged intervals force each marked literal false if the program
+satisfies them. The clause joining the two marked literals fails.
+This construction is related to the effective matching obstruction of
+Manaster and Rosenstein \cite{MR}. At width three a single variable
+may satisfy several clauses, so failure of computable matching alone
+would leave the truth assignment question undecided.
+
+\openpage{3. Minimal contradictions and local assignments}
+Fix $k\ge4$. In a finite family $F$ of clauses let $c$ count clauses, $v$
+count occurring variables, and $\delta=c-v$ be its deficiency. Write
+\[
+ D(F)=\sum_C(k-|C|),\qquad U(F)=\sum_x(k-\deg_F x),
+ \qquad D(F)=k\delta(F)+U(F).
+\]
+We use $D,U$ on formulas with widths and degrees at most $k$. Clauses are
+indexed even after erasing literals. Minimal unsatisfiability means that
+deleting any clause restores satisfiability. Every such family is connected
+and every occurring variable has both signs.
+
+\paragraph{Two deficiency facts.}
+In a minimal contradiction $F$ every proper subfamily has strictly smaller
+deficiency. Otherwise a proper maximizer $S$ would let us match all remaining
+clauses to variables outside $S$, by comparing $S$ with every $S\cup T$.
+This would extend a solution of $S$. In particular $\delta(F)\ge1$.
+
+If $\delta(F)=1$ and $v>0$, some variable has degree two. Here is an
+induction on $v$ without any width restriction. If a subfamily $H$ of
+deficiency zero uses strictly between zero and $v$ variables, drop $H$
+and erase its variables from the remaining clauses. The result is
+unsatisfiable, since otherwise one could combine assignments. It has
+deficiency one and every proper subfamily has deficiency at most zero,
+by adjoining $H$. Thus it is minimal. Induction gives a degree-two
+variable, unchanged in $F$.
+
+Otherwise split on any $x$. In each restriction choose a minimal
+contradiction on original indices $S_i$ with remaining variable set
+$V_i$, $i=0,1$. Minimality gives $S_0\cup S_1=F$ and their remaining
+variables cover all variables except $x$. Their intersection $H$ omits
+every clause containing $x$. Thus
+\[
+ |H|\le |V(H)|\le|V_0\cap V_1|,\qquad |S_i|\ge |V_i|+1.
+\]
+Adding the last two bounds forces equality throughout. Hence $H$ is empty
+(no empty clause occurs in $F$), and the branches have disjoint variable
+sets and deficiency one. Induct on any nonempty variable set. If both
+are empty, $F$ consists of the opposite units on $x$.
+
+\paragraph{Local assignments.}
+A witness consists of a degree-$k$ variable $x$ with a single minority
+occurrence, its full star, and two edge-disjoint simple paths from its
+minority clause to majority clauses avoiding $x$. The ends may coincide.
+A packing consists of vertex-disjoint witnesses. Assign its centers to
+satisfy the majority occurrences. We will bound obstructions to extending
+such assignments, even when a finite number of further bits are prescribed.
+
+\openpage{4. Two counting arguments}
+\paragraph{Erased incidences.}
+In a proper $k$-CNF of degree at most $k$, assign the centers of any packing
+and at most $t$ other variables $A$. Remove satisfied clauses and false
+assigned literals. Suppose $F$ is a finite minimal contradiction in the
+remainder. Let $m$ count occurrences erased from $F$ at centers. Each
+belongs to a separate support. For at least $m-t$ such supports both
+paths avoid $A$. Each starts in $F$ and ends at a deleted clause.
+The first exit from a variable to a clause outside $F$ uses a missing
+occurrence at a variable of $F$. The exits are distinct. Thus
+\[
+ 2(m-t)\le U(F),\qquad D(F)\le m+kt,\qquad
+ m\le(k+2)t,\qquad D(F)\le(2k+2)t.
+\]
+In particular every packing alone is finitely consistent. Moreover $F$
+must contain a clause originally meeting $A$. Otherwise both paths per
+center work up to their first exits, since an earlier variable in $A$
+would erase an occurrence in $F$. This would give $2m\le U(F)< D(F)=m$.
+At most $2D(F)$ disjoint supports can meet $F$. Each contains its center
+outside $F$ and hence uses a boundary edge, counted in $D(F)$ or $U(F)$.
+
+\paragraph{Cut lemma.}
+In a finite simple bipartite graph with maximum degree $k$ and specified
+perfect matching, put $d_J=\sum_v(k-\deg v)$. If there are more than
+$11d_J$ vertices, some matching edge has two edge-disjoint alternative
+paths after that edge is removed.
+
+Suppose otherwise and work in one connected component. Group vertices
+that cannot be separated by any cut of size at most two. This is an
+equivalence relation, and every matching edge crosses classes by Menger's
+theorem. Contract the classes and discard loops. The quotient has $s$
+vertices and $m'$ edges. Every pair remains separable by at most two
+edges. Thus two simple cycles cannot share an edge, since a segment
+outside one cycle would give three disjoint routes between two vertices.
+Count parallel pairs as cycles of length two. Removing one edge per cycle
+leaves a tree. With $q$ double edges counted as pairs,
+\[
+ m'\le2(s-1),\qquad m'\le 3(s-1)/2+q/2.
+\]
+A class $S$ contributes $b(S)=k|S|-2e(S)$, where $e(S)$ counts internal
+edges. This is at least $|S|$ by the matching. It is at least four on
+singletons and six on larger classes, using $e(S)\le |S|^2/4$ for sizes
+two through five. For $r$ nonsingletons,
+$4s+2r\le\sum b(S)=2m'+d_J\le4s+d_J$.
+The nonsingletons contribute at most $4r+d_J\le3d_J$. Every parallel
+pair meets one, so $2q\le3d_J$. The second edge bound gives
+$4s\le3s+5d_J/2$. Hence $\sum b(S)\le11d_J$. Summing over components
+proves the lemma.
+
+\openpage{5. Finding a short witness or bounding the core}
+For integers $D,d,b\ge0$ let
+\[
+\begin{aligned}
+ \ell(D)&=11(k+D)+1,& R(D,d)&=2\ell(D+(k-2)d),\\
+ a&=2D+(k+1)b,& M(D,b)&=a+(2a+D)\ell(D).
+\end{aligned}
+\]
+\[
+ N(D,0,b)=0,\quad N(D,d,b)=2\left[M(D,b)+Dk^{N(D+k-2,d-1,b)+1}\right]+d
+ \qquad(d\ge1).
+\]
+
+\begin{lemma}
+Suppose a finite minimal contradiction $F$ of widths and degrees at most $k$
+has $D(F)\le D$, $\delta(F)\le d$. Forbid at most $b$ vertices in its
+incidence graph. If there is no witness avoiding the forbidden vertices
+with both paths of length at most $R(D,d)$, then the incidence graph
+has at most $N(D,d,b)$ vertices.
+\end{lemma}
+
+We induct on $d$, the base case being vacuous. Eliminate degree-two
+variables by replacing $(y\lor A),(\neg y\lor B)$ by $A\lor B$. This
+is existential projection. A tautological replacement would contradict
+minimality. Merge identical literals. The new family is again minimally
+unsatisfiable, since a deletion outside the pair projects a satisfiable
+family and deletion of the replacement leaves a proper subfamily.
+Only $y$ disappears. Deficiency is unchanged and degrees cannot increase,
+although widths can. Continue until no degree-two variable remains, with
+result $G$.
+
+\paragraph{Resolution forest.}
+Original clauses are leaves. Each elimination joins two roots under a
+new parent marked with its pivot. Every nonpivot variable in those
+leaves still present before resolution survives with a common sign.
+Thus all original occurrences of a pivot lie below its node, one sign
+per child. Nodes with two leaf children use originally degree-two
+variables, so there are at most $D/2$ such nodes. There are at most
+as many nodes with two internal children, and at most as many trees
+with internal nodes.
+
+Mark internal nodes whose pivot originally had degree below $k$, that
+have two internal children, or whose pivot or an original neighbor of it
+is forbidden. There are at most $a$ marks by $U(F)\le D$ and the degree
+bound. All unmarked nodes are in at most $2a+D$ chains with one leaf
+child per node. The top of each chain is a root or a child of a mark.
+
+\paragraph{A chain segment.}
+Write $x_i,C_i$ for the pivots and their leaf children in a segment,
+from bottom to top. The occurrence in $C_i$ is the unique minority
+of $x_i$. Its other $k-1$ occurrences are in earlier leaves or the
+subtree immediately below the segment.
+
+\openpage{6. Reducing deficiency}
+If the bottom subtree has $p$ leaves, its $p-1$ pivots use at least
+$k(p-1)-U(F)$ occurrences there. Thus at most $k+D$ incidences from
+the segment can go there. On the segment's $x_i,C_i$ the induced graph
+has a perfect matching $x_iC_i$, and total deficit at most $2(k+D)$ by
+equality of part sizes. A segment of length $\ell(D)$ gives the matching
+edge of Section 4. Trim the final edges into its variable from the
+two alternative paths. This yields a witness with lengths at most
+$2\ell(D)$, disjoint from the forbidden vertices by the marking rule.
+Consequently fewer than $\ell(D)$ nodes occur per chain, and at most
+$M(D,b)$ pivots were eliminated.
+
+\paragraph{The remaining variables.}
+In any minimal contradiction every nonempty set $T$ of variables touches
+at least $|T|+1$ clauses. Removing the incident clauses lowers deficiency
+strictly and removes at least $|T|$ variables. In $G$ the bound is
+$|T|+2$. Indeed if there were just $|T|+1$, project those clauses onto
+$T$ by erasing other literals. This family is unsatisfiable, since a
+solution could be combined with one for the remaining clauses.
+A minimal contradiction on $S\subseteq T$ uses at least $|S|+1$ clauses.
+If $S\ne T$, the remaining at most $|T|-|S|$ projected clauses would
+contain all occurrences of $T\setminus S$, impossible. Hence the entire
+projection is minimal of deficiency one. Section 3 gives a degree-two
+variable, impossible in $G$.
+
+For each remaining $x$ in $G$, give it a value satisfying at least two
+occurrences. Take a minimal contradiction $H$ in the restriction. If
+no other variable disappears, at least two clauses have disappeared.
+If a nonempty set $T$ of other variables disappears, at least $|T|+2$
+clauses do. Thus $\delta(H)\le d-1$.
+
+Expand the chosen roots in reverse order with $x$ fixed, skipping
+omitted trees. No leaf below a retained root was satisfied by $x$,
+since its occurrence would survive at the root. Splitting a resolvent
+with a fresh pivot preserves minimality and deficiency. After deleting
+one new clause choose the pivot to satisfy the other. After an outside
+deletion use projection. The lifted contradiction $H^*$ consists of
+original clauses shortened only by $x$. Hence $D(H^*)\le D+k-2$.
+Any witness in it would already be a witness in $F$, since the center
+retains all $k$ incidences. The radius bound is unchanged on passing to
+$(D+k-2,d-1)$. Induction bounds its size by $N'=N(D+k-2,d-1,b)$.
+
+Some clause of $H^*$ was shortened by $x$ by minimality of $F$. Another
+or the same clause was originally short since $D(H^*)\ge k$.
+Connectivity puts $x$ within distance $N'$ of an originally short clause.
+There are at most $Dk^{N'+1}$ such variables. Adding the pivots and using
+$c+v=2v+\delta$ proves the lemma, also when $G$ has no variables.
+
+\openpage{7. Protecting the computed bits}
+At the end of stage $t$ we have a packing $P_t$, an ordinary assignment
+on at most $t$ further variables $A_t$, and a finite exclusion set $E_t$
+containing $A_t$. These data increase. The invariant is that every
+extension of the packing by supports avoiding $E_t$ is finitely consistent
+with the ordinary assignment. This means every finite family of clauses
+can be satisfied with the prescribed bits. At stage zero the three sets
+are empty and Section 4 proves the invariant.
+
+At stage $t\ge1$ put
+\[
+ D_t=d_t=(2k+2)t,\quad R_t=R(D_t,d_t),\qquad
+ b_t=|E_{t-1}|+2D_t(k+1+2R_t).
+\]
+Enlarge $P_{t-1}$ by a maximal disjoint packing of witnesses of length
+at most $R_t$ avoiding $E_{t-1}$. Process candidate centers in increasing
+order, taking the first available witness in a fixed finite ordering.
+This defines a computable, possibly empty packing $P_t$. To determine any center
+decision, simulate up to its index. Old supports meeting a finite set
+are found by testing old centers in its radius-$(R_t+1)$ neighborhood.
+The radii are nondecreasing, and recursion to earlier stages terminates.
+
+If the $t$-th variable is a center, keep its assigned value. Otherwise
+test both possible ordinary assignments to it, retaining all earlier bits.
+Let $A$ be the ordinary variable set after this step. Consider any packing
+extension of $P_t$ whose new supports avoid $E_{t-1}$ and whose centers
+avoid $A$. For any finite minimal residual contradiction $F$, Section 4
+gives $D(F)\le D_t$ and $\delta(F)\le d_t$.
+
+Within $F$ forbid vertices in $E_{t-1}$ and on supports of $P_t$. At most
+$2D_t$ supports meet $F$, hence at most $b_t$ vertices are forbidden.
+Any short witness in $F$ avoiding them would have been available in the
+original instance, contradicting maximality. The lemma therefore gives
+$|V(F)|\le N_t=N(D_t,d_t,b_t)$, independently of future path lengths.
+The contradiction touches $A$, so all its clauses lie in the original
+radius-$N_t$ ball around $A$.
+
+For $P_t$ alone, testing the clauses of this finite ball by brute force
+with all prescribed bits decides finite consistency. If $A$ is empty,
+Section 4 suffices. At least one option works, since failures for both
+bits would combine into a finite contradiction to the previous invariant.
+Choose the first consistent option and add to $E_{t-1}$ the radius-$(N_t+1)$
+ball around $A$. Future permitted extensions cannot change the test.
+The same bound on $F$ proves the invariant. Every bit is now computable by
+simulation to its stage, and every clause holds when its last variable is
+processed. The bounds establish termination only.
+
+\openpage{8. A finite-injury table}
+We now construct the order in Theorem 2. Fix computable tuple bijections
+with computable inverses and codes at least as large as each entry.
+For a partial computable $\psi$, let $\Av(\psi)$ consist of total
+natural-valued functions differing from $\psi$ wherever it is defined.
+Write $\DNR=\Av(i\mapsto\varphi_i(i))$. A member of $\DNR$ computes an
+avoider of any fixed $\psi$, by taking for input $i$ a program index
+that ignores its argument and evaluates $\psi(i)$.
+
+Take finite increasing approximations $W_{i,s}$ with $W_{i,0}=\varnothing$.
+Build a partial computable table $H(x,t)$, finite in each row $x$.
+Define
+\[
+ \psi_i(\pair{r,x,t})\simeq
+ \begin{cases}
+ H(x,t)&\text{if $x$ first enters $W_i$ at $r$},\\
+ \text{undefined}&\text{otherwise}.
+ \end{cases}
+\]
+The indicator $g_i$ of $\psi_i(z)=0$ is the characteristic function of
+a c.e.\ set and avoids $\psi_i$. We ensure
+\[
+ W_i\not\subseteq^*W_j\quad\Longrightarrow\quad
+ g_j\text{ computes no member of }\Av(\psi_i).                 \tag{1}
+\]
+
+Order all quadruples $(i,j,e,x)$ with $x\ge\pair{i,j,e}$ in a computable
+priority list. When $x\in W_i\setminus W_j$, the requirement is that
+$\Phi_e^{g_j}$ be partial or agree with $\psi_i$ somewhere. At stage $s$
+visit the first $s$ requirements in order. Compute current $g_j$ using
+entries through stage $s$ and all table definitions so far. An acted
+requirement rests until reinitialized. Otherwise wait for $x\in W_{i,s}$,
+write $r$ for its entry stage and choose a globally fresh $t\ge s$ if no
+witness is held. Keep it until initialization.
+
+Simulate $\Phi_e^{g_j}(\pair{r,x,t})$ for $s$ steps with the current
+approximation, requiring all queries to be below $s$. On convergence
+to $b$ set $H(x,t)=b$ permanently, mark the requirement acted and
+reset all lower priorities, discarding their witnesses and action marks.
+Never recycle witnesses. Each requirement acts finitely often by induction
+on priority. For each $x$ there are only finitely many eligible triples,
+so each row is finite.
+
+After the last higher action, for a true requirement a permanent convergence
+is protected. Its own action is invisible to $g_j$ since $x\notin W_j$.
+Lower actions use new $t'\ge s$. A later entry into $W_j$ has timestamp
+above $s$. Neither can affect a query below $s$. If it waits forever,
+convergence in the final oracle is impossible by stabilization of finite
+uses. An infinite difference supplies a true requirement for every $e$,
+proving (1).
+
+\openpage{9. A fixed graph for all the signings}
+Take a computable index transformation $a$ such that
+\[
+ W_{a(i)}=\{2x:x\in W_i\}\cup\{4x+1:x\ge0\}.
+\]
+These sets are infinite and coinfinite and preserve and reflect almost
+inclusion. By (1) no $\psi_{a(i)}$-avoider is computable (compare with
+the empty set), and $g_{a(i)}$ cannot compute a DNR function (compare
+with the full set in the first position).
+
+Block $b=\pair{x,t,j}$ has replicas $r=0,1,\ldots$, all on a single
+connecting line. Each replica has two copies, labeled $p=0,1$, of the system
+below. All variable and clause names, including those of Section 11, are
+fixed tagged tuples with an effective numbering before any simulation.
+Only activation of replicas will depend on the signing index $i$.
+
+\paragraph{Endpoint variables.}
+In each copy take variables $q,a'$ and four sequences $z_{l,u}$ ($1\le l\le4$)
+and two sequences $w_{k,u}$ ($1\le k\le2$), with $u\ge1$. Include
+\[
+ (\neg z_{1,1}\lor\neg z_{2,1}\lor q),\qquad
+ (\neg z_{3,1}\lor\neg z_{4,1}\lor\neg q).
+\]
+Some starting $z$ must be zero. Put $L_1=a'$ and $L_2=\neg a'$.
+One terminal literal is false. Form binary templates
+\[
+ F_{l,u}=z_{l,u}\lor\neg z_{l,u+1},\qquad
+ G_{k,1}=w_{k,1}\lor L_k,\qquad
+ G_{k,u}=w_{k,u}\lor\neg w_{k,u-1}\quad(u\ge2).
+\]
+For each template $B=(v\lor Q)$ introduce private variables $t_{B,h}$
+for $h\ge1$. Locally write $t_0=v$, $t_h=t_{B,h}$ and include only
+the following proper ternary clauses for this template:
+\[
+ H_B=(v\lor Q\lor\neg t_1),\qquad
+ T_{B,h}=(t_h\lor t_{h-1}\lor\neg t_{h+1})\quad(h\ge1).
+\]
+Here $H_B$ denotes a clause, distinct from the table $H(x,t)$.
+If $v=Q=0$, satisfaction forces $t_1=0$. Two consecutive zeros
+propagate through every unchanged initial segment. This is the
+mechanism that lets a later decision rule out a pair of failed templates.
+
+\paragraph{Timing convention.}
+All tests at stage $s$ use $s$ steps of fixed program simulations.
+For each block compute $D_b=\min\{L\ge1:h(L)\ge b+1\}$.
+It is finite. All replicas of this block will have identical timing.
+
+\openpage{10. Two delayed joins}
+\paragraph{Endpoint prediction.}
+An integer below $64=(4\cdot2)^2$ specifies in each copy one source
+ray $l$ and one terminal ray $k$. At the least stage $n\ge D_b+5$
+when $\varphi_j(j)$ has returned such a code, use its choices to
+exchange the second literals in $H_{F_{l,n}}$ and $H_{G_{k,n+1}}$
+in each copy. With original names retained the templates now read
+\[
+ F_{l,n}=z_{l,n}\lor\neg w_{k,n},\qquad
+ G_{k,n+1}=w_{k,n+1}\lor\neg z_{l,n+1}.
+\]
+If no stage qualifies, neither join occurs. In order, the templates
+$F_{l,1},\ldots,F_{l,n},G_{k,n},\ldots,G_{k,1}$ forbid a rise from zero
+to one along the bits
+\[
+ z_{l,1},\ldots,z_{l,n},w_{k,n},\ldots,w_{k,1},\neg L_k.
+\]
+When the chosen starting bit and terminal literal are both false,
+some template on this path fails. Encode $F_{l,u}$ by $2u-2$ and
+$G_{k,u}$ by $2u-1$, independently of the path length.
+
+\paragraph{Prediction of failed templates.}
+If $H(x,t)$ returns a pair of codes each below $2n$, at the first stage
+$m\ge3n+5$ by which this has happened join the specified private sequences,
+one in each copy. Otherwise perform no second join. Write $t_s$ for
+the selected sequence in copy zero and $s_u$ for that in copy one.
+Replace the four clauses at positions $m,m+1$ by
+\[
+\begin{array}{ll}
+ (t_m\lor t_{m-1}\lor s_m),&
+ (s_m\lor s_{m-1}\lor t_m),\\
+ (t_{m+1}\lor\neg s_{m+1}\lor\neg t_{m+2}),&
+ (s_{m+1}\lor\neg t_{m+1}\lor\neg s_{m+2}).
+\end{array}
+\]
+If both predicted templates fail, the two unchanged private prefixes
+and their $H_B$ clauses force both sequences to be zero through $m$,
+falsifying both clauses at position $m$.
+Conversely, for constant private sequences with at least one of the
+two constants one, all four displayed clauses hold.
+
+\paragraph{Activation.}
+In signing $i$, replica $r$ is active exactly when $x$ first enters
+$W_{a(i)}$ at stage $r$. Keep the clauses just given in active replicas.
+In an inactive replica with a first join, in copy one take $B=F_{l,n}$
+and exchange the signs of $t_{B,1}$ in $H_B$ and $T_{B,2}$.
+No second join changes those clauses. This is the only dependence on $i$.
+
+\newpage
+\sect{11. Connectivity and effective access}
+With new names independent of block numbers, use a common line of new variables $b_i$ for $i\in\Z$ with clauses
+\[
+ (b_i\lor\neg b_{i+1}\lor R_i)\quad(i\in\Z),\qquad
+ (b_{3j}\lor b_{3j+1}\lor b_{3j+2})\quad(j\in\Z).
+\]
+The second family gives each $b_i$ its third occurrence. Reserve a
+separate variable $d$ for each possible attachment listed below, including
+events that never take place. Assign the slots $R_i$ by a fixed computable
+bijection with computable inverse to all the following occurrences:
+one positive slot for each $q$ and each $a'$, and three slots
+$\neg d,d,d$ for each reserved variable, with the last one distinguished.
+
+\begin{enumerate}
+\item For each $(b,r,p,n)$ with $n\ge 2$, if the first change occurs at
+$n$, attach the sequence of $G_{k,n+1}$ in copy $p$ at position $3$.
+\item For each $(b,r,m)$ with $m\ge3$, if the second change occurs at $m$,
+attach the selected copy-one sequence at position $m+3$.
+\end{enumerate}
+
+To attach a sequence at position $u$, exchange the distinguished slot $d$
+with the first literal of its $T$ clause at $u$. These disjoint swaps
+preserve signs. The target of the first type is outside the finite path.
+The second type touches only the upper sequence. Neither affects the
+diagonal contradiction.
+
+\paragraph{Connectivity.} The two sources connect via $q$ and the two
+terminal rays via $a'$ to the line. The first change joins the finite parts
+of two rays and joins their two remaining tails to one another. The first
+attachment links the latter pair to the line. The second change joins the
+two lower private prefixes and separately joins the two upper tails.
+The second attachment connects those upper tails. Each affected $T$ clause
+retains its other two variables, linking it to its neighbors, and $d$
+still occurs on the line. These account for every component.
+
+\paragraph{Counts and signs.} Each ray variable occurs positively in
+its own $H$ and first $T$, and negatively in a source or another $H$.
+Initially each private variable occurs twice positively and once negatively.
+At the second change each lower endpoint at $m$ still has two positive
+and one negative occurrence. Each upper endpoint at $m+1$ now has
+one negative and two positive occurrences, counting its occurrence
+at $m+2$. The inactive sign exchange preserves both counts. The other multiplicities are unchanged. Each $q,a'$ has its
+two original signs and one extra occurrence. The line variables and
+reserved variables likewise have three uses with both signs. All triples
+have distinct variables by their indices and the use of separate copies.
+
+\newpage
+\sect{12. Finite simulation and the error rate}
+\paragraph{Computable presentation.}
+The first change affects an $H$ at ray index $i$ only if $n=i$ or
+$n=i-1$. A $T$ at position $r$ can be affected by the second change
+only at $m=r$ or $m=r-1$. To include attachments as well it suffices
+to simulate through $\max(i,r)$ for a $T$ and through the stage named by
+a reserved slot on the line. Separately test activation through the replica timestamp. All variable names are fixed independently
+of outcomes. Even if a program tries to compute this formula, simulation
+uses only a bounded number of machine steps. No decision about eventual
+halting is needed. Enumerating clauses until the third occurrence of
+a given variable yields its complete signed list.
+
+\paragraph{A computable approximation.}
+Give $z,a',q$ value zero and $w,b,d$ value one. In each replica set all private bits to one
+except for the entire sequence of the changed $F_{l,n}$ in copy zero,
+which gets zero. This exception is decidable by bounded simulation through
+the sequence's ray index. In each copy the only false binary template,
+if any, is the changed $F_{l,n}$. Its zero sequence in copy zero saves
+the $H$ clause. Constant private sequences satisfy all ordinary $T$
+clauses. At a second change at least one sequence is all ones, so both
+new lower clauses hold. In each upper clause the first or last literal
+holds. Attachments insert a true $d$ and line clauses hold by their
+$b$ literals. Thus each index with a first change contributes exactly
+one possible error, at $H_{F_{l,n}}$ in copy one. On inactive replicas the sign exchange repairs it and $T_{B,2}$ holds by its first bit. Thus there is at most one error per block $b$.
+
+\paragraph{Distance.}
+Any path from this error to a different block must meet the common line.
+The separate tails attached via $d$ have no remaining edge to the finite
+path. Before entering the line the two possible exits from a copy are
+through $q$ or $a'$. Within copy one label the joined path clauses
+$1,\ldots,2n$ in order. Give each private sequence the label of its
+$H$, the sources and unselected forward rays label zero, and unselected
+backward rays label $2n+1$. Adjacent clauses differ by at most one in
+label. The error has label $n$, so an exit without crossing copies
+requires at least $n-1$ steps. To cross copies one first has to reach
+the modified lower clauses or their neighbors on the selected sequence.
+Starting at its base, one step can advance at most two positions since
+$T_r$ and $T_{r+2}$ can share a variable. Thus even reaching position
+$m-2$ costs at least $(m-2)/2>n$ steps. Every route needs at least $D_b$
+steps.
+
+If a connected sample of $L$ clauses has at least two errors, each
+of their indices satisfies $L\ge D_b$, hence $b+1\le h(L)$. There
+are at most $h(L)$ such indices. One error always meets the bound.
+Complement all variables assigned one here throughout every signing. This makes the common approximation all zero. We work in the original coordinates below.
+
+\openpage{13. The information in a solution}
+Put $A_i=\Av(\psi_{a(i)})$. We prove that $P_i$ and $A_i$ are Muchnik
+equivalent, uniformly from avoiders to solutions.
+
+\paragraph{Extraction.}
+Given a solution, consider input $y=\pair{r,x,t}$ with a valid entry
+timestamp in $W_{a(i)}$. For every $j$ consider replica $r$ of block
+$\pair{x,t,j}$. Read the code $f_y(j)<64$ selecting in each copy the
+least source ray starting at zero and the terminal ray with false literal.
+If some valid $y$ has no $j$ with $\varphi_j(j)=f_y(j)$, the solution
+computes a DNR function by fixing this $y$. It therefore computes an
+$A_i$-member.
+
+Otherwise on each valid input search by dovetailing for such a match and
+compute the first join time. The selected paths necessarily each have
+a failed template. Output the pair of codes of the first such templates.
+It cannot equal $H(x,t)$, by the second join contradiction. Return zero
+on invalid timestamps. This gives a member of $A_i$. The case distinction
+does not give a single uniform extraction procedure.
+
+\paragraph{Construction.}
+Given $f\in A_i$, put the line and reserved bits at one and use the
+common approximation on inactive replicas. For an active replica decode
+$f(y)$ into two codes. Each is $2u-2$ or $2u-1$ for some positive $u$.
+Test the first join through the larger of the two positions.
+If the join is seen, in each copy set its chosen source ray entirely to
+one, all other source rays to zero and both terminal rays to one. All
+templates hold. Otherwise any later join has $n$ strictly larger than
+both positions. In each copy use its own code on all rays:
+\[
+\begin{array}{c|cc}
+ \text{code}& z_{l,v}& w_{k,v}\\ \hline
+ 2u-2 & [v>u] & 1\\
+ 2u-1 & 0 & [v<u]
+\end{array}
+\]
+Here brackets denote truth bits. In the first row both exchanged
+templates hold by their first literals, in the second by their second
+literals. Every failed template has the prescribed code, including the
+possibility of $G_{k,1}$. Take $a'=q=0$. Both sources hold.
+
+Set each private sequence constantly to its actual template truth value,
+computable by the bounded test. This satisfies its $H_B$ and ordinary $T$
+clauses. If both sequences at a second join were zero, the two prescribed
+codes would be precisely $H(x,t)$, impossible. Attachments hold by their
+$d$ literals. This proves the asserted equivalence.
+
+\openpage{14. Universality}
+Assume $W_i\subseteq^*W_j$. Hardcode the finite set
+$E=W_{a(i)}\setminus W_{a(j)}$ and the finite tables of defined
+$H(x,t)$ over $x\in E$. To convert a $P_j$-solution into a $P_i$-solution,
+set line and reserved bits to one and use the approximation on inactive
+replicas. For an active target replica with $x\in E$, use the construction
+of Section 13 with an avoider value one above the table entry, or zero
+for an undefined entry. All of these bits are computable constants.
+
+On any other active target replica, wait for $x$ to enter $W_{a(j)}$,
+say at $r'$. Copy its nonshared bits from replica $r'$ of the very same
+block. Both replicas are active and have identical joins, irrespective
+of their activation timestamps. The replaced reserved bits occur positively
+in the attached clauses, so setting them to one is safe. The common
+complementation in Section 12 is identical on corresponding bits.
+Thus each target bit requires at most one input bit, with no inversion.
+This reduction need not be obtained uniformly from the pair of indices.
+
+Conversely, if almost inclusion fails, $g_{a(j)}$ computes a $P_j$-solution
+but computes no $P_i$-solution by (1) and Section 13. This rules out even
+$P_i\le_w P_j$. No $P_i$ has a computable member. Every DNR function
+computes a member, yet $g_{a(i)}$ computes a member without computing
+any DNR function. This proves Theorem 2 and the missing width-three case
+of Theorem 1.
+
+\paragraph{Completeness.}
+By Ianovski, Miller, Ng and Nies \cite[Theorem 4.13]{IMNN}, every
+$\Sig$ preorder on the natural numbers admits a computable map reducing
+it to almost inclusion of c.e.\ sets. Thus a single computable map
+simultaneously realizes that preorder by each of the three comparisons in
+Theorem 2. In particular the comparisons on this indexed family are
+$\Sig$-complete. The assertion is about this family, not an upper bound
+for arbitrary Muchnik comparisons.
+
+\paragraph{Finite errors.}
+The same comparisons hold if solutions may violate finitely many clauses.
+In extraction use padded predictors $j(v)$ above the finitely many
+exceptional blocks, simulating $\varphi_v(v)$ on every input. Compare the
+observed codes at $j(v)$ with $\varphi_v(v)$. The same dichotomy works,
+with a finite cutoff hardcoded. In the other direction each active source
+replica is copied at most once, so only finitely many failures can be
+transferred. Hence an assignment can pass every connected sample with very
+few errors and still lack the information needed for even this relaxed task.
+
+\openpage{15. A boundary example and scope}
+By reserving extra rows before fixing the graph, we can also support a signing Muchnik equivalent to $\DNR$.
+Include an extra disjoint set of rows of the table, indexed by odd
+$x=2u+1$, defining $H(x,0)=\varphi_u(u)$ and leaving other entries
+of that row undefined. Move the previous rows to even indices and
+adjust the original activation test by decoding the old row number.
+The earlier signings keep all odd rows inactive. For the new signing
+activate just replica zero on the odd rows with $t=0$. The timing and
+approximation argument are unchanged.
+
+Section 13 now extracts a DNR function, using $u$ in place of the valid
+timestamped input and the predictions on row $2u+1$. Conversely a DNR
+function directly supplies the avoider for these rows. Any oracle computing
+a DNR function can be encoded into its model using the unused reserved
+variables for putative first stages $n=2$. Their only occurrences are
+on the line, which is satisfied independently. Consequently the Turing
+degrees of models are exactly the degrees computing DNR functions.
+
+This extraction cannot be made uniform. If one procedure extracted a
+DNR function from all models, then for each input we could enumerate
+cylinders witnessing either a failed clause or convergence of the
+procedure. They cover Cantor space, so a finite cover would be found
+effectively. The largest recorded output plus one would give a computable
+strict bound. But some DNR function computes no computably bounded DNR
+function \cite[Theorem 1.8]{AKLS}, and it computes a model.
+
+\paragraph{Scope.}
+The classification concerns the region $d\le k$. It gives no lower bound
+on the time complexity of finite SAT. The preorder result concerns the
+constructed sequence of signings. It does not characterize all computable
+cubic formulas. ChatGPT generated the mathematical arguments, manuscript and
+accompanying checks. Two finite steps in Section 10 have Lean proofs.
+The full theorems have not been formally verified or independently
+peer reviewed by humans. No claim of priority is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{MR} A.~B. Manaster and J.~G. Rosenstein,
+\href{https://doi.org/10.1090/S0002-9939-1973-0340082-2}{Effective matchmaking and $k$-chromatic graphs},
+Proc.\ Amer.\ Math.\ Soc.\ (1973), Section 2.
+\bibitem{Kierstead} H.~A. Kierstead,
+\href{https://doi.org/10.1090/S0002-9939-1983-0691291-0}{An effective version of Hall's theorem},
+Proc.\ Amer.\ Math.\ Soc.\ 88 (1983), 124--128.
+\bibitem{Tovey} C.~A. Tovey,
+\href{https://doi.org/10.1016/0166-218X(84)90081-7}{A simplified NP-complete satisfiability problem},
+Discrete Appl.\ Math.\ 8 (1984), 85--89.
+\bibitem{IMNN} E. Ianovski, R. Miller, K. M. Ng and A. Nies,
+\href{https://arxiv.org/pdf/1302.0580}{Complexity of equivalence relations and preorders from computability theory},
+arXiv:1302.0580.
+\bibitem{AKLS} K. Ambos-Spies, B. Kjos-Hanssen, S. Lempp and T.~A. Slaman,
+\href{https://arxiv.org/pdf/1408.2281}{Comparing DNR and WWKL},
+arXiv:1408.2281.
+\end{thebibliography}
+\end{document}

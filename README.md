@@ -2,7 +2,7 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Prints](prints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 87 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals and $p$-adic differential equations. The Agoh–Giuga, Collatz and Christol conjectures remain open in this work.
+This archive collects 88 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals, $p$-adic differential equations and computability. The Agoh–Giuga, Collatz and Christol conjectures remain open in this work.
 
 ## Prints
 
@@ -14,6 +14,7 @@ This archive collects 87 preprints and two computational reports on arithmetic, 
 
 | Subject | Starting points |
 |---|---|
+| Computability | [Infinite satisfiability and universality on one cubic graph](CONTENTS.md#m0090) |
 | Periods of pointed curves | [Open curves, integral coefficients and the exact number of variables](CONTENTS.md#m0089) |
 | Sequences and diagonals | [Sharp block complexity](CONTENTS.md#m0087) · [Splitting at arbitrary height](CONTENTS.md#m0088) |
 | Height three across all ranks | [Short coset expansions](CONTENTS.md#m0086) · [Geometric input](CONTENTS.md#m0083) |
@@ -50,7 +51,7 @@ This archive collects 87 preprints and two computational reports on arithmetic, 
 
 The [catalogue](CONTENTS.md) gives hypotheses, results and source links by research family. Each manuscript has a permanent identifier and a record of its editions.
 
-- [Formal statements](lean/STATEMENTS.md) include the [main erasure theorem](lean/Erasure/README.md) and 81 bindings in 41 standalone Lean files. The [verification record](lean/README.md) distinguishes compilation from comparisons with previously compiled sources. Coverage is limited to the listed statements.
+- [Formal statements](lean/STATEMENTS.md) include the [main erasure theorem](lean/Erasure/README.md) and 83 bindings in 42 standalone Lean files. The [verification record](lean/README.md) distinguishes compilation from comparisons with previously compiled sources. Coverage is limited to the listed statements.
 - [Finite calculations](checks/README.md) include exact examples and numerical certificates. The two [computational reports](CONTENTS.md#computational-reports) lack the full witnesses needed for independent reproduction.
 
 ChatGPT generated the Collatz papers and accompanying code. Claude and ChatGPT generated most of the mathematical arguments, manuscripts and code. Individual manuscripts give specific credits. The repository owner maintains the archive under a pseudonym. The manuscripts have not undergone independent human peer review. No claim of priority is made.

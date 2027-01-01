@@ -1,6 +1,6 @@
 # Lean proofs
 
-[M0031, Theorem 1](Erasure/README.md) has a separate Lean 4.36.0 project covering both Collatz records. The 41 standalone Lean 4.28.0 files contain 81 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
+[M0031, Theorem 1](Erasure/README.md) has a separate Lean 4.36.0 project covering both Collatz records. The 42 standalone Lean 4.28.0 files contain 83 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
 
 ## Reproduction
 
@@ -20,6 +20,8 @@ Use `sh check.sh` to run all files sequentially. The large factor certificates c
 
 ## Verification record
 
+For M0090 run `sh check.sh SATThreshold.lean` from this directory after setup. The file compiled in the pinned environment. The path transition reported no axioms and the lower join contradiction reported only `propext` and `Quot.sound`. The two bindings cover finite steps of Section 10. The classification, encoding and reduction theorems remain outside these checks.
+
 The files on Frobenius rows, reflection and heights compiled separately with the pinned versions above. The row proofs also passed a fresh replay against independently written statements. The initial release compiled 27 files. For six large certificates, the released source matched a previously compiled input byte for byte. The release checks also compared the recorded statement and log digests. The reported axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`.
 
 The two dimension inequalities for Collatz edit distance compiled against independently written statements. A second internal check replayed the bindings. The combined file here compiled again after changes to line wrapping. Both declarations reported only the three axioms above. The arithmetic estimates and the cited Subspace Theorem remain outside these bindings.
@@ -32,6 +34,7 @@ The scope of each standalone check is the proposition in `AgohLock`. A definitio
 
 | File and subject | Checked bindings | Release check |
 |---|---|---|
+| [SATThreshold.lean](SATThreshold.lean) · M0090 | [`Path`](SATThreshold.lean#L6), [`Clash`](SATThreshold.lean#L11) | Compiled |
 | [Splitting.lean](Splitting.lean) · M0038 | [`ExactArithmeticSplit`](Splitting.lean#L23) | Compiled and replayed |
 | [TransCarry.lean](TransCarry.lean) · M0038 | [`TranscendentalCarry`](TransCarry.lean#L16) | Compiled and replayed |
 | [Shift.lean](Shift.lean) · M0038 | [`StationaryShift`](Shift.lean#L40) | Compiled and replayed |
@@ -89,3 +92,4 @@ The scope of each standalone check is the proposition in `AgohLock`. A definitio
 - [M0031 · Erasing a block of a bounded Collatz trajectory](../preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md) — Erasure
 - [M0035 · An Arithmetic Formula for Information Loss under Smooth Maps](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/README.md) — InformationLoss
 - [M0038 · Exact projection entropy at incommensurable scales](../preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/README.md) — Splitting, TransCarry, Shift
+- [M0090 · Computable satisfiability at the Hall bound and universality on one cubic graph](../preprints/computable-satisfiability-at-the-hall-bound-and-universality-on-one-cubic-graph-2027-01-01/README.md) — SATThreshold

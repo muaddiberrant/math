@@ -2,6 +2,15 @@
 
 For the standalone files, each row links the proposition in `AgohLock`, the proof used to establish it and the final theorem followed by its `#print axioms` command. See the [verification record](README.md#verification-record) for the status of each file.
 
+## SATThreshold
+
+[M0090](../CONTENTS.md#m0090) · Section 10. A bit path beginning at zero and ending at one contains a rise. Two sequences forced to zero through the designated position contradict the first clause joining them at that position.
+
+| Statement | Proof | Binding |
+|---|---|---|
+| [`Path`](SATThreshold.lean#L6) | [`Threshold.path`](SATThreshold.lean#L48) | [`locked_Path`](SATThreshold.lean#L96) |
+| [`Clash`](SATThreshold.lean#L11) | [`Threshold.clash`](SATThreshold.lean#L80) | [`locked_Clash`](SATThreshold.lean#L99) |
+
 ## Splitting
 
 [M0038](../preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/paper.pdf) · An algebraic prefix and suffix count over number fields, with polynomial growth in the suffix length bound. The identification with scheduled labels in M0035 is in prose.

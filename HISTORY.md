@@ -2,6 +2,8 @@
 
 ## 1 January 2027
 
+- Added [M0090](CONTENTS.md#m0090) on computable satisfiability at the Hall bound, with two finite Lean lemmas and two Python checks.
+
 - Opened the [prints](prints/README.md) directory for self-contained papers and added [An explicit rational diagonal for Christol’s series](prints/an-explicit-rational-diagonal-for-christols-series-2027-01-01/README.md), prepared from [M0081](CONTENTS.md#m0081). It gives a shorter algebraic formula and replaces the proof by a telescoping identity. The M0081 manuscript is unchanged.
 
 - Added [M0089](CONTENTS.md#m0089) on rational diagonals in period fields of pointed curves at split semistable degenerations, with a quartic certificate and two finite tests.
