@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (14)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (15)
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
@@ -902,6 +902,21 @@ For each fixed rank and height $h\ge3$, the possible exceptions lie in an effect
 [M0084 record and build](preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/README.md) · [LaTeX](preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/build/main.tex) · Related [M0083](#m0083) · [M0047](#m0047) · [M0078](#m0078)
 
 - No associated Lean proof.
+
+### M0085
+
+**[Moving integer slots in hypergeometric systems and three diagonal certificates](preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/paper.pdf)**
+
+Preprint · 31 December 2026
+
+The paper allows motion of the integral lower slots in the torus test for nonresonant hypergeometric series. A construction using jumps supplies auxiliary characters. Three upper lists with denominator 24 and lower parameters $1/4,1,1$ satisfy the resulting test for diagonality in four variables.
+
+The argument uses M0084. The accompanying computation tests precisely three certificates. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.
+
+[M0085 record and build](preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/README.md) · [LaTeX](preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/build/main.tex) · Related [M0083](#m0083) · [M0084](#m0084)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [short_certificates.py](checks/short_certificates.py)
 
 ## Chow motives
 

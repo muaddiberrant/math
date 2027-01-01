@@ -1,0 +1,168 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hmargin=1in,vmargin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Moving integer slots in hypergeometric systems}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pH}{{}^{p}\!\HH}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Par}{\operatorname{Par}}
+\newcommand{\Mid}{\operatorname{Mid}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\DR}{\operatorname{DR}}
+\newcommand{\diag}{\operatorname{Diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\fraction}[1]{\left\{#1\right\}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lgd}{\dd\log}
+\newcommand{\V}{\mathbb V}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\Char}{\operatorname{Char}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\codim}{\operatorname{codim}}
+\title[Moving integer slots]{Moving integer slots in hypergeometric systems\\ and three diagonal certificates}
+\date{31 December 2026}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Internal AI review only. No independent human peer review or priority claim. The full-rank criterion arose during internal review of M0084.}
+\begin{document}
+\begin{abstract}
+We give a variant of the torus criterion in which the lower integer slots may move. Its support hypothesis can be checked at a single crossing. At height three we describe a way to synthesize auxiliary three-point characters by prescribing jumps. We exhibit three cases with common denominator 24 and verify their Hodge inequalities directly.
+\end{abstract}
+\maketitle
+
+\section{A test at the integer slots}
+Let $r=s+h$, $h\ge2$. Use nonresonant rational parameters as in \cite[Theorem 1.1]{Torus}. Thus the upper residues $a_i$ and lower residues $b_i$ in $\T=\R/\Z$ form disjoint lists, the last $h$ lower entries are positive integers including $1$, and all other entries are nonintegral. We absorb the factorial in the lower list. Put
+\[
+ F(z)=\sum_{m\ge0}\frac{\prod_i(\alpha_i)_m}{\prod_i(\beta_i)_m}z^m ,
+ \qquad l=h-2 .
+\]
+Take $k$ auxiliary pairs of distinct nonzero residues, with $r+k=h+2c$ for an integer $c\ge0$. Choose integer row vectors in $\Z^l$ for all slopes. With a common denominator $D$, use each unit $j$ modulo $D$ and form
+\[
+ A_i=ja_i+U_i\theta,\quad B_i=jb_i+V_i\theta,\quad
+ P_e=jp_e+L_e\theta,\quad Q_e=jq_e+R_e\theta
+\]
+for $\theta\in\T^l$. Put
+\[
+ p_j(\sigma,\theta)=\sum_{i=1}^r \one_{\sigma\in(B_i,A_i)_+}
+              +\sum_{e=1}^k \one_{\{P_e\}<\{Q_e\}},
+\]
+where $\sigma\in\T$, the arc runs in the increasing direction and fractional parts lie in $[0,1)$. Generic points avoid the displayed endpoints and coincidences across the two ordinary lists and within auxiliary pairs, including zero auxiliary endpoints.
+
+\begin{thm}\label{moving}
+Suppose $p_j\le c+h$ at all generic points for every unit. Suppose the $h$ forms
+\[
+                  \sigma-V_i\theta\qquad (s<i\le r)
+\]
+span the dual of $\R^{l+1}$. Then $F$ is the Taylor diagonal of a rational function over $\Q$ regular at zero in exactly $h+1$ variables. For $h=3$ one may instead assume that the ordinary slopes $U_i,V_i$ are not all equal.
+\end{thm}
+\begin{proof}
+In the proof of \cite[Theorem 1.1]{Torus}, use the ordinary factors
+$x_i^{-b_i}(1-x_i)^{b_i-a_i}$ and auxiliary factors $v_e^{p_e}(1-v_e)^{q_e-p_e}$. Use the product of the $x_i$ as first coordinate and the same monomials with intercepts replaced by slopes as the other coordinates. As in that proof the total generic twisted cohomology is a line of index $p_j$, and at zero deformation the clean product over the first coordinate gives the required hypergeometric system. The module weight is $h+2c$.
+
+We check the hypothesis of the support proposition in \cite{Torus}. Near the origin in real twist coordinates $p_j$ is a constant plus
+$\sum_{i>s}\one_{\sigma-V_i\theta>0}$ off the walls. Take any $b$-dimensional direction space $S$ of translates, $b>0$. Pick $b$ of these forms restricting to a basis on $S$ and denote their span in the full dual by $E$. In the common kernel take a small point off all the other hyperplanes whose normals lie outside $E$. If $E$ is the full dual take the origin. All the active forms are in $E$, and all take value $1$ on the pure cut vector $(1,0)$. There is a vector of $S$ with those same evaluations on $E$, since restriction identifies $E$ with $S^*$. Moving slightly to the two sides along it switches at least $b$ terms in the same direction, giving an index difference of at least $b$ on a common translate, stable under perturbation.
+
+At height three with the weaker hypothesis, the whole plane has oscillation at least three by crossing zero along the pure cut axis and perturbing the samples. On any one-dimensional direction one of the ordinary endpoint forms is nonconstant. At a general crossing of its graph by a translate of that direction there is no other crossing except for identical ordinary graphs of the same sign. This uses disjointness at zero deformation. Differences within pairs and auxiliary walls depend only on the deformation coordinate and can be avoided. Thus the oscillation test holds.
+
+The full-support and highest-index propositions of \cite{Torus} now bound the top index on the smooth open by $c+h-(l+1)=c+1$ in weight $2c+1$. Combining conjugates and twisting by $c$ gives weight one. The recovery of the system on the first coordinate and the maximal logarithm argument of that paper apply without change.
+\end{proof}
+
+\section{Prescribing the jumps}
+Here $h=3$, so there is one deformation parameter. Write $\psi(x)=\{x\}-1/2$ away from integers. Center the Hodge count at $(r+k)/2$. The ordinary terms after centering are
+\[
+  \sum_i\big(\psi(\sigma-A_i)-\psi(\sigma-B_i)+\psi(A_i-B_i)\big).
+\]
+A centered auxiliary term is
+$\psi(Q)-\psi(P)-\psi(Q-P)$.
+The latter terms can change the dependence on the angle without changing any ordinary endpoint.
+
+\begin{lem}
+Use a common denominator $D\ge3$. Take a finite integer combination of symbols $[x,v]$, $0\ne x\in D^{-1}\Z/\Z$, $v\in\Z$. If the sum of the arguments with their multiplicities vanishes in $(D^{-1}\Z/\Z)\oplus\Z$, the combination of functions $\psi(jx+v\theta)$ can be realized by a finite sum of centered auxiliary terms, simultaneously at all units $j$.
+\end{lem}
+\begin{proof}
+Impose oddness and the relations $[x,v]+[y,w]=[x+y,v+w]$ whenever $x,y,x+y$ are nonzero. Then $[x,v]-[x,0]$ is independent of $x$, since for $x'\ne x$ one can add $[x'-x,0]$ to both terms. This difference is additive in $v$ by taking any $x,y$ with nonzero sum. The constant symbols are generated by $[1/D,0]$, annihilated by $D$ by oddness. Hence the quotient is the indicated group by the map to arguments. Every relation of addition is a centered auxiliary term up to sign by setting $P=jx+v\theta$ and $Q=P+jy+w\theta$. Its negative is also available by simultaneous negation. Oddness holds away from the walls. This proves the lemma.
+\end{proof}
+
+Index the ordinary data by a signed list $(x_i,v_i,\epsilon_i)$ with upper sign $+1$ and lower sign $-1$. One may replace the ordinary constant-in-$\sigma$ sum $\sum_i\psi(A_i-B_i)$ by
+\[
+ C_j(\theta)=
+ \sum_{x_i\ne0}\epsilon_i\psi(jx_i)
+ +\sum_y d_y\big(\psi(\theta-jy)-\psi(-jy)\big),
+ \qquad
+ \sum_y d_y=\sum_i\epsilon_i v_i ,
+\]
+with integral $d_y$ on finitely many nonzero residues of a common denominator. Indeed the difference with the original constant sum meets the lemma's condition. As the angle increases from zero, this formula has jump $-d_y$ at $jy$, the same coefficient for every unit. The parity required for $k$ is automatic. At zero deformation and a cut sufficiently near zero the centered expression is $3/2$, so $r+k$ is odd. The upper and lower Hodge bounds are equivalent to keeping the absolute value of the whole centered expression at most $3/2$. This gives a search using linear inequalities on the partial sums of the $d_y$. The certificates below are checked directly without using the search.
+
+
+\section{Three certificates}
+In each row below the four upper entries are the indicated numerators divided by $24$, the full lower list is $(1/4,1,1,1)$ up to permutation, and the parameter can be lifted as in Section 1. A pair $(x,u)$ denotes $jx/72+u\theta$. For a quadruple $(p,v,q,w)$ the first and second pairs specify the two auxiliary endpoints. The ordering of the lower list matters for pairing with the upper list in the test.
+
+\subsection*{Upper numerators (1,2,3,7)}
+\begin{align*}
+ A&=((3,1),(6,-2),(9,-1),(21,3)),\\
+ B&=((0,0),(18,2),(0,-4),(0,0)),\\
+ (P,Q)&=\big((63,1,51,-3),(55,0,34,0),(34,0,65,0),\\
+ &\hspace{2em}(66,0,59,-1),(59,-1,28,-2),(28,-2,46,-2),(46,-2,63,-3)\big).
+\end{align*}
+\subsection*{Upper numerators (1,2,3,8)}
+\begin{align*}
+ A&=((3,2),(6,1),(9,0),(24,1)),\\
+ B&=((18,3),(0,-3),(0,3),(0,0)),\\
+ (P,Q)&=\big((69,1,54,0),(66,-1,57,-1),(57,-1,66,-4),\\
+ &\hspace{2em}(48,0,18,0),(30,-1,54,0)\big).
+\end{align*}
+\subsection*{Upper numerators (1,3,4,16)}
+\begin{align*}
+ A&=((3,0),(9,-1),(12,0),(48,0)),\\
+ B&=((0,0),(0,1),(0,-2),(18,0)),\\
+ (P,Q)&=\big((63,1,51,1),(51,1,9,0),(24,0,42,0),\\
+ &\hspace{2em}(42,0,54,2),(54,2,63,2)\big).
+\end{align*}
+
+\begin{prop}
+Each of these three series is a Taylor diagonal over $\Q$ in exactly four variables.
+\end{prop}
+\begin{proof}
+The integer lower slopes include two distinct entries in every example. For each unit of $72$ mark the angles at which any two ordinary endpoints cross, and the crossings of each auxiliary pair with one another or zero, ignoring identically equal functions. In the circle with zero also marked, use one midpoint per complementary interval. At this angle take a midpoint of every interval for the cut $\sigma$ between the ordinary endpoints and zero. The circular order and the auxiliary comparisons are constant as the angle varies in the interval. If an ordinary endpoint crosses zero the labelling of the arcs in the fixed chart may change, but the circular order and hence the collection of possible counts do not. A strict violation off the relevant walls would be detected by these samples.
+
+Here are the multiplicities of $2p_j-(r+k)$ in the finite computation of \texttt{short\_certificates.py}.
+\[
+\begin{array}{c|rrrr}
+24a &-3&-1&1&3\\ \hline
+(1,2,3,7)&1168&2192&2192&1168\\
+(1,2,3,8)&780&1908&1908&780\\
+(1,3,4,16)&570&1446&1446&570
+\end{array}
+\]
+There are no other values. This uses exact fractions. For a difference of slopes $v\ne0$ and difference of intercepts $x$, the program marks $(i-jx/72)/v$ modulo one for $0\le i<|v|$. Theorem~\ref{moving} applies. As a control deleting the final two auxiliary pairs from the first row gives $-5$ at $(j,\theta,\sigma)=(1,1/144,55/288)$.
+\end{proof}
+
+The counts here verify the hypotheses of the criterion. They provide neither an explicit rational expression nor a classification of every residue tuple.
+
+\begin{thebibliography}{9}
+\bibitem{Torus} \href{https://github.com/muaddiberrant/math/blob/f9087f910bbc53e2c2d65f6875189723a4217c43/preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/paper.pdf}{Torus deformations and rational diagonals of hypergeometric series}, M0084.
+\end{thebibliography}
+\end{document}

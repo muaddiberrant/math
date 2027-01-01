@@ -158,6 +158,8 @@
 
 [M0084](../preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/README.md) · [Torus deformations and rational diagonals of hypergeometric series](../preprints/torus-deformations-and-rational-diagonals-of-hypergeometric-series-2026-12-31/paper.pdf)
 
+[M0085](../preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/README.md) · [Moving integer slots in hypergeometric systems and three diagonal certificates](../preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/paper.pdf)
+
 ## Chow motives
 
 [M0049](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)

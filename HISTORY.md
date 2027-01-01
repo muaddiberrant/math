@@ -2,6 +2,8 @@
 
 ## 31 December 2026
 
+- Added [M0085](CONTENTS.md#m0085) on moving integral slots and three exact denominator-24 examples.
+
 - Added [M0084](CONTENTS.md#m0084) on simultaneous deformations and a sufficient condition for diagonality at every hypergeometric height.
 
 - Added [M0081](CONTENTS.md#m0081) and [M0082](CONTENTS.md#m0082) with explicit rational functions for the ninths and a rank-four family, and [M0083](CONTENTS.md#m0083) on two Kummer twists in height three.

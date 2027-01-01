@@ -2,6 +2,14 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Moving integer slots
+
+~~~sh
+python3 -B short_certificates.py
+~~~
+
+For [M0085](../CONTENTS.md#m0085) the program checks the signed Hodge count with exact fractions in 6,720, 5,376 and 4,032 cells respectively. The negative control deletes two auxiliary pairs. The checks verify the inequalities used in the geometric argument.
+
 ## Two explicit rational diagonals
 
 ~~~sh
@@ -304,6 +312,7 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0080 · Frobenius jumps and diagonals in unitary tensor systems](../preprints/frobenius-jumps-and-diagonals-in-unitary-tensor-systems-2026-12-31/README.md) — unitary_schur.py, unitary_curve_jets.py
 - [M0081 · An explicit three-variable rational diagonal for Christol's ninths](../preprints/an-explicit-three-variable-rational-diagonal-for-christols-ninths-2026-12-31/README.md) — christol_ninths.py
 - [M0082 · A degree-seven map and an explicit rational diagonal in four variables](../preprints/a-degree-seven-map-and-an-explicit-rational-diagonal-in-four-variables-2026-12-31/README.md) — degree_seven.py
+- [M0085 · Moving integer slots in hypergeometric systems and three diagonal certificates](../preprints/moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31/README.md) — short_certificates.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
 - [M0050 · A Chow-action test without a given parity projector](../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) — chow_parity.py
 - [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py

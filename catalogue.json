@@ -1839,6 +1839,26 @@
       "checks": [],
       "report": false,
       "versions": []
+    },
+    "M0085": {
+      "family": "Diagonals and monodromy",
+      "directory": "moving-integer-slots-in-hypergeometric-systems-and-three-diagonal-certificates-2026-12-31",
+      "title": "Moving integer slots in hypergeometric systems and three diagonal certificates",
+      "published": "2026-12-31",
+      "edition": "31 December 2026",
+      "abstract": "The paper allows motion of the integral lower slots in the torus test for nonresonant hypergeometric series.",
+      "result": "A construction using jumps supplies auxiliary characters. Three upper lists with denominator 24 and lower parameters $1/4,1,1$ satisfy the resulting test for diagonality in four variables.",
+      "note": "The argument uses M0084. The accompanying computation tests precisely three certificates. The general conjecture remains open in this work. ChatGPT generated the arguments and manuscript. Internal AI review only. No independent human peer review or priority claim.",
+      "related": [
+        "M0083",
+        "M0084"
+      ],
+      "lean": [],
+      "checks": [
+        "short_certificates.py"
+      ],
+      "report": false,
+      "versions": []
     }
   }
 }
