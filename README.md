@@ -2,7 +2,7 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Prints](prints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 89 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals, $p$-adic differential equations and computability. The Agoh–Giuga, Collatz and Christol conjectures remain open in this work.
+This archive collects 90 preprints and two computational reports on arithmetic, Chow motives, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices, rational diagonals, $p$-adic differential equations and computability. The Agoh–Giuga, Collatz and Christol conjectures remain open in this work.
 
 ## Prints
 
@@ -16,7 +16,7 @@ This archive collects 89 preprints and two computational reports on arithmetic, 
 
 | Subject | Starting points |
 |---|---|
-| Computability | [Local universality of the Medvedev degrees](CONTENTS.md#m0091) · [Infinite satisfiability and universality on one cubic graph](CONTENTS.md#m0090) |
+| Computability | [Splitting below Muchnik degrees](CONTENTS.md#m0092) · [Local universality of the Medvedev degrees](CONTENTS.md#m0091) · [Infinite satisfiability and universality on one cubic graph](CONTENTS.md#m0090) |
 | Periods of pointed curves | [Open curves, integral coefficients and the exact number of variables](CONTENTS.md#m0089) |
 | Sequences and diagonals | [Sharp block complexity](CONTENTS.md#m0087) · [Splitting at arbitrary height](CONTENTS.md#m0088) |
 | Height three across all ranks | [Short coset expansions](CONTENTS.md#m0086) · [Geometric input](CONTENTS.md#m0083) |

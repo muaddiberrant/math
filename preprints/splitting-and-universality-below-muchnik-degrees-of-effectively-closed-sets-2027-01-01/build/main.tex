@@ -1,0 +1,469 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{124D55}
+\usepackage[colorlinks=true,allcolors=navy,pdfauthor={},pdftitle={Splitting and universality below Muchnik degrees of effectively closed sets}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal N}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Sw}{\mathcal S_w}
+\newcommand{\Ew}{\mathcal E_w}
+\newcommand{\lew}{\leq_w}
+\newcommand{\ltw}{<_w}
+\newcommand{\eqw}{\equiv_w}
+\newcommand{\leT}{\leq_T}
+\newcommand{\pref}{\preceq}
+\newcommand{\res}{\upharpoonright}
+\newcommand{\inv}{\mathord{\not\models}}
+\newcommand{\dg}{\operatorname{deg}_w}
+\newcommand{\gapo}{\mathcal W}
+\newcommand{\pred}{\Pi^1_1}
+\newcommand{\an}{\Sigma^1_1}
+\title[Splitting and universality below Muchnik degrees]{Splitting and universality below Muchnik degrees of effectively closed sets}
+\date{1 January 2027}
+\begin{document}
+\begin{abstract}
+We give a splitting construction for nonempty effectively closed problems
+in Baire space. Every nonzero Muchnik degree of such a problem is the join
+of two strictly smaller nonzero degrees. More generally, suppose an oracle
+solves a lower problem but avoids an upper problem, and the oracle is
+hyperarithmetic. Every distributive lattice presented by computable
+operations and a lightface coanalytic preorder embeds above the lower
+degree and below or at the upper degree, with a specified greatest
+element sent to the upper degree. The index map is computable. The proof
+uses a perfect family of avoiding oracles. Two different members together
+recover their binary parameters. We combine this with an effective
+closed-set coding argument, using a common witness for all lattice
+comparisons. We also prove dense splitting under a weaker separation
+condition on hyperarithmetic predecessors. The general dense splitting
+question remains unresolved here.
+\end{abstract}
+\maketitle
+
+\section{The question}
+Let $\B=\N^\N$ and $\C=2^\N$. For a mass problem $P\subseteq\B$,
+write $X\models P$ when $X$ computes some member of $P$ and
+$X\inv P$ otherwise. Write $P\lew Q$ when every member of $Q$ solves
+$P$ in this sense. The algorithm may depend on the member. Write
+$\Sw$ and $\Ew$ for the lattices of Muchnik degrees of nonempty
+effectively closed sets in $\B$ and $\C$, respectively. The join is
+represented by pairs encoded by interleaving, the meet by tagged
+union. All definability classes below are lightface unless specified
+otherwise.
+
+Binns \cite{Binns} proved splitting in $\Ew$. Binns, Shore and Simpson
+\cite[Theorems 1--2 and Remark 6]{BSS} proved density and asked about
+splitting in $\Sw$ and dense splitting in both lattices.
+Here splitting requires, for each positive degree $q$, degrees $u,v$
+with $0<u,v<q$ and $u\vee v=q$. Dense splitting replaces $0$ throughout
+by an arbitrary prescribed $p<q$. The upper endpoint is part of the
+conclusion: an embedding somewhere inside the interval does not suffice.
+
+\begin{theorem}\label{intro}
+Every positive degree in $\Sw$ splits. For either lattice, if $P\ltw Q$
+and
+\[
+ \gapo(P,Q)=\{X:X\models P,\ X\inv Q\}
+\]
+contains a hyperarithmetic real, the interval admits dense splitting.
+\end{theorem}
+
+We will prove a stronger assertion preserving the upper endpoint.
+A presentation on $\N$ of a distributive lattice consists of computable
+binary operations and a $\pred$ preorder $\preceq_L$ inducing the lattice
+on the quotient by mutual comparison. A name for a largest element is
+allowed. Write $i\wedge_L j$ and $i\vee_L j$ for the named operations.
+
+\begin{theorem}\label{main}
+Under the hyperarithmetic hypothesis of Theorem~\ref{intro}, put
+$p=\dg P$ and $q=\dg Q$. Every such presentation admits a computable
+map from names to indices of nonempty effectively closed classes inducing
+a lattice embedding into $(p,q]$. A specified greatest element can be
+sent to $q$. For Cantor-space endpoints the output classes may be taken
+in Cantor space. For a computable lower solution and a positive upper
+degree the construction is uniform in an index of the upper problem
+and the presentation.
+\end{theorem}
+
+The claim concerns binary operations. A least element need not map to
+$p$. Indeed a meet of two nonzero Muchnik degrees cannot be zero.
+The computable map on names need not decide the order of the input
+presentation. In the general case the construction may use an index for
+the lightface definition of a chosen hyperarithmetic oracle. It does not
+require that oracle as a computational resource.
+
+\section{A perfect family with joint decoding}
+Fix a recursive tree $T\subseteq\N^{<\N}$ with $[T]=Q$.
+For each $X\inv Q$ we shall construct a map $r\mapsto G_r$ on
+$\C$ depending on $X$. For a functional $\Phi_e$, let $p_e^X(\tau)$
+be its longest initial output of length at most $|\tau|$ on
+$X\oplus\tau$, within $|\tau|$ steps per input, using only the
+available part of $\tau$. The strings $p_e^X(\tau)$ are monotone
+under extension. Along an oracle with total output their lengths
+tend to infinity.
+
+Given a finite string $\tau$, repeat the following step until it fails.
+Search for a proper extension $\rho$ with
+\begin{equation}\label{advance}
+ p_e^X(\tau)\ \text{a proper prefix of }\ p_e^X(\rho)\in T .
+\end{equation}
+Use $X'$ to decide whether any such extension exists. If so, take the
+first witness in a fixed $X$-computable search and replace $\tau$ by
+$\rho$. This is the avoidance step of \cite[Lemma 1]{BSS}. Infinite
+success, starting from a fixed finite string, would compute a path
+in $T$ from $X$ by making the successive searches without needing to
+decide their termination. Thus the process stops. No extension of its
+final string can yield a member of $Q$ under $\Phi_e$, since such an
+extension would give another successful step.
+
+\begin{lemma}\label{perfect}
+For $X\inv Q$ there is a continuous family $(G_r)_{r\in\C}$ uniformly
+computable from $X'$ and the given parameter, such that
+\[
+ X\oplus G_r\inv Q,\qquad
+ r\oplus s\leT G_r\oplus G_s\quad(r\ne s).
+\]
+The procedure in the second assertion need not be uniform in the pair.
+\end{lemma}
+\begin{proof}
+Begin with all strings empty. At phase $n=0,1,\ldots$, process the
+$2^n$ strings $\sigma$ of length $n$ in lexicographic order.
+The strings under construction for all parameters in a given length-$n$
+cylinder are identical throughout these steps. For the step indexed
+by $\sigma$ do the following.
+\begin{enumerate}
+\item Extend the common string on $[\sigma]$ by running
+\eqref{advance} to termination for $e=n$ and then appending a zero.
+Let $k$ be the total number of symbols added.
+\item On every other length-$n$ cylinder append the single natural
+number $k$.
+\end{enumerate}
+After all steps at this phase, append the bit $r(n)$ to the string of
+each parameter $r$. This prepares the required equality of strings on
+length-$(n+1)$ cylinders. Every phase involves a finite calculation in
+$X'$. Each individual stream meets the requirement for $\Phi_n$ in
+phase $n$ and retains it forever. This proves avoidance and the stated
+continuity.
+
+Fix distinct $r,s$. Hardcode their two prefixes of some common length
+$N$ past the first difference and the two read positions at the start
+of phase $N$. At phase $n\ge N$ both prefixes are known and distinct.
+For each $\sigma$ at least one stream is outside $[\sigma]$. We know
+which one and can read the symbol $k$ there. Advance an outside stream
+by one symbol and an inside stream by $k$. If both are outside,
+advance both by one. At phase end the next two symbols are exactly
+$r(n)$ and $s(n)$. Read them and continue. No simulation of the
+avoidance step is needed by this decoder.
+\end{proof}
+
+We will use only parameters that themselves code a member of $Q$.
+Consequently, for such parameters, two distinct labels force a joint
+solution of $Q$ and a single stream together with $X$ still avoids it.
+The finite constants in the decoder explain the use of Muchnik
+reducibility.
+
+\section{Keeping one witness across many tests}
+We use the effective closed-set coding argument of
+\cite[Lemma 2]{BSS}. We include details because independently lifting
+an analytic set for each lattice element need not preserve comparisons.
+
+\begin{lemma}\label{code}
+Suppose $V(D,Z)$ is an effectively closed predicate on Baire space
+and $Z$ includes a binary sequence $a$ at computably specified
+positions. There is a uniformly effectively closed family
+$H_i(D,B,L)$ with these properties for $D\inv Q$.
+\begin{enumerate}
+\item If $V(D,Z)$, one can choose a single $B$ with
+$D\oplus B\inv Q$ such that for each $i$ with $a(i)=0$ some
+$L\leT D\oplus B$ satisfies $H_i(D,B,L)$.
+\item Given any successful triple, the pair $(D,B)$ determines
+a unique decoded $Z$ satisfying $V(D,Z)$, with $a(i)=0$.
+For each $j$ with $a(j)=0$ there is a witness $L_j$ computable
+from $D\oplus B$ for $H_j(D,B,L_j)$.
+\end{enumerate}
+Here a successful triple satisfies the displayed predicate
+for its given index. No recovery of $Z$ by $D\oplus B$ alone is claimed.
+\end{lemma}
+
+\begin{proof}
+For a fixed $Z$ as in the first assertion build $B$ in rounds. In round
+$e$ append $Z(e)$ and then perform \eqref{advance} with base $D$ and
+index $e$ until it stops. Each round finishes, and the limit still avoids
+$Q$ jointly with $D$.
+
+Parse a proposed $B$ with $D'\oplus B$. At the start of each round
+read the next free symbol of $B$ as the next symbol of $Z$. At each
+step of the search use $D'$ to decide existence. On success verify the
+exact next extension in $B$. On failure begin the next round.
+During parsing, test the closed predicate on the available data by
+dovetailing its rejection tests. Reject also on seeing $a(i)\ne0$.
+Each individual parsing step is effective in $D'\oplus B$.
+As $D$ avoids $Q$, a parse that never rejects cannot spend forever
+in a single round. Thus it decodes a whole $Z$. Its trajectory, apart
+from rejection, is independent of $i$.
+
+Absence of rejection is $\Pi^0_1$ relative to $D'\oplus B$, hence
+uniformly $\Pi^0_2$ in $D\oplus B$. Write it as
+$\forall u\,\exists v\,R(i,D,B,u,v)$ with $R$ a total computable
+oracle predicate. Require $L(u)$ to be the least successful $v$
+for every $u$. Checking these equalities gives an effectively closed
+predicate, and on successful inputs the least witnesses are computable
+from $D\oplus B$. Applying the same searches to another true bit
+test proves the second assertion.
+\end{proof}
+
+In particular, suppose $A_0,A_1$ are nonempty lightface analytic subsets
+of $\gapo(P,Q)$ and $D_0\oplus D_1\models Q$ whenever $D_i\in A_i$.
+Write $D\in A_i$ as $\exists Z\,V^i(D,Z)$ by the effective analytic
+normal form \cite{Sacks}, taking dummy all-zero test bits. For each $i$,
+form the tagged union of $Q$ with the successful triples for $V^i$ at
+bit zero. Every triple either computes $Q$ or has its first coordinate
+in $A_i$. Each resulting degree lies above or at $p$ and strictly below
+$q$, since it includes a member avoiding $Q$. Their join is $q$ by the
+cross-pair hypothesis. Neither can equal $p$ since its join with the
+other would then be strictly below $q$. This proves the splitting
+criterion we use in Section~\ref{extra}.
+
+\section{Proof of the embedding theorem}
+Fix a hyperarithmetic $X\in\gapo(P,Q)$. A label $r\in\C$ codes a binary
+sequence $a$ on the even positions and a member of $Q$ on the odd
+positions, the latter by successive runs of ones separated by zeros.
+Require infinitely many separators. For our lattice presentation require
+that $a$ be a homomorphism to $\{0,1\}$ ordered by $0<1$. Thus
+\[
+ a(i\wedge_L j)=\min(a(i),a(j)),\qquad
+ a(i\vee_L j)=\max(a(i),a(j)).
+\]
+Require also order preservation, and $a(1_L)=1$ if a greatest name
+is specified. Constant one is permitted.
+
+The valid labels form a lightface analytic set. Indeed, for each
+$a(i)=1,a(j)=0$ one needs a witness to $i\not\preceq_L j$, a lightface
+analytic predicate. A countable sequence of these witnesses can be coded
+in one real. The remaining conditions are arithmetical.
+
+The relation
+\[
+ r\text{ is valid}\quad\text{and}\quad D=X\oplus G_r
+\]
+is also lightface analytic. The construction of $G_r$ is computable
+from $X'\oplus r$, and $X,X'$ are hyperarithmetic, so all fixed real
+parameters can be removed using lightface definitions of their
+singletons. By effective analytic normal form choose a single effectively
+closed relation $V(D,Z)$, with $Z$ containing $r$ explicitly and also
+a witness to this relation. In particular $a$ is available in $Z$.
+
+Apply Lemma~\ref{code} once. For each $i$ form the nonempty
+effectively closed Baire problem
+\[
+ R_i= Q\ \dot\cup\ \{D\oplus B\oplus L:H_i(D,B,L)\}.
+\]
+The dot indicates distinct initial tags. These classes have uniformly
+computable indices. Every solution that avoids $Q$ is in the second
+summand and has a label with $a(i)=0$. It computes $X$ and $G_r$.
+Two such solutions with different labels together solve $Q$ by
+Lemma~\ref{perfect}. Solutions with the same label have the same binary
+profile $a$, even if the analytic witnesses differ.
+
+\paragraph{Bounds and strictness.}
+We have $P\lew R_i\lew Q$. If the oracle $X$ computed an $R_i$-solution,
+it would compute $G_r$ for a valid label $r$. Choose any $s\ne r$,
+not necessarily valid. Then $X\oplus G_s$ would compute $r$ and hence
+solve $Q$, contradicting Lemma~\ref{perfect}. This proves $P\ltw R_i$.
+For a greatest name no valid label has the required zero, so every
+solution there solves $Q$.
+
+\paragraph{Order.}
+If $i\preceq_L j$, a solution of $R_j$ either solves $Q$ or has
+$a(j)=0$, whence $a(i)=0$. In the latter case keep its $(D,B)$ and
+compute the certificate for $i$ by the second part of Lemma~\ref{code}.
+
+Conversely, if $i\not\preceq_L j$, a prime filter contains the element
+named by $i$ and excludes that named by $j$. Indeed extend the principal
+filter of $i$ maximally while avoiding the ideal of $j$. If two elements
+outside the filter have their join inside, adjoining either one separately
+forces an intersection with the ideal. Distributivity then gives an
+intersection already, a contradiction. The characteristic function of
+the filter gives a label with $a(i)=1$, $a(j)=0$ after adjoining a code
+of any point of $Q$. Lemma~\ref{code} provides an avoiding solution
+of $R_j$ for this label. It cannot compute an $R_i$-solution, for such
+a solution would have a different label and their join would solve $Q$.
+
+\paragraph{Operations.}
+For a meet, $a(i\wedge_L j)=0$ gives at least one zero coordinate.
+By recertification the given avoiding solution computes a solution
+of the corresponding summand of the tagged union. The choice of summand
+need not be uniform. The other comparison follows from order.
+
+For a join, take one solution from each of $R_i,R_j$. If either solves
+$Q$, or the two avoiding labels differ, their join solves $Q$.
+With equal labels, $a(i)=a(j)=0$ gives $a(i\vee_L j)=0$.
+Recertify the first solution at this new bit. Order gives the reverse
+comparison, proving preservation of both operations.
+
+\paragraph{Cantor-space outputs.}
+Suppose $Q$ is a closed problem on Cantor space as in the theorem.
+For any Baire problem $R\lew Q$ from the construction, take recursive
+trees for $R$ and $Q$. In a three-symbol alphabet permit binary runs
+separated by a delimiter. Require every run prefix to belong to the tree
+for $Q$ and the list of lengths of completed runs to stay in the tree
+for $R$. These are effectively closed tests. From $y\in R$ choose,
+for each $n$, a string of length $y(n)$ in the tree for $Q$ by finite
+search, and follow it by a delimiter. Conversely infinitely many delimiters
+give a member of $R$. If only finitely many occur, the last infinite
+run belongs to $Q$, and its starting position can be hardcoded.
+A fixed binary block coding finishes the conversion. This is the
+initial-segment argument used in \cite[Theorem 2]{BSS}.
+It completes Theorem~\ref{main}.
+
+\section{Consequences}
+Apply Theorem~\ref{main} to the four-element Boolean algebra with its
+greatest name. The images of the two atoms lie strictly between $p$ and
+$q$, and their join is $q$. When $p=0$ the oracle $X$ can be taken
+computable. This proves Theorem~\ref{intro} and answers the ordinary
+splitting question for $\Sw$ in \cite[Remark 6]{BSS}.
+
+\begin{corollary}
+Every interval as in Theorem~\ref{main} contains a lattice copy of
+every countable distributive lattice. A greatest element, when present,
+can be sent to the prescribed upper endpoint.
+\end{corollary}
+\begin{proof}
+Use the countable Boolean algebra of clopens of Cantor space, with
+computable operations on finite descriptions. Any countable distributive
+lattice embeds into this one, as in \cite[Lemma 4.10]{BS}. Explicitly,
+take its space of binary homomorphisms, requiring a greatest element
+to map to one when present. It is a nonempty closed subset of Cantor
+space, and evaluation separates elements by the prime filter argument.
+There is a continuous surjection from Cantor space onto this subset:
+on its tree of extendible prefixes use the next input bit at a split
+and take the only child at a nonsplit. Pull the evaluation clopens back
+under this surjection. The greatest element gives the entire space.
+Apply Theorem~\ref{main} to the clopen algebra.
+\end{proof}
+
+\begin{corollary}\label{universal}
+The lattice of all effectively closed Baire problems, including the
+empty problem, modulo Muchnik equivalence embeds by a computable index
+map into $(p,q]$, with the empty problem sent to $q$. In particular
+this holds below every positive $q$ in $\Ew$ with output in $\Ew$.
+\end{corollary}
+\begin{proof}
+The lattice on the input side has computable operations on indices and
+a $\pred$ preorder, since the comparison says every member of one
+class computes a member of the other. The latter assertion about a
+specified oracle is arithmetical. The empty problem is the greatest
+element in this enlarged lattice. Apply Theorem~\ref{main}.
+\end{proof}
+
+In fact every $\pred$ preorder reduces by a computable map to comparison
+on these intervals. Simply omit the two operation identities in the
+profile construction and require order preservation alone. When
+$i\not\preceq_L j$ take the characteristic function of the principal
+upset of $i$. This also gives a direct order proof without operations.
+
+\begin{corollary}
+Fix a nonzero $q$ in either lattice. The test of equality to $q$ on
+indices of effectively closed problems is $\pred$-complete. Hardness
+holds on nonempty inputs of degree at most $q$.
+\end{corollary}
+\begin{proof}
+Equality is two $\pred$ comparisons. For hardness apply
+Corollary~\ref{universal} at lower endpoint zero to the path sets of
+recursive trees on the natural numbers. The result has degree $q$ exactly
+when the input tree is well founded, a $\pred$-complete test by the
+effective analytic normal form. The inputs to the equality test are all
+nonempty. The assertion uses the usual comparison with a fixed nonempty
+degree, so the empty class itself is not a positive instance.
+\end{proof}
+
+\section{A second sufficient condition}\label{extra}
+The following argument allows some intervals without any hyperarithmetic
+oracle in $\gapo(P,Q)$. Its coding step uses a finite-extension idea
+of the kind used in Posner--Robinson cupping \cite{PR}.
+
+\begin{lemma}
+If $X\inv Q$ and $F\not\leT X$, then some $D\ge_T X$ avoids $Q$
+while $D\oplus F\models Q$.
+\end{lemma}
+\begin{proof}
+Take $D=X$ if $X\oplus F\models Q$. Otherwise fix $Z\in Q$ and
+build $G$ by rounds. At round $e$ append $Z(e)$. With current prefix
+$\tau$, for each $m$ let $\rho_m$ be the first witness for
+\eqref{advance} extending $\tau^\frown\langle m\rangle$ and of length
+at least $|\tau|+2$, in a fixed search with oracle $X$. The output to
+be extended is the output at $\tau$, before appending $m$.
+
+If some $m$ has no witness, append $m,F(m)$ and end the round. No
+extension can then give a solution under $\Phi_e$. If all have witnesses,
+$g(m)=\rho_m(|\tau|+1)$ is total and computable in $X$ for this fixed
+$\tau$, using zero-based indexing. Take the least $m$ with $g(m)\ne F(m)$,
+extend to $\rho_m$ and repeat. An infinite round would give an
+$X\oplus F$-computable member of $Q$, since starting with its fixed
+initial prefix one could reproduce every successful search by assuming
+all witnesses exist. Thus $D=X\oplus G$ avoids $Q$.
+
+With $D\oplus F$ one reads $Z(e)$ at each round start. At the next
+test read $m$ and the following symbol. Equality with $F(m)$ signals
+the two-symbol termination. Inequality permits the successful $X$-search
+for $\rho_m$ and hence recovery of the next position. This decodes $Z$.
+\end{proof}
+
+\begin{theorem}
+If some hyperarithmetic $F$ is computed by one but not all members of
+$\gapo(P,Q)$, the interval admits dense splitting.
+\end{theorem}
+\begin{proof}
+Inside $\gapo(P,Q)$ take the classes of $D$ such that $D\oplus F\models Q$
+and of $E$ such that $F\leT E$, respectively. Both are lightface analytic.
+The first is nonempty by the preceding lemma, applied to a member not
+computing $F$. The second is nonempty by assumption. Every cross pair
+solves $Q$. Apply the criterion following Lemma~\ref{code} and, if needed,
+the Cantor conversion.
+\end{proof}
+
+\paragraph{What remains.}
+In a counterexample to dense splitting, the oracles in the gap would
+have identical hyperarithmetic predecessors. Moreover the gap would
+contain no hyperarithmetic member. In Lemma~\ref{perfect} the common
+base $X$ supplies the same active extension length throughout a cylinder.
+Letting that base vary would jeopardize the decoding of two streams
+constructed with different oracles. Fixing a nonhyperarithmetic base
+instead would require justification of the lightface definition used
+in Section 4. Neither issue is resolved by the argument above.
+
+\section*{AI use declaration}
+The motivating question concerned diagonalization and computational
+complexity. ChatGPT, including several AI agents, developed the
+mathematical arguments and prepared this preprint. In Sections 2--4
+it adapted the avoidance and coding arguments of Binns, Shore and
+Simpson, developed the synchronized family and the common test for
+the lattice construction. It derived the consequences and the additional
+cupping argument in Sections 5--6. It also searched for sources and
+performed internal checks. No human author has yet verified this
+manuscript and its citations. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Binns} S. Binns, \href{https://doi.org/10.1002/malq.200310034}{A splitting theorem for the Medvedev and Muchnik lattices},
+\emph{Math. Log. Q.} \textbf{49} (2003), 327--335.
+\bibitem{BSS} S. Binns, R. A. Shore and S. G. Simpson,
+\href{https://doi.org/10.1142/S0219061316500069}{Mass problems and density},
+\emph{J. Math. Log.} \textbf{16} (2016), 1650006, 10 pp.
+\href{https://sgslogic.net/t20/papers/density.pdf}{Authors' manuscript}.
+\bibitem{BS} S. Binns and S. G. Simpson,
+\href{https://doi.org/10.1007/s00153-003-0195-x}{Embeddings into the Medvedev and Muchnik lattices of $\Pi^0_1$ classes},
+\emph{Arch. Math. Logic} \textbf{43} (2004), 399--414.
+\bibitem{PR} D. B. Posner and R. W. Robinson,
+Degrees joining to $\mathbf 0'$, \emph{J. Symbolic Logic}
+\textbf{46} (1981), 714--722.
+\bibitem{Sacks} G. E. Sacks, \emph{Higher Recursion Theory},
+Springer, Berlin, 1990.
+\end{thebibliography}
+\end{document}

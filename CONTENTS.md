@@ -25,7 +25,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Chow motives](#chow-motives) (14)
 - [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (4)
 - [Arithmetic of flat sections](#arithmetic-of-flat-sections) (8)
-- [Computability and mathematical logic](#computability-and-mathematical-logic) (2)
+- [Computability and mathematical logic](#computability-and-mathematical-logic) (3)
 
 ## Logarithmic connections
 
@@ -1409,3 +1409,18 @@ ChatGPT generated the arguments and manuscript. The AI use declaration identifie
 **Print** · [Self-contained edition](prints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md)
 
 - No associated Lean proof.
+
+### M0092
+
+**[Splitting and universality below Muchnik degrees of effectively closed sets](preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/paper.pdf)**
+
+Preprint · 1 January 2027
+
+The paper proposes a splitting theorem for the Muchnik degrees of nonempty effectively closed problems in Baire space. Each nonzero degree is the join of two strictly smaller nonzero degrees. When a hyperarithmetic oracle solves the lower problem but avoids the upper problem, the construction embeds distributive lattices with computable operations and a lightface coanalytic preorder above the lower degree, sending a specified greatest element to the upper degree. The paper also gives a separate sufficient condition for dense splitting. The unrestricted dense splitting question remains open in this work.
+
+ChatGPT generated the arguments, manuscript and finite check. The program tests the paired decoder in Lemma 3. Internal AI review only. No independent human peer review, formal verification or priority claim.
+
+[M0092 record and build](preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/README.md) · [LaTeX](preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/build/main.tex) · Related [M0091](#m0091)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [muchnik_streams.py](checks/muchnik_streams.py)

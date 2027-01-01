@@ -2,6 +2,16 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Paired decoding for Muchnik splitting
+
+[M0092](../CONTENTS.md#m0092) · Lemma 3. Run this command from the checks directory with Python 3.11 or later and assertions enabled.
+
+~~~sh
+python3 -B muchnik_streams.py
+~~~
+
+For each of four seeds, the program simulates 128 streams with seven-bit labels and tests all 8,128 unordered pairs. The decoder starts with the two prefixes through the first differing bit and the corresponding read positions. It recovers the remaining bits and final positions in 32,512 finite cases. The test uses simulated extensions. It does not verify the infinite oracle construction, avoidance or lattice embedding.
+
 ## Computable satisfiability
 
 [M0090](../CONTENTS.md#m0090) · Both scripts use only the Python standard library.
@@ -375,3 +385,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0074 · One horizontal solution and the Lam–Litt integrality conjecture](../preprints/one-horizontal-solution-and-the-lam-litt-integrality-conjecture-2026-12-30/README.md) — horizontal_tensors.py, horizontal_lifts.py, horizontal_legendre.py
 - [M0075 · Full linear groups from hypergeometric Frobenius graphs](../preprints/full-linear-groups-from-hypergeometric-frobenius-graphs-2026-12-30/README.md) — hypergeometric_graphs.py
 - [M0090 · Computable satisfiability at the Hall bound and universality on one cubic graph](../preprints/computable-satisfiability-at-the-hall-bound-and-universality-on-one-cubic-graph-2027-01-01/README.md) — computable_sat.py, cubic_sat.py
+- [M0092 · Splitting and universality below Muchnik degrees of effectively closed sets](../preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/README.md) — muchnik_streams.py

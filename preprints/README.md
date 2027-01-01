@@ -232,6 +232,8 @@
 
 [M0091](../preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md) · [Local universality and index sets of the Medvedev degrees of effectively closed sets](../preprints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/paper.pdf)
 
+[M0092](../preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/README.md) · [Splitting and universality below Muchnik degrees of effectively closed sets](../preprints/splitting-and-universality-below-muchnik-degrees-of-effectively-closed-sets-2027-01-01/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

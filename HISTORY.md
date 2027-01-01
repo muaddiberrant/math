@@ -2,6 +2,8 @@
 
 ## 1 January 2027
 
+- Added [M0092](CONTENTS.md#m0092) on splitting and universality below Muchnik degrees, with a finite test of paired decoding.
+
 - Added the print [Local universality and index sets of the Medvedev degrees of effectively closed sets](prints/local-universality-and-index-sets-of-the-medvedev-degrees-of-effectively-closed-sets-2027-01-01/README.md), prepared from [M0091](CONTENTS.md#m0091). It puts the embedding of the countable atomless Boolean algebra first with a short proof, writes out the priority construction stage by stage, states the hypothesis on presented lattices exactly and proves the uniformity claims. It corrects the attribution to Binns and Simpson, who stated a conjecture, and the year of Cole’s paper, and credits Pallen for the results on degrees below the largest. The M0091 manuscript is unchanged.
 
 - Added the print [Logarithms at the origin and the number of variables of a rational diagonal](prints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2027-01-01/README.md), prepared from [M0044](CONTENTS.md#m0044). It contains the theorem on the number of variables and its corollaries, and writes out two steps that M0044 sketched, on semistable models with a horizontal boundary and on the span of the local tori. The M0044 manuscript is unchanged.
